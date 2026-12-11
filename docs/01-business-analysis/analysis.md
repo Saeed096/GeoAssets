@@ -1,5 +1,5 @@
 # Business Analysis — GeoAssets (نظام إدارة الأصول الجغرافية)
-Last updated: 2026-12-11 (after round-3 answers) · **Status: final, submitted for client review and approval**
+Last updated: 2026-12-11 (after round-3 answers) · **Status: approved by the client (2026-12-11)**
 Sources: [brief](sources/brief-2026-12-11.md) · [round-1 answers](sources/answers-round-1-2026-12-11.md) · [round-2 answers](sources/answers-round-2-2026-12-11.md) · [round-3 answers](sources/answers-round-3-2026-12-11.md)
 
 Origin tags: `[client]` = brief · `[client, r1 Q-xx]` / `[client, r2 Q-xx]` = answer in that round · `[research: S-n]` = [domain-primer.md](domain-primer.md) · `[assumption: A-xx]` = [assumptions.md](assumptions.md), not yet confirmed by the client
@@ -206,7 +206,7 @@ Formal compliance is not required for this assignment [r1 Q-08]. What to conside
 ## 11. Status of phase 01
 - **All 33 questions sent to the client have been answered** (24 in round 1, 7 in round 2, 2 in round 3). The 3 questions the user withdrew were never sent. **No question and no assumption is open.**
 - The client has confirmed the answers. They noted that approving answers is **not** approval of the phase. The final outputs are submitted for review: [ba-final-summary.html](ba-final-summary.html) (from [EN](ba-final-summary-en.md) / [AR](ba-final-summary-ar.md)).
-- **Phase 01 closes when the client approves the final summary.**
+- **Phase 01 is closed: the client approved the final summary v1.1 on 2026-12-11** (reported by the user in the working session). Phase 02 (Features) may start.
 - **Carried into later phases** [r3 general notes]:
   - When presenting choices, keep explaining the alternatives, the impact of each, and a recommendation with clear reasons, in Product Design and in Engineering Planning & Solution Design.
   - Accessibility (AX-1 to AX-7) must appear in feature acceptance criteria, design and tests.

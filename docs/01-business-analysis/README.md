@@ -10,7 +10,7 @@
 - `future-proposals.md` — ideas outside the approved scope (`FP-xx`); not requirements until approved
 - `go-live-considerations.md` — what to consider before real operation in a government entity
 - `client-questions-r<N>-en|ar` (.md, .html) — client-facing questions per round
-- `ba-final-summary-en|ar.md` + `ba-final-summary.html` (one bilingual page with an Arabic/English switch) — final summary submitted for client approval (phase 01 exit)
+- `ba-final-summary-en|ar.md` + `ba-final-summary.html` (one bilingual page with an Arabic/English switch) — final summary, approved by the client on 2026-12-11 (phase 01 closed)
 - `sources/` — client briefs and answers, verbatim
 
 **Rules:** business level only, no technology. Domain claims cite a source; anything unverified is an `A-xx`.
