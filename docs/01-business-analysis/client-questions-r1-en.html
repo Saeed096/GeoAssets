@@ -1,0 +1,591 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GeoAssets — Clarification questions, round 1</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Sans+Arabic:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#FBFCFB; --ground:#EAF0EC; --ink:#17302C; --ink-2:#4A5F5A; --line:#D3DDD8;
+  --survey:#0E6B5A; --survey-soft:#DCEDE7;
+  --p1:#B42318; --p2:#A86A0B; --p3:#566A72;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--ground);color:var(--ink);
+  font-family:"IBM Plex Sans","IBM Plex Sans Arabic","Segoe UI",Tahoma,sans-serif;
+  font-size:17px;line-height:1.6}
+:lang(ar) body, body:lang(ar){font-family:"IBM Plex Sans Arabic","Segoe UI",Tahoma,sans-serif;line-height:1.85}
+.sheet{max-width:860px;margin:32px auto 64px;background:var(--paper);border:1px solid var(--line);border-radius:6px;overflow:hidden}
+header.mast{position:relative;padding:44px 56px 40px;background:var(--survey);color:#F2F8F5;overflow:hidden}
+.contours{position:absolute;inset:0;width:100%;height:100%;color:#7FC2B1;opacity:.45}
+header.mast > *:not(.contours){position:relative}
+.product{margin:0;font-size:15px;font-weight:500;color:#BFE3D8}
+.product b{font-weight:600;color:#fff}
+h1{margin:6px 0 14px;font-size:44px;line-height:1.1;font-weight:600;letter-spacing:-.01em}
+:lang(ar) h1{letter-spacing:0;line-height:1.3}
+.meta{display:flex;flex-wrap:wrap;gap:8px;margin:0;padding:0;list-style:none}
+.meta li{padding:3px 12px;border:1px solid rgba(255,255,255,.35);border-radius:99px;font-size:14px}
+main{padding:40px 56px 24px}
+.intro p{max-width:66ch;margin:0 0 12px;font-size:18px}
+.how{margin:28px 0 8px;padding:20px 24px;background:var(--survey-soft);border-radius:6px}
+.how h2{margin:0 0 8px;font-size:17px;font-weight:600}
+.how ol{margin:0;padding-inline-start:20px}
+.how li{margin:4px 0;max-width:70ch}
+.legend{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:28px 0 0}
+.legend div{display:flex;gap:10px;align-items:flex-start;font-size:15px;color:var(--ink-2)}
+.legend strong{display:block;color:var(--ink);font-weight:600}
+.pin{flex:none;display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50% 50% 50% 0;transform:rotate(-45deg);color:#fff;font-weight:600;font-size:13px}
+.pin span{transform:rotate(45deg)}
+.p1{background:var(--p1)} .p2{background:var(--p2)} .p3{background:var(--p3)}
+nav.glance{margin:36px 0 0;padding:20px 0 0;border-top:1px solid var(--line)}
+nav.glance h2{margin:0 0 12px;font-size:17px;font-weight:600}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chips a{display:inline-flex;align-items:center;gap:6px;padding:4px 10px 4px 8px;border:1px solid var(--line);border-radius:99px;color:var(--ink);text-decoration:none;font-size:14px;background:#fff}
+.chips a::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--c)}
+.chips a.done{background:var(--survey-soft);border-color:#A9D2C5}
+.chips a:hover{border-color:var(--ink-2)}
+section.group{margin-top:48px}
+section.group > h2{display:flex;align-items:center;gap:12px;margin:0 0 4px;font-size:24px;font-weight:600}
+section.group > h2 .bar{width:28px;height:4px;border-radius:2px;background:var(--c)}
+section.group > p.gdesc{margin:0 0 20px;color:var(--ink-2)}
+article.q{position:relative;margin:0 0 20px;padding:24px 28px 24px;background:#fff;border:1px solid var(--line);border-inline-start:4px solid var(--c);border-radius:4px;scroll-margin-top:16px}
+.qhead{display:flex;gap:14px;align-items:flex-start}
+.qhead .pin{margin-top:2px;background:var(--c)}
+.qid{display:block;font-size:14px;color:var(--ink-2);font-weight:500}
+.qhead h3{margin:0;font-size:21px;line-height:1.3;font-weight:600}
+.qtext{margin:14px 0 0;font-size:18px}
+.qtext p{margin:0 0 8px}
+.qtext ul, dd ul{margin:4px 0 10px;padding-inline-start:22px}
+dl{margin:16px 0 0;display:grid;grid-template-columns:minmax(150px,200px) 1fr;gap:10px 20px;font-size:16px}
+dt{color:var(--ink-2);font-weight:500}
+dd{margin:0}
+dd p{margin:0 0 6px}
+dt.assume, dd.assume{padding-top:12px;border-top:1px dashed var(--line)}
+dd.assume{font-weight:500}
+.reply{margin-top:18px;padding-top:16px;border-top:1px solid var(--line)}
+.reply label.agree{display:inline-flex;align-items:center;gap:10px;font-size:16px;cursor:pointer}
+.reply input[type=checkbox]{width:20px;height:20px;accent-color:var(--survey)}
+.reply .alabel{display:block;margin:12px 0 6px;font-size:15px;font-weight:600}
+.answer{min-height:72px;padding:10px 14px;border:1px solid var(--line);border-radius:4px;background:var(--paper);font:inherit;font-size:17px;white-space:pre-wrap;outline:none}
+.answer:empty::before{content:attr(data-placeholder);color:#8A9B96}
+.answer:focus{border-color:var(--survey);box-shadow:0 0 0 3px var(--survey-soft)}
+a:focus-visible, input:focus-visible, button:focus-visible{outline:3px solid var(--survey);outline-offset:2px}
+details.explain{margin:18px 0 4px;border:1px solid var(--line);border-radius:6px;background:var(--paper)}
+details.explain>summary{cursor:pointer;padding:12px 18px;font-weight:600;color:var(--survey);list-style-position:inside}
+details.explain>summary:focus-visible{outline:3px solid var(--survey);outline-offset:2px}
+details.explain>section{padding:4px 20px 8px;border-top:1px solid var(--line)}
+details.explain h4{margin:14px 0 8px;font-size:17px;font-weight:600}
+details.explain p{margin:0 0 10px;font-size:16px;max-width:70ch}
+details.explain ul{margin:0 0 10px;padding-inline-start:22px;font-size:16px}
+details.explain .tw{overflow-x:auto;margin:6px 0 12px}
+details.explain table{border-collapse:collapse;width:100%;font-size:15px}
+details.explain thead th{background:var(--survey-soft);text-align:start;padding:9px 12px;border-bottom:2px solid var(--survey)}
+details.explain tbody th{text-align:start;vertical-align:top;padding:9px 12px;border-bottom:1px solid var(--line);white-space:nowrap}
+details.explain td{vertical-align:top;padding:9px 12px;border-bottom:1px solid var(--line)}
+fieldset.opts{margin:0;padding:0;border:0}
+fieldset.opts legend{font-size:15px;font-weight:600;margin-bottom:8px}
+fieldset.opts label{display:flex;gap:10px;align-items:flex-start;padding:10px 12px;margin-bottom:6px;border:1px solid var(--line);border-radius:4px;cursor:pointer;font-size:16px;background:var(--paper)}
+fieldset.opts label:has(input:checked){border-color:var(--survey);background:var(--survey-soft)}
+fieldset.opts input{width:18px;height:18px;margin-top:4px;flex:none;accent-color:var(--survey)}
+@media print{details.explain{border:0}details.explain>summary{padding-inline:0}}
+.outro{margin:40px 0 0;max-width:66ch;font-size:18px}
+footer.bar{position:sticky;bottom:0;display:flex;flex-wrap:wrap;align-items:center;gap:12px;justify-content:space-between;padding:14px 56px;background:rgba(251,252,251,.96);border-top:1px solid var(--line);backdrop-filter:blur(6px)}
+.progress{display:flex;align-items:center;gap:12px;font-size:15px;color:var(--ink-2)}
+.track{width:140px;height:6px;border-radius:3px;background:var(--ground);overflow:hidden}
+.track i{display:block;height:100%;width:0;background:var(--survey);transition:width .3s}
+.btns{display:flex;gap:10px}
+button{font:inherit;font-size:15px;font-weight:500;padding:9px 18px;border-radius:4px;cursor:pointer;border:1px solid var(--survey)}
+button.primary{background:var(--survey);color:#fff}
+button.secondary{background:#fff;color:var(--survey)}
+button:hover{filter:brightness(1.08)}
+@media (max-width:720px){
+  .sheet{margin:0;border:0;border-radius:0}
+  header.mast{padding:32px 22px 28px} main{padding:28px 22px 16px} footer.bar{padding:12px 22px}
+  h1{font-size:34px}
+  .legend{grid-template-columns:1fr}
+  dl{grid-template-columns:1fr;gap:2px 0} dd{margin-bottom:8px}
+  dt.assume{padding-top:10px} dd.assume{border-top:0;padding-top:0}
+  article.q{padding:20px 18px}
+  .track{width:90px}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+@media print{
+  body{background:#fff;font-size:12pt}
+  .sheet{margin:0;border:0;max-width:none}
+  header.mast{background:#fff;color:var(--ink);border-bottom:3px solid var(--survey);padding:0 0 16px}
+  .product,.product b{color:var(--survey)} .meta li{border-color:var(--line)}
+  .contours{color:var(--survey);opacity:.18}
+  main{padding:20px 0 0}
+  nav.glance, footer.bar, .how li:first-child, .how li:nth-child(2){display:none}
+  article.q{break-inside:avoid-page;box-shadow:none}
+  .answer{min-height:90px;background:#fff}
+  .answer:empty::before{content:""}
+  .pin,.p1,.p2,.p3,section.group > h2 .bar,article.q{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+}
+</style>
+</head>
+<body>
+<div class="sheet">
+<header class="mast">
+  <svg class="contours" viewBox="0 0 520 260" preserveAspectRatio="xMaxYMid slice" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1"><path d="M270.0,120.0 C268.0,80.0 320.0,68.0 360.0,82.0 C400.0,94.0 408.0,126.0 382.0,150.0 C356.0,174.0 300.0,170.0 282.0,148.0 C274.0,138.0 271.0,130.0 270.0,120.0Z"/><path d="M250.8,120.0 C248.2,67.2 316.8,51.4 369.6,69.8 C422.4,85.7 433.0,127.9 398.6,159.6 C364.3,191.3 290.4,186.0 266.6,157.0 C256.1,143.8 252.1,133.2 250.8,120.0Z"/><path d="M231.6,120.0 C228.3,54.4 313.6,34.7 379.2,57.7 C444.8,77.4 457.9,129.8 415.3,169.2 C372.6,208.6 280.8,202.0 251.3,165.9 C238.2,149.5 233.2,136.4 231.6,120.0Z"/><path d="M212.4,120.0 C208.5,41.6 310.4,18.1 388.8,45.5 C467.2,69.0 482.9,131.8 431.9,178.8 C381.0,225.8 271.2,218.0 235.9,174.9 C220.2,155.3 214.4,139.6 212.4,120.0Z"/><path d="M193.2,120.0 C188.6,28.8 307.2,1.4 398.4,33.4 C489.6,60.7 507.8,133.7 448.6,188.4 C389.3,243.1 261.6,234.0 220.6,183.8 C202.3,161.0 195.5,142.8 193.2,120.0Z"/><path d="M174.0,120.0 C168.8,16.0 304.0,-15.2 408.0,21.2 C512.0,52.4 532.8,135.6 465.2,198.0 C397.6,260.4 252.0,250.0 205.2,192.8 C184.4,166.8 176.6,146.0 174.0,120.0Z"/><path d="M154.8,120.0 C149.0,3.2 300.8,-31.8 417.6,9.0 C534.4,44.1 557.8,137.5 481.8,207.6 C405.9,277.7 242.4,266.0 189.8,201.8 C166.5,172.6 157.7,149.2 154.8,120.0Z"/><path d="M135.6,120.0 C129.1,-9.6 297.6,-48.5 427.2,-3.1 C556.8,35.8 582.7,139.4 498.5,217.2 C414.2,295.0 232.8,282.0 174.5,210.7 C148.6,178.3 138.8,152.4 135.6,120.0Z"/><path d="M116.4,120.0 C109.3,-22.4 294.4,-65.1 436.8,-15.3 C579.2,27.4 607.7,141.4 515.1,226.8 C422.6,312.2 223.2,298.0 159.1,219.7 C130.6,184.1 120.0,155.6 116.4,120.0Z"/><path d="M60.0,40.0 C62.0,16.0 108.0,14.0 120.0,34.0 C130.0,52.0 100.0,68.0 78.0,62.0 C64.0,58.0 59.0,48.0 60.0,40.0Z"/><path d="M46.5,40.0 C49.4,5.2 116.1,2.3 133.5,31.3 C148.0,57.4 104.5,80.6 72.6,71.9 C52.3,66.1 45.1,51.6 46.5,40.0Z"/><path d="M33.0,40.0 C36.8,-5.6 124.2,-9.4 147.0,28.6 C166.0,62.8 109.0,93.2 67.2,81.8 C40.6,74.2 31.1,55.2 33.0,40.0Z"/><path d="M19.5,40.0 C24.2,-16.4 132.3,-21.1 160.5,25.9 C184.0,68.2 113.5,105.8 61.8,91.7 C28.9,82.3 17.1,58.8 19.5,40.0Z"/></g><circle cx="330" cy="116" r="3.5" fill="currentColor"/></svg>
+  <p class="product"><b>GeoAssets</b> — Geographic Asset Management System</p>
+  <h1>Clarification questions</h1>
+  <ul class="meta"><li>Round 1</li><li>11 December 2026</li><li>24 questions</li></ul>
+</header>
+<main>
+  <div class="intro"><p>Thank you for sharing the system description. Before we define features and start the design, we want to be sure we understand your needs correctly.</p><p>Each question explains why we ask it, what depends on the answer, and what we will assume if we don’t hear back. For many questions, ticking “We agree with this assumption” is enough.</p></div>
+  <div class="how"><h2>How to reply</h2><ol><li>Type your answers in this page, or tick the box under any assumption you accept. Your answers are kept in this browser until you download them.</li><li>Select “Download answers” and send us the file. You can also print the page or save it as a PDF and reply on paper.</li><li>Question numbers are not consecutive because each question keeps a fixed number in our records. Please quote the number if you reply by email.</li></ol></div>
+  <div class="legend"><div><span class="pin p1" aria-hidden="true"><span>1</span></span><span><strong>Priority 1</strong>Needed before we can define the scope</span></div><div><span class="pin p2" aria-hidden="true"><span>2</span></span><span><strong>Priority 2</strong>Affects how some features work</span></div><div><span class="pin p3" aria-hidden="true"><span>3</span></span><span><strong>Priority 3</strong>Details we can confirm later</span></div></div>
+  <nav class="glance" aria-label="All questions"><h2>All questions</h2><div class="chips"><a href="#Q-01" data-chip="Q-01" style="--c:var(--p1)">Q-01</a><a href="#Q-02" data-chip="Q-02" style="--c:var(--p1)">Q-02</a><a href="#Q-04" data-chip="Q-04" style="--c:var(--p1)">Q-04</a><a href="#Q-05" data-chip="Q-05" style="--c:var(--p1)">Q-05</a><a href="#Q-06" data-chip="Q-06" style="--c:var(--p1)">Q-06</a><a href="#Q-07" data-chip="Q-07" style="--c:var(--p1)">Q-07</a><a href="#Q-08" data-chip="Q-08" style="--c:var(--p1)">Q-08</a><a href="#Q-09" data-chip="Q-09" style="--c:var(--p2)">Q-09</a><a href="#Q-10" data-chip="Q-10" style="--c:var(--p2)">Q-10</a><a href="#Q-11" data-chip="Q-11" style="--c:var(--p2)">Q-11</a><a href="#Q-12" data-chip="Q-12" style="--c:var(--p2)">Q-12</a><a href="#Q-13" data-chip="Q-13" style="--c:var(--p2)">Q-13</a><a href="#Q-14" data-chip="Q-14" style="--c:var(--p2)">Q-14</a><a href="#Q-15" data-chip="Q-15" style="--c:var(--p2)">Q-15</a><a href="#Q-16" data-chip="Q-16" style="--c:var(--p2)">Q-16</a><a href="#Q-17" data-chip="Q-17" style="--c:var(--p2)">Q-17</a><a href="#Q-18" data-chip="Q-18" style="--c:var(--p2)">Q-18</a><a href="#Q-19" data-chip="Q-19" style="--c:var(--p3)">Q-19</a><a href="#Q-20" data-chip="Q-20" style="--c:var(--p3)">Q-20</a><a href="#Q-21" data-chip="Q-21" style="--c:var(--p3)">Q-21</a><a href="#Q-22" data-chip="Q-22" style="--c:var(--p3)">Q-22</a><a href="#Q-23" data-chip="Q-23" style="--c:var(--p3)">Q-23</a><a href="#Q-25" data-chip="Q-25" style="--c:var(--p3)">Q-25</a><a href="#Q-27" data-chip="Q-27" style="--c:var(--p3)">Q-27</a></div></nav>
+  
+<section class="group" style="--c:var(--p1)" aria-labelledby="g1">
+  <h2 id="g1"><span class="bar" aria-hidden="true"></span>Priority 1</h2>
+  <p class="gdesc">Needed before we can define the scope</p>
+  
+  <article class="q" id="Q-01" data-q="Q-01" data-title="Which organization will own the system?">
+    <div class="qhead"><span class="pin" aria-hidden="true"><span>01</span></span>
+      <div><span class="qid">Q-01</span><h3>Which organization will own the system?</h3></div></div>
+    <div class="qtext"><p>What type of organization will own and use the system (for example, an Amanah or municipality, another government body, a government-owned company, or a private operator)? Which department will run it?</p></div>
+    
+    <dl>
+      <dt>Why we ask</dt><dd><p>The description doesn't name the organization. Government bodies must follow mandatory rules, such as the National Cybersecurity Authority's Essential Cybersecurity Controls, data classification, and keeping government data inside the Kingdom. These may not apply in the same way to other organizations.</p></dd>
+      <dt>What depends on the answer</dt><dd><p>Which rules apply (Q-08), who the stakeholders are, and how users sign in (Q-16).</p></dd>
+      <dt class="assume">If we don’t hear back, we’ll assume</dt><dd class="assume"><p>A Saudi Amanah or municipality, subject to government regulations.</p></dd>
+    </dl>
+    <div class="reply">
+      <label class="agree"><input type="checkbox" data-agree="Q-01"> We agree with this assumption</label>
+      <span class="alabel" id="Q-01-al">Your answer</span>
+      <div class="answer" contenteditable="true" role="textbox" aria-multiline="true" aria-labelledby="Q-01-al" data-answer="Q-01" data-placeholder="Type your answer here"></div>
+    </div>
+  </article>
+  <article class="q" id="Q-02" data-q="Q-02" data-title="What problem should the system solve, and how will you measure success?">
+    <div class="qhead"><span class="pin" aria-hidden="true"><span>02</span></span>
+      <div><span class="qid">Q-02</span><h3>What problem should the system solve, and how will you measure success?</h3></div></div>
+    <div class="qtext"><p>What goes wrong today without this system (for example, the actual number of assets is unknown, faults are handled slowly, or records are duplicated)? Which decisions will be made using it? A few months after go-live, how would you know it has achieved its goal?</p></div>
+    
+    <dl>
+      <dt>Why we ask</dt><dd><p>The description defines the system, but not the problem it solves or the expected outcome.</p></dd>
+      <dt>What depends on the answer</dt><dd><p>Feature priorities, dashboard content, and how the proof of concept is evaluated.</p></dd>
+      <dt class="assume">If we don’t hear back, we’ll assume</dt><dd class="assume"><p>The goal is one reliable register of field assets with their locations and current condition. Success means all assets in the pilot area are registered and those needing maintenance are visible on the map.</p></dd>
+    </dl>
+    <div class="reply">
+      <label class="agree"><input type="checkbox" data-agree="Q-02"> We agree with this assumption</label>
+      <span class="alabel" id="Q-02-al">Your answer</span>
+      <div class="answer" contenteditable="true" role="textbox" aria-multiline="true" aria-labelledby="Q-02-al" data-answer="Q-02" data-placeholder="Type your answer here"></div>
+    </div>
+  </article>
+  <article class="q" id="Q-04" data-q="Q-04" data-title="Who will register assets in the field?">
+    <div class="qhead"><span class="pin" aria-hidden="true"><span>04</span></span>
+      <div><span class="qid">Q-04</span><h3>Who will register assets in the field?</h3></div></div>
+    <div class="qtext"><p>The description allows only the "system manager" to add assets. However, registration means picking the location at the asset, and the system runs on phones. Who will go on site to register assets: the system managers themselves, field inspectors, or contractors? Of the ~50 users, roughly how many are system managers and how many are viewers?</p></div>
+    
+    <dl>
+      <dt>Why we ask</dt><dd><p>It may not be realistic for a few managers to visit 10,000 assets to register them. If field staff do the registration, a third role between "manager" and "viewer" may be needed.</p></dd>
+      <dt>What depends on the answer</dt><dd><p>User roles and permissions, the registration process, and how long it takes to complete the inventory.</p></dd>
+      <dt class="assume">If we don’t hear back, we’ll assume</dt><dd class="assume"><p>System managers do the field registration themselves on their phones. No new role is added.</p></dd>
+    </dl>
+    <div class="reply">
+      <label class="agree"><input type="checkbox" data-agree="Q-04"> We agree with this assumption</label>
+      <span class="alabel" id="Q-04-al">Your answer</span>
+      <div class="answer" contenteditable="true" role="textbox" aria-multiline="true" aria-labelledby="Q-04-al" data-answer="Q-04" data-placeholder="Type your answer here"></div>
+    </div>
+  </article>
+  <article class="q" id="Q-05" data-q="Q-05" data-title="Where will the first ~10,000 assets come from?">
+    <div class="qhead"><span class="pin" aria-hidden="true"><span>05</span></span>
+      <div><span class="qid">Q-05</span><h3>Where will the first ~10,000 assets come from?</h3></div></div>
+    <div class="qtext"><p>Do you already have lists, spreadsheets or maps of these assets that should be loaded into the system? Or will the inventory be built from scratch by a field survey? If data exists, what format is it in, how complete is it, and does it include locations?</p></div>
+    
+    <dl>
+      <dt>Why we ask</dt><dd><p>Loading existing data and running a new survey differ greatly in effort and in data-quality risk.</p></dd>
+      <dt>What depends on the answer</dt><dd><p>Whether data migration is in scope, how long it takes to get a usable register, and how high the risk of duplicates is.</p></dd>
+      <dt class="assume">If we don’t hear back, we’ll assume</dt><dd class="assume"><p>There is no data to migrate. Assets are entered manually, one by one.</p></dd>
+    </dl>
+    <div class="reply">
+      <label class="agree"><input type="checkbox" data-agree="Q-05"> We agree with this assumption</label>
+      <span class="alabel" id="Q-05-al">Your answer</span>
+      <div class="answer" contenteditable="true" role="textbox" aria-multiline="true" aria-labelledby="Q-05-al" data-answer="Q-05" data-placeholder="Type your answer here"></div>
+    </div>
+  </article>
+  <article class="q" id="Q-06" data-q="Q-06" data-title="How is an asset's condition kept up to date?">
+    <div class="qhead"><span class="pin" aria-hidden="true"><span>06</span></span>
+      <div><span class="qid">Q-06</span><h3>How is an asset's condition kept up to date?</h3></div></div>
+    <div class="qtext"><p>After an asset is registered, how and how often is its condition checked (periodic inspection rounds, reports from citizens, visits when needed)? Who changes the status in the system? Do you need to see an asset's condition history (for example, when it became "needs maintenance"), or is the current status enough?</p></div>
+    
+    <dl>
+      <dt>Why we ask</dt><dd><p>"Following their condition" suggests tracking over time, but the asset data only includes the current status and the registration date. Asset-management practice (such as ISO 55000) relies on condition information that is updated regularly.</p></dd>
+      <dt>What depends on the answer</dt><dd><p>Whether a condition history and a last-inspection date are kept, and whether the dashboard can show trends.</p></dd>
+      <dt class="assume">If we don’t hear back, we’ll assume</dt><dd class="assume"><p>Only the current status is kept. System managers update it when they learn of a change, and each asset shows its last-updated date.</p></dd>
+    </dl>
+    <div class="reply">
+      <label class="agree"><input type="checkbox" data-agree="Q-06"> We agree with this assumption</label>
+      <span class="alabel" id="Q-06-al">Your answer</span>
+      <div class="answer" contenteditable="true" role="textbox" aria-multiline="true" aria-labelledby="Q-06-al" data-answer="Q-06" data-placeholder="Type your answer here"></div>
+    </div>
+  </article>
+  <article class="q" id="Q-07" data-q="Q-07" data-title="Is maintenance management in or out of scope?">
+    <div class="qhead"><span class="pin" aria-hidden="true"><span>07</span></span>
+      <div><span class="qid">Q-07</span><h3>Is maintenance management in or out of scope?</h3></div></div>
+    <div class="qtext"><p>When an asset "needs maintenance", should the system manage what happens next? For example: creating maintenance requests or work orders, assigning them to teams or contractors, tracking completion and costs. Or is that handled elsewhere? Should asset value, installation date or expected lifetime be recorded?</p></div>
+    
+    <dl>
+      <dt>Why we ask</dt><dd><p>Systems that track asset condition usually grow to cover maintenance and the asset life cycle. Since the requested system is "simple", we want the boundary to be clear.</p></dd>
+      <dt>What depends on the answer</dt><dd><p>The overall size of the system, and the number of roles and processes.</p></dd>
+      <dt class="assume">If we don’t hear back, we’ll assume</dt><dd class="assume"><p>Maintenance management is out of scope. The system records assets and their condition only: no work orders, contractors, costs or asset value.</p></dd>
+    </dl>
+    <div class="reply">
+      <label class="agree"><input type="checkbox" data-agree="Q-07"> We agree with this assumption</label>
+      <span class="alabel" id="Q-07-al">Your answer</span>
+      <div class="answer" contenteditable="true" role="textbox" aria-multiline="true" aria-labelledby="Q-07-al" data-answer="Q-07" data-placeholder="Type your answer here"></div>
+    </div>
+  </article>
+  <article class="q" id="Q-08" data-q="Q-08" data-title="Which data-protection and cybersecurity requirements must the system meet?">
+    <div class="qhead"><span class="pin" aria-hidden="true"><span>08</span></span>
+      <div><span class="qid">Q-08</span><h3>Which data-protection and cybersecurity requirements must the system meet?</h3></div></div>
+    <div class="qtext"><p>Which requirements does your organization set for this system? For example:</p><ul><li>the National Cybersecurity Authority's Essential Cybersecurity Controls (ECC)</li><li>the classification level of asset location and condition data under the National Data Management Office policies</li><li>Personal Data Protection Law requirements for user data</li><li>keeping all data inside the Kingdom</li></ul><p>Is there a cybersecurity or data-management department in your organization that we should coordinate with?</p></div>
+    
+    <dl>
+      <dt>Why we ask</dt><dd><p>The description mentions "considering data protection" only in general terms. For government bodies these requirements are mandatory, and they affect where data is kept and who may see it.</p></dd>
+      <dt>What depends on the answer</dt><dd><p>Where data is kept, access rules, activity records (Q-10), and the approvals needed before go-live. This is a key input to the design phase.</p></dd>
+      <dt class="assume">If we don’t hear back, we’ll assume</dt><dd class="assume"><p>The asset data is treated as restricted government data:</p><ul><li>it is kept inside the Kingdom only</li><li>the Essential Cybersecurity Controls apply</li><li>only the minimum personal data about users is collected</li></ul><p>Your cybersecurity department confirms this before any real data is used.</p></dd>
+    </dl>
+    <div class="reply">
+      <label class="agree"><input type="checkbox" data-agree="Q-08"> We agree with this assumption</label>
+      <span class="alabel" id="Q-08-al">Your answer</span>
+      <div class="answer" contenteditable="true" role="textbox" aria-multiline="true" aria-labelledby="Q-08-al" data-answer="Q-08" data-placeholder="Type your answer here"></div>
+    </div>
+  </article>
+</section>
+<section class="group" style="--c:var(--p2)" aria-labelledby="g2">
+  <h2 id="g2"><span class="bar" aria-hidden="true"></span>Priority 2</h2>
+  <p class="gdesc">Affects how some features work</p>
+  
+  <article class="q" id="Q-09" data-q="Q-09" data-title="What does "deleting an asset" mean?">
+    <div class="qhead"><span class="pin" aria-hidden="true"><span>09</span></span>
+      <div><span class="qid">Q-09</span><h3>What does "deleting an asset" mean?</h3></div></div>
+    <div class="qtext"><p>When an asset is removed or replaced in reality (for example, a light pole is taken down), should it be deleted from the system, or kept as a historical record with an end status? Is deletion only for correcting data-entry mistakes?</p></div>
+    
+    <dl>
+      <dt>Why we ask</dt><dd><p>Deleting loses history, and the "out of service" status may already be enough for removed assets.</p></dd>
+      <dt>What depends on the answer</dt><dd><p>The asset life cycle, the list of statuses, and the dashboard counts.</p></dd>
+      <dt class="assume">If we don’t hear back, we’ll assume</dt><dd class="assume"><p>Deletion stays available, as requested, for correcting mistakes, with a confirmation step and a record of the action. Assets removed in reality are given the status "out of service".</p></dd>
+    </dl>
+    <div class="reply">
+      <label class="agree"><input type="checkbox" data-agree="Q-09"> We agree with this assumption</label>
+      <span class="alabel" id="Q-09-al">Your answer</span>
+      <div class="answer" contenteditable="true" role="textbox" aria-multiline="true" aria-labelledby="Q-09-al" data-answer="Q-09" data-placeholder="Type your answer here"></div>
+    </div>
+  </article>
+  <article class="q" id="Q-10" data-q="Q-10" data-title="Do you need a record of who changed what, and when?">
+    <div class="qhead"><span class="pin" aria-hidden="true"><span>10</span></span>
+      <div><span class="qid">Q-10</span><h3>Do you need a record of who changed what, and when?</h3></div></div>
+    <div class="qtext"><p>Do you need to know who added, edited or deleted each asset and when, for accountability or audit? Is a "last changed by / on" note enough, or is a full change history required?</p></div>
+    
+    <dl>
+      <dt>Why we ask</dt><dd><p>The description doesn't mention it, and government cybersecurity controls usually require actions to be traceable.</p></dd>
+      <dt>What depends on the answer</dt><dd><p>What the system records, and whether a history screen is needed.</p></dd>
+      <dt class="assume">If we don’t hear back, we’ll assume</dt><dd class="assume"><p>Each asset shows who added it and who last edited it, with dates. Deletions are recorded.</p></dd>
+    </dl>
+    <div class="reply">
+      <label class="agree"><input type="checkbox" data-agree="Q-10"> We agree with this assumption</label>
+      <span class="alabel" id="Q-10-al">Your answer</span>
+      <div class="answer" contenteditable="true" role="textbox" aria-multiline="true" aria-labelledby="Q-10-al" data-answer="Q-10" data-placeholder="Type your answer here"></div>
+    </div>
+  </article>
+  <article class="q" id="Q-11" data-q="Q-11" data-title="How is the asset number assigned?">
+    <div class="qhead"><span class="pin" aria-hidden="true"><span>11</span></span>
+      <div><span class="qid">Q-11</span><h3>How is the asset number assigned?</h3></div></div>
+    <div class="qtext"><p>Do assets already have numbers (for example, printed or tagged on the poles)? Should the system generate numbers automatically, or will staff type an existing number? Is there a required format (such as a prefix per category or area)?</p></div>
+    
+    <dl>
+      <dt>Why we ask</dt><dd><p>The asset number is how an asset is identified in the field. Clashing numbers or inconsistent formats lead to duplicates.</p></dd>
+      <dt>What depends on the answer</dt><dd><p>The registration form, duplicate checks, and data migration.</p></dd>
+      <dt class="assume">If we don’t hear back, we’ll assume</dt><dd class="assume"><p>The system generates a unique sequential number. There are no existing numbers.</p></dd>
+    </dl>
+    <div class="reply">
+      <label class="agree"><input type="checkbox" data-agree="Q-11"> We agree with this assumption</label>
+      <span class="alabel" id="Q-11-al">Your answer</span>
+      <div class="answer" contenteditable="true" role="textbox" aria-multiline="true" aria-labelledby="Q-11-al" data-answer="Q-11" data-placeholder="Type your answer here"></div>
+    </div>
+  </article>
+  <article class="q" id="Q-12" data-q="Q-12" data-title="Can every asset be shown as a single point on the map?">
+    <div class="qhead"><span class="pin" aria-hidden="true"><span>12</span></span>
+      <div><span class="qid">Q-12</span><h3>Can every asset be shown as a single point on the map?</h3></div></div>
+    <div class="qtext"><p>Can every asset be represented by one point (for example, a pole or a tree)? Or do you also manage assets that run along a line or cover an area (cable runs, rows of trees, green areas)?</p></div>
+    
+    <dl>
+      <dt>Why we ask</dt><dd><p>The description speaks of an asset's "location". Representing an asset as a line or an area changes how it is drawn, registered and checked for duplicates.</p></dd>
+      <dt>What depends on the answer</dt><dd><p>How locations are recorded and displayed.</p></dd>
+      <dt class="assume">If we don’t hear back, we’ll assume</dt><dd class="assume"><p>Every asset is represented by a single point.</p></dd>
+    </dl>
+    <div class="reply">
+      <label class="agree"><input type="checkbox" data-agree="Q-12"> We agree with this assumption</label>
+      <span class="alabel" id="Q-12-al">Your answer</span>
+      <div class="answer" contenteditable="true" role="textbox" aria-multiline="true" aria-labelledby="Q-12-al" data-answer="Q-12" data-placeholder="Type your answer here"></div>
+    </div>
+  </article>
+  <article class="q" id="Q-13" data-q="Q-13" data-title="When are two assets "close to each other", and what should happen then?">
+    <div class="qhead"><span class="pin" aria-hidden="true"><span>13</span></span>
+      <div><span class="qid">Q-13</span><h3>When are two assets "close to each other", and what should happen then?</h3></div></div>
+    <div class="qtext"><ul><li>For duplicate detection, what distance means "probably the same asset" (for example, 3 m or 10 m)?</li><li>Does the distance depend on the category? Trees standing close together, for example, are normal.</li><li>When a nearby asset is found, should the system only warn the user, or block the registration?</li></ul></div>
+    
+    <dl>
+      <dt>Why we ask</dt><dd><p>The description asks the system to detect nearby assets but gives no rule. A rule that is too strict blocks real assets; one that is too loose lets duplicates through.</p></dd>
+      <dt>What depends on the answer</dt><dd><p>The registration process and data quality.</p></dd>
+      <dt class="assume">If we don’t hear back, we’ll assume</dt><dd class="assume"><p>Warn only, for assets of the same category within 5 m. The user decides.</p></dd>
+    </dl>
+    <div class="reply">
+      <label class="agree"><input type="checkbox" data-agree="Q-13"> We agree with this assumption</label>
+      <span class="alabel" id="Q-13-al">Your answer</span>
+      <div class="answer" contenteditable="true" role="textbox" aria-multiline="true" aria-labelledby="Q-13-al" data-answer="Q-13" data-placeholder="Type your answer here"></div>
+    </div>
+  </article>
+  <article class="q" id="Q-14" data-q="Q-14" data-title="Do categories need their own information?">
+    <div class="qhead"><span class="pin" aria-hidden="true"><span>14</span></span>
+      <div><span class="qid">Q-14</span><h3>Do categories need their own information?</h3></div></div>
+    <div class="qtext"><ul><li>Do different categories need their own details (for example, pole height or lamp type for lighting, species for trees, sign type for signs)?</li><li>Are categories one list, or grouped into sub-categories (for example, Lighting → Poles, Lamps)?</li><li>What should happen to assets when their category is deleted?</li></ul></div>
+    
+    <dl>
+      <dt>Why we ask</dt><dd><p>The description defines one set of data for all assets.</p></dd>
+      <dt>What depends on the answer</dt><dd><p>The registration form, category management, and filter options.</p></dd>
+      <dt class="assume">If we don’t hear back, we’ll assume</dt><dd class="assume"><p>One list of categories, each with an Arabic and an English name. All assets share the same data. A category cannot be deleted while assets are linked to it.</p></dd>
+    </dl>
+    <div class="reply">
+      <label class="agree"><input type="checkbox" data-agree="Q-14"> We agree with this assumption</label>
+      <span class="alabel" id="Q-14-al">Your answer</span>
+      <div class="answer" contenteditable="true" role="textbox" aria-multiline="true" aria-labelledby="Q-14-al" data-answer="Q-14" data-placeholder="Type your answer here"></div>
+    </div>
+  </article>
+  <article class="q" id="Q-15" data-q="Q-15" data-title="Which geographic area will the system cover?">
+    <div class="qhead"><span class="pin" aria-hidden="true"><span>15</span></span>
+      <div><span class="qid">Q-15</span><h3>Which geographic area will the system cover?</h3></div></div>
+    <div class="qtext"><p>Which city or cities and areas will the system cover? Do you organize work by districts, sub-municipalities or sectors? If so, should users be able to filter and count assets by them?</p></div>
+    
+    <dl>
+      <dt>Why we ask</dt><dd><p>"Within the Kingdom of Saudi Arabia" is broad, and assets are often managed and reported by administrative area.</p></dd>
+      <dt>What depends on the answer</dt><dd><p>The default map area, filter options, dashboard detail (Q-20), and access by area (Q-17).</p></dd>
+      <dt class="assume">If we don’t hear back, we’ll assume</dt><dd class="assume"><p>One city or service area, with no district breakdown.</p></dd>
+    </dl>
+    <div class="reply">
+      <label class="agree"><input type="checkbox" data-agree="Q-15"> We agree with this assumption</label>
+      <span class="alabel" id="Q-15-al">Your answer</span>
+      <div class="answer" contenteditable="true" role="textbox" aria-multiline="true" aria-labelledby="Q-15-al" data-answer="Q-15" data-placeholder="Type your answer here"></div>
+    </div>
+  </article>
+  <article class="q" id="Q-16" data-q="Q-16" data-title="Who are the viewers, and how do users get access?">
+    <div class="qhead"><span class="pin" aria-hidden="true"><span>16</span></span>
+      <div><span class="qid">Q-16</span><h3>Who are the viewers, and how do users get access?</h3></div></div>
+    <div class="qtext"><p>Who are the "viewer" users: your own staff, other departments, contractors, or the public? Who creates and deactivates user accounts? Does your organization require a particular sign-in method (for example, existing staff accounts or the national digital identity, Nafath)?</p></div>
+    
+    <dl>
+      <dt>Why we ask</dt><dd><p>The description defines the roles, but not who holds them or how access is managed. Government services may be expected to use the national digital identity.</p></dd>
+      <dt>What depends on the answer</dt><dd><p>User management, security requirements (Q-08), and the sign-in experience.</p></dd>
+      <dt class="assume">If we don’t hear back, we’ll assume</dt><dd class="assume"><p>All ~50 users are your organization's staff. System managers create and deactivate accounts. There is no self-registration and there are no external users.</p></dd>
+    </dl>
+    <div class="reply">
+      <label class="agree"><input type="checkbox" data-agree="Q-16"> We agree with this assumption</label>
+      <span class="alabel" id="Q-16-al">Your answer</span>
+      <div class="answer" contenteditable="true" role="textbox" aria-multiline="true" aria-labelledby="Q-16-al" data-answer="Q-16" data-placeholder="Type your answer here"></div>
+    </div>
+  </article>
+  <article class="q" id="Q-17" data-q="Q-17" data-title="Should every user see every asset?">
+    <div class="qhead"><span class="pin" aria-hidden="true"><span>17</span></span>
+      <div><span class="qid">Q-17</span><h3>Should every user see every asset?</h3></div></div>
+    <div class="qtext"><p>Should all viewers see all assets and areas, or should some see only their own area or certain categories? Is any of this information expected to be published, for example as open data?</p></div>
+    
+    <dl>
+      <dt>Why we ask</dt><dd><p>Infrastructure locations and conditions can be sensitive, and government data is classified by the harm its disclosure could cause. On the other hand, some municipal data, such as the number of lighting poles, is published as open data on the Balady platform.</p></dd>
+      <dt>What depends on the answer</dt><dd><p>Permissions, data classification (Q-08), and whether public access is in scope.</p></dd>
+      <dt class="assume">If we don’t hear back, we’ll assume</dt><dd class="assume"><p>All users see all assets. Nothing is published.</p></dd>
+    </dl>
+    <div class="reply">
+      <label class="agree"><input type="checkbox" data-agree="Q-17"> We agree with this assumption</label>
+      <span class="alabel" id="Q-17-al">Your answer</span>
+      <div class="answer" contenteditable="true" role="textbox" aria-multiline="true" aria-labelledby="Q-17-al" data-answer="Q-17" data-placeholder="Type your answer here"></div>
+    </div>
+  </article>
+  <article class="q" id="Q-18" data-q="Q-18" data-title="Do you have existing maps or layers we should use or match?">
+    <div class="qhead"><span class="pin" aria-hidden="true"><span>18</span></span>
+      <div><span class="qid">Q-18</span><h3>Do you have existing maps or layers we should use or match?</h3></div></div>
+    <div class="qtext"><p>Does your organization use existing maps or geographic layers that should appear in the system (for example, district boundaries, street names or aerial images)? Will asset locations be shared with other government bodies that use the national geographic references published by the General Authority for Survey and Geospatial Information (GEOSA)?</p></div>
+    
+    <dl>
+      <dt>Why we ask</dt><dd><p>Matching the maps you already rely on avoids confusion. GEOSA sets the national references and standards for exchanging geographic data.</p></dd>
+      <dt>What depends on the answer</dt><dd><p>What appears on the map, and whether location data needs to be exchanged.</p></dd>
+      <dt class="assume">If we don’t hear back, we’ll assume</dt><dd class="assume"><p>A standard public street map is enough. There is no data exchange with other bodies in the proof of concept.</p></dd>
+    </dl>
+    <div class="reply">
+      <label class="agree"><input type="checkbox" data-agree="Q-18"> We agree with this assumption</label>
+      <span class="alabel" id="Q-18-al">Your answer</span>
+      <div class="answer" contenteditable="true" role="textbox" aria-multiline="true" aria-labelledby="Q-18-al" data-answer="Q-18" data-placeholder="Type your answer here"></div>
+    </div>
+  </article>
+</section>
+<section class="group" style="--c:var(--p3)" aria-labelledby="g3">
+  <h2 id="g3"><span class="bar" aria-hidden="true"></span>Priority 3</h2>
+  <p class="gdesc">Details we can confirm later</p>
+  
+  <article class="q" id="Q-19" data-q="Q-19" data-title="How many photos per asset?">
+    <div class="qhead"><span class="pin" aria-hidden="true"><span>19</span></span>
+      <div><span class="qid">Q-19</span><h3>How many photos per asset?</h3></div></div>
+    <div class="qtext"><p>Is one photo per asset enough, or do you need several (from different angles, or before and after maintenance)? When a photo is replaced, should the old one be kept?</p></div>
+    
+    <dl>
+      <dt>Why we ask</dt><dd><p>The description says "asset photo", in the singular.</p></dd>
+      <dt>What depends on the answer</dt><dd><p>The registration form and the asset details view.</p></dd>
+      <dt class="assume">If we don’t hear back, we’ll assume</dt><dd class="assume"><p>One photo per asset. A new photo replaces the old one.</p></dd>
+    </dl>
+    <div class="reply">
+      <label class="agree"><input type="checkbox" data-agree="Q-19"> We agree with this assumption</label>
+      <span class="alabel" id="Q-19-al">Your answer</span>
+      <div class="answer" contenteditable="true" role="textbox" aria-multiline="true" aria-labelledby="Q-19-al" data-answer="Q-19" data-placeholder="Type your answer here"></div>
+    </div>
+  </article>
+  <article class="q" id="Q-20" data-q="Q-20" data-title="Do you need more than the three indicators?">
+    <div class="qhead"><span class="pin" aria-hidden="true"><span>20</span></span>
+      <div><span class="qid">Q-20</span><h3>Do you need more than the three indicators?</h3></div></div>
+    <div class="qtext"><p>Besides the total number of assets and the counts by category and by status, do you need counts by area? Changes over time (for example, assets needing maintenance this month compared with last month)? Exporting lists or printing reports for management?</p></div>
+    
+    <dl>
+      <dt>Why we ask</dt><dd><p>The description lists three indicators only, and reporting needs often appear after go-live.</p></dd>
+      <dt>What depends on the answer</dt><dd><p>The dashboard content, and whether exports or reports are needed.</p></dd>
+      <dt class="assume">If we don’t hear back, we’ll assume</dt><dd class="assume"><p>The three indicators only, with no export.</p></dd>
+    </dl>
+    <div class="reply">
+      <label class="agree"><input type="checkbox" data-agree="Q-20"> We agree with this assumption</label>
+      <span class="alabel" id="Q-20-al">Your answer</span>
+      <div class="answer" contenteditable="true" role="textbox" aria-multiline="true" aria-labelledby="Q-20-al" data-answer="Q-20" data-placeholder="Type your answer here"></div>
+    </div>
+  </article>
+  <article class="q" id="Q-21" data-q="Q-21" data-title="What do users need to search and filter by?">
+    <div class="qhead"><span class="pin" aria-hidden="true"><span>21</span></span>
+      <div><span class="qid">Q-21</span><h3>What do users need to search and filter by?</h3></div></div>
+    <div class="qtext"><p>What do users usually look for? For example: asset number, name, category, status, area, registration date, or text in the notes.</p></div>
+    
+    <dl>
+      <dt>Why we ask</dt><dd><p>The description mentions "search and filter" without listing the criteria.</p></dd>
+      <dt>What depends on the answer</dt><dd><p>The search and filter options on the map and in lists.</p></dd>
+      <dt class="assume">If we don’t hear back, we’ll assume</dt><dd class="assume"><p>Search by asset number and name; filter by category and status.</p></dd>
+    </dl>
+    <div class="reply">
+      <label class="agree"><input type="checkbox" data-agree="Q-21"> We agree with this assumption</label>
+      <span class="alabel" id="Q-21-al">Your answer</span>
+      <div class="answer" contenteditable="true" role="textbox" aria-multiline="true" aria-labelledby="Q-21-al" data-answer="Q-21" data-placeholder="Type your answer here"></div>
+    </div>
+  </article>
+  <article class="q" id="Q-22" data-q="Q-22" data-title="Does "Arabic and English" include the asset data itself?">
+    <div class="qhead"><span class="pin" aria-hidden="true"><span>22</span></span>
+      <div><span class="qid">Q-22</span><h3>Does "Arabic and English" include the asset data itself?</h3></div></div>
+    <div class="qtext"><p>Do only the screens need to be in both languages, or must asset names, notes and category names also be entered in both Arabic and English?</p></div>
+    
+    <dl>
+      <dt>Why we ask</dt><dd><p>Entering data in two languages doubles the data-entry effort, while bilingual screens add no effort for users.</p></dd>
+      <dt>What depends on the answer</dt><dd><p>The registration form and the effort needed to complete the inventory.</p></dd>
+      <dt class="assume">If we don’t hear back, we’ll assume</dt><dd class="assume"><ul><li>Screens are in both languages.</li><li>Category names are in both languages.</li><li>Asset names and notes are in one language, as typed.</li></ul></dd>
+    </dl>
+    <div class="reply">
+      <label class="agree"><input type="checkbox" data-agree="Q-22"> We agree with this assumption</label>
+      <span class="alabel" id="Q-22-al">Your answer</span>
+      <div class="answer" contenteditable="true" role="textbox" aria-multiline="true" aria-labelledby="Q-22-al" data-answer="Q-22" data-placeholder="Type your answer here"></div>
+    </div>
+  </article>
+  <article class="q" id="Q-23" data-q="Q-23" data-title="Is field work ever done without mobile coverage?">
+    <div class="qhead"><span class="pin" aria-hidden="true"><span>23</span></span>
+      <div><span class="qid">Q-23</span><h3>Is field work ever done without mobile coverage?</h3></div></div>
+    <div class="qtext"><p>Will any assets be registered or checked in places with weak or no coverage? For example, city outskirts, tunnels, or large parks.</p></div>
+    
+    <dl>
+      <dt>Why we ask</dt><dd><p>Registering on a phone in the field depends on a connection, and the description doesn't describe field conditions.</p></dd>
+      <dt>What depends on the answer</dt><dd><p>Whether registration must work without a connection. That would be a significant requirement in the design phase.</p></dd>
+      <dt class="assume">If we don’t hear back, we’ll assume</dt><dd class="assume"><p>Field users always have coverage.</p></dd>
+    </dl>
+    <div class="reply">
+      <label class="agree"><input type="checkbox" data-agree="Q-23"> We agree with this assumption</label>
+      <span class="alabel" id="Q-23-al">Your answer</span>
+      <div class="answer" contenteditable="true" role="textbox" aria-multiline="true" aria-labelledby="Q-23-al" data-answer="Q-23" data-placeholder="Type your answer here"></div>
+    </div>
+  </article>
+  <article class="q" id="Q-25" data-q="Q-25" data-title="How much growth do you expect?">
+    <div class="qhead"><span class="pin" aria-hidden="true"><span>25</span></span>
+      <div><span class="qid">Q-25</span><h3>How much growth do you expect?</h3></div></div>
+    <div class="qtext"><p>The description mentions "initially 50 users and 10,000 assets". What numbers do you expect after one to three years? Will other cities or asset types be added?</p></div>
+    
+    <dl>
+      <dt>Why we ask</dt><dd><p>The word "initially" suggests growth is expected.</p></dd>
+      <dt>What depends on the answer</dt><dd><p>Constraints carried into the design phase.</p></dd>
+      <dt class="assume">If we don’t hear back, we’ll assume</dt><dd class="assume"><p>Growth up to about double the initial numbers (100 users and 20,000 assets) within the proof-of-concept horizon.</p></dd>
+    </dl>
+    <div class="reply">
+      <label class="agree"><input type="checkbox" data-agree="Q-25"> We agree with this assumption</label>
+      <span class="alabel" id="Q-25-al">Your answer</span>
+      <div class="answer" contenteditable="true" role="textbox" aria-multiline="true" aria-labelledby="Q-25-al" data-answer="Q-25" data-placeholder="Type your answer here"></div>
+    </div>
+  </article>
+  <article class="q" id="Q-27" data-q="Q-27" data-title="What exactly does each status mean, and can the list of statuses change?">
+    <div class="qhead"><span class="pin" aria-hidden="true"><span>27</span></span>
+      <div><span class="qid">Q-27</span><h3>What exactly does each status mean, and can the list of statuses change?</h3></div></div>
+    <div class="qtext"><p>How do you define "good condition", "needs maintenance" and "out of service" for each type of asset? For example, a leaning tree, or a sign that is faded but still readable. Should system managers be able to add or rename statuses later?</p></div>
+    
+    <dl>
+      <dt>Why we ask</dt><dd><p>Without shared definitions, staff will classify the same condition differently, and the dashboard figures will lose their reliability.</p></dd>
+      <dt>What depends on the answer</dt><dd><p>Data quality and status management.</p></dd>
+      <dt class="assume">If we don’t hear back, we’ll assume</dt><dd class="assume"><p>The three statuses are fixed:</p><ul><li><strong>Good condition:</strong> working, no action needed.</li><li><strong>Needs maintenance:</strong> working with defects, or action needed.</li><li><strong>Out of service:</strong> not working, or removed.</li></ul></dd>
+    </dl>
+    <div class="reply">
+      <label class="agree"><input type="checkbox" data-agree="Q-27"> We agree with this assumption</label>
+      <span class="alabel" id="Q-27-al">Your answer</span>
+      <div class="answer" contenteditable="true" role="textbox" aria-multiline="true" aria-labelledby="Q-27-al" data-answer="Q-27" data-placeholder="Type your answer here"></div>
+    </div>
+  </article>
+</section>
+  <p class="outro">Thank you for your time. If it is easier, we can go through the Priority 1 questions together in a short meeting.</p>
+</main>
+<footer class="bar">
+  <div class="progress"><span class="track"><i id="prog-bar"></i></span><span id="prog-text" aria-live="polite"></span></div>
+  <div class="btns"><button type="button" class="secondary" id="btn-print">Print or save as PDF</button><button type="button" class="primary" id="btn-dl">Download answers</button></div>
+</footer>
+</div>
+<script>
+(function(){
+  var KEY='geoassets-round1-en', N=24;
+  var T={"agreed":"Agreed with the assumption","answer":"Answer","none":"(no answer)","title":"GeoAssets — Clarification questions, round 1","choice":"Choice"};
+  var progress=(a, n) => `${a} of ${n} answered`;
+  var state={}; try{state=JSON.parse(localStorage.getItem(KEY))||{}}catch(e){}
+  var qs=[].slice.call(document.querySelectorAll('article.q'));
+  function done(id){var s=state[id]||{};return !!(s.agree||s.opt||(s.text&&s.text.trim()))}
+  function refresh(){
+    var a=0; qs.forEach(function(q){var id=q.dataset.q,d=done(id);if(d)a++;
+      var c=document.querySelector('[data-chip="'+id+'"]'); if(c)c.classList.toggle('done',d);});
+    document.getElementById('prog-text').textContent=progress(a,N);
+    document.getElementById('prog-bar').style.width=(a/N*100)+'%';
+  }
+  function save(){try{localStorage.setItem(KEY,JSON.stringify(state))}catch(e){} refresh();}
+  qs.forEach(function(q){
+    var id=q.dataset.q, s=state[id]||{};
+    var cb=q.querySelector('[data-agree]'), ans=q.querySelector('[data-answer]');
+    ans.textContent=s.text||'';
+    if(cb){cb.checked=!!s.agree; cb.addEventListener('change',function(){(state[id]=state[id]||{}).agree=cb.checked;save();});}
+    [].forEach.call(q.querySelectorAll('[data-opt]'),function(r){ r.checked=(String(s.opt)===r.value);
+      r.addEventListener('change',function(){(state[id]=state[id]||{}).opt=r.value;save();});});
+    ans.addEventListener('input',function(){(state[id]=state[id]||{}).text=ans.innerText.replace(/\n$/,'');if(!ans.innerText.trim())ans.innerHTML='';save();});
+  });
+  document.getElementById('btn-dl').addEventListener('click',function(){
+    var out=[T.title,'',''];
+    qs.forEach(function(q){var id=q.dataset.q,s=state[id]||{};
+      out.push(id+' — '+q.dataset.title);
+      if(s.agree)out.push('['+T.agreed+']');
+      if(s.opt){var lab=q.querySelector('[data-opt][value="'+s.opt+'"]');out.push(T.choice+': '+(lab?lab.parentNode.textContent.trim():s.opt));}
+      out.push(T.answer+': '+((s.text&&s.text.trim())||(s.agree||s.opt?'':T.none)));
+      out.push('');});
+    var blob=new Blob(['\ufeff'+out.join('\r\n')],{type:'text/plain;charset=utf-8'});
+    var a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='GeoAssets-answers-round1-en.txt';
+    document.body.appendChild(a);a.click();a.remove();
+  });
+  document.getElementById('btn-print').addEventListener('click',function(){window.print()});
+  refresh();
+})();</script>
+</body>
+</html>

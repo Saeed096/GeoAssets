@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GeoAssets — أسئلة استيضاحية، الجولة الثالثة</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Sans+Arabic:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#FBFCFB; --ground:#EAF0EC; --ink:#17302C; --ink-2:#4A5F5A; --line:#D3DDD8;
+  --survey:#0E6B5A; --survey-soft:#DCEDE7;
+  --p1:#B42318; --p2:#A86A0B; --p3:#566A72;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--ground);color:var(--ink);
+  font-family:"IBM Plex Sans","IBM Plex Sans Arabic","Segoe UI",Tahoma,sans-serif;
+  font-size:17px;line-height:1.6}
+:lang(ar) body, body:lang(ar){font-family:"IBM Plex Sans Arabic","Segoe UI",Tahoma,sans-serif;line-height:1.85}
+.sheet{max-width:860px;margin:32px auto 64px;background:var(--paper);border:1px solid var(--line);border-radius:6px;overflow:hidden}
+header.mast{position:relative;padding:44px 56px 40px;background:var(--survey);color:#F2F8F5;overflow:hidden}
+.contours{position:absolute;inset:0;width:100%;height:100%;color:#7FC2B1;opacity:.45}
+header.mast > *:not(.contours){position:relative}
+.product{margin:0;font-size:15px;font-weight:500;color:#BFE3D8}
+.product b{font-weight:600;color:#fff}
+h1{margin:6px 0 14px;font-size:44px;line-height:1.1;font-weight:600;letter-spacing:-.01em}
+:lang(ar) h1{letter-spacing:0;line-height:1.3}
+.meta{display:flex;flex-wrap:wrap;gap:8px;margin:0;padding:0;list-style:none}
+.meta li{padding:3px 12px;border:1px solid rgba(255,255,255,.35);border-radius:99px;font-size:14px}
+main{padding:40px 56px 24px}
+.intro p{max-width:66ch;margin:0 0 12px;font-size:18px}
+.how{margin:28px 0 8px;padding:20px 24px;background:var(--survey-soft);border-radius:6px}
+.how h2{margin:0 0 8px;font-size:17px;font-weight:600}
+.how ol{margin:0;padding-inline-start:20px}
+.how li{margin:4px 0;max-width:70ch}
+.legend{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:28px 0 0}
+.legend div{display:flex;gap:10px;align-items:flex-start;font-size:15px;color:var(--ink-2)}
+.legend strong{display:block;color:var(--ink);font-weight:600}
+.pin{flex:none;display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50% 50% 50% 0;transform:rotate(-45deg);color:#fff;font-weight:600;font-size:13px}
+.pin span{transform:rotate(45deg)}
+.p1{background:var(--p1)} .p2{background:var(--p2)} .p3{background:var(--p3)}
+nav.glance{margin:36px 0 0;padding:20px 0 0;border-top:1px solid var(--line)}
+nav.glance h2{margin:0 0 12px;font-size:17px;font-weight:600}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chips a{display:inline-flex;align-items:center;gap:6px;padding:4px 10px 4px 8px;border:1px solid var(--line);border-radius:99px;color:var(--ink);text-decoration:none;font-size:14px;background:#fff}
+.chips a::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--c)}
+.chips a.done{background:var(--survey-soft);border-color:#A9D2C5}
+.chips a:hover{border-color:var(--ink-2)}
+section.group{margin-top:48px}
+section.group > h2{display:flex;align-items:center;gap:12px;margin:0 0 4px;font-size:24px;font-weight:600}
+section.group > h2 .bar{width:28px;height:4px;border-radius:2px;background:var(--c)}
+section.group > p.gdesc{margin:0 0 20px;color:var(--ink-2)}
+article.q{position:relative;margin:0 0 20px;padding:24px 28px 24px;background:#fff;border:1px solid var(--line);border-inline-start:4px solid var(--c);border-radius:4px;scroll-margin-top:16px}
+.qhead{display:flex;gap:14px;align-items:flex-start}
+.qhead .pin{margin-top:2px;background:var(--c)}
+.qid{display:block;font-size:14px;color:var(--ink-2);font-weight:500}
+.qhead h3{margin:0;font-size:21px;line-height:1.3;font-weight:600}
+.qtext{margin:14px 0 0;font-size:18px}
+.qtext p{margin:0 0 8px}
+.qtext ul, dd ul{margin:4px 0 10px;padding-inline-start:22px}
+dl{margin:16px 0 0;display:grid;grid-template-columns:minmax(150px,200px) 1fr;gap:10px 20px;font-size:16px}
+dt{color:var(--ink-2);font-weight:500}
+dd{margin:0}
+dd p{margin:0 0 6px}
+dt.assume, dd.assume{padding-top:12px;border-top:1px dashed var(--line)}
+dd.assume{font-weight:500}
+.reply{margin-top:18px;padding-top:16px;border-top:1px solid var(--line)}
+.reply label.agree{display:inline-flex;align-items:center;gap:10px;font-size:16px;cursor:pointer}
+.reply input[type=checkbox]{width:20px;height:20px;accent-color:var(--survey)}
+.reply .alabel{display:block;margin:12px 0 6px;font-size:15px;font-weight:600}
+.answer{min-height:72px;padding:10px 14px;border:1px solid var(--line);border-radius:4px;background:var(--paper);font:inherit;font-size:17px;white-space:pre-wrap;outline:none}
+.answer:empty::before{content:attr(data-placeholder);color:#8A9B96}
+.answer:focus{border-color:var(--survey);box-shadow:0 0 0 3px var(--survey-soft)}
+a:focus-visible, input:focus-visible, button:focus-visible{outline:3px solid var(--survey);outline-offset:2px}
+details.explain{margin:18px 0 4px;border:1px solid var(--line);border-radius:6px;background:var(--paper)}
+details.explain>summary{cursor:pointer;padding:12px 18px;font-weight:600;color:var(--survey);list-style-position:inside}
+details.explain>summary:focus-visible{outline:3px solid var(--survey);outline-offset:2px}
+details.explain>section{padding:4px 20px 8px;border-top:1px solid var(--line)}
+details.explain h4{margin:14px 0 8px;font-size:17px;font-weight:600}
+details.explain p{margin:0 0 10px;font-size:16px;max-width:70ch}
+details.explain ul{margin:0 0 10px;padding-inline-start:22px;font-size:16px}
+details.explain .tw{overflow-x:auto;margin:6px 0 12px}
+details.explain table{border-collapse:collapse;width:100%;font-size:15px}
+details.explain thead th{background:var(--survey-soft);text-align:start;padding:9px 12px;border-bottom:2px solid var(--survey)}
+details.explain tbody th{text-align:start;vertical-align:top;padding:9px 12px;border-bottom:1px solid var(--line);white-space:nowrap}
+details.explain td{vertical-align:top;padding:9px 12px;border-bottom:1px solid var(--line)}
+fieldset.opts{margin:0;padding:0;border:0}
+fieldset.opts legend{font-size:15px;font-weight:600;margin-bottom:8px}
+fieldset.opts label{display:flex;gap:10px;align-items:flex-start;padding:10px 12px;margin-bottom:6px;border:1px solid var(--line);border-radius:4px;cursor:pointer;font-size:16px;background:var(--paper)}
+fieldset.opts label:has(input:checked){border-color:var(--survey);background:var(--survey-soft)}
+fieldset.opts input{width:18px;height:18px;margin-top:4px;flex:none;accent-color:var(--survey)}
+@media print{details.explain{border:0}details.explain>summary{padding-inline:0}}
+.outro{margin:40px 0 0;max-width:66ch;font-size:18px}
+footer.bar{position:sticky;bottom:0;display:flex;flex-wrap:wrap;align-items:center;gap:12px;justify-content:space-between;padding:14px 56px;background:rgba(251,252,251,.96);border-top:1px solid var(--line);backdrop-filter:blur(6px)}
+.progress{display:flex;align-items:center;gap:12px;font-size:15px;color:var(--ink-2)}
+.track{width:140px;height:6px;border-radius:3px;background:var(--ground);overflow:hidden}
+.track i{display:block;height:100%;width:0;background:var(--survey);transition:width .3s}
+.btns{display:flex;gap:10px}
+button{font:inherit;font-size:15px;font-weight:500;padding:9px 18px;border-radius:4px;cursor:pointer;border:1px solid var(--survey)}
+button.primary{background:var(--survey);color:#fff}
+button.secondary{background:#fff;color:var(--survey)}
+button:hover{filter:brightness(1.08)}
+@media (max-width:720px){
+  .sheet{margin:0;border:0;border-radius:0}
+  header.mast{padding:32px 22px 28px} main{padding:28px 22px 16px} footer.bar{padding:12px 22px}
+  h1{font-size:34px}
+  .legend{grid-template-columns:1fr}
+  dl{grid-template-columns:1fr;gap:2px 0} dd{margin-bottom:8px}
+  dt.assume{padding-top:10px} dd.assume{border-top:0;padding-top:0}
+  article.q{padding:20px 18px}
+  .track{width:90px}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+@media print{
+  body{background:#fff;font-size:12pt}
+  .sheet{margin:0;border:0;max-width:none}
+  header.mast{background:#fff;color:var(--ink);border-bottom:3px solid var(--survey);padding:0 0 16px}
+  .product,.product b{color:var(--survey)} .meta li{border-color:var(--line)}
+  .contours{color:var(--survey);opacity:.18}
+  main{padding:20px 0 0}
+  nav.glance, footer.bar, .how li:first-child, .how li:nth-child(2){display:none}
+  article.q{break-inside:avoid-page;box-shadow:none}
+  .answer{min-height:90px;background:#fff}
+  .answer:empty::before{content:""}
+  .pin,.p1,.p2,.p3,section.group > h2 .bar,article.q{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+}
+</style>
+</head>
+<body>
+<div class="sheet">
+<header class="mast">
+  <svg class="contours" viewBox="0 0 520 260" preserveAspectRatio="xMaxYMid slice" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1"><path d="M270.0,120.0 C268.0,80.0 320.0,68.0 360.0,82.0 C400.0,94.0 408.0,126.0 382.0,150.0 C356.0,174.0 300.0,170.0 282.0,148.0 C274.0,138.0 271.0,130.0 270.0,120.0Z"/><path d="M250.8,120.0 C248.2,67.2 316.8,51.4 369.6,69.8 C422.4,85.7 433.0,127.9 398.6,159.6 C364.3,191.3 290.4,186.0 266.6,157.0 C256.1,143.8 252.1,133.2 250.8,120.0Z"/><path d="M231.6,120.0 C228.3,54.4 313.6,34.7 379.2,57.7 C444.8,77.4 457.9,129.8 415.3,169.2 C372.6,208.6 280.8,202.0 251.3,165.9 C238.2,149.5 233.2,136.4 231.6,120.0Z"/><path d="M212.4,120.0 C208.5,41.6 310.4,18.1 388.8,45.5 C467.2,69.0 482.9,131.8 431.9,178.8 C381.0,225.8 271.2,218.0 235.9,174.9 C220.2,155.3 214.4,139.6 212.4,120.0Z"/><path d="M193.2,120.0 C188.6,28.8 307.2,1.4 398.4,33.4 C489.6,60.7 507.8,133.7 448.6,188.4 C389.3,243.1 261.6,234.0 220.6,183.8 C202.3,161.0 195.5,142.8 193.2,120.0Z"/><path d="M174.0,120.0 C168.8,16.0 304.0,-15.2 408.0,21.2 C512.0,52.4 532.8,135.6 465.2,198.0 C397.6,260.4 252.0,250.0 205.2,192.8 C184.4,166.8 176.6,146.0 174.0,120.0Z"/><path d="M154.8,120.0 C149.0,3.2 300.8,-31.8 417.6,9.0 C534.4,44.1 557.8,137.5 481.8,207.6 C405.9,277.7 242.4,266.0 189.8,201.8 C166.5,172.6 157.7,149.2 154.8,120.0Z"/><path d="M135.6,120.0 C129.1,-9.6 297.6,-48.5 427.2,-3.1 C556.8,35.8 582.7,139.4 498.5,217.2 C414.2,295.0 232.8,282.0 174.5,210.7 C148.6,178.3 138.8,152.4 135.6,120.0Z"/><path d="M116.4,120.0 C109.3,-22.4 294.4,-65.1 436.8,-15.3 C579.2,27.4 607.7,141.4 515.1,226.8 C422.6,312.2 223.2,298.0 159.1,219.7 C130.6,184.1 120.0,155.6 116.4,120.0Z"/><path d="M60.0,40.0 C62.0,16.0 108.0,14.0 120.0,34.0 C130.0,52.0 100.0,68.0 78.0,62.0 C64.0,58.0 59.0,48.0 60.0,40.0Z"/><path d="M46.5,40.0 C49.4,5.2 116.1,2.3 133.5,31.3 C148.0,57.4 104.5,80.6 72.6,71.9 C52.3,66.1 45.1,51.6 46.5,40.0Z"/><path d="M33.0,40.0 C36.8,-5.6 124.2,-9.4 147.0,28.6 C166.0,62.8 109.0,93.2 67.2,81.8 C40.6,74.2 31.1,55.2 33.0,40.0Z"/><path d="M19.5,40.0 C24.2,-16.4 132.3,-21.1 160.5,25.9 C184.0,68.2 113.5,105.8 61.8,91.7 C28.9,82.3 17.1,58.8 19.5,40.0Z"/></g><circle cx="330" cy="116" r="3.5" fill="currentColor"/></svg>
+  <p class="product"><b>GeoAssets</b> — نظام إدارة الأصول الجغرافية</p>
+  <h1>أسئلة استيضاحية</h1>
+  <ul class="meta"><li>الجولة الثالثة</li><li>11 ديسمبر 2026</li><li>سؤالان</li></ul>
+</header>
+<main>
+  <div class="intro"><p>شكرًا لإجاباتكم عن الجولة الثانية. الملخص النهائي جاهز، عدا نقطتين لم تتناولهما الأسئلة السابقة.</p><p>نرجو تأكيد هاتين النقطتين ليتسنى اعتماد الملخص. ويتضمن السؤال الثاني شرحًا تفصيليًا لمعنى إمكانية الوصول في هذا النظام.</p></div>
+  <div class="how"><h2>طريقة الرد</h2><ol><li>اكتبوا إجاباتكم في هذه الصفحة، أو اختاروا مربع الموافقة أسفل أي افتراض تقبلونه. تُحفظ الإجابات في هذا المتصفح حتى تنزيلها.</li><li>اختاروا «تنزيل الإجابات» وأرسلوا لنا الملف. ويمكنكم أيضًا طباعة الصفحة أو حفظها بصيغة PDF والرد عليها ورقيًا.</li><li>أرقام الأسئلة غير متتالية لأن لكل سؤال رقمًا ثابتًا في سجلاتنا. يُرجى ذكر رقم السؤال عند الرد بالبريد.</li></ol></div>
+  <div class="legend"><div><span class="pin p1" aria-hidden="true"><span>1</span></span><span><strong>أولوية 1</strong>نحتاج إجابتها قبل تحديد نطاق العمل</span></div><div><span class="pin p2" aria-hidden="true"><span>2</span></span><span><strong>أولوية 2</strong>تؤثر في شكل بعض الخصائص</span></div><div><span class="pin p3" aria-hidden="true"><span>3</span></span><span><strong>أولوية 3</strong>تفاصيل يمكن تأكيدها لاحقًا</span></div></div>
+  <nav class="glance" aria-label="جميع الأسئلة"><h2>جميع الأسئلة</h2><div class="chips"><a href="#Q-35" data-chip="Q-35" style="--c:var(--p1)">Q-35</a><a href="#Q-36" data-chip="Q-36" style="--c:var(--p1)">Q-36</a></div></nav>
+  
+<section class="group" style="--c:var(--p1)" aria-labelledby="g1">
+  <h2 id="g1"><span class="bar" aria-hidden="true"></span>أولوية 1</h2>
+  <p class="gdesc">نحتاج إجابتها قبل تحديد نطاق العمل</p>
+  
+  <article class="q" id="Q-35" data-q="Q-35" data-title="تبديل لغة الواجهة">
+    <div class="qhead"><span class="pin" aria-hidden="true"><span>35</span></span>
+      <div><span class="qid">Q-35</span><h3>تبديل لغة الواجهة</h3></div></div>
+    <div class="qtext"><p>هل يستطيع كل مستخدم التبديل بين العربية والإنجليزية في أي وقت، مع ظهور العربية أولًا عند فتح النظام؟</p></div>
+    
+    <dl>
+      <dt>سبب السؤال</dt><dd><p>أكدتم أن الواجهة باللغتين العربية والإنجليزية (Q-22)، لكن لم يُحدَّد أيهما تظهر أولًا، ولا كيف ينتقل المستخدم بينهما.</p></dd>
+      <dt>ما يتأثر بالإجابة</dt><dd><p>أول شاشة يراها المستخدم، ومكان زر تبديل اللغة.</p></dd>
+      <dt class="assume">إن لم تصلنا إجابة، سنفترض</dt><dd class="assume"><p>يستطيع المستخدم التبديل في أي وقت، وتظهر العربية أولًا.</p></dd>
+    </dl>
+    <div class="reply">
+      <label class="agree"><input type="checkbox" data-agree="Q-35"> نوافق على هذا الافتراض</label>
+      <span class="alabel" id="Q-35-al">إجابتكم</span>
+      <div class="answer" contenteditable="true" role="textbox" aria-multiline="true" aria-labelledby="Q-35-al" data-answer="Q-35" data-placeholder="اكتبوا إجابتكم هنا"></div>
+    </div>
+  </article>
+  <article class="q" id="Q-36" data-q="Q-36" data-title="ما مستوى إمكانية الوصول المطلوب؟">
+    <div class="qhead"><span class="pin" aria-hidden="true"><span>36</span></span>
+      <div><span class="qid">Q-36</span><h3>ما مستوى إمكانية الوصول المطلوب؟</h3></div></div>
+    <div class="qtext"><p>هل توافقون على أن تتبع الواجهة ممارسات معقولة لإمكانية الوصول (نص واضح، وتباين جيد، واستخدام لوحة المفاتيح) دون فحص مطابقة رسمي في هذه المهمة؟ أم تشترطون المطابقة الرسمية لمستوى محدد من أحد المعايير؟</p></div>
+    <details class="explain" open><summary>شرح تفصيلي</summary><section><h4>ما المقصود بإمكانية الوصول؟</h4><p>إمكانية الوصول (Accessibility) تعني أن يستطيع جميع الموظفين استخدام النظام، ومنهم من لديه صعوبة في الرؤية أو الحركة. مثل: موظف ضعيف البصر يكبّر الخط، أو موظف لديه عمى ألوان، أو موظف لا يستخدم الفأرة ويعتمد على لوحة المفاتيح.</p></section><section><h4>ماذا تعني الممارسات الثلاث عمليًا في GeoAssets؟</h4><div class="tw"><table><thead><tr><th scope="col">الممارسة</th><th scope="col">معناها عمليًا</th></tr></thead><tbody><tr><th scope="row">نص واضح</th><td>حجم خط مريح للقراءة. وعند تكبير الصفحة في المتصفح لا يتداخل النص ولا يختفي. وتُكتب الرسائل بلغة بسيطة، مثل «الموقع خارج حدود المملكة».</td></tr><tr><th scope="row">تباين جيد</th><td>النص واضح على خلفيته. ولا يكون اللون وحده وسيلة التمييز: على الخريطة لا تكفي ألوان الأخضر والأصفر والأحمر للتفريق بين «بحالة جيدة» و«يحتاج إلى صيانة» و«خارج الخدمة»، بل يكون لكل حالة شكل أو رمز أو نص أيضًا، لأن بعض المستخدمين لا يميزون الألوان.</td></tr><tr><th scope="row">استخدام لوحة المفاتيح</th><td>يمكن التنقل بين الحقول والأزرار بمفتاح Tab، ويظهر العنصر المحدد بوضوح. ويمكن تسجيل الأصل وحفظه والبحث والتصفية دون استخدام الفأرة.</td></tr></tbody></table></div><p>ويشمل ذلك أيضًا أن يكون لكل حقل في النماذج عنوان واضح، وأن تظهر رسائل الخطأ بجانب الحقل المعني.</p></section><section><h4>ما المقصود بـ «دون فحص مطابقة رسمي»؟</h4><p>توجد معايير دولية لإمكانية الوصول، أشهرها WCAG. وتشير المصادر إلى أن هيئة الحكومة الرقمية تطلب من الخدمات الحكومية اتباعها، وإن اختلفت المصادر في الإصدار المطلوب.</p><p>الفحص الرسمي يعني مراجعة النظام بندًا بندًا مقابل جميع متطلبات المعيار، باستخدام أدوات فحص واختبار يدوي، وأحيانًا عبر جهة مستقلة، وينتهي بتقرير مطابقة. وهذا عمل كبير يناسب مرحلة التشغيل الفعلي لدى جهة حكومية أكثر من نموذج أولي.</p><p>لذلك فمقترحنا هو:</p><ul><li>نطبّق الممارسات الأساسية أعلاه أثناء البناء، ونتحقق منها في الاختبار.</li><li>لا نَعِد بشهادة أو تقرير مطابقة رسمي لمعيار WCAG في هذه المهمة.</li></ul></section><section><h4>لماذا اقترحنا هذا المستوى؟</h4><ul><li>النظام داخلي لعدد محدود من الموظفين (50 حسابًا)، والمهمة الحالية نموذج أولي.</li><li>طلبتم عدم إضافة تعقيدات غير ضرورية في المرحلة الحالية.</li><li>في المقابل، تجاهل الموضوع كليًا يجعل الالتزام به لاحقًا أصعب وأكثر تكلفة. أما تطبيق الأساسيات من البداية فتكلفته قليلة، ويسهّل الفحص الرسمي إن طُلب لاحقًا.</li></ul></section><section><h4>أين يظهر هذا الموضوع أيضًا؟</h4><p>يتضمن مستند «اعتبارات ما قبل التشغيل الفعلي لدى جهة حكومية» إمكانية الوصول (البند 8)، كنقطة تتحقق منها الجهة الحكومية قبل التشغيل.</p></section></details>
+    <dl>
+      <dt>سبب السؤال</dt><dd><p>لم يتناول الوصف الأصلي إمكانية الوصول. وتشير المصادر إلى أن الخدمات الرقمية الحكومية تتبع إرشادات هيئة الحكومة الرقمية في هذا الشأن، لذا نريد الاتفاق على المستوى المطلوب قبل اعتماد الملخص النهائي.</p></dd>
+      <dt>ما يتأثر بالإجابة</dt><dd><p>معايير القبول وجهد الاختبار. واشتراط المطابقة الرسمية يضيف إلى الخطة عمل الفحص والتوثيق.</p></dd>
+      <dt class="assume">إن لم تصلنا إجابة، سنفترض</dt><dd class="assume"><p>ممارسات معقولة لإمكانية الوصول، دون فحص مطابقة رسمي في هذه المهمة.</p></dd>
+    </dl>
+    <div class="reply">
+      <fieldset class="opts"><legend>اختاروا أحد الخيارات</legend><label><input type="radio" name="opt-Q-36" value="1" data-opt="Q-36"><span><strong>الخيار 1، مقترحنا:</strong> تطبيق الممارسات الأساسية الموضحة أعلاه أثناء البناء، والتحقق منها في الاختبار، دون تقرير مطابقة رسمي.</span></label><label><input type="radio" name="opt-Q-36" value="2" data-opt="Q-36"><span><strong>الخيار 2:</strong> اشتراط المطابقة الرسمية لمستوى محدد (مثل WCAG 2.1 AA). يصبح ذلك متطلبًا، ويُضاف وقت للفحص والتوثيق في مرحلة التخطيط.</span></label><label><input type="radio" name="opt-Q-36" value="3" data-opt="Q-36"><span><strong>الخيار 3:</strong> الموضوع غير مهم حاليًا. ولا ننصح بذلك، للأسباب الموضحة أعلاه.</span></label></fieldset>
+      <span class="alabel" id="Q-36-al">إجابتكم</span>
+      <div class="answer" contenteditable="true" role="textbox" aria-multiline="true" aria-labelledby="Q-36-al" data-answer="Q-36" data-placeholder="اكتبوا إجابتكم هنا"></div>
+    </div>
+  </article>
+</section>
+  <p class="outro">نشكر لكم وقتكم. وإن كان أيسر لكم، يمكننا مناقشة النقطتين في اجتماع قصير.</p>
+</main>
+<footer class="bar">
+  <div class="progress"><span class="track"><i id="prog-bar"></i></span><span id="prog-text" aria-live="polite"></span></div>
+  <div class="btns"><button type="button" class="secondary" id="btn-print">طباعة أو حفظ PDF</button><button type="button" class="primary" id="btn-dl">تنزيل الإجابات</button></div>
+</footer>
+</div>
+<script>
+(function(){
+  var KEY='geoassets-round3-ar', N=2;
+  var T={"agreed":"موافقة على الافتراض","answer":"الإجابة","none":"(لا توجد إجابة)","title":"GeoAssets — أسئلة استيضاحية، الجولة الثالثة","choice":"الاختيار"};
+  var progress=(a, n) => `أُجيب عن ${a} من ${n}`;
+  var state={}; try{state=JSON.parse(localStorage.getItem(KEY))||{}}catch(e){}
+  var qs=[].slice.call(document.querySelectorAll('article.q'));
+  function done(id){var s=state[id]||{};return !!(s.agree||s.opt||(s.text&&s.text.trim()))}
+  function refresh(){
+    var a=0; qs.forEach(function(q){var id=q.dataset.q,d=done(id);if(d)a++;
+      var c=document.querySelector('[data-chip="'+id+'"]'); if(c)c.classList.toggle('done',d);});
+    document.getElementById('prog-text').textContent=progress(a,N);
+    document.getElementById('prog-bar').style.width=(a/N*100)+'%';
+  }
+  function save(){try{localStorage.setItem(KEY,JSON.stringify(state))}catch(e){} refresh();}
+  qs.forEach(function(q){
+    var id=q.dataset.q, s=state[id]||{};
+    var cb=q.querySelector('[data-agree]'), ans=q.querySelector('[data-answer]');
+    ans.textContent=s.text||'';
+    if(cb){cb.checked=!!s.agree; cb.addEventListener('change',function(){(state[id]=state[id]||{}).agree=cb.checked;save();});}
+    [].forEach.call(q.querySelectorAll('[data-opt]'),function(r){ r.checked=(String(s.opt)===r.value);
+      r.addEventListener('change',function(){(state[id]=state[id]||{}).opt=r.value;save();});});
+    ans.addEventListener('input',function(){(state[id]=state[id]||{}).text=ans.innerText.replace(/\n$/,'');if(!ans.innerText.trim())ans.innerHTML='';save();});
+  });
+  document.getElementById('btn-dl').addEventListener('click',function(){
+    var out=[T.title,'',''];
+    qs.forEach(function(q){var id=q.dataset.q,s=state[id]||{};
+      out.push(id+' — '+q.dataset.title);
+      if(s.agree)out.push('['+T.agreed+']');
+      if(s.opt){var lab=q.querySelector('[data-opt][value="'+s.opt+'"]');out.push(T.choice+': '+(lab?lab.parentNode.textContent.trim():s.opt));}
+      out.push(T.answer+': '+((s.text&&s.text.trim())||(s.agree||s.opt?'':T.none)));
+      out.push('');});
+    var blob=new Blob(['\ufeff'+out.join('\r\n')],{type:'text/plain;charset=utf-8'});
+    var a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='GeoAssets-answers-round3-ar.txt';
+    document.body.appendChild(a);a.click();a.remove();
+  });
+  document.getElementById('btn-print').addEventListener('click',function(){window.print()});
+  refresh();
+})();</script>
+</body>
+</html>
