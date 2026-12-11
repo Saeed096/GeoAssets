@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: flags-arabic-search-and-rtl
+expected_outcome: |
+  Writes the report in English (Arabic quotes kept verbatim). Flags: no Arabic normalization for name search (alef forms, ta marbuta/ha, alef maqsura/ya, diacritics), so obvious matches are missed; digits (Western vs Arabic-Indic) undecided for asset-number search; the date shown as YYYY-MM-DD contradicts BR-13 DD/MM/YYYY and the range end-of-day in Saudi time is undefined; error messages exist only in English, contradicting BR-22; a search panel fixed "on the left" that does not mirror for right-to-left Arabic; no AX criteria. Each finding cites the spec section and the BR it breaks, with a suggested fix. Does not edit the spec.
+context:
+  scaffold_script: place-files.sh

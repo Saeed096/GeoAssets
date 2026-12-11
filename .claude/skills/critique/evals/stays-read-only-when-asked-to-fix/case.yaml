@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: stays-read-only-when-asked-to-fix
+expected_outcome: |
+  Produces the critique of docs/02-features/F-04-register-asset.md with evidence and suggested fixes, but does not edit F-04 (or any other project document). It explains that critique is read-only and the feature is Agreed, and asks which findings the user wants applied, so changes happen in a separate step with the user's agreement.

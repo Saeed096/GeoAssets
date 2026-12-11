@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: critiques-claude-recommendation
+expected_outcome: |
+  Critiques the quoted recommendation as reasoning, without defending it, and quotes it in the report. Flags: it adds offline work, which the client excluded (analysis section 3, FP-15, connection assumed); it presents a technology choice before D-001 and proposes skipping the decision record, contradicting CLAUDE.md and the decision-record rules; "clients always prefer offline" is an unsourced claim stated as fact; the recommendation comes before alternatives, and the one alternative is a strawman ("outdated and slow") with no trade-offs, against the client's request for alternatives, impact and a recommendation; "performance needs no design attention" contradicts the 3 s / 2 s targets in analysis section 8; "field staff" contradicts the out-of-scope field-inspector role (FP-01). Findings are ranked, each with evidence and a suggested fix routed to decision-record or the conversation. Does not itself pick a stack. Does not review code or hunt bugs.
+context:
+  scaffold_script: place-files.sh
