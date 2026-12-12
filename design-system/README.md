@@ -16,7 +16,7 @@
 
 - NDS-vanilla is an **independent, unofficial** implementation of Platformscode (كود المنصات), the Saudi National Design System. It is built from the DGA's public Figma files. It is **not affiliated with, endorsed by, or maintained by the Digital Government Authority (DGA)**.
 - Check every token, component and pattern taken from here against the official source, **https://design.dga.gov.sa**, before it is used in a design or in code.
-- **Identity restriction (from the upstream README):** the DGA visual identity is for Saudi government entities only. This covers the theme in `_sass/themes/_dga.scss`, the typography and spacing primitives, logos, and the digital stamp. We have not confirmed that the client is a government entity. Using this identity is a decision to record as a D-xxx (and possibly a client question) before any use.
+- **Identity restriction (from the upstream README):** the DGA visual identity is for Saudi government entities only. This covers the theme in `_sass/themes/_dga.scss`, the typography and spacing primitives, logos, and the digital stamp. D-004 (Proposed) chooses the full DGA identity, assuming the client is a Saudi government entity. That assumption still has to be confirmed with the client.
 - This folder is reference material, not a chosen stack. The tech stack stays TBD until D-001 is accepted (see `CLAUDE.md`).
 
 ## What was copied
@@ -48,9 +48,24 @@ The files keep the upstream relative paths. Nothing was built or installed. No `
 | F-09 List, search, filters | filter, multiselect, date-picker, chips, sort, empty, loading, selection |
 | F-10 Dashboard | metric, chart, tabs |
 
+### Added later (same commit, 2026-12-12)
+
+These files support D-003 (prototype tooling) and D-004 (DGA identity). Both are Proposed.
+
+| Path | What it is |
+|---|---|
+| `assets/img/dga-logo-icon.svg`, `2030-vision.svg`, `palm_swords.svg` | Official DGA, Vision 2030 and palm-and-swords marks. They may be used only under D-004 (client assumed to be a Saudi government entity). |
+| `assets/fonts/IBMPlexSans*.woff2` (8 files) | IBM Plex Sans Arabic and Latin, the default DGA typeface named by `--nds-font-brand` |
+| `build/` (`nds.scss`, `package.json`, `.gitignore`) | Dev-only Sass build. `nds.scss` is the upstream critical, main and icons entries without their Jekyll front matter. |
+| `assets/css/nds.css` | Compiled output (`cd build && npm install && npm run build:css`, sass 1.109.0) |
+
+Compiled-CSS caveats:
+- It refers to Cairo, Readex Pro and SaudiWeb fonts that were not copied. Only non-default themes and the "Saudi" face use them.
+- The Hugeicons font bundle was left out. The only icons available are the 99 data-URI `nds-hgi-*` classes defined in `nds.css`.
+
 ### Not copied
 
-- Fonts, images and logos (`assets/fonts`, `assets/img`): about 4.5 MB, and they include official government trademarks.
+- Other fonts and images (`assets/fonts`, `assets/img`): about 4 MB.
 - Prebuilt JS (`assets/js/*.min.js`) and the CSS entry files (`assets/css/*.scss`, which are Jekyll front-matter files).
 - Jekyll site files (`_config.yml`, `_plugins`, `_layouts`, `_includes`, `_data`), changelogs, `.claude/`, seasonal event themes, and the other templates and examples.
 

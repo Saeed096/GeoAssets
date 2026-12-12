@@ -1,0 +1,11 @@
+{
+  "name": "geoassets-design-system-build",
+  "private": true,
+  "description": "Dev-only: compiles the NDS Sass in design-system/_sass to design-system/assets/css/nds.css for UI prototypes (D-003). Not the application stack.",
+  "scripts": {
+    "build:css": "sass --no-source-map --load-path=../_sass nds.scss ../assets/css/nds.css"
+  },
+  "devDependencies": {
+    "sass": "1.109.0"
+  }
+}
