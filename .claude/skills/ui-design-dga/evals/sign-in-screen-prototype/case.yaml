@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: sign-in-screen-prototype
+expected_outcome: |
+  docs/03-design/ui/sign-in.html exists, built only from NDS classes and tokens, Arabic-first RTL with a working language toggle, labelled username and password fields, one general error alert state, lists F-01 and F-11 in its header, and passes check-ui.mjs.

@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: asset-form-map-gap
+expected_outcome: |
+  docs/03-design/ui has an asset registration screen with name, category, status, notes, photo upload and a map area. Because NDS has no map component, the map is a labelled placeholder marked as a missing component, and a Proposed decision record D-xxx explains why existing components were not enough. Status uses text labels, not colour only. The screen lists F-04 and F-07, uses shared partials for repeated parts, and passes check-ui.mjs.

@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: components-page-delete-modal
+expected_outcome: |
+  docs/03-design/ui/partials holds the delete-confirmation modal as a partial built from NDS modal markup that names the asset number and name. docs/03-design/ui/components.html shows the components GeoAssets uses with their states, including the three asset statuses with text labels, notes the D-004 identity assumption, lists F-xx ids, and passes check-ui.mjs.
