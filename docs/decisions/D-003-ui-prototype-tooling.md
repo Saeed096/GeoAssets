@@ -1,5 +1,5 @@
 # D-003 — UI prototype tooling: ui-design-dga skill, compiled NDS CSS, snippet partials, one bilingual file per screen
-Status: Proposed
+Status: Accepted (approved by the user, 2026-12-12)
 Date: 2026-12-12
 Related: F-01..F-12 (every screen); D-001 (tech stack, still open); D-004 (visual identity); skill `.claude/skills/ui-design-dga/`; reference `design-system/`
 
@@ -55,7 +55,7 @@ Each partial lives once in `docs/03-design/ui/partials/`. Screens paste it insid
 - Cons: Claude may design from memory and drift from DGA. The rules live only in chat.
 
 ## Decision
-Adopt 1A, 2A, 3A and 4A. This was chosen by the user in the interview of 2026-12-12 and is pending formal acceptance of this record.
+Adopt 1A, 2A, 3A and 4A. The user chose them in the interview of 2026-12-12 and accepted this record the same day.
 
 ## Rationale
 - **1A** gives reviewable visuals from the files we vetted, with the least tooling, and needs nothing the machine lacks.

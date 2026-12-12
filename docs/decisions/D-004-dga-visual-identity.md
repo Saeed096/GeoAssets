@@ -1,5 +1,5 @@
 # D-004 — Use the full DGA visual identity in UI designs
-Status: Proposed
+Status: Accepted (approved by the user, 2026-12-12; the user confirmed the client is a Saudi government entity)
 Date: 2026-12-12
 Related: F-01..F-12 (every screen); D-003 (UI prototype tooling); `design-system/README.md`
 
@@ -24,12 +24,12 @@ Its README warns that a non-government site keeping these defaults "can look lik
 - Cons: does not look like a DGA service. It has to be redone if the client is a government entity.
 
 ## Decision
-Use the full DGA identity (Option A). This was the user's choice on 2026-12-12. It rests on the assumption that the client is a Saudi government entity, to be confirmed with the client.
+Use the full DGA identity (Option A). This was the user's choice on 2026-12-12. When the record was accepted, the same day, the user confirmed that the client is a Saudi government entity.
 
 ## Rationale
 The user chose A. The project targets assets inside the Kingdom and follows the DGA design system. If the assumption holds, A avoids redesign later. The risk is reduced by confirming the fact with the client before any screen is shown outside the team.
 
 ## Consequences
 - The DGA logos (`dga-logo-icon.svg`, `2030-vision.svg`, `palm_swords.svg`) and the IBM Plex Sans Arabic fonts were copied into `design-system/assets/` from the same upstream commit.
-- **Open item:** confirm with the client that they are a Saudi government entity. Log it as a phase 01 follow-up question (next Q-xx) or ask it directly. If the answer is no, supersede this record with Option B or C, and remove the logos and stamp from every screen.
+- **Closed item:** the user confirmed on 2026-12-12 that the client is a Saudi government entity, so the identity restriction is met. If that ever changes, supersede this record with Option B or C, and remove the logos and stamp from every screen.
 - The `ui-design-dga` skill draws the DGA identity, and points to this record and its open assumption.

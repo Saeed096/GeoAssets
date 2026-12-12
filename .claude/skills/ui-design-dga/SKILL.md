@@ -15,7 +15,7 @@ Do not use the `frontend-design` skill here, even for "make it look nicer". That
    - If any of these is missing, or the README itself is missing, stop. Tell the user what is missing. Without a known source and version, nobody can verify the design against design.dga.gov.sa later.
 2. **Check the decisions:** `docs/decisions/D-003-ui-prototype-tooling.md` (tooling) and `D-004-dga-visual-identity.md` (identity).
    - If either is not `Accepted`, say so in one line and carry on. The user chose these options, so drafts can proceed, but they must know the work rests on a proposal.
-   - D-004 assumes the client is a Saudi government entity. Keep the note about it on the components page (see Output).
+   - D-004 is Accepted: the client is a Saudi government entity. Mention D-004 in a short note on the components page. (see Output).
 3. **Check that `design-system/assets/css/nds.css` exists.** If it does not, build it: `cd design-system/build && npm install && npm run build:css`.
 4. **Read the feature files** for the screens you are asked to make (`docs/02-features/F-xx-*.md`). The acceptance criteria tell you which fields, states, messages and AX rules each screen needs. Also read rules AX-1..AX-7 and BR-21/BR-22 in `docs/01-business-analysis/analysis.md` §7 and §8.
 5. **Read [references/components.md](references/components.md).** It maps each GeoAssets need to an NDS component, its doc file and its canonical markup blocks.
@@ -127,7 +127,7 @@ This is one page with a section per component that GeoAssets uses. Each section 
 - every state those features need: default, hover/focus note, disabled, error, empty, loading, selected, open (for modals and drawers),
 - the asset statuses with their text labels (AX-3).
 
-Keep a short note near the top that the identity follows D-004, and that the government-entity assumption is open until the client confirms it. Update the page when a screen starts using a new component or state, so the page stays the full inventory.
+Keep a short note near the top that the identity follows D-004, Update the page when a screen starts using a new component or state, so the page stays the full inventory.
 
 ## Check before you hand over
 

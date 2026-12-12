@@ -16,7 +16,7 @@
 
 - NDS-vanilla is an **independent, unofficial** implementation of Platformscode (كود المنصات), the Saudi National Design System. It is built from the DGA's public Figma files. It is **not affiliated with, endorsed by, or maintained by the Digital Government Authority (DGA)**.
 - Check every token, component and pattern taken from here against the official source, **https://design.dga.gov.sa**, before it is used in a design or in code.
-- **Identity restriction (from the upstream README):** the DGA visual identity is for Saudi government entities only. This covers the theme in `_sass/themes/_dga.scss`, the typography and spacing primitives, logos, and the digital stamp. D-004 (Proposed) chooses the full DGA identity, assuming the client is a Saudi government entity. That assumption still has to be confirmed with the client.
+- **Identity restriction (from the upstream README):** the DGA visual identity is for Saudi government entities only. This covers the theme in `_sass/themes/_dga.scss`, the typography and spacing primitives, logos, and the digital stamp. D-004 (Accepted 2026-12-12) chooses the full DGA identity. The user confirmed that the client is a Saudi government entity.
 - This folder is reference material, not a chosen stack. The tech stack stays TBD until D-001 is accepted (see `CLAUDE.md`).
 
 ## What was copied
@@ -50,11 +50,11 @@ The files keep the upstream relative paths. Nothing was built or installed. No `
 
 ### Added later (same commit, 2026-12-12)
 
-These files support D-003 (prototype tooling) and D-004 (DGA identity). Both are Proposed.
+These files support D-003 (prototype tooling) and D-004 (DGA identity). Both were accepted on 2026-12-12.
 
 | Path | What it is |
 |---|---|
-| `assets/img/dga-logo-icon.svg`, `2030-vision.svg`, `palm_swords.svg` | Official DGA, Vision 2030 and palm-and-swords marks. They may be used only under D-004 (client assumed to be a Saudi government entity). |
+| `assets/img/dga-logo-icon.svg`, `2030-vision.svg`, `palm_swords.svg` | Official DGA, Vision 2030 and palm-and-swords marks. They may be used only under D-004 (the client is a Saudi government entity). |
 | `assets/fonts/IBMPlexSans*.woff2` (8 files) | IBM Plex Sans Arabic and Latin, the default DGA typeface named by `--nds-font-brand` |
 | `build/` (`nds.scss`, `package.json`, `.gitignore`) | Dev-only Sass build. `nds.scss` is the upstream critical, main and icons entries without their Jekyll front matter. |
 | `assets/css/nds.css` | Compiled output (`cd build && npm install && npm run build:css`, sass 1.109.0) |
