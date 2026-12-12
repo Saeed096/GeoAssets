@@ -1,0 +1,181 @@
+@use '../mixins' as *;
+
+/* ── Side info ── */
+
+// The section is the ruler: beside a side menu it stacks before the text gets narrow.
+// One width point, 900px; the screen's 960px still stacks it too.
+$_stack: '(width < 900px)';
+
+.nds-sideinfo-section {
+    container: nds-sideinfo / inline-size;
+    // A size container takes no width from its content: card view centres the section on auto margins.
+    width: 100%;
+
+    // Direct child only: this lays out the aside beside .nds-info-content. As a
+    // descendant it also caught the body of every section wrapper nested inside,
+    // turning their content into flex rows.
+    > .nds-section-body {
+        display: flex;
+        gap: var(--spacing-4xl);
+
+        @include tablet(max) {
+            flex-direction: column;
+        }
+
+        @container nds-sideinfo #{$_stack} {
+            flex-direction: column;
+        }
+    }
+
+    .nds-info-content {
+        display: flex;
+        flex-direction: column;
+        flex: 1;
+        min-width: 0;
+
+        // Stacked article sections (content template, guides): breathing room
+        // before every title after the first
+        article > .nds-section-title:not(:first-child) {
+            margin-top: var(--spacing-4xl);
+        }
+    }
+
+    .nds-sideinfo {
+        --_sideinfo-top-offset: var(--nds-sideinfo-top-offset, 0px);
+        --_sideinfo-sticky-top: calc(var(--nds-nav-height) + var(--spacing-md) + var(--_sideinfo-top-offset));
+        position: static;
+        top: var(--_sideinfo-sticky-top);
+        height: fit-content;
+        // The aside is a bare track — width, order and sticky, nothing visual. The cards inside it carry the surface.
+        display: flex;
+        flex-direction: column;
+        gap: var(--nds-sideinfo-gap, var(--spacing-4xl));
+
+
+        &.nds-card,
+        > .nds-card {
+            --_card-padding-base: var(--spacing-4xl);
+        }
+
+        // A color card keeps its own tint.
+        &.nds-card:not(.nds-color),
+        > .nds-card:not(.nds-color) {
+            --_card-bg-base: var(--background-menu);
+        }
+
+        // The aside sizes to its children, so a table of contents gets its own default with no :has().
+        // --nds-sideinfo-width overrides both defaults.
+        > * { width: var(--nds-sideinfo-width, 400px); }
+        > .nds-toc { width: var(--nds-sideinfo-width, 300px); }
+
+        // A card on the aside takes the column width itself, so its padding stays inside it.
+        &.nds-card {
+            --_card-width-base: var(--nds-sideinfo-width, 400px);
+
+            > * { width: auto; }
+        }
+
+        // Stacked: full width, whatever width the column has beside the text.
+        @mixin _sideinfo-stacked {
+            top: unset;
+            width: 100%;
+            max-width: none; // a card aside's own --card-width too
+
+            > :is(*, .nds-toc) { width: 100%; }
+
+            &.nds-sticky { position: static; }
+            &.nds-top { order: -1; }
+        }
+
+        &.nds-sticky {
+            position: sticky;
+        }
+
+        @include tablet(max) { @include _sideinfo-stacked; }
+        @container nds-sideinfo #{$_stack} { @include _sideinfo-stacked; }
+
+        // Opt-in below-desktop pinning, on its own or with .nds-sticky: keeps the
+        // sideinfo sticky as a full-width strip below the main nav. Pair with .nds-top.
+        //   .nds-sticky-sm → pinned at mobile only (≤600)
+        //   .nds-sticky-md → pinned at tablet-max (≤960, includes mobile)
+        @mixin _sideinfo-pin {
+            position: sticky;
+            top: var(--_sideinfo-pin-top, var(--nds-nav-height));
+            // Cancel the section's padding-block (--spacing-5xl) so the pinned
+            // strip sits flush at the section's top edge, not 8px below it.
+            margin-block-start: calc(var(--spacing-5xl) * -1);
+            width: 100vw !important;
+            margin-inline: calc(50% - 50vw);
+            // Under the side menu's slide-in (899) and top bar (900), so both open over the strip.
+            z-index: 898;
+
+            > .nds-card {
+                --card-width: 100vw;
+                --card-padding-block: var(--spacing-xl);
+                --card-padding-inline: var(--nds-viewport-padding);
+                border: 0;
+                // Square the top corners so the full-width strip meets the nav cleanly.
+                border-start-start-radius: 0;
+                border-start-end-radius: 0;
+                box-shadow: var(--shadow-md);
+                // Clip the top so --shadow-md doesn't bleed above the strip onto the
+                // nav; the bottom drop shadow still shows (sides are off-viewport at 100vw).
+                clip-path: inset(0 0 -16px 0);
+            }
+
+            // Dark tints are see-through: put the page surface under them so scrolled content stays hidden.
+            > .nds-card.nds-color {
+                background-image: linear-gradient(var(--_card-bg) 0 0);
+                background-color: var(--background-default);
+            }
+        }
+
+        &.nds-sticky-sm {
+            @include mobile { @include _sideinfo-pin; }
+        }
+
+        &.nds-sticky-md {
+            @include tablet(max) { @include _sideinfo-pin; }
+        }
+
+        // Reverse variant: place the sideinfo before the content in the
+        // flex row (visually to the start side in LTR, end side in RTL).
+        &.nds-reverse {
+            order: -1;
+        }
+
+        .nds-sideinfo-group {
+            display: flex;
+            flex-direction: column;
+            gap: var(--spacing-xl);
+        }
+
+        .nds-sideinfo-title {
+            font-size: var(--typo-text-lg-FS);
+            line-height: var(--typo-text-lg-LH);
+            color: var(--text-display);
+            font-weight: var(--font-weight-bold);
+        }
+    }
+}
+
+// A side menu top bar pins under the nav too: the strip pins under the bar.
+.nds-sidemenu.nds-top ~ .nds-content .nds-sideinfo {
+    --_sideinfo-pin-top: calc(var(--nds-nav-height) + var(--nds-sidemenu-toggle-height));
+}
+
+// Hero-aside opt-in: when the page's hero reserves an aside column
+// (`hero_style: "nds-aside"`), pull the sideinfo up into it. Hero is an
+// adjacent sibling of the content layout in the page template, so we
+// chain off that — no `:has()`. `--nds-sideinfo-top` is computed by
+// nds-sideinfo.js from the hero section-head position.
+.nds-hero-section.nds-aside + .nds-content-layout .nds-sideinfo-section .nds-sideinfo {
+    @include desktop(min) {
+        // Only while it sits beside the text: a stacked column has no title to rise to.
+        @container nds-sideinfo not #{$_stack} {
+            top: calc(var(--_sideinfo-sticky-top) + var(--nds-sideinfo-top) * -1);
+            transform: translateY(calc(var(--nds-sideinfo-top, -180px) + var(--spacing-3xl) + var(--_sideinfo-top-offset)));
+            margin-bottom: calc(var(--nds-sideinfo-top, -180px) + var(--spacing-3xl) + var(--_sideinfo-top-offset));
+        }
+    }
+}

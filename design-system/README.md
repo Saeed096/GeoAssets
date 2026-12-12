@@ -1,0 +1,62 @@
+# design-system — DGA design reference (NDS-vanilla)
+
+> **تنبيه:** هذا المجلد مرجع تصميم فقط. هو نسخة من تطبيق مستقل **غير رسمي** لنظام التصميم الوطني (كود المنصات). يجب التحقق من أي شيء فيه مقابل المصدر الرسمي [design.dga.gov.sa](https://design.dga.gov.sa) قبل اعتماده. لم يتم اختيار أي تقنية بعد (انظر D-001).
+
+## Source
+
+| Item | Value |
+|---|---|
+| Source | https://github.com/mazin-musleh/NDS-vanilla |
+| Commit | `779e1b29a3a957906b31979b478fab754a96e3a2` (2026-12-12T02:44:34+03:00) |
+| Version | 2.3.0 (`package.json`) |
+| Copied on | 2026-12-12 |
+| License | MIT © 2025-2026 Mazin Musleh. Includes the free Hugeicons Stroke Rounded set (MIT © 2025 Hugeicons). Full text in [LICENSE](LICENSE). |
+
+## Status: unofficial, verify before use
+
+- NDS-vanilla is an **independent, unofficial** implementation of Platformscode (كود المنصات), the Saudi National Design System. It is built from the DGA's public Figma files. It is **not affiliated with, endorsed by, or maintained by the Digital Government Authority (DGA)**.
+- Check every token, component and pattern taken from here against the official source, **https://design.dga.gov.sa**, before it is used in a design or in code.
+- **Identity restriction (from the upstream README):** the DGA visual identity is for Saudi government entities only. This covers the theme in `_sass/themes/_dga.scss`, the typography and spacing primitives, logos, and the digital stamp. We have not confirmed that the client is a government entity. Using this identity is a decision to record as a D-xxx (and possibly a client question) before any use.
+- This folder is reference material, not a chosen stack. The tech stack stays TBD until D-001 is accepted (see `CLAUDE.md`).
+
+## What was copied
+
+The files keep the upstream relative paths. Nothing was built or installed. No `npm install`, no Jekyll.
+
+| Path | What it is | Why |
+|---|---|---|
+| `LICENSE`, `NDS-INDEX.md`, `llms.txt`, `TOKEN-MIGRATION.md` | License, index of the system, token migration notes | Licensing and orientation |
+| `foundations/` | Tokens, themes and icons docs | Design tokens (4 tiers: palette, primitives, semantic, component) |
+| `_sass/` (except `themes/events/`) | All Sass sources: tokens, themes, components, layout, mixins | Tokens and component styles. Copied whole because the files depend on each other. |
+| `components/*.md` (30 files) | Component docs with demo markup | Components needed by F-01..F-12 (see below) |
+| `ui-shell/` (main-nav, header, sideinfo, session-timeout, accessibility) | Page chrome docs | Navigation and language switch (F-11), session messages (F-13), accessibility (F-12) |
+| `layout/` | Section, grid, flex, block, prose, page-layout docs | Page composition and zoom/reflow (AX-7) |
+| `templates/` (form, search, kpis) | DGA page templates | Asset form (F-04/F-05), list and search (F-09), dashboard (F-10) |
+| `examples/` (sign-in, manage-records, console-form, console-demo, account-settings) | Full example pages | Sign-in (F-01), record management (F-02, F-03, F-09), admin forms |
+| `_js/` (component sources, plus `nds-core.js` and `js.md`) | Plain JS behaviour of the copied components | Reference for keyboard and focus behaviour (AX-4, AX-5) |
+| `assets/i18n/` | `ar.json`, `en.json` UI strings | Bilingual Arabic-first labels (BR-21, BR-22) |
+
+### Components by feature
+
+| Feature | Components |
+|---|---|
+| F-01 Sign-in | form, password, alert, button |
+| F-02 / F-03 Users, categories | table, modal, switch, tag, pagination |
+| F-04 / F-05 Register / edit asset | form, custom-select, radio, checkbox, upload, tooltip |
+| F-06 / F-07 Delete, nearby warning | modal, alert, list |
+| F-08 Map details | drawer, definition-list, image, card |
+| F-09 List, search, filters | filter, multiselect, date-picker, chips, sort, empty, loading, selection |
+| F-10 Dashboard | metric, chart, tabs |
+
+### Not copied
+
+- Fonts, images and logos (`assets/fonts`, `assets/img`): about 4.5 MB, and they include official government trademarks.
+- Prebuilt JS (`assets/js/*.min.js`) and the CSS entry files (`assets/css/*.scss`, which are Jekyll front-matter files).
+- Jekyll site files (`_config.yml`, `_plugins`, `_layouts`, `_includes`, `_data`), changelogs, `.claude/`, seasonal event themes, and the other templates and examples.
+
+### Notes for Design (phase 03)
+
+- **No map component.** NDS has no map. The map in F-04 and F-08 comes from a GIS library chosen in Design (D-001).
+- **The CSS needs a build.** The Sass compiles through Jekyll upstream, and the repo has no compiled CSS. A compiled build is in the upstream release zip, which was not downloaded.
+- **Docs are Jekyll pages.** The `.md` files contain HTML demo markup and some Liquid tags. Read them as reference. They do not render standalone.
+- **Accessibility claims.** Upstream says the components are tested by hand against WCAG 2.1 AA, and that an automated axe-core audit is still planned. Our AX-1..AX-7 checks still apply in phase 06.

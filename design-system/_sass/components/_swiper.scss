@@ -1,0 +1,609 @@
+/**
+ * NDS Swiper Component - CSS Scroll-Snap First
+ * Minimal foundation with native scroll behavior
+ */
+
+@use '../mixins' as *;
+
+// A section's breakout body (_skeleton.scss), not a card's .nds-breakout part.
+$section-breakout: ':where(.nds-content-wrapper, .nds-hero-section, .nds-content-section) > .nds-breakout';
+
+// ==============================================
+// CONTAINER
+// ==============================================
+
+// Own value only: a nested swiper never takes its parent's, and JS reads the computed
+// value, so a class sets them as well as an inline style (strict CSP).
+// :where() lets any rule on the swiper win. Not @property inherits:false: Safari 16.4 / Firefox 128 miss the 2022 floor.
+:where(.nds-swiper) {
+    --max-slides: initial;
+    --mid-slides: initial;
+    --min-slides: initial;
+    --peek: initial;
+}
+// Typed so the gutter mask's alpha can transition.
+@property --_swiper-fade-start { syntax: '<number>'; inherits: false; initial-value: 1; }
+@property --_swiper-fade-end { syntax: '<number>'; inherits: false; initial-value: 1; }
+
+.nds-swiper {
+    // The author's knobs sit on the element (--max/mid/min-slides, --peek),
+    // so CSS sizes the row the moment main CSS applies — before any JS, in every
+    // browser. --slides (loader preset, then init) wins once written.
+    --swiper-total: var(--total, 1);
+    --swiper-slides: var(--slides, var(--min-slides, 1));
+    --swiper-gap: var(--gap, var(--spacing-xl));
+    --swiper-padding: var(--padding, 0px); // a length: it feeds calc() and max() below
+    // --_peek is the peek every formula reads: the author's --peek until JS has
+    // counted the pages, 0px once it finds a single page (nothing to peek at).
+    // Unset --peek makes it invalid, so every reader falls back to "no peek".
+    --_peek: var(--peek);
+    // Peek reserve = peek + gap − gutter (a full gap with no gutter; negative inside
+    // a breakout body where the gutter is wider). --peek: 0px must mean no peek as well:
+    // clamp(±peek x 1000, ...) is the whole term for any positive peek, 0 for none.
+    --_peek-reserve: calc(var(--_peek) + clamp(var(--_peek) * -1000, var(--swiper-gap) - var(--swiper-padding), var(--_peek) * 1000));
+    --swiper-peek: var(--_peek-reserve, 0px);
+
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-2xl);
+    position: relative;
+    width: 100%;
+    height: 100%;
+
+    @include tablet(min) { --swiper-slides: var(--slides, var(--mid-slides, 1)); }
+    @include desktop(min) { --swiper-slides: var(--slides, var(--max-slides, 1)); }
+
+    // One page has nothing to peek. JS counts (preset, then init) and leaves
+    // data-swiper-peek off; the reserve follows.
+    &:is([data-swiper-preset], [data-nds-swiper-initialized]):not([data-swiper-peek]) {
+        --_peek: 0px;
+    }
+
+    // Inside a breakout body the row runs to the breakout's edge and the gutter is
+    // the breakout's pull-back (_skeleton.scss), so slide one lines up with the
+    // content above. The wrapper masks a neighbour that ends in a gutter wider than the gap.
+    #{$section-breakout} & {
+        --swiper-padding: var(--padding, min(var(--_wrapper-padding), var(--nds-viewport-padding)));
+    }
+
+    // Pre-init guards live in critical CSS, released by the init stamp or the
+    // loader's data-swiper-preset: hero first-slide collapse in _fold.scss,
+    // the clipped card-width row in _skeleton.scss.
+}
+
+// ==============================================
+// WRAPPER (scroll container)
+// ==============================================
+
+.nds-swiper-wrapper {
+    // Every slide is inset by the bleed so a card's border and shadow paint inside
+    // the scroll box; the gap gives it back, so cards keep the same spacing.
+    // Per slide, not :first-child — a loop puts clones first. Capped at half a gap.
+    --_b: min(var(--_bleed, 0px), var(--swiper-gap) / 2);
+    --_gap: calc(var(--swiper-gap) - 2 * var(--_b));
+    // The end gutters give it back too, so a card rests where it did (no peek);
+    // with no gutter to take from, the card sits one bleed in instead.
+    --_pad: max(0px, var(--swiper-padding) - var(--_b));
+
+    display: flex;
+    height: 100%;
+    gap: var(--_gap);
+
+    overflow-x: auto;
+    overflow-y: hidden;
+    scroll-snap-type: x mandatory;
+    scroll-behavior: smooth;
+
+    scrollbar-width: none;
+    &::-webkit-scrollbar { display: none; }
+
+    user-select: none;
+
+    // The end space is a flex spacer, not padding: in RTL, Safari leaves a scroll
+    // container's inline-end padding out of the scrollable overflow, so the last
+    // slide sat flush against the viewport. A flex item is content in every
+    // engine; its negative margin swallows the gap before it, so its width is
+    // the whole space. Start padding stays padding, and the slide formula
+    // subtracts the end space so a page still ends where the padding began.
+    padding-inline: var(--_pad) 0;
+    // Snap padding = the gutter, so every slide rests where slide one does.
+    scroll-padding-inline: var(--_pad);
+    &::after {
+        content: "";
+        flex: 0 0 var(--_pad);
+        margin-inline-start: calc(-1 * var(--_gap));
+    }
+
+    // Scoped, not on every slide: a hero slide keeps its .nds-content-wrapper padding.
+    .nds-swiper:not(.nds-hero, .nds-spotlight) > & {
+        --_bleed: 2px;
+        > .nds-swiper-slide { padding-inline: var(--_b); }
+    }
+    .nds-swiper:not(.nds-hero, .nds-spotlight) > &:has(> .nds-swiper-slide > .nds-card.nds-shadow) {
+        --_bleed: var(--spacing-md);
+    }
+    // Inside a breakout body a neighbour ends in the gutter where the gutter is wider
+    // than the gap, and a shadow card reaches in past it: mask both, which the
+    // resting cards one gutter in never reach.
+    // Not while the row moves: the mask would cut the passing cards short of the edge.
+    // It fades rather than wipes: a 16px slice wiped in 0.2s read as an instant cut.
+    #{$section-breakout} .nds-swiper:not(.nds-hero, .nds-spotlight) > & {
+        --_clip: calc(max(0px, var(--swiper-padding) - var(--swiper-gap)) + var(--_b));
+        $mask: rgb(0 0 0 / var(--_swiper-fade-start, 1)) 0 var(--_clip), #000 var(--_clip) calc(100% - var(--_clip)), rgb(0 0 0 / var(--_swiper-fade-end, 1)) calc(100% - var(--_clip));
+        -webkit-mask-image: linear-gradient(to left, $mask);
+        mask-image: linear-gradient(to left, $mask);
+        @include ltr {
+            -webkit-mask-image: linear-gradient(to right, $mask);
+            mask-image: linear-gradient(to right, $mask);
+        }
+    }
+    // From init on: the load's peek and edge flips would each run a paint-thread fade.
+    #{$section-breakout} .nds-swiper[data-nds-swiper-initialized]:not(.nds-hero, .nds-spotlight) > & {
+        transition: --_swiper-fade-start, --_swiper-fade-end;
+        transition-duration: calc(var(--nds-transition-speed) * 1s);
+        transition-timing-function: var(--nds-transition-effect);
+        @include reduced-motion { transition: none; }
+    }
+    #{$section-breakout} .nds-swiper:not(.nds-hero, .nds-spotlight, [data-swiper-peek]) > &:not([data-swiper-moving]) {
+        --_swiper-fade-start: 0;
+        --_swiper-fade-end: 0;
+    }
+    // A peek card runs to the end edge, so only the start side masks. On the last
+    // page of a row that stops, the peek sits at the start and nothing lies past the end.
+    #{$section-breakout} .nds-swiper[data-swiper-peek]:not(.nds-hero, .nds-spotlight, [data-state~="at-end"]) > &:not([data-swiper-moving]) {
+        --_swiper-fade-start: 0;
+    }
+}
+
+// JS already brackets its instant jumps, but this keeps every scroll surface
+// uniform under reduced motion instead of relying on that bracket alone.
+// Top level rather than nested in the block above: a mixin's @media counts as a
+// nested rule, and Sass warns (mixed-decls) when plain declarations follow one.
+@include reduced-motion {
+    .nds-swiper-wrapper { scroll-behavior: auto; }
+}
+
+// ==============================================
+// SLIDES
+// ==============================================
+
+.nds-swiper-slide {
+    // Width = (100% − end gutter − peek reserve − gap × (slides − 1)) / slides
+    // 100% is the wrapper's content box, which carries only the start gutter;
+    // the end gutter is the wrapper's ::after spacer, so a page subtracts it here.
+    flex: 0 0 calc((100% - var(--_pad) - var(--swiper-peek) - (var(--_gap) * (var(--swiper-slides, 1) - 1))) / var(--swiper-slides, 1));
+    position: relative;
+
+    scroll-snap-align: start;
+
+    .nds-swiper:not(.nds-hero) &:has(.nds-card.nds-shadow) {
+        padding-block: var(--spacing-xs) var(--spacing-md);
+    }
+
+    > .nds-card {
+        height: 100%;
+    }
+
+    // A lazy image has no source until its slide nears the viewport, so its box
+    // shows the skeleton fill until then. The box is the author's: a sourceless
+    // <img> has no size of its own. A sized one paints the broken-image icon and
+    // its alt text; a transparent SVG as its content paints nothing, so the fill
+    // below shows. No pulse: only off-screen slides wait, and each pulsing image held
+    // a compositor layer for good (a swiper-arrow tap: 648 → 216 ms at CPU ×20).
+    img:is([data-src], [data-srcset]) {
+        content: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg'/>");
+        background: var(--nds-skeleton-fill);
+        border-radius: var(--nds-skeleton-radius);
+    }
+}
+
+// ==============================================
+// NAVIGATION BUTTONS
+// Arrow glyph + JS hook both come from .nds-prev / .nds-next.
+// They can sit anywhere inside .nds-swiper. Size and shape are the consumer's
+// job — apply standard button modifiers (.nds-icon-only, .nds-md/.nds-sm)
+// directly on the button. On-color comes from .nds-oncolor on the swiper.
+// ==============================================
+
+.nds-swiper :is(.nds-prev, .nds-next) {
+    user-select: none;
+    // No double-tap zoom, so quick taps each move the row. Touch acts on click (nds-swiper.js).
+    touch-action: manipulation;
+}
+
+.nds-swiper .nds-pause {
+    touch-action: manipulation;
+    // Its bars fill the icon's box, so the default size touches the ring.
+    --btn-icon-size: calc(var(--_btn-size) / 2 - 2px);
+
+    // Paused, it offers play.
+    &[aria-pressed="true"] .nds-icon {
+        --nds-icon: var(--nds-icon-play);
+    }
+}
+
+// ==============================================
+// PAGINATION
+// ==============================================
+
+.nds-swiper-pagination {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: var(--spacing-lg);
+
+    .nds-swiper & {
+        padding-block: var(--spacing-md);
+        float: inline-end;
+        margin-inline-end: var(--nds-viewport-padding);
+    }
+
+    // Bullet size variants
+    &.nds-lg .nds-bullet { --_bullet-size: 16px; }
+    &.nds-md .nds-bullet { --_bullet-size: 12px; }
+    &.nds-sm .nds-bullet { --_bullet-size: 8px; }
+}
+
+.nds-bullet {
+
+    // Defaults come from the --swiper-bullet-background-* component tokens (theme- +
+    // oncolor-aware); the public --swiper-bullet-* slots below let consumers override.
+    // Public override slots: --swiper-bullet-default, --swiper-bullet-default-hovered,
+    //                        --swiper-bullet-active, --swiper-bullet-active-hovered, --swiper-bullet-border.
+    --_bullet-bg: var(--swiper-bullet-default, var(--swiper-bullet-background-default));
+    --_bullet-bcolor: var(--swiper-bullet-border, transparent);
+    --_bullet-size: 16px;
+
+    width: var(--_bullet-size);
+    height: var(--_bullet-size);
+    border-radius: 50%;
+    background-color: var(--_bullet-bg);
+    border: 1px solid var(--_bullet-bcolor);
+    cursor: pointer;
+    padding: 0;
+    user-select: none;
+    touch-action: manipulation;
+
+    &:hover {
+        --_bullet-bg: var(--swiper-bullet-default-hovered, var(--swiper-bullet-background-hovered));
+    }
+
+    &[data-state~="active"] {
+        --_bullet-bg: var(--swiper-bullet-active, var(--swiper-bullet-background-active));
+        --_bullet-bcolor: var(--_bullet-bg);
+
+        &:hover {
+            --_bullet-bg: var(--swiper-bullet-active-hovered, var(--swiper-bullet-background-active-hovered));
+        }
+    }
+}
+
+// ==============================================
+// NAVIGATION ROW (optional wrapper grouping prev/next/pagination on one line)
+// ==============================================
+
+.nds-swiper-navigation {
+    display: flex;
+    justify-content: space-between;
+    width: 100%;
+    gap: var(--spacing-xl);
+    z-index: 5;
+
+    padding-inline: max(var(--nds-viewport-padding), calc((100% - var(--nds-content-max-width)) / 2));
+
+    #{$section-breakout} & {
+        padding-inline: max(calc(var(--nds-viewport-padding) + var(--spacing-lg)), calc((100% - var(--nds-content-max-width)) / 2));
+    }
+
+    .nds-swiper-buttons {
+        display: flex;
+        gap: var(--spacing-md);
+    }
+
+    // Reset float/margins from the base pagination rule when controls live
+    // inside this row wrapper (buttons themselves are flex items, no overrides needed).
+    .nds-swiper-pagination {
+        margin-block: 0 !important;
+        margin-inline: 0 !important;
+        float: unset;
+    }
+}
+
+// ==============================================
+// ON-COLOR (dark backgrounds, including hero)
+// ==============================================
+
+.nds-swiper.nds-oncolor,
+.nds-oncolor,
+.nds-swiper#{$oncolor-area} {
+    :is(.nds-section-title, .nds-section-description) {
+        color: var(--text-oncolor-primary);
+    }
+
+    .nds-bullet {
+        --swiper-bullet-default: var(--swiper-bullet-background-default-oncolor);
+        --swiper-bullet-default-hovered: var(--swiper-bullet-background-hovered-oncolor);
+        --swiper-bullet-active: var(--swiper-bullet-background-active-oncolor);
+        --swiper-bullet-active-hovered: var(--swiper-bullet-background-active-hovered-oncolor);
+    }
+}
+
+// The arrows are buttons, and a button only matches .nds-btn.nds-oncolor on
+// itself, so the root class never reached them. Re-state the shared subtle
+// wash here, the same way content-switcher does for its tabs.
+// ponytail: subtle is the canonical arrow variant; a primary/neutral arrow
+// still adds nds-oncolor on the button itself.
+.nds-swiper.nds-oncolor :is(.nds-prev, .nds-next, .nds-pause) {
+    --btn-bg: transparent;
+    --btn-bg-hover: var(--button-background-transparent-hovered);
+    --btn-bg-active: var(--button-background-transparent-pressed);
+    --btn-bg-selected: var(--button-background-transparent-selected);
+    --btn-bg-disabled: transparent;
+    --btn-color: var(--button-label-transparent-oncolor-default);
+    --btn-color-disabled: var(--text-default-oncolor-disabled);
+    --btn-loading-color: var(--text-oncolor-primary);
+    --btn-loading-track: var(--colors-alpha-white-20);
+}
+
+// ==============================================
+// HERO VARIANT
+// Full-bleed slider with image backgrounds.
+// All `.nds-swiper.nds-hero` overrides live here.
+// ==============================================
+
+.nds-swiper.nds-hero {
+
+    .nds-swiper-wrapper {
+        gap: 0;
+    }
+
+    .nds-swiper-navigation {
+        position: absolute;
+        bottom: 0;
+        padding-block: var(--spacing-xl);
+    }
+}
+
+// ==============================================
+// NAVIGATION VARIANT — .nds-center
+// Bullets stay in the center, arrows pushed to the row's outer edges.
+// ==============================================
+
+.nds-swiper-navigation.nds-center {
+    // Promote prev/next to flex children of the nav so the row becomes
+    // [prev] [bullets] [next] under the existing `justify-content: space-between`.
+    .nds-swiper-buttons {
+        display: contents;
+    }
+
+    .nds-next {
+        order: 1;
+    }
+
+    // After next, as in the default row; left alone it lands between prev and the bullets.
+    .nds-pause {
+        order: 2;
+    }
+}
+
+// ==============================================
+// NAVIGATION VARIANT — .nds-middle
+// Arrows flank the slide row at its vertical centre; no bullets.
+// Sits on the swiper, not the nav row: it has to cancel the pre-init height
+// reservation below, which the nav row cannot reach without :has().
+//
+// Tablet and up only. The gutter is a fixed arrow width, so on a 320px phone it
+// costs a third of the track — and swipe is the primary gesture there anyway.
+// Below the breakpoint every rule here drops and the default nav row returns,
+// bullets and reservation included, so mobile falls back to a known layout
+// rather than a special case.
+// ==============================================
+
+@include tablet(min) {
+    .nds-swiper.nds-middle {
+        // Room at both ends so the arrows sit beside the slides, never over them.
+        // --_middle-inset is where each arrow lands: 0 puts it at the swiper edge,
+        // which is the gutter the padding just opened.
+        --_middle-gutter: calc(var(--btn-size, 40px) + var(--spacing-lg));
+        --_middle-inset: 0px;
+        padding-inline: var(--_middle-gutter);
+
+        // The nav overlays, so it needs no row of its own — without this the
+        // reserved height collapses when init lands, which is the CLS the
+        // reservation exists to prevent.
+        &:not([data-nds-swiper-initialized])::after {
+            content: none;
+        }
+
+        // Both wrappers drop their boxes so the buttons position against the swiper
+        // itself. Nothing spans the track, so no invisible overlay sits over the
+        // cards and no pointer-events dance is needed to undo one.
+        .nds-swiper-navigation,
+        .nds-swiper-buttons {
+            display: contents;
+        }
+
+        .nds-prev,
+        .nds-next {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+        }
+
+        .nds-prev {
+            inset-inline-start: var(--_middle-inset);
+        }
+
+        .nds-next {
+            inset-inline-end: var(--_middle-inset);
+        }
+
+        // In the start gutter, below the arrow that holds its middle.
+        .nds-pause {
+            position: absolute;
+            inset-block-end: 0;
+            inset-inline-start: var(--_middle-inset);
+        }
+
+        .nds-swiper-pagination {
+            display: none;
+        }
+
+        // Hero is full-bleed, so reserving a gutter would inset the image. Drop the
+        // padding and overlay the arrows on the slide instead, held off the screen
+        // edge by the same viewport padding the content uses. Hero's own bottom-row
+        // nav rule targets .nds-swiper-navigation, which has no box here, so it is
+        // already inert — this replaces what it used to do.
+        //
+        // Bullets stay: a hero's slide count is worth showing, and hero pins them
+        // bottom-centre where they do not collide with the arrows.
+        &.nds-hero {
+            padding-inline: 0;
+            --_middle-inset: var(--nds-viewport-padding);
+
+            // The nav row stays boxless, or it becomes the arrows' positioning
+            // ancestor and top: 50% centres them on the row instead of the slide.
+            // Pin the bullets themselves.
+            .nds-swiper-pagination {
+                display: flex;
+                justify-content: center;
+                position: absolute;
+                inset-inline: 0;
+                bottom: var(--spacing-xl);
+            }
+        }
+    }
+}
+
+// ==============================================
+// PRE-INIT SKELETON
+// ==============================================
+// Nav reservation: .nds-swiper-navigation ships [hidden] until init
+// un-hides it for multi-page swipers, and its bullets are JS-built —
+// without this the row pops in below the track when init lands after
+// the reveal. A placeholder pseudo stands in for it (the [hidden]
+// display:none !important stays authoritative); the init stamp releases
+// it. 32px is the canonical nds-md nav button — the buttons' own --btn-size
+// never reaches this pseudo, so the old 40px fallback shrank every
+// multi-page swiper 8px at init. A single-page swiper keeps its nav hidden
+// at init, so the loader's data-swiper-single (same page count, written
+// pre-reveal) drops the reserve ahead of it and nothing shrinks.
+// Hero swipers are excluded — their nav overlays the slides.
+// One :not(), not a chain: chaining stacks class-level specificity, which tied
+// this against .nds-middle's content:none below and won on source order. At one
+// level it also yields to .nds-loading's content:none — a skeleton reserves nothing.
+.nds-swiper:not(.nds-hero, [data-nds-swiper-initialized], [data-swiper-single])::after {
+    content: "";
+    min-height: var(--btn-size, 32px);
+}
+
+// Nav reveal gate. The bullet row is JS-built and ships [hidden] until init
+// re-decides it by page count, so reveal only once the swiper is initialized
+// AND crit is present — no point painting an empty/un-styled row before either.
+// visibility (not display) keeps the ::after-reserved height, so the swap is
+// CLS-free; --nds-crit-reveal (crit-only) flips it visible with crit.
+.nds-swiper[data-nds-swiper-initialized] .nds-swiper-navigation:not([hidden]) {
+    visibility: var(--nds-crit-reveal, hidden);
+}
+
+// ==============================================
+// SPOTLIGHT — .nds-spotlight
+// The open slide rests in the middle at full size; the ones beside it shrink.
+// ==============================================
+
+.nds-swiper.nds-spotlight {
+    // One slide in the middle, the same space at both ends so the index math
+    // (one step a move) is unchanged. A wide row shows three whole slides; a
+    // narrow one keeps the slide 240px wide and trims the side slides to what is
+    // left. --peek and the per-view knobs are not read here.
+    --swiper-slides: 1;
+    --swiper-peek: 0px;
+    --_fit: calc(100% - 2 * var(--swiper-gap));
+    --_w: max(min(240px, var(--_fit)), calc(var(--_fit) / 3));
+    --swiper-padding: calc((100% - var(--_w)) / 2);
+    --_scale: 0.85;
+    // A slide shrinks toward the open one (the shift keeps its near edge put, so
+    // the peek stays in view). --_dir makes the shift physical: RTL runs leftward.
+    --_dir: -1;
+    --_shift: calc(var(--_dir) * (1 - var(--_scale)) * 50%);
+
+    @include ltr {
+        --_dir: 1;
+    }
+
+    // Both ends are spacers (the end one is the base ::after), so every % above
+    // measures the row; start padding would take its % from the swiper instead.
+    .nds-swiper-wrapper {
+        padding-inline-start: 0;
+        // Centre snap needs no inset, and one would shrink the snap window below a
+        // grown slide, which then counts as snapped wherever it rests.
+        scroll-padding-inline: 0;
+
+        &::before {
+            content: "";
+            flex: 0 0 var(--swiper-padding);
+            margin-inline-end: calc(-1 * var(--_gap));
+        }
+    }
+
+    // Before the open slide by default; JS marks the ones after it.
+    // Centre snap: content wider than --_w (a card's min width, a fixed image)
+    // grows its slide, and the slide still rests in the middle.
+    .nds-swiper-slide {
+        flex-basis: var(--_w);
+        scroll-snap-align: center;
+        --_spot: translateX(var(--_shift)) scale(var(--_scale));
+    }
+
+    .nds-swiper-slide[data-state~="after"] {
+        --_spot: translateX(calc(-1 * var(--_shift))) scale(var(--_scale));
+    }
+
+    // Before init the first slide is the open one, as JS then stamps it.
+    .nds-swiper-slide[data-state~="active"],
+    &:not([data-nds-swiper-initialized]) .nds-swiper-slide:first-child {
+        --_spot: none;
+    }
+
+    &:not([data-nds-swiper-initialized]) .nds-swiper-slide:first-child ~ .nds-swiper-slide {
+        --_spot: translateX(calc(-1 * var(--_shift))) scale(var(--_scale));
+    }
+
+    // The content scales, not the slide: a transform on the slide moves its snap
+    // area, and the row then rests off centre. ponytail: one child per slide (a
+    // card or an image); several would each scale on their own.
+    .nds-swiper-slide > * {
+        transform: var(--_spot);
+        // One duration at every width: the move's scroll runs ~0.25s on a narrow row
+        // and ~0.5s on a wide one, so this sits between them.
+        transition: transform calc(var(--nds-transition-speed) * 1.75s) var(--nds-transition-effect);
+    }
+}
+
+@include reduced-motion {
+    .nds-swiper.nds-spotlight .nds-swiper-slide > * { transition: none; }
+}
+
+// Loading shows the skeleton above, not the spinner.
+.nds-swiper.nds-loading {
+    @include loading-skeleton-host;
+}
+
+// Paper cannot swipe: the page on screen prints, without its controls or the peek
+// (it printed the next card cut off at the edge).
+// ponytail: the other pages do not print; printing every slide needs their lazy images loaded first.
+@include print-media {
+    .nds-swiper {
+        --_peek: 0px;
+
+        :is(.nds-swiper-navigation, .nds-swiper-pagination, .nds-prev, .nds-next, .nds-pause) {
+            display: none !important;
+        }
+    }
+
+    // Its side gutters hold the arrows.
+    .nds-swiper.nds-middle {
+        padding-inline: 0;
+    }
+}

@@ -1,0 +1,231 @@
+/**
+ * NDS Tags Component - SCSS Version
+ * Tag components with multiple variants and states
+ */
+
+@use '../mixins' as *;
+
+// ==============================================
+// BASE TAG STYLES
+// ==============================================
+
+.nds-tag {
+  // Colors, statuses, styles and sizes set the -base values, so a public knob on the tag or a parent wins over them.
+  --_bg: var(--tag-bg, var(--_tag-bg-base, var(--tag-background-neutral-light)));
+  --_text: var(--tag-text, var(--_tag-text-base, var(--tag-text-neutral)));
+  --_border: var(--tag-border, var(--_tag-border-base, var(--tag-border-neutral-light)));
+  --_icon: var(--tag-icon, var(--_tag-icon-base, var(--tag-icon-neutral)));
+  --_tag-height: var(--tag-height, var(--_tag-height-base, var(--_tag-height-default, 32px)));
+  --_tag-fs: var(--tag-fs, var(--_tag-fs-base, var(--_tag-fs-default, var(--typo-text-md-FS))));
+  --_tag-padding-inline: var(--tag-padding-inline, var(--_tag-padding-inline-base, var(--_tag-padding-inline-default, var(--spacing-lg))));
+  --_tag-dot-size: var(--tag-dot-size, 10px);
+  --_tag-label-max: var(--tag-label-max, 160px);
+
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--spacing-xs);
+  font-weight: var(--font-weight-medium);
+  font-size: var(--_tag-fs);
+  line-height: var(--_tag-height);
+  height: var(--_tag-height);
+  // A column layout would otherwise stretch a lone tag to its full width.
+  width: fit-content;
+  // Shrink to the container before the label does, so a long tag ellipsizes
+  // instead of escaping the card or cell it sits in.
+  min-width: 0;
+  max-width: 100%;
+  white-space: nowrap;
+  border-radius: var(--radius-sm);
+  position: relative;
+  padding: var(--spacing-none) var(--_tag-padding-inline);
+  background-color: var(--_bg);
+  color: var(--_text);
+  border: 1px solid var(--_border);
+
+  // Chip-style truncation, fixed at one line: a tag is nowrap at a fixed
+  // height, so it has no second line for a clamp to use — chips take the
+  // --truncate knob, a tag would only ignore it.
+  .nds-label {
+    overflow: hidden;
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 1;
+    line-clamp: 1;
+    text-overflow: ellipsis;
+    max-width: var(--_tag-label-max);
+  }
+
+  // ==============================================
+  // SIZE VARIATIONS
+  // ==============================================
+
+  // MD is the default; the class keeps it in a parent that steps its tags (a list).
+  &.nds-md {
+    @include tag-md;
+  }
+
+  &.nds-sm {
+    @include tag-sm;
+  }
+
+  &.nds-xs {
+    @include tag-xs;
+  }
+
+  // ==============================================
+  // ICON SUPPORT
+  // ==============================================
+
+  :is(.nds-icon, i) {
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--_icon);
+  }
+
+  &.nds-icon-only {
+    aspect-ratio: 1;
+    width: var(--_tag-height);
+    padding: var(--spacing-none) var(--spacing-xxs);
+    justify-content: center;
+
+    // Visually hidden, not display:none: the label stays the tag's text for screen readers.
+    .nds-label {
+      @include label-hidden;
+    }
+  }
+
+  // ==============================================
+  // COLOR VARIANTS — color and status set the light fill. .nds-outline (normal
+  // tags) and .nds-dark (status tags) overlay only what differs.
+  // ==============================================
+
+  // No neutral rung: the defaults above already resolve to the neutral tokens, so
+  // .nds-gray / .nds-neutral / [data-status="neutral"] need no rule to look right.
+
+  &:is(.nds-green:where(:not([data-status])), [data-status="success"]) {
+    --_tag-bg-base: var(--tag-background-success-light);
+    --_tag-text-base: var(--tag-text-success);
+    --_tag-border-base: var(--tag-border-success-light);
+    --_tag-icon-base: var(--tag-icon-success);
+  }
+
+  &:is(.nds-blue:where(:not([data-status])), [data-status="info"]) {
+    --_tag-bg-base: var(--tag-background-info-light);
+    --_tag-text-base: var(--tag-text-info);
+    --_tag-border-base: var(--tag-border-info-light);
+    --_tag-icon-base: var(--tag-icon-info);
+  }
+
+  &:is(.nds-yellow:where(:not([data-status])), [data-status="warning"]) {
+    --_tag-bg-base: var(--tag-background-warning-light);
+    --_tag-text-base: var(--tag-text-warning);
+    --_tag-border-base: var(--tag-border-warning-light);
+    --_tag-icon-base: var(--tag-icon-warning);
+  }
+
+  &:is(.nds-red:where(:not([data-status])), [data-status="error"], [data-status="critical"]) {
+    --_tag-bg-base: var(--tag-background-error-light);
+    --_tag-text-base: var(--tag-text-error);
+    --_tag-border-base: var(--tag-border-error-light);
+    --_tag-icon-base: var(--tag-icon-error);
+  }
+
+  // Outline — normal tags only; neutral border, per-color below.
+  &.nds-outline:not([data-status]) {
+    --_tag-bg-base: transparent;
+    --_tag-border-base: var(--tag-border-neutral);
+
+    &.nds-green { --_tag-border-base: var(--tag-border-success); }
+    &.nds-blue { --_tag-border-base: var(--tag-border-info); }
+    &.nds-yellow { --_tag-border-base: var(--tag-border-warning); }
+    &.nds-red { --_tag-border-base: var(--tag-border-error); }
+  }
+
+  // Dark (solid) — status tags only; neutral solid bg, per-status below.
+  &[data-status].nds-dark {
+    --_tag-bg-base: var(--tag-background-neutral);
+    --_tag-text-base: var(--text-oncolor-primary);
+    --_tag-border-base: transparent;
+    --_tag-icon-base: var(--tag-dot);
+
+    &[data-status="success"] { --_tag-bg-base: var(--tag-background-success); }
+    &[data-status="info"] { --_tag-bg-base: var(--tag-background-info); }
+    &[data-status="warning"] { --_tag-bg-base: var(--tag-background-warning); }
+    &:is([data-status="error"], [data-status="critical"]) { --_tag-bg-base: var(--tag-background-error); }
+  }
+
+  // Normal tags only: a status tag keeps its colors (data-theme="dark" on a dark surface).
+  &.nds-oncolor:not([data-status]),
+  &:not([data-status])#{$oncolor-area} {
+    --_tag-bg-base: var(--tag-background-oncolor);
+    --_tag-text-base: var(--text-oncolor-primary);
+    --_tag-border-base: transparent;
+    --_tag-icon-base: var(--text-oncolor-primary);
+
+    &.nds-outline {
+      --_tag-bg-base: transparent;
+      --_tag-border-base: var(--tag-border-oncolor);
+      --_tag-text-base: var(--text-oncolor-primary);
+    }
+  }
+
+
+  // ==============================================
+  // GHOST VARIANT — status tags only
+  // ==============================================
+
+  &[data-status].nds-ghost {
+    --_tag-bg-base: transparent;
+    --_tag-border-base: transparent;
+    --_tag-text-base: var(--tag-text-neutral);
+  }
+
+  // ==============================================
+  // STATUS VARIANT
+  // ==============================================
+
+  // The dot is always declared; a status turns it on through --_tag-dot
+  // (PERF-06: no `.nds-label` tail after [data-status]).
+  .nds-label::before {
+    content: var(--_tag-dot, none);
+    display: inline-block;
+    width: var(--_tag-dot-size);
+    height: var(--_tag-dot-size);
+    border-radius: 50%;
+    background-color: var(--_icon);
+    margin-inline-end: var(--spacing-md);
+  }
+
+  &[data-status] {
+    border-radius: 999px;
+    --_tag-border-base: transparent;
+    --_tag-dot: "";
+  }
+
+  // ==============================================
+  // ROUNDED VARIANT
+  // ==============================================
+
+  &.nds-rounded {
+    border-radius: 999px;
+  }
+
+}
+
+// ==============================================
+// TAG GROUP
+// ==============================================
+
+.nds-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--spacing-sm);
+  align-items: flex-start;
+
+  &.nds-center {
+    justify-content: center;
+  }
+}

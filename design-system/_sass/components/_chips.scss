@@ -1,0 +1,227 @@
+/**
+ * NDS Chip Component - SCSS Version
+ * Small interactive elements for tags, categories, and selections
+ *
+ * Variants: Primary (Green), Neutral (Gray)
+ * Sizes: Small (20px), Medium (24px), Large (32px)
+ * States: Default, Hover, Pressed, Selected, Focused, Disabled
+ * Features: Leading icons, Trailing icons, Rounded corners, On-color variants
+ */
+
+@use '../mixins' as *;
+
+// The on-color look: .nds-oncolor on either color, and every chip in an on-color area.
+@mixin chip-oncolor {
+  --chip-bg: var(--chip-background-oncolor-default);
+  --chip-text: var(--chip-text-oncolor-default);
+
+  &:is(:hover, [data-state~="hover"]) {
+    --chip-bg: var(--chip-background-oncolor-hovered);
+  }
+
+  &:is(:active, .pressed, [data-state~="pressed"]) {
+    --chip-bg: var(--chip-background-oncolor-pressed);
+  }
+
+  &[data-state~="selected"] {
+    --chip-bg: var(--chip-background-oncolor-selected);
+  }
+
+  &:is(:focus-visible, [data-state~="focused"]) {
+    --chip-bg: var(--chip-background-oncolor-focused);
+    @include btn-focus-oncolor;
+  }
+
+  &:is(:disabled, [data-state~="disabled"]) {
+    background-color: var(--chip-background-oncolor-disabled);
+    color: var(--chip-text-oncolor-disabled);
+    --_chip-icon: currentColor;
+  }
+}
+
+// ==============================================
+// BASE CHIP STYLES
+// ==============================================
+
+.nds-chip {
+  // Private custom properties with public override capability
+  --_chip-bg: var(--chip-bg, var(--chip-background-neutral-default));
+  --_chip-text: var(--chip-text, var(--chip-text-neutral-default));
+  --_chip-icon: var(--chip-icon, var(--_chip-text));
+  --_chip-size: var(--chip-size, var(--_chip-size-base, 24px));
+
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--spacing-xs);
+  border: none;
+  border-radius: var(--radius-sm);
+  font-family: var(--nds-font-family);
+  font-weight: var(--font-weight-medium);
+  text-align: center;
+  white-space: nowrap;
+  cursor: pointer;
+  box-sizing: border-box;
+  // A column layout would otherwise stretch a lone chip to its full width.
+  width: fit-content;
+  // A container narrower than the chip ellipsizes the label instead of overflowing.
+  max-width: 100%;
+  height: var(--_chip-size);
+  line-height: var(--_chip-size);
+  background-color: var(--_chip-bg);
+  color: var(--_chip-text);
+
+  &.nds-rounded {
+    border-radius: 999px;
+  }
+
+  &:is(:focus-visible, [data-state~="focused"]) {
+    @include btn-focus;
+  }
+
+  &:is(:disabled, [data-state~="disabled"]) {
+    cursor: not-allowed;
+    pointer-events: none;
+    background-color: var(--background-disabled);
+    color: var(--chip-text-disabled);
+    // Icons read --_chip-icon, not the text colour: follow the disabled text.
+    --_chip-icon: currentColor;
+  }
+
+  .nds-label {
+    --_truncate: var(--truncate, 1);
+    overflow: hidden;
+    display: -webkit-box !important;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: var(--_truncate);
+    line-clamp: var(--_truncate);
+    text-overflow: ellipsis;
+    padding-inline: var(--spacing-xxs);
+    text-align: start;
+    max-width: 160px;
+
+    // Range/numeric chips embed .nds-number-format spans (inline-flex atoms
+    // that carry a ::after currency icon). text-overflow: ellipsis can't
+    // substitute "…" inside inline-flex flow, so a 160px cap clips glyphs
+    // mid-character instead of ellipsizing. Let the chip grow to its natural
+    // width; the wrapping .nds-chips container handles line breaks.
+    // A date range (two <time>s) is short and loses its meaning cut, so it shows whole too.
+    &:has(> .nds-number-format, > time) {
+      max-width: none;
+    }
+  }
+
+  // ==============================================
+  // CHIP SIZES
+  // ==============================================
+
+  // A size class or a parent's step writes the -base; MD resets it.
+  & {
+    padding: var(--_chip-padding-base, var(--spacing-sm) var(--spacing-lg));
+    font-size: var(--_chip-FS-base, var(--typo-text-xs-FS));
+  }
+
+  &.nds-md {
+    @include chip-md;
+  }
+
+  &.nds-sm {
+    @include chip-sm;
+  }
+
+  &.nds-lg {
+    @include chip-lg;
+  }
+
+  // ==============================================
+  // COLOR VARIANTS
+  // ==============================================
+
+  &:is(.nds-primary, .nds-green) {
+    --chip-bg: var(--chip-background-primary-default);
+    --chip-text: var(--chip-text-primary-default);
+    &:is(:hover, [data-state~="hover"]) {
+      --chip-bg: var(--chip-background-primary-hovered);
+    }
+
+    &:is(:active, .pressed, [data-state~="pressed"]) {
+      --chip-bg: var(--chip-background-primary-pressed);
+      --chip-text: var(--chip-text-primary-pressed);
+    }
+
+    &[data-state~="selected"] {
+      --chip-bg: var(--chip-background-primary-selected);
+      --chip-text: var(--chip-text-primary-selected);
+    }
+
+    &:is(:focus-visible, [data-state~="focused"]) {
+      --chip-bg: var(--chip-background-primary-focused);
+      --chip-text: var(--chip-text-primary-focused);
+    }
+
+    &.nds-oncolor {
+      @include chip-oncolor;
+    }
+  }
+
+  &:is(.nds-neutral, .nds-gray) {
+    --chip-bg: var(--chip-background-neutral-default);
+    --chip-text: var(--chip-text-neutral-default);
+    &:is(:hover, [data-state~="hover"]) {
+      --chip-bg: var(--chip-background-neutral-hovered);
+    }
+
+    &:is(:active, .pressed, [data-state~="pressed"]) {
+      --chip-bg: var(--chip-background-neutral-pressed);
+    }
+
+    &[data-state~="selected"] {
+      --chip-bg: var(--chip-background-neutral-selected);
+      --chip-text: var(--chip-text-neutral-selected);
+    }
+
+    &:is(:focus-visible, [data-state~="focused"]) {
+      --chip-bg: var(--chip-background-neutral-focused);
+      --chip-text: var(--chip-text-neutral-default);
+    }
+
+    &.nds-oncolor {
+      @include chip-oncolor;
+    }
+  }
+
+  // ==============================================
+  // CHIP WITH ICONS
+  // ==============================================
+
+  :is(.nds-icon, i) {
+    color: var(--_chip-icon);
+  }
+
+  &#{$oncolor-area} {
+    @include chip-oncolor;
+  }
+
+  &.nds-lead-icon {
+    :is(.nds-icon, i):first-child {
+      margin-inline-end: var(--spacing-xs);
+    }
+  }
+
+  &.nds-trail-icon {
+    :is(.nds-icon, i):last-child {
+      margin-inline-start: var(--spacing-xs);
+    }
+  }
+}
+
+.nds-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--spacing-md);
+  align-items: center;
+
+  &.nds-center {
+    justify-content: center;
+  }
+}

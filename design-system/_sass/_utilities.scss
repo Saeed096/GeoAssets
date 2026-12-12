@@ -1,0 +1,359 @@
+// ==============================================
+// NDS UTILITIES - Bootstrap 5 Inspired
+// ==============================================
+@use './mixins' as *;
+
+// Flex layout utilities (.nds-flex, .nds-row/.nds-col, .nds-wrap) live at
+// _sass/layout/_flex.scss. Grid's container-query companion (.nds-cq) lives
+// at _sass/_grid.scss. Both imported directly by nds-main.min.scss.
+
+.nds-number-format {
+  --_number-icon-size: var(--number-icon-size, 1em);
+  display: inline-flex;
+  align-items: baseline;
+  line-height: normal;
+  gap: var(--spacing-xs);
+  @include ltr{
+    flex-direction: row-reverse;
+  }
+  >.nds-icon {
+    width: var(--_number-icon-size);
+    height: var(--_number-icon-size);
+    align-self: center;
+  }
+  &[data-currency]::after {
+    align-self: center;
+  }
+  &[data-currency="SAR"]::after {
+    content: "";
+    display: inline-block;
+    width: var(--_number-icon-size);
+    height: var(--_number-icon-size);
+    background: currentColor;
+    mask: var(--nds-icon-riyal) no-repeat center / contain;
+    opacity: var(--nds-icons-opacity, 1);
+  }
+  &[data-currency="USD"]::after {
+    content: "$";
+  }
+  &[data-currency="EUR"]::after {
+    content: "€";
+  }
+  &[data-currency="GBP"]::after {
+    content: "£";
+  }
+  &[data-currency="JPY"]::after {
+    content: "¥";
+  }
+  &[data-currency="CNY"]::after {
+    content: "¥";
+  }
+  &[data-currency="INR"]::after {
+    content: "₹";
+  }
+  &[data-currency="KRW"]::after {
+    content: "₩";
+  }
+  &[data-currency="TRY"]::after {
+    content: "₺";
+  }
+  // Generic text unit (e.g. "km", "yr", "%", "★") rendered as a suffix — the
+  // non-currency counterpart of data-currency, so any numeric facet formats
+  // consistently. CSS-driven (::after) so it survives JS text rewrites (Slider).
+  &[data-unit]::after {
+    content: attr(data-unit);
+  }
+  // A currency icon reads BEFORE the number (row-reverse); a plain unit reads
+  // AFTER it, so cancel the LTR reverse when only a unit is present.
+  &[data-unit]:not([data-currency]) {
+    @include ltr { flex-direction: row; }
+  }
+}
+
+:where(.nds-truncate) {
+  --_truncate: var(--truncate, 1);
+  overflow: hidden;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: var(--_truncate);
+  line-clamp: var(--_truncate);
+  text-overflow: ellipsis;
+  white-space: wrap;
+  /* line-height: normal; */
+}
+
+// ==============================================
+// ALIGNMENT UTILITIES
+// ==============================================
+
+// Centers the text inside the element and the element itself within its parent.
+// For start/end alignment, set text-align directly; for centering at one screen
+// width only, write the media query in your own stylesheet.
+.nds-center {
+  text-align: center !important;
+  margin-inline: auto;
+}
+
+.nds-flush {
+  padding: 0 !important;
+  margin: 0 !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+}
+
+// One axis of padding only.
+.nds-flush-inline {
+  padding-inline: 0 !important;
+}
+
+.nds-flush-block {
+  padding-block: 0 !important;
+}
+
+
+.nds-expandable {
+  position: relative;
+  // Gradient mask custom properties
+  --mask-fade-percentage: 35%; // Fade last 35% of content
+  // Default constrained state to prevent CLS
+  .nds-expandable-content {
+    overflow-y: hidden;
+    max-height: var(--max-height, 300px);
+  }
+}
+
+.nds-expandable[data-state~="expandable"] {
+  // The wrapper class is stamped by nds-expandable.js: a bare `> *:has()` subject
+  // would mark every data-state write as a whole-subtree restyle.
+  &:has(>.nds-expandable-content),
+  &>.nds-expandable-clip {
+    overflow: hidden;
+  }
+  .nds-expandable-content {
+    // Clear by the button's top (40px, nds-md), so no line peeks out under it.
+    mask-image: linear-gradient(180deg, black calc(100% - var(--mask-fade-percentage) - 40px), transparent calc(100% - 40px));
+  }
+  .nds-expand-btn {
+    position: absolute;
+    bottom: 0;
+    inset-inline-end: 0;
+  }
+  &[data-state~="expanded"] {
+    .nds-expandable-content {
+      max-height: 100%;
+      padding-bottom: var(--spacing-4xl);
+      mask-image: none;
+      -webkit-mask-image: none;
+    }
+  }
+}
+
+
+// ==============================================
+// TEXT COLOR UTILITIES
+// ==============================================
+
+// Brand-colored text on any element. Pairs well with <strong>/<span> inside
+// card meta, definition lists, and inline emphasis where the anchor-only
+// .nds-color selector does not apply.
+.nds-color-primary {
+  color: var(--text-primary);
+}
+
+// ==============================================
+// NOTE UTILITY
+// ==============================================
+
+// Small note line: a required-field explainer above a form, a fee disclaimer,
+// a footnote under a table, or a hint beside a label. Status tints the text.
+// For a note that needs an icon or a box, use Feedback or Alert instead.
+// Plain class specificity, not :where() — a note carries meaning, so it should
+// not lose to any class that happens to land on the same element.
+.nds-note {
+  color: var(--text-secondary-paragraph);
+  font-size: var(--typo-text-sm-FS);
+  line-height: var(--typo-text-sm-LH);
+
+  &[data-status="error"] { color: var(--text-error); }
+  &[data-status="warning"] { color: var(--text-warning); }
+  &[data-status="success"] { color: var(--text-success); }
+  &[data-status="info"] { color: var(--text-info); }
+}
+
+// ==============================================
+// VISIBILITY UTILITIES
+// ==============================================
+
+// Responsive hiding: data-hidden="sm|md|lg" hides an element ONLY inside that
+// range (sm <600, md 600-959, lg 960 and up).
+// Combine tokens to span ranges: data-hidden="sm md" hides up to 960px.
+// Add the sr token to keep the element in the accessibility tree while hidden
+// (visually-hidden instead of display:none) — e.g. data-hidden="sm sr" on a
+// button label that collapses to icon-only without losing its accessible name.
+// Important, as display:none is: a component's own rule (the tabs' pre-init skeleton sizes
+// each label) must not widen it.
+// Deliberately unanchored — a global utility.
+@include mobile {
+  [data-hidden~="sm"]:not([data-hidden~="sr"]) { display: none !important; }
+  [data-hidden~="sm"][data-hidden~="sr"] { @include label-hidden(true); }
+}
+@include tablet {
+  [data-hidden~="md"]:not([data-hidden~="sr"]) { display: none !important; }
+  [data-hidden~="md"][data-hidden~="sr"] { @include label-hidden(true); }
+}
+// lg has no upper edge: stopping at 1279px showed "hidden on desktop" content on most desktops.
+@include desktop('min') {
+  [data-hidden~="lg"]:not([data-hidden~="sr"]) { display: none !important; }
+  [data-hidden~="lg"][data-hidden~="sr"] { @include label-hidden(true); }
+}
+
+// until-found hides only the content and keeps the box for find-in-page: zero it so no
+// skin, size or spacing on the element paints an empty strip. A gap on its parent still counts.
+[hidden="until-found"] {
+  block-size: 0 !important;
+  min-block-size: 0 !important;
+  padding: 0 !important;
+  border: 0 !important;
+  margin: 0 !important;
+  outline: 0 !important;
+  box-shadow: none !important;
+}
+
+// ==============================================
+// PRINT
+// ==============================================
+
+// Paper keeps the page's own content and the site logo. The site chrome and the
+// screen-only controls go; data-hidden="print" hides anything else, and a
+// data-print-target button prints one element alone (nds-print.js writes the marks
+// below, and prints dark areas light).
+@include print-media {
+  // A default print drops background colours, and NDS paints its icons, ticks and
+  // colour bands with them: they printed blank. Exact prints the page as it looks.
+  html {
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  // The page tint would cover every sheet; the paper is the background.
+  html,
+  body {
+    background-color: transparent;
+  }
+
+  [data-hidden~="print"],
+  [data-nds-print-skip],
+  .nds-skip-link,
+  .nds-topbar,
+  .nds-main-nav .nds-nav-container > :not(.nds-brand),
+  .nds-breadcrumb-nav,
+  .nds-sidemenu,
+  .nds-footer,
+  .nds-fab,
+  .nds-fab-dock,
+  .nds-cookies,
+  .nds-user-feedback-section {
+    display: none !important;
+  }
+
+  // The parents of a data-print-target element print as plain boxes: their
+  // backgrounds, frames and spacing would print around the target.
+  [data-nds-print-path] {
+    display: block !important;
+    position: static !important;
+    width: auto !important;
+    max-width: none !important;
+    min-height: 0 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    border: 0 !important;
+    background: none !important;
+    box-shadow: none !important;
+
+    &::before,
+    &::after {
+      display: none !important;
+    }
+  }
+
+  // The target keeps its width on screen (nds-print.js measures it), narrowed to the sheet,
+  // in the middle of the sheet.
+  [data-nds-print-self] {
+    width: min(var(--nds-print-width), 100%) !important;
+    margin-inline: auto !important;
+  }
+
+  // The side menu is off the paper, so its grid column goes too: wide paper (landscape)
+  // put the content in the 260px menu column.
+  .nds-content-layout.nds-has-sidemenu {
+    grid-template-columns: 1fr;
+  }
+
+  // A sticky or fixed bar would repeat over the content of every page.
+  .nds-main-nav {
+    position: static !important;
+    box-shadow: none !important;
+  }
+}
+
+// ==============================================
+// CONTENT SLOT UTILITY
+// ==============================================
+
+// Dashed stand-in marking where real content belongs — a panel body, a card,
+// a template region the consumer swaps out. Fills a definite-height parent,
+// falls back to the min-height. Content is authored inside it, so any language
+// or line count works.
+.nds-content-placeholder {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  align-self: stretch;   // fills a centering flex parent's width, like a block does
+  gap: var(--spacing-xs);
+  min-height: max(120px, 100%);
+  padding: var(--spacing-3xl) var(--spacing-xl);
+  border: 2px dashed var(--border-primary);
+  border-radius: var(--radius-sm);
+  background-color: var(--background-primary-faint);
+  color: var(--text-primary-strong);
+  text-align: center;
+  font-size: var(--placeholder-FS, var(--typo-text-xs-FS));
+  line-height: var(--placeholder-LH, var(--typo-text-xs-LH));
+  font-weight: var(--font-weight-bold);
+}
+
+// Size presets — one step down for tight regions, one up for large ones. They
+// set the knobs rather than the properties, so an instance that also carries
+// its own --placeholder-FS still wins.
+.nds-content-placeholder.nds-sm {
+  --placeholder-FS: var(--typo-text-2xs-FS);
+  --placeholder-LH: var(--typo-text-2xs-LH);
+  // One control tall (a default button), so it can stand in for a toolbar slot.
+  min-height: max(40px, 100%);
+  padding: var(--spacing-md) var(--spacing-lg);
+}
+
+.nds-content-placeholder.nds-lg {
+  --placeholder-FS: var(--typo-text-sm-FS);
+  --placeholder-LH: var(--typo-text-sm-LH);
+}
+
+// ==============================================
+// SKIP LINK
+// ==============================================
+
+// First tab stop on the page, before the topbar. Crit hides it until focused
+// (_fold.scss); focus pins it to the top start corner, above the chrome.
+.nds-skip-link:focus {
+  position: fixed;
+  inset-block-start: var(--spacing-md);
+  inset-inline-start: var(--spacing-md);
+  z-index: 10000;
+  padding: var(--spacing-sm) var(--spacing-md);
+  border-radius: var(--radius-sm);
+  background: var(--background-primary);
+  color: var(--text-oncolor-primary);
+  text-decoration: none;
+  @include btn-focus;
+}

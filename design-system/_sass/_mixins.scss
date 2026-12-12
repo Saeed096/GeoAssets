@@ -1,0 +1,843 @@
+/**
+ * NDS Design System Mixins
+ * Reusable Sass mixins for common patterns
+ */
+
+@use "sass:math";
+@use "sass:list";
+@use "sass:map";
+@use "sass:selector";
+
+// ==============================================
+// BREAKPOINTS
+// ==============================================
+
+// One truth for the tiers, the same numbers as NDS.breakpoints in nds-core.js:
+// mobile < 600, tablet 600–959, desktop 960–1279, wide >= 1280. The map and the
+// mixins below both derive from these three, so CSS and JS agree at every edge.
+//
+// Every edge is written as `< N` against the next tier's `>= N`, never `max-width:
+// N - 1`. A tier that ends at 959px stops matching at 959.01, and the next does not
+// start until 960 — so a viewport of 959.2 (ordinary under browser zoom or Windows
+// DPI scaling) matched NEITHER tier and fell through to the base rules. `<` and
+// `>=` on the same number are exact complements: no gap, and no overlap either.
+$bp-tablet: 600px;
+$bp-desktop: 960px;
+$bp-wide: 1280px;
+
+// Viewport breakpoints — range-based (exclusive ranges for alignment utilities)
+$breakpoints-range: (
+  sm: '(width < #{$bp-tablet})',
+  md: '(#{$bp-tablet} <= width < #{$bp-desktop})',
+  lg: '(#{$bp-desktop} <= width < #{$bp-wide})',
+  xl: '(width >= #{$bp-wide})'
+);
+
+// ==============================================
+// RESPONSIVE MIXINS
+// ==============================================
+
+@mixin mobile {
+  @media #{map.get($breakpoints-range, sm)} {
+    @content;
+  }
+}
+
+@mixin tablet($break: null) {
+  @if $break =='min' {
+    @media (width >= $bp-tablet) {
+      @content;
+    }
+  }
+
+  @else if $break =='max' {
+    @media (width < $bp-desktop) {
+      @content;
+    }
+  }
+
+  @else {
+    @media #{map.get($breakpoints-range, md)} {
+      @content;
+    }
+  }
+}
+
+@mixin desktop($break: null) {
+  @if $break =='min' {
+    @media (width >= $bp-desktop) {
+      @content;
+    }
+  }
+
+  @else if $break =='max' {
+    @media (width < $bp-wide) {
+      @content;
+    }
+  }
+
+  @else {
+    @media #{map.get($breakpoints-range, lg)} {
+      @content;
+    }
+  }
+}
+
+// ==============================================
+// RTL/LTR SUPPORT
+// ==============================================
+
+@mixin ltr {
+  @at-root {
+    @each $selector in & {
+
+      :is(html[dir="ltr"], .ltr) #{$selector} {
+        @content;
+      }
+    }
+  }
+}
+
+// ==============================================
+// LINK COLORS
+// ==============================================
+
+// One link color family (primary, neutral, oncolor) for every state. Set on a link,
+// or on a host whose links take that family.
+@mixin link-colors($family) {
+  --link-color: var(--link-#{$family});
+  --link-hover: var(--link-#{$family}-hovered);
+  --link-pressed: var(--link-#{$family}-pressed);
+  --link-focused: var(--link-#{$family}-focused);
+  --link-visited: var(--link-#{$family}-visited);
+}
+
+// ==============================================
+// DARK MODE
+// ==============================================
+
+// A dark area (data-theme="dark" on any element) matches the element itself and
+// everything inside it, at the same specificity as page dark mode.
+$dark-area: ':is([data-theme~="dark"]:not(:root), [data-theme~="dark"]:not(:root) *)';
+
+// An on-color area: data-theme="dark oncolor", a dark area whose parts take their on-color looks.
+// Keyed on both tokens so a print, which drops dark, drops it too. Its popups keep the dark area's values:
+// every NDS menu, tooltip and dialog panel carries [popover] from init.
+// A part inside an .nds-oncolor part (a card on a photo) takes its on-color look too.
+$oncolor-host: '[data-theme~="dark"][data-theme~="oncolor"]:not(:root)';
+$oncolor-area: ':is(#{$oncolor-host}, #{$oncolor-host} *, .nds-oncolor *):not([popover], [popover] *)';
+
+// Area fills: data-theme words that paint the surface (data-theme="dark neutral"). Fill only: dark and
+// oncolor stay the look. With dark, the deep shade; without, the light one (`light`, a tint whose
+// parts keep their colors), or nothing when the fill has none. A new color is one entry here, plus
+// AREA_FILLS in nds-audit.js.
+$area-fills: (
+  primary: (start: var(--background-primary-strong), end: var(--background-primary), gradient: true, light: var(--background-primary-light)),
+  neutral: (start: var(--colors-neutral-900), end: var(--colors-neutral-700), gradient: false),
+);
+$_fill-attrs: ();
+$_light-attrs: ();
+@each $word, $fill in $area-fills {
+  $_fill-attrs: list.append($_fill-attrs, '[data-theme~="#{$word}"]', $separator: comma);
+  @if map.get($fill, light) {
+    $_light-attrs: list.append($_light-attrs, '[data-theme~="#{$word}"]', $separator: comma);
+  }
+}
+// For :not() lists: a section that paints its own fill is not striped and keeps its gutter.
+$fill-words: '#{$_fill-attrs}';
+$fill-host: '[data-theme~="dark"]:is(#{$fill-words}):not(:root)';
+$fill-light-host: ':is(#{$_light-attrs}):not([data-theme~="dark"], :root)';
+// Either shade: what a surface maps when it reads --nds-area-color / --nds-area-image.
+$fill-any-host: ':is(#{$fill-host}, #{$fill-light-host})';
+
+@function fill-host($word) {
+  @return '[data-theme~="dark"][data-theme~="#{$word}"]:not(:root)';
+}
+
+@function fill-light-host($word) {
+  @return '[data-theme~="#{$word}"]:not([data-theme~="dark"], :root)';
+}
+
+// Popups inside an area keep the dark area's values: the tier files re-list both blocks on them.
+$area-popup: ':is(#{$oncolor-host}, #{$fill-host}) [popover]';
+
+// A folded rail layout. Until the side menu starts, the head script's copy of the stored
+// fold on <html> wins over the markup, so the first paint is already folded.
+$rail-collapsed: ':is([data-sidemenu-collapsed]:not(html[data-nds-sidemenu-fold="0"] *), html[data-nds-sidemenu-fold="1"] *)';
+
+@mixin dark {
+  @at-root {
+    @each $selector in & {
+
+      :root[data-theme~="dark"] #{$selector},
+      #{selector.unify($selector, $dark-area)} {
+        @content;
+      }
+    }
+  }
+}
+
+// The part's on-color look, inside an on-color area.
+@mixin oncolor {
+  @at-root {
+    @each $selector in & {
+      #{selector.unify($selector, $oncolor-area)} {
+        @content;
+      }
+    }
+  }
+}
+
+// ==============================================
+// ACCESSIBILITY MIXINS
+// ==============================================
+
+@mixin high-contrast {
+  @media (prefers-contrast: high) {
+    @content;
+  }
+}
+
+@mixin reduced-motion {
+  @media (prefers-reduced-motion: reduce) {
+    @content;
+  }
+}
+
+@mixin print-media {
+  @media print {
+    @content;
+  }
+}
+
+// Hide a label visually but keep it in the accessibility tree — for a control
+// collapsed to icon-only, so it keeps its accessible name (display:none drops it).
+// $important: for a utility that must beat a component's own rule on the same element.
+@mixin label-hidden($important: false) {
+  $i: null;
+  @if $important {
+    $i: !important;
+  }
+  position: absolute $i;
+  width: 1px $i;
+  height: 1px $i;
+  padding: 0 $i;
+  margin: -1px $i;
+  overflow: hidden $i;
+  clip: rect(0, 0, 0, 0) $i;
+  white-space: nowrap $i;
+  border: 0 $i;
+}
+
+// A popup NDS.setTopLayer shows as a [popover]: undo the browser's popover box (centred,
+// inset 0, its own overflow and colours) so the component's placement and look apply.
+// Absolute: in the top layer the page is its containing block, so page scroll carries it.
+@mixin top-layer {
+  position: absolute;
+  inset: auto;
+  margin: 0;
+  overflow: visible;
+  color: inherit;
+}
+
+
+// ==============================================
+// AUTOFILL RESET
+// ==============================================
+
+// ==============================================
+// BUTTON BASE MIXINS
+// ==============================================
+
+// Button steps, as -base values under the knobs. The box half is a List's step: there the label follows the height.
+@mixin btn-md-box {
+  --_btn-size-base: 32px;
+  --_btn-gap-base: var(--spacing-sm);
+  --_btn-indicator-size-base: 3px;
+}
+
+// Button MD step: the .nds-md class and a parent's own rule share it.
+@mixin btn-md {
+  @include btn-md-box;
+  // Pin label typography to text-sm so LH matches the design system (20, not the calc's 21)
+  --_btn-FS-base: var(--typo-text-sm-FS);
+  --_btn-LH-base: var(--typo-text-sm-LH);
+}
+
+// Button SM step: the .nds-sm class and a parent's default (a card corner, a definition action) share it.
+@mixin btn-sm {
+  --_btn-size-base: 24px;
+  --_btn-gap-base: var(--spacing-xs);
+  --_btn-indicator-size-base: 2px;
+  --_btn-FS-base: var(--typo-text-xs-FS);
+  --_btn-LH-base: var(--typo-text-xs-LH);
+}
+
+// ==============================================
+// BUTTON STATE MIXINS
+// ==============================================
+
+@mixin btn-focus {
+  outline: 2px solid var(--focus-outline) !important;
+  outline-offset: -2px !important;
+  box-shadow: inset 0 0 0 3px var(--focus-inner) !important;
+}
+
+@mixin btn-focus-oncolor {
+  outline: 2px solid var(--colors-base-white) !important;
+  outline-offset: -1px !important;
+  box-shadow: inset 0 0 0 3px var(--colors-base-black) !important;
+}
+
+// White fill, black label: on-color primary/neutral, and neutral in dark.
+@mixin btn-oncolor-fill {
+  --btn-bg: var(--button-background-oncolor-default);
+  --btn-bg-hover: var(--button-background-oncolor-hovered);
+  --btn-bg-active: var(--button-background-oncolor-pressed);
+  --btn-bg-selected: var(--button-background-oncolor-selected);
+  --btn-bg-disabled: var(--button-background-oncolor-disabled);
+  --btn-color-disabled: var(--text-default-oncolor-disabled);
+  --btn-color: var(--colors-base-black);
+  --btn-loading-color: var(--colors-base-black);
+  --btn-loading-track: var(--colors-alpha-black-10);
+  // The hover wash is white on white here, so a group seam would vanish.
+  --_btn-seam: color-mix(in srgb, var(--_btn-color) 20%, transparent);
+
+  &:is(.focus, :focus-visible, [data-state~="focused"]) {
+    @include btn-focus-oncolor;
+  }
+}
+
+// The first and last SHOWN button: a hidden one still counts for :first-child, and data-hidden
+// hides per breakpoint, so the content runs once per tier (sm, md, lg cover every width).
+// :where() keeps :first-child's specificity and drops `of S` where unsupported.
+@mixin btn-group-ends {
+  @each $bp, $tier in (sm: mobile, md: tablet, lg: desktop) {
+    $hide: ':not(.nds-hidden, [hidden], [data-filtered], [data-hidden~="#{$bp}"])';
+    $first: ':is(:first-child, :where(:nth-child(1 of #{$hide})))';
+    $last: ':is(:last-child, :where(:nth-last-child(1 of #{$hide})))';
+    @if $tier == mobile { @include mobile { @content($first, $last); } }
+    @else if $tier == tablet { @include tablet { @content($first, $last); } }
+    @else { @include desktop('min') { @content($first, $last); } }
+  }
+}
+
+// Joins a row of buttons into one strip: corners collapse inward, adjacent
+// buttons share a single 1px seam, and the two outer ends carry the radius.
+// Shared by .nds-btn-group and the content switcher's tab list, so a switcher
+// needs no group class in its markup. Horizontal only — .nds-vertical stays
+// with .nds-btn-group, the sole consumer that stacks.
+@mixin btn-group-joined {
+  --btn-group-radius: var(--radius-md); // one radius at every size (DGA)
+  display: flex;
+  border-radius: var(--btn-group-radius);
+  gap: 0 !important;
+  width: fit-content;
+  flex-wrap: nowrap;
+
+  .nds-btn {
+    --btn-radius: 0;
+    position: relative;
+    z-index: 1;
+
+    // The strip owns the corners: a circle would round every seam.
+    &.nds-circle {
+      border-radius: 0;
+    }
+
+    &+.nds-btn {
+      border-inline-start-width: 1px;
+    }
+
+    &:is(:hover, :focus) {
+      z-index: 2;
+    }
+  }
+
+  // :where() keeps these at the old specificity, so the FAB dock still squares them.
+  &:where(:not(.nds-vertical)) .nds-btn {
+    @include btn-group-ends using ($first, $last) {
+      &:not(#{$last}) {
+        border-inline-end-width: 0;
+      }
+
+      &#{$first} {
+        border-start-start-radius: var(--btn-group-radius);
+        border-end-start-radius: var(--btn-group-radius);
+      }
+
+      &#{$last} {
+        border-start-end-radius: var(--btn-group-radius);
+        border-end-end-radius: var(--btn-group-radius);
+      }
+    }
+  }
+}
+
+// ==============================================
+// BUTTON INDICATOR MIXINS
+// ==============================================
+
+@mixin btn-indicator($position: 'b', $size: var(--_btn-indicator-size)) {
+  &::before {
+    content: '';
+    position: absolute !important;
+    border-radius: var(--radius-full);
+    display: block;
+    /* transition: height var(--nds-transition); */
+    // Contrast themes drop background colors, which would erase the selected mark.
+    forced-color-adjust: none;
+
+    @if $position =='b' {
+      height: $size;
+      bottom: 0;
+      inset-inline: 0;
+      margin-inline: calc((var(--_btn-size) - 8px) / 4);
+    }
+
+    @else if $position =='v' {
+      height: unset;
+      inset-inline-start: 0;
+      bottom: unset;
+      width: $size !important;
+      inset-block: 0;
+      margin-block: calc((var(--_btn-size) - 8px) / 4);
+      margin-inline: unset;
+    }
+  }
+}
+
+// ==============================================
+// ACTION ROW
+// ==============================================
+
+// A row of buttons that wraps by their size: panel, card and form footers, dropmenu actions.
+// No width point: a layout change is a class the author writes (nds-col, nds-col-sm).
+// A gap under the container's padding keeps the buttons one group; wrapped or stacked rows sit tighter.
+@mixin action-row($gap: var(--spacing-md) var(--spacing-lg)) {
+  display: flex;
+  flex-wrap: wrap;
+  gap: $gap;
+
+  > * {
+    flex: 0 1 auto;
+  }
+
+  // nds-full's 100% width would put each button on its own line; here it shares the row.
+  > .nds-full {
+    flex: 1 0 fit-content;
+  }
+
+  .nds-btn {
+    justify-content: center;
+    text-align: center;
+  }
+
+  &.nds-end {
+    justify-content: flex-end;
+  }
+
+  // The row stays at its side: row-reverse swaps the edges, so the packing swaps back.
+  &.nds-reverse {
+    flex-direction: row-reverse;
+    justify-content: flex-end;
+
+    &.nds-end {
+      justify-content: flex-start;
+    }
+  }
+
+  &.nds-col {
+    align-items: stretch;
+    --btn-width: 100%;
+  }
+
+  @include mobile {
+    &.nds-col-sm {
+      align-items: stretch;
+      --btn-width: 100%;
+    }
+  }
+}
+
+// ==============================================
+// PROGRESS CIRCLE MIXINS
+// ==============================================
+
+// Date tile steps, as -base values: the size class sets them on the tile, a parent on the tiles within.
+// The --date-tile-width knob beats them, as it beat the size classes. MD resets them.
+@mixin date-tile-md {
+    --_date-tile-width-base: initial;
+    --_date-tile-range-width-base: initial;
+    --_date-tile-day-FS-base: initial;
+    --_date-tile-day-LH-base: initial;
+    --_date-tile-text-FS-base: initial;
+    --_date-tile-text-LH-base: initial;
+    --_date-tile-padding-base: initial;
+}
+
+@mixin date-tile-sm {
+    --_date-tile-width-base: 48px;
+    --_date-tile-range-width-base: 64px;
+    --_date-tile-day-FS-base: var(--typo-text-lg-FS);
+    --_date-tile-day-LH-base: var(--typo-text-lg-LH);
+    --_date-tile-text-FS-base: var(--typo-text-2xs-FS);
+    --_date-tile-text-LH-base: var(--typo-text-2xs-LH);
+    --_date-tile-padding-base: var(--spacing-xs) var(--spacing-sm);
+}
+
+@mixin date-tile-lg {
+    --_date-tile-width-base: 72px;
+    --_date-tile-range-width-base: 96px;
+    --_date-tile-day-FS-base: var(--typo-display-xs-FS);
+    --_date-tile-day-LH-base: var(--typo-display-xs-LH);
+    --_date-tile-text-FS-base: var(--typo-text-sm-FS);
+    --_date-tile-text-LH-base: var(--typo-text-sm-LH);
+    --_date-tile-padding-base: var(--spacing-sm) var(--spacing-md);
+}
+
+// Part steps a parent shares with the part's own size class. A size knob always wins:
+// NDS writes only the -base; the part reads var(--x, var(--_x-base, var(--_x-default, size))), where a
+// card fills -default with its canon size. MD is explicit: initial would fall to that card default.
+@mixin featured-icon-md { --_featuredicon-size-base: 40px; }
+@mixin featured-icon-sm { --_featuredicon-size-base: 32px; }
+@mixin featured-icon-lg { --_featuredicon-size-base: 48px; }
+@mixin featured-icon-xl { --_featuredicon-size-base: 56px; }
+@mixin avatar-md { --_avatar-size-base: 40px; }
+@mixin avatar-lg { --_avatar-size-base: 48px; }
+@mixin avatar-xl { --_avatar-size-base: 64px; }
+@mixin avatar-2xl { --_avatar-size-base: 80px; }
+@mixin progress-circle-sm { --_progress-size-base: 64px; } // the default, which has no class
+@mixin progress-circle-md { --_progress-size-base: 80px; }
+@mixin progress-circle-lg { --_progress-size-base: 120px; }
+@mixin rating-xs { --_star-size-base: 16px; }
+@mixin rating-sm { --_star-size-base: 24px; }
+@mixin rating-md { --_star-size-base: 32px; } // the default, which has no class
+
+// Metric steps: a parent sets them, and the metric's value and trend read them.
+@mixin metric-sm {
+    --_metric-value-FS-base: var(--typo-display-clamp-sm-FS);
+    --_metric-value-LH-base: var(--typo-display-clamp-sm-LH);
+    --_metric-trend-FS-base: var(--typo-text-xs-FS);
+    --_metric-trend-LH-base: var(--typo-text-xs-LH);
+}
+
+@mixin metric-lg {
+    --_metric-value-FS-base: var(--typo-display-clamp-lg-FS);
+    --_metric-value-LH-base: var(--typo-display-clamp-lg-LH);
+    --_metric-trend-FS-base: var(--typo-text-md-FS);
+    --_metric-trend-LH-base: var(--typo-text-md-LH);
+}
+
+// -base values: a parent's step reaches a tag with no size class, and a --tag-* knob still wins.
+@mixin tag-md {
+    --_tag-height-base: 32px;
+    --_tag-fs-base: var(--typo-text-md-FS);
+    --_tag-padding-inline-base: var(--spacing-lg);
+}
+
+@mixin tag-sm {
+    --_tag-height-base: 24px;
+    --_tag-fs-base: var(--typo-text-sm-FS);
+    --_tag-padding-inline-base: var(--spacing-md);
+}
+
+// Feedback steps, as -base values: a size class and a host (a form footer) share them; --feedback-size still wins.
+@mixin feedback-sm {
+    --_feedback-size-base: 16px;
+    --_feedback-FS-base: var(--typo-text-sm-FS);
+    --_feedback-LH-base: var(--typo-text-sm-LH);
+}
+
+@mixin feedback-md {
+    --_feedback-size-base: 24px;
+    --_feedback-FS-base: var(--typo-text-md-FS);
+    --_feedback-LH-base: var(--typo-text-md-LH);
+}
+
+@mixin feedback-lg {
+    --_feedback-size-base: 32px;
+    --_feedback-FS-base: var(--typo-text-lg-FS);
+    --_feedback-LH-base: var(--typo-text-lg-LH);
+}
+
+@mixin tag-xs {
+    --_tag-height-base: 20px;
+    --_tag-fs-base: var(--typo-text-xs-FS);
+    --_tag-padding-inline-base: var(--spacing-md);
+}
+
+@mixin chip-md {
+    --_chip-size-base: initial;
+    --_chip-padding-base: initial;
+    --_chip-FS-base: initial;
+}
+
+@mixin chip-sm {
+    --_chip-size-base: 20px;
+    --_chip-padding-base: var(--spacing-xs) var(--spacing-md);
+    --_chip-FS-base: var(--typo-text-xs-FS);
+}
+
+@mixin chip-lg {
+    --_chip-size-base: 32px;
+    --_chip-padding-base: var(--spacing-md) var(--spacing-lg);
+    --_chip-FS-base: var(--typo-text-md-FS);
+}
+
+// Every card knob at one value: the nested-card reset and a list's boundary write them all.
+@mixin card-knobs($value) {
+    --card-bg: #{$value};
+    --card-bg-hover: #{$value};
+    --card-bg-active: #{$value};
+    --card-border-color: #{$value};
+    --card-border-color-hover: #{$value};
+    --card-border-color-active: #{$value};
+    --card-padding: #{$value};
+    --card-padding-block: #{$value};
+    --card-padding-inline: #{$value};
+    --card-gap: #{$value};
+    --card-radius: #{$value};
+    --card-text-color: #{$value};
+    --card-title-color: #{$value};
+    --card-subtitle-color: #{$value};
+    --card-number-color: #{$value};
+    --card-rating-color: #{$value};
+    --card-title-FS: #{$value};
+    --card-title-LH: #{$value};
+    --card-subtitle-FS: #{$value};
+    --card-subtitle-LH: #{$value};
+    --card-description-FS: #{$value};
+    --card-description-LH: #{$value};
+    --card-width: #{$value};
+    --card-width-min: #{$value};
+    --card-width-max: #{$value};
+}
+
+// Card SM, MD and LG steps: the card's size classes, and any container that includes one on itself
+// (a list's size classes; its narrow rule takes the box half). Every step is an inherited -base
+// value, so the nearest wins: a card's own class beats a container's, and a --card-* knob beats both.
+// Each part steps one rung from the card's default, and only when it has no size class.
+// The card's defaults are its canon's: an LG icon, an XL avatar, an MD ring, SM tags and stars (_card.scss).
+// A button already at its largest size has no LG step.
+@mixin card-sm-box {
+    @include featured-icon-md;
+    @include avatar-lg;
+    @include progress-circle-sm;
+    @include date-tile-sm;
+    --_card-gap-base: var(--spacing-lg);
+    --_card-feedback-size-base: 40px;
+}
+
+@mixin card-sm {
+    @include card-sm-box;
+    @include rating-xs;
+    @include tag-xs;
+    --_card-title-FS-base: var(--typo-text-md-FS);
+    --_card-title-LH-base: var(--typo-text-md-LH);
+    --_card-subtitle-FS-base: var(--typo-text-sm-FS);
+    --_card-subtitle-LH-base: var(--typo-text-sm-LH);
+    --_card-description-FS-base: var(--typo-text-sm-FS);
+    --_card-description-LH-base: var(--typo-text-sm-LH);
+    --_card-number-FS-base: var(--typo-display-clamp-md-FS);
+    // The price line; the rating text stays at 12px, its floor.
+    --_card-value-FS-base: var(--typo-text-lg-FS);
+    --_card-value-LH-base: var(--typo-text-lg-LH);
+    --_card-value-unit-FS-base: var(--typo-text-xs-FS);
+    --_card-value-unit-LH-base: var(--typo-text-xs-LH);
+    --_card-value-was-FS-base: var(--typo-text-sm-FS);
+    --_card-value-was-LH-base: var(--typo-text-sm-LH);
+    @include metric-sm;
+    --_card-image-width-base: 120px;
+    @include chip-sm;
+    @include meta-sm;
+    @include btn-md-box;
+}
+
+@mixin card-lg {
+    @include featured-icon-xl;
+    @include avatar-2xl;
+    @include tag-md;
+    @include progress-circle-lg;
+    @include rating-md;
+    --_card-gap-base: var(--spacing-4xl);
+    --_card-feedback-size-base: 56px;
+    --_card-title-FS-base: var(--typo-text-xl-FS);
+    --_card-title-LH-base: var(--typo-text-xl-LH);
+    --_card-subtitle-FS-base: var(--typo-text-lg-FS);
+    --_card-subtitle-LH-base: var(--typo-text-lg-LH);
+    --_card-description-FS-base: var(--typo-text-lg-FS);
+    --_card-description-LH-base: var(--typo-text-lg-LH);
+    --_card-number-FS-base: var(--typo-display-clamp-xl-FS);
+    --_card-value-FS-base: var(--typo-display-xs-FS);
+    --_card-value-LH-base: var(--typo-display-xs-LH);
+    --_card-value-unit-FS-base: var(--typo-text-md-FS);
+    --_card-value-unit-LH-base: var(--typo-text-md-LH);
+    --_card-value-was-FS-base: var(--typo-text-lg-FS);
+    --_card-value-was-LH-base: var(--typo-text-lg-LH);
+    --_card-rating-text-FS-base: var(--typo-text-sm-FS);
+    --_card-rating-text-LH-base: var(--typo-text-sm-LH);
+    @include metric-lg;
+    --_card-image-width-base: 200px;
+    @include date-tile-lg;
+    @include chip-lg;
+    @include meta-lg;
+}
+
+// MD: every step back to the card's defaults. The card's MD class, and the stop at a nested card or list.
+// Keep in step with card-sm and card-lg.
+@mixin card-md {
+    @include date-tile-md;
+    @include meta-md;
+    @each $name in (card-gap, card-feedback-size, card-image-width, card-number-FS, featuredicon-size, avatar-size, star-size,
+        tag-height, tag-fs, tag-padding-inline, progress-size, chip-size, chip-padding, chip-FS,
+        btn-size, btn-gap, btn-indicator-size) {
+        --_#{$name}-base: initial;
+    }
+    @each $name in (card-title, card-subtitle, card-description, card-value, card-value-unit, card-value-was,
+        card-rating-text, metric-value, metric-trend) {
+        --_#{$name}-FS-base: initial;
+        --_#{$name}-LH-base: initial;
+    }
+}
+
+// Quote MD step: the .nds-md class and the phone rule share it.
+@mixin quote-md {
+    --_quote-mark-size: var(--quote-mark-size, 40px);
+    --_quote-padding:   var(--quote-padding, var(--spacing-xl));
+    --_quote-title-FS:  var(--quote-title-FS, var(--typo-text-xl-FS));
+    --_quote-title-LH:  var(--quote-title-LH, var(--typo-text-xl-LH));
+    --_quote-text-FS:   var(--quote-text-FS, var(--typo-text-lg-FS));
+    --_quote-text-LH:   var(--quote-text-LH, var(--typo-text-lg-LH));
+}
+
+// Meta steps, as -base values: the size class sets them on the meta, a parent on the metas within. MD resets them.
+@mixin meta-md {
+    --_meta-FS-base: initial;
+    --_meta-LH-base: initial;
+    --_meta-icon-size-base: initial;
+}
+
+@mixin meta-sm {
+    --_meta-FS-base: var(--typo-text-xs-FS);
+    --_meta-LH-base: var(--typo-text-xs-LH);
+    --_meta-icon-size-base: var(--typo-text-sm-FS);
+}
+
+// Meta LG step: the .nds-lg class and the top bar's widgets share it.
+@mixin meta-lg {
+    --_meta-FS-base: var(--typo-text-md-FS);
+    --_meta-LH-base: var(--typo-text-md-LH);
+    --_meta-icon-size-base: var(--typo-text-lg-FS);
+}
+
+// ==============================================
+// SECTION MIXINS
+// ==============================================
+
+// ==============================================
+// SKELETON MIXINS
+// ==============================================
+
+// Paint any surface (text bar, image, icon) as a pulsing skeleton — it's a
+// loading indicator, so the pulse is part of the deal (the reduced-motion
+// keyframes override in _animations.scss flattens it). color:transparent
+// hides the real glyphs the gradient covers; harmless on image surfaces.
+// Tokens live in _skeleton.scss (crit).
+// One pulse per held REGION, never per bar. Blink ticks these on the main
+// thread: per-bar it restyled 258 pseudos a frame and cost ~10% of load
+// blocking (2026-09-02). Include on the hold root; bars stay static.
+// A photo cropped to fill a shape: Image (.nds-image) and Card's image header share it.
+// The overlay is the background under the photo, shown at 1 - --image-overlay-opacity (the sub hero's way):
+// no pseudo-element, so the host's own ::before/::after stay free (the viewer's zoom badge).
+@mixin image-frame($ratio: '4 / 3') {
+  --_overlay: var(--image-overlay-opacity, 0);
+  position: relative;
+  width: 100%;
+  aspect-ratio: var(--image-ratio, #{$ratio});
+  border-radius: var(--image-radius, var(--radius-md));
+  overflow: hidden;
+  // Opaque from the first step of overlay: under a photo at 1 - N, that is the photo covered by N.
+  background-color: color-mix(in srgb, var(--image-overlay-color, var(--background-image-overlay)) calc(min(var(--_overlay) * 1000, 1) * 100%), transparent);
+
+  img {
+    max-width: 100%;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: var(--image-pos-x, 50%) var(--image-pos-y, 50%);
+    opacity: calc(1 - var(--_overlay));
+  }
+}
+
+@mixin skeleton-pulse {
+  animation: processing 1.5s ease-in-out infinite;
+}
+
+@mixin skeleton-fill {
+  background: var(--nds-skeleton-fill);
+  color: transparent !important;
+  width: var(--nds-skeleton-width, fit-content);
+}
+
+// Paint a text element as a skeleton bar — fill + radius, descendants'
+// text hidden too, and its pseudos (a required star, a divider rule) keep
+// their space unseen. Not for a pseudo-element itself: use skeleton-fill.
+@mixin skeleton-bar {
+  @include skeleton-fill;
+  border-radius: var(--nds-skeleton-radius);
+
+  >* {
+    color: transparent;
+  }
+
+  &::before,
+  &::after {
+    opacity: 0;
+  }
+}
+
+// A date tile as one skeleton block: it keeps its fixed width, its three lines go.
+@mixin skeleton-date-tile {
+  @include skeleton-fill;
+  width: var(--_date-tile-width);
+
+  >* {
+    visibility: hidden;
+  }
+}
+
+// A drawer's rows as skeletons: label and description bars, no fill or caret.
+// On the drawer, and on a drawer inside a loading card.
+@mixin skeleton-drawer-rows {
+  .nds-drawer-list .nds-btn {
+    // The active row's fill, line and the submenu caret are not placeholders.
+    --btn-bg-selected: transparent;
+    --btn-bg-active: transparent;
+
+    &::before,
+    &::after {
+      opacity: 0;
+    }
+
+    :is(.nds-label, .nds-description) {
+      flex: 0 1 auto;
+      @include skeleton-bar;
+    }
+
+    > .nds-icon {
+      visibility: hidden;
+    }
+  }
+}
+
+// On the element that carries .nds-loading, for a component that draws its own
+// skeleton: the skeleton is the feedback, so the spinner and the child dim go.
+// Clicks stay blocked by the base rule.
+@mixin loading-skeleton-host {
+  --_loading-opacity: 1;
+
+  &::after {
+    content: none;
+  }
+}

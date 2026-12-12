@@ -1,0 +1,186 @@
+/**
+ * NDS Dropmenu Component
+ * Dropdown menu with direction-aware positioning, boundary detection,
+ * and smooth directional animations
+ */
+
+@use '../mixins' as *;
+
+// ==============================================
+// 1. CONFIGURATION
+// ==============================================
+
+.nds-dropmenu {
+  position: relative;
+  display: inline-flex;
+
+  // Delayed first open (data-delay) parks the trigger in the loading state,
+  // which _loading.scss makes pointer-events:none. Keep it clickable so a
+  // second click can cancel the pending open instead of hitting a dead button.
+  .nds-dropmenu-trigger.nds-loading {
+    pointer-events: auto;
+  }
+
+  &-scroll {
+    overflow: hidden;
+    overflow-y: auto;
+    max-height: 400px;
+    // A classic ~15px bar is most of a compact menu (pagination's is 60px
+    // wide) and `max-content` sizing ignores it, so items overflowed into
+    // the hidden overflow-x and clipped. Thin shrinks it to a size where the
+    // overflow is visually inconsequential.
+    scrollbar-width: thin;
+    // overscroll-behavior is set by JS in open(): `contain` here would also
+    // block the page's wheel over a list too short to scroll.
+  }
+
+  // ==============================================
+  // 3. MENU ITEMS
+  // ==============================================
+
+  &-item {
+    // Items are block-level flex so they stack vertically regardless of the
+    // parent's `white-space`. Without this, a dropmenu rendered inside an
+    // `.nds-form-action.nds-prefix` (which sets `white-space: nowrap`)
+    // would lay the inline-flex `.nds-btn` items out on a single row and
+    // the scroll's overflow-x would clip everything past the first one.
+    display: flex;
+    justify-content: flex-start;
+    text-decoration: none;
+    width: 100%;
+
+    &:is(:link, :visited) {
+      text-decoration: none;
+    }
+  }
+
+}
+
+// ==============================================
+// 2. MENU CONTAINER
+// ==============================================
+// The open menu is a [popover] in the top layer (NDS.setTopLayer): absolute, placed
+// once by JS so page scroll carries it, still a DOM child of its wrapper. State-driven rules key
+// on the menu's own data-state.
+
+.nds-dropmenu-menu {
+  // Consumers set `--menu-padding` etc. on the wrapper; the menu inherits them.
+  --_menu-padding: var(--menu-padding, var(--spacing-md, 8px));
+  --_dropmenu-offset: var(--spacing-xs, 4px);
+  --_dropmenu-slide: calc(var(--dropmenu-slide, 8px) * -1);
+  --_dropmenu-width: var(--dropmenu-width, min-content);
+  --_dropmenu-min-width: var(--dropmenu-min-width, max-content);
+  --_dropmenu-max-width: var(--dropmenu-max-width, calc(100vw - 2 * var(--nds-viewport-padding)));
+  --divider: var(--_menu-padding);
+
+  display: none;
+  @include top-layer;
+  // Only without popover support, where the menu stays in the page: under the
+  // mainnav (1000) and an open panel (999).
+  z-index: 998;
+  width: var(--_dropmenu-width);
+  min-width: var(--_dropmenu-min-width);
+  max-width: var(--_dropmenu-max-width);
+  padding: var(--_menu-padding);
+  list-style: none;
+  background-color: var(--background-menu);
+  border: 1px solid var(--border-neutral-secondary);
+  border-radius: var(--radius-md, 8px);
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+
+  // Animation base
+  transition: opacity var(--nds-transition),
+    transform var(--nds-transition);
+  opacity: 1;
+  transform: translateY(0);
+
+  .nds-dropmenu-group,
+  .nds-dropmenu-item:not(.nds-btn) {
+    margin-top: var(--spacing-2xl);
+    margin-bottom: var(--spacing-2xl);
+    padding-inline: var(--spacing-md);
+
+    &:first-child {
+      margin-top: var(--spacing-md);
+    }
+
+    &:last-child {
+      margin-bottom: var(--spacing-lg);
+    }
+  }
+
+  // Center-align every item's label — used when the menu is a compact value
+  // picker (per-page, currency…) whose short labels look off pinned to the
+  // start.
+  &.nds-center .nds-dropmenu-item {
+    justify-content: center;
+  }
+
+  // Search box (opt-in via `data-search` on the dropmenu — JS injects the
+  // markup at init). Sits above the scroll so a tall filtered list still
+  // scrolls behind a pinned input. The `nds-dropmenu-search` modifier is a
+  // menu-scoped padding tweak on the canonical .nds-form-container; the
+  // form-container itself does the search-input chrome.
+  .nds-dropmenu-search {
+    margin: 0 0 var(--spacing-md);
+  }
+
+  // Search-empty placeholder — JS injects a `.nds-empty-placeholder` inside
+  // the scroll and toggles [hidden] based on filter results. Visual base
+  // comes from _empty.scss (shared with NDS.Empty). Only the padding
+  // shrinks here — menu context is tighter than a full container.
+  .nds-empty-placeholder {
+    padding: var(--spacing-2xl) var(--spacing-lg);
+  }
+
+  .nds-dropmenu-group>.nds-label {
+    font-size: var(--typo-text-sm-FS);
+    font-weight: var(--font-weight-bold);
+    line-height: var(--typo-text-sm-LH);
+    color: var(--text-display);
+  }
+
+  .nds-form-control {
+    min-width: unset;
+    width: 100%;
+  }
+
+  // Action bar (footer): the buttons fill the row. fit-content, not the item's full
+  // menu width, so two share a line.
+  .nds-dropmenu-action {
+    @include action-row(var(--spacing-md));
+
+    > * {
+      flex: 1 0 fit-content;
+    }
+  }
+
+  // ── States & animations (applied directly on the menu) ─────────
+  &[data-state~="open"] {
+    display: block;
+  }
+
+  &[data-position-vertical="top"] {
+    --_dropmenu-slide: var(--dropmenu-slide, 8px);
+  }
+
+  &[data-state~="opening"],
+  &[data-state~="closing"] {
+    opacity: 0;
+    transform: translateY(var(--_dropmenu-slide));
+  }
+
+  @include mobile {
+    max-width: calc(100vw - var(--nds-viewport-padding) * 4);
+  }
+}
+
+// ==============================================
+// 7. ACCESSIBILITY
+// ==============================================
+
+@media (prefers-reduced-motion: reduce) {
+  .nds-dropmenu-menu {
+    transition: none;
+  }
+}

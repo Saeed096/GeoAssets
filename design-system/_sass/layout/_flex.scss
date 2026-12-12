@@ -1,0 +1,69 @@
+// ==============================================
+// NDS FLEX LAYOUT
+// ==============================================
+@use '../mixins' as *;
+
+.nds-flex {
+  display: flex;
+  justify-content: var(--justify, flex-start);
+  // stretch, so a column's children fill its width
+  align-items: var(--align, stretch);
+  gap: var(--gap, var(--spacing-md));
+}
+
+// Centers the children along the row; a column also centers them across, where a
+// lone child (a card) would otherwise start at the edge.
+// On a list, this and middle and reverse are item looks: the list's rows take --justify and --align.
+.nds-flex.nds-center:not(.nds-list) {
+  --justify: center;
+
+  &.nds-col {
+    --align: center;
+  }
+}
+
+// Middle: the children line up on their middles across the row; .nds-center is along it.
+.nds-flex.nds-middle:not(.nds-list) {
+  --align: center;
+}
+
+.nds-row.nds-middle {
+  align-items: center;
+}
+
+// Direction overrides — unscoped so components like .nds-card-actions
+// can flip direction with just .nds-row without wrapping in .nds-flex.
+.nds-row {
+  flex-direction: row !important;
+}
+
+.nds-col {
+  flex-direction: column !important;
+}
+
+// Reverse directions — flip the flex utility's child order. Scoped to .nds-flex / .nds-row:
+// a component that takes .nds-reverse defines its own meaning (card, card actions, stepper, sideinfo, switch).
+:is(.nds-flex, .nds-row).nds-reverse:not(.nds-col, .nds-list) {
+  flex-direction: row-reverse !important;
+}
+
+.nds-col.nds-reverse {
+  flex-direction: column-reverse !important;
+}
+
+// A column below 600px. After the reverse rule, which it must beat: a phone stack keeps markup order.
+@include mobile {
+  .nds-col-sm,
+  :is(.nds-flex, .nds-row).nds-reverse.nds-col-sm {
+    flex-direction: column !important;
+  }
+}
+
+// Wrap utilities
+.nds-wrap {
+  flex-wrap: wrap !important;
+}
+
+.nds-nowrap {
+  flex-wrap: nowrap !important;
+}

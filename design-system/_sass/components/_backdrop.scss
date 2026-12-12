@@ -1,0 +1,44 @@
+/**
+ * NDS Backdrop Component - Reusable overlay system
+ * Used by the main nav, side menus and the image viewer (modals and panels dim with ::backdrop)
+ */
+
+@use '../mixins' as *;
+
+// ==============================================
+// BASE BACKDROP STYLES
+// ==============================================
+
+.nds-backdrop {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: none;
+  opacity: 0;
+  transition: opacity var(--nds-transition);
+  background-color: var(--backdrop-bg, var(--background-overlay));
+  z-index: 1100; // show() writes each owner's z-index inline
+
+  &[data-state~="active"] {
+    opacity: 1;
+    backdrop-filter: var(--backdrop-blur, none);
+  }
+
+  // A modal dialog above dims the page with its own layer.
+  &[data-nds-under] {
+    opacity: 0;
+  }
+}
+
+// ==============================================
+// BODY SCROLL LOCK
+// ==============================================
+
+// Own attribute, stamped by NDS.scrollLock: a data-state flip on <body> restyles half the page.
+body[data-nds-scroll-lock] {
+  position: fixed;
+  width: 100%;
+  inset-inline-start: 0;
+  overflow-y: scroll;
+}

@@ -1,0 +1,204 @@
+@use './mixins' as *;
+
+// Crit holds scroll anchoring at none until main lands (_fold.scss); main is
+// where it comes back — the reset sits in crit, so it cannot do this.
+html {
+    overflow-anchor: auto;
+    // A #hash jump, skip link or scrollIntoView lands below the sticky main nav, not under it.
+    scroll-padding-block-start: calc(var(--nds-nav-height) + var(--spacing-md));
+}
+
+/* ========================================
+   VIEW TRANSITIONS (theme switch)
+   ======================================== */
+
+::view-transition-old(root),
+::view-transition-new(root) {
+    animation: none;
+    mix-blend-mode: normal;
+}
+
+::view-transition-new(root) {
+    z-index: 1;
+}
+
+/* ========================================
+   SCROLLBAR
+   ======================================== */
+
+:root {
+    scrollbar-color: var(--colors-neutral-400) var(--background-default);
+}
+
+/* ========================================
+   MARK (highlighted text)
+   ======================================== */
+
+mark {
+    background-color: var(--background-mark);
+    color: inherit;
+}
+
+/* ========================================
+   CAPTION
+   ======================================== */
+
+// Zero specificity: any class wins. A Quote's author line is a figcaption too, with its own look.
+:where(figcaption:not(.nds-quote-author)) {
+    font-size: var(--typo-text-sm-FS);
+    line-height: var(--typo-text-sm-LH);
+    color: var(--text-secondary-paragraph);
+    margin-block-start: var(--spacing-xs);
+}
+
+/* ========================================
+   DIVIDERS
+   ======================================== */
+
+// Unified divider: empty → single line; with content → text between flanking lines.
+// Uses logical props so it adapts automatically to writing-mode.
+// Bare <hr> rides along at zero specificity (:where) — the system's horizontal
+// rule everywhere, classless CMS output included; any classed hr overrides.
+.nds-divider,
+:where(hr) {
+    --_divider: var(--divider, var(--spacing-xs));
+    --_divider-size: var(--divider-size, 1px);
+    --_divider-color: var(--divider-color);
+
+    margin-block: var(--_divider);
+    flex-shrink: 0;
+    border: 0;
+    border-block-start: var(--_divider-size) solid var(--_divider-color);
+
+    // Reset hr-specific defaults when the class is used on <hr>.
+    width: auto;
+    opacity: 1;
+    color: inherit;
+
+    // With content: flex row with flanking lines via pseudo-elements.
+    // (Pseudo-elements don't render on <hr>, so this branch is for <div>/<span>.)
+    &:not(:empty) {
+        display: flex;
+        align-items: center;
+        gap: var(--spacing-md);
+        color: var(--text-secondary-paragraph);
+        font-size: var(--typo-text-sm-FS);
+        // Label, not prose — the paired LH pads the line box and throws the
+        // label off the flanking lines. 1 keeps the box on the text.
+        line-height: 1;
+        border-block-start: 0;
+
+        &::before,
+        &::after {
+            content: '';
+            flex: 1;
+            border-block-start: var(--_divider-size) solid var(--_divider-color);
+        }
+
+        // Both lines grow evenly, so the label centres on its own. Giving one a length
+        // caps it there and the other simply takes the rest. A cap, not a fixed width:
+        // a narrow container shrinks the line instead of overflowing, and a plain
+        // length behaves as written (`flex: 96px` would still grow, because the flex
+        // shorthand defaults flex-grow to 1 for a bare length).
+        // Named start/end, not before/after, because a flex row reverses in RTL and
+        // start follows the text.
+        &::before { max-width: var(--divider-line-start, none); }
+        &::after { max-width: var(--divider-line-end, none); }
+    }
+
+    // Label alignment: drop one line entirely so the label sits flush against
+    // that edge. Removed, not zero-width — a zero-width line still takes its
+    // share of the flex gap, which is exactly the inset we are killing here.
+    &.nds-start::before,
+    &.nds-end::after { display: none; }
+
+    &.nds-primary { --_divider-color: var(--border-primary); }
+
+    &.nds-oncolor,
+    &#{$oncolor-area} {
+        --_divider-color: var(--border-oncolor);
+        color: var(--text-oncolor-secondary);
+
+        // currentColor: a primary line on color takes the label's white.
+        &.nds-primary { --_divider-color: currentColor; }
+    }
+
+    &.nds-md { --divider: var(--spacing-md); }
+    &.nds-lg { --divider: var(--spacing-lg); }
+    &.nds-xl { --divider: var(--spacing-xl); }
+    &.nds-2xl { --divider: var(--spacing-2xl); }
+    &.nds-3xl { --divider: var(--spacing-3xl); }
+    &.nds-4xl { --divider: var(--spacing-4xl); }
+
+    // Vertical modifier: flips the rule to a vertical line via writing-mode
+    // and stretches to the flex parent's cross axis so it is actually visible.
+    &.nds-vertical {
+        writing-mode: vertical-rl;
+        align-self: stretch;
+        // Its own writing mode is vertical, so the base margin-block already spaces it sideways.
+        margin-inline: 0;
+
+        &:not(:empty)::before,
+        &:not(:empty)::after {
+            min-height: 16px;
+        }
+    }
+}
+
+
+/* ========================================
+   PAGE BACKGROUND (full-bleed image + overlay)
+   ======================================== */
+
+body.nds-page-bg {
+    background:
+        linear-gradient(color-mix(in srgb, var(--background-body) var(--bg-opacity-top, 80%), transparent),
+            color-mix(in srgb, var(--background-body) var(--bg-opacity-bottom, 80%), transparent)),
+        var(--bg-img) center / cover no-repeat fixed;
+}
+
+/* ========================================
+   INTERACTIVE ELEMENTS
+   ======================================== */
+
+:is(button, .button, .btn, .nds-btn, .nds-nav-link, [role="button"], [role="tab"]) {
+    -webkit-user-select: none;
+    -moz-user-select: none;
+    user-select: none;
+    -webkit-touch-callout: none;
+}
+
+:is(button) {
+    background-color: transparent;
+    border: none;
+    cursor: pointer;
+}
+
+
+/* ========================================
+   DESCRIPTION — universal secondary text
+   Companion to .nds-label. Used anywhere a small, de-emphasised
+   paragraph-ish line is needed (cards, drawer items, menus, etc.).
+   Layout (width, flow) is left to the hosting component.
+   ======================================== */
+
+.nds-description {
+    font-size: var(--typo-text-sm-FS);
+    line-height: var(--typo-text-sm-LH);
+    color: var(--text-secondary-paragraph);
+    font-weight: var(--font-weight-regular);
+    white-space: normal;
+    text-align: start;
+}
+
+/* ========================================
+   I18N HOLD
+   ======================================== */
+
+// A marked word on a page in another language shows a skeleton bar until its translation lands,
+// so English never flashes (plans/i18n-markers.md). Core sets data-nds-i18n once the pack lands,
+// fails or 3 s pass. Static: the hold has no region root to pulse, and an animated bar is
+// non-composited.
+html[lang]:not([lang=""], [lang|="en"], [data-nds-i18n]) [data-i18n] {
+    @include skeleton-bar;
+}

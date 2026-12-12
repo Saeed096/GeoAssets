@@ -1,0 +1,1020 @@
+/**
+ * NDS Button Component - SCSS Version (Refactored)
+ * Uses CSS custom properties for clean, maintainable variant system
+ *
+ * Variants: Primary, Neutral, Secondary, Secondary-Outline, Subtle, Transparent
+ * Modifiers: Destructive, On-color
+ * Sizes: Small (24px), Medium (32px), Large (40px), Extra Large (48px)
+ */
+
+@use '../mixins' as *;
+
+// Icon only: a square of the button's height. A built-in icon is a second icon: widen to fit
+// both, inset like the square's one. Minus the 1px border, so an arrow-only button stays square.
+@mixin btn-icon-only {
+  justify-content: center;
+  width: var(--_btn-size);
+  --btn-padding: 0;
+
+  &:is(.nds-menu-btn, .nds-next, .nds-prev, .nds-up, .nds-down) {
+    width: fit-content;
+    --btn-padding: calc((var(--_btn-size) - var(--_btn-icon-size)) / 2 - 1px);
+  }
+}
+
+@mixin btn-base {
+  --_btn-bg: var(--btn-bg, transparent);
+  --_btn-bg-hover: var(--btn-bg-hover, var(--_btn-bg));
+  --_btn-bg-active: var(--btn-bg-active, var(--_btn-bg));
+  --_btn-bg-selected: var(--btn-bg-selected, var(--_btn-bg));
+  --_btn-bg-disabled: var(--btn-bg-disabled, var(--background-disabled));
+  --_btn-color: var(--btn-color, var(--text-default));
+  --_btn-color-hover: var(--btn-color-hover, var(--_btn-color));
+  --_btn-color-disabled: var(--btn-color-disabled, var(--text-default-disabled));
+  --_btn-border: var(--btn-border, transparent);
+  --_btn-border-hover: var(--btn-border-hover, var(--_btn-border));
+  --_btn-border-active: var(--btn-border-active, var(--_btn-border));
+  --_btn-border-selected: var(--btn-border-selected, var(--_btn-border));
+  --_btn-border-disabled: var(--btn-border-disabled, transparent);
+  --_btn-indicator-color: var(--btn-indicator-color, var(--button-indicator-default));
+  --_btn-indicator-active: var(--btn-indicator-active, var(--button-indicator-pressed));
+  --_btn-indicator-selected: var(--btn-indicator-selected, var(--button-indicator-selected));
+  --_btn-loading-color: var(--btn-loading-color, var(--text-default));
+  --_btn-loading-track: var(--btn-loading-track, var(--colors-alpha-black-10));
+  --_btn-size: var(--btn-size, var(--_btn-size-base, 40px));
+  --_btn-height: var(--btn-height, var(--_btn-size));
+  // Floored at the button's own size, so an auto/100% height never shrinks it; one
+  // content line (+ 1px border each side) still grows it with the text scale.
+  --_btn-height-min: var(--btn-height-min, max(var(--_btn-size), var(--_btn-LH) + 2px, var(--_btn-icon-size) + 2px));
+  --_btn-width: var(--btn-width, fit-content);
+  --_btn-gap: var(--btn-gap, var(--_btn-gap-base, var(--spacing-md)));
+  --_btn-indicator-size: var(--btn-indicator-size, var(--_btn-indicator-size-base, 3px));
+  --_btn-padding-default: calc((var(--_btn-size) - 8px) / 2);
+  --_btn-padding: var(--btn-padding, var(--_btn-padding-default));
+  --_btn-radius: var(--btn-radius, var(--radius-sm));
+
+  // Outer * --user-font-scale wraps both the consumer-override path and
+  // the default calc, so an explicit --btn-FS still respects the global
+  // a11y scale. Components that pin --user-font-scale: 1 inside their
+  // subtree (e.g. the accessibility panel) get unscaled button labels
+  // without having to override --_btn-FS directly.
+  --_btn-FS: calc(var(--btn-FS, var(--_btn-FS-base, calc(var(--_btn-size) / 4 + 6px))) * var(--user-font-scale, 1));
+  --_btn-LH: var(--btn-LH, var(--_btn-LH-base, calc(var(--_btn-FS) * 1.5)));
+  --_btn-icon-size: var(--btn-icon-size, calc(var(--_btn-size) / 2 + 4px));
+
+  // default, not --_btn-padding — spinner inset must survive a --btn-padding:0 override
+  --_btn-space: calc(var(--_btn-size) - var(--_btn-padding-default));
+  --loading-size: var(--_btn-space) !important;
+  --loading-border: max(2px, calc(var(--_btn-space) / 10)) !important;
+
+  display: inline-flex;
+  align-items: center;
+  gap: var(--_btn-gap);
+
+  border: 1px solid transparent;
+  border-radius: var(--_btn-radius);
+  white-space: nowrap;
+  position: relative;
+  box-sizing: border-box;
+  vertical-align: middle;
+  justify-content: center;
+
+  height: var(--_btn-height);
+  min-height: var(--_btn-height-min);
+  width: var(--_btn-width);
+  min-width: var(--_btn-size);
+
+  padding-inline: var(--_btn-padding);
+  padding-block: 0;
+
+  >.nds-label,
+  i {
+    font-weight: var(--font-weight-medium);
+    text-decoration: none;
+    font-size: var(--_btn-FS);
+    line-height: var(--_btn-LH);
+  }
+}
+
+// What "disabled" means for a button, in one place. Loading, progress and status
+// are carved out of it: a button locked for its own request or countdown, or
+// during NDS.Copy's success flash, keeps its colours and its group seam. The seam rules outrank the base
+// disabled rule, so all of them must exclude exactly the same set — hence one
+// string, not five copies.
+$btn-disabled: ':is(:disabled, [data-state~="disabled"], [aria-disabled="true"]):not(.nds-loading, .nds-progress, [data-status])';
+
+// ==============================================
+// BASE BUTTON STYLES
+// ==============================================
+
+// A size knob works on the button itself, never from a wrapper: buttons sit inside other components,
+// whose own buttons a wrapper's knob would resize. :where() lets any rule on the button win.
+// ponytail: a button inside a button takes the outer one's size class; none does today.
+:where(.nds-btn) {
+  --btn-size: initial;
+  --btn-gap: initial;
+  --btn-indicator-size: initial;
+}
+
+.nds-btn {
+  @include btn-base;
+
+  &:not(button, a) {
+    pointer-events: none;
+  }
+
+  // Apply internal properties
+  background-color: var(--_btn-bg);
+  color: var(--_btn-color);
+  border-color: var(--_btn-border);
+
+  .nds-label {
+    text-align: start;
+  }
+
+  // ==============================================
+  // BUTTON STATES
+  // ==============================================
+
+  &:is([data-state~="selected"], [data-state~="open"], [data-state~="active"], [data-state~="current"]) {
+    background-color: var(--_btn-bg-selected);
+    border-color: var(--_btn-border-selected);
+  }
+
+  
+  &:is(:hover, [data-state~="hover"]) {
+    background-color: var(--_btn-bg-hover);
+    color: var(--_btn-color-hover);
+    border-color: var(--_btn-border-hover);
+  }
+
+
+  &:is(:active, [data-state~="pressed"]) {
+    background-color: var(--_btn-bg-active);
+    border-color: var(--_btn-border-active);
+  }
+
+  &#{$btn-disabled} {
+    background-color: var(--_btn-bg-disabled);
+    color: var(--_btn-color-disabled);
+    border-color: var(--_btn-border-disabled);
+  }
+
+  // The lock applies to every disabled button; only the colours are carved out above.
+  &:is(:disabled, [data-state~="disabled"], [aria-disabled="true"]) {
+    // DEAD-06 defensive: project-wide disabled-affordance pattern paired with pointer-events:none (see _chips, _switch); keeps the cursor signal for a11y tooling and authoring docs.
+    cursor: not-allowed;
+    pointer-events: none;
+  }
+
+  &:is(.focus, :focus-visible, [data-state~="focused"]) {
+    @include btn-focus;
+  }
+
+  // ==============================================
+  // STATUS STATES (data-status attribute)
+  // ==============================================
+
+  // Feedback that a script sets for a moment after an action (NDS.Copy's success
+  // flash). Each status names its colours once; the shared rule below holds them
+  // in every state, since the flash starts while the button is still hovered.
+  &[data-status="success"] {
+    --_status-bg: var(--button-status-success-bg);
+    --_status-text: var(--button-status-success-text);
+    --_status-border: var(--button-border-success);
+    // Status swaps every mask icon inside through the icon base's --nds-icon-forced
+    // hook (PERF-06: no `.nds-icon` tail after [data-status]).
+    --nds-icon-forced: var(--nds-icon-checkmark-circle-01);
+  }
+
+  &[data-status="error"] {
+    --_status-bg: var(--button-status-error-bg);
+    --_status-text: var(--button-status-error-text);
+    --_status-border: var(--button-border-error);
+    --nds-icon-forced: var(--nds-icon-cancel-circle);
+  }
+
+  &[data-status="info"] {
+    --_status-bg: var(--button-status-info-bg);
+    --_status-text: var(--button-status-info-text);
+    --_status-border: var(--button-border-info);
+    --nds-icon-forced: var(--nds-icon-information-circle);
+  }
+
+  &[data-status="warning"] {
+    --_status-bg: var(--button-status-warning-bg);
+    --_status-text: var(--button-status-warning-text);
+    --_status-border: var(--button-border-warning);
+    --nds-icon-forced: var(--nds-icon-alert-circle);
+  }
+
+  // !important: the variant and on-colour rules come later at equal or higher specificity.
+  &:is([data-status="success"], [data-status="error"], [data-status="info"], [data-status="warning"]) {
+    --btn-bg: var(--_status-bg) !important;
+    --btn-bg-hover: var(--_status-bg) !important;
+    --btn-bg-active: var(--_status-bg) !important;
+    --btn-bg-selected: var(--_status-bg) !important;
+    --btn-color: var(--_status-text) !important;
+    --btn-color-hover: var(--_status-text) !important;
+
+    // The border paints only on the outline variant.
+    &.nds-secondary-outline {
+      --btn-border: var(--_status-border) !important;
+      --btn-border-hover: var(--_status-border) !important;
+      --btn-border-active: var(--_status-border) !important;
+      --btn-border-selected: var(--_status-border) !important;
+    }
+  }
+
+  // ==============================================
+  // BUTTON SIZES
+  // ==============================================
+
+  // LG (40px) is the default, in btn-base's fallbacks. A size class or a parent's step writes the -base; LG resets it.
+
+  &.nds-lg {
+    @each $name in (size, gap, indicator-size, FS, LH) {
+      --_btn-#{$name}-base: initial;
+    }
+  }
+
+  &.nds-md {
+    @include btn-md;
+  }
+
+  &.nds-sm {
+    @include btn-sm;
+  }
+
+  // Stacked button (.nds-col from the flex utilities): the icon sits above the
+  // label, so the fixed height gives way to the content and padding-block: 0
+  // leaves the rows touching the edges. Match the inline padding on both axes.
+  &.nds-col {
+    padding-block: var(--_btn-padding);
+    // Two rows of content, so the label wraps instead of running off, and the
+    // button fills its slot rather than sitting at the one-line --btn-height.
+    white-space: normal;
+    height: stretch;
+    --btn-height-min: fit-content; // two rows: the one-line minimum would clip them
+    // Column direction makes justify-content the vertical axis: the base centre
+    // would float the icon mid-button once a taller sibling stretches the row,
+    // so icons stay pinned to the top and line up across a row of choices.
+    justify-content: flex-start;
+
+    // Centred here only — the global start keeps wrapped menu labels (mainnav,
+    // drawer) hugging the start edge.
+    .nds-label {
+      text-align: center;
+    }
+
+    // The chevron stays on the label's row: icon row on top, label + chevron below.
+    &.nds-menu-btn {
+      display: inline-grid;
+      grid-template-columns: auto auto;
+      justify-content: center;
+      align-content: start;
+
+      > :not(.nds-label) { grid-column: 1 / -1; justify-self: center; }
+      // After the label in placement order, so the loading placeholder holds the chevron's cell.
+      &::before, &::after { order: 1; }
+    }
+  }
+
+  // ==============================================
+  // BUTTON VARIANTS
+  // ==============================================
+
+  /* Primary Button (Green) */
+  &.nds-primary {
+    --btn-bg: var(--button-background-primary-default);
+    --btn-bg-hover: var(--button-background-primary-hovered);
+    --btn-bg-active: var(--button-background-primary-pressed);
+    --btn-bg-selected: var(--button-background-primary-selected);
+    --btn-color: var(--text-oncolor-primary);
+    --btn-indicator-color: var(--button-indicator-primary);
+    --btn-indicator-active: var(--button-indicator-primary);
+    --btn-indicator-selected: var(--button-indicator-primary);
+    --btn-loading-color: var(--text-oncolor-primary);
+    --btn-loading-track: var(--colors-alpha-white-20);
+  }
+
+  /* Neutral Button (Dark Gray) */
+  &.nds-neutral {
+    --btn-bg: var(--button-background-neutral-default);
+    --btn-bg-hover: var(--button-background-neutral-hovered);
+    --btn-bg-active: var(--button-background-neutral-pressed);
+    --btn-bg-selected: var(--button-background-neutral-selected);
+    --btn-color: var(--text-oncolor-primary);
+    --btn-indicator-color: var(--button-indicator-primary);
+    --btn-indicator-active: var(--button-indicator-primary);
+    --btn-indicator-selected: var(--button-indicator-primary);
+    --btn-loading-color: var(--text-oncolor-primary);
+    --btn-loading-track: var(--colors-alpha-white-20);
+  }
+
+  /* Secondary Solid Button (Light Gray) */
+  &.nds-secondary {
+    --btn-bg: var(--button-background-secondary-default);
+    --btn-bg-hover: var(--button-background-secondary-hovered);
+    --btn-bg-active: var(--button-background-secondary-pressed);
+    --btn-bg-selected: var(--button-background-secondary-selected);
+    --btn-color: var(--text-default);
+  }
+
+  /* Secondary Outline Button */
+  &.nds-secondary-outline {
+    --btn-bg: var(--button-background-transparent-default);
+    --btn-bg-hover: var(--button-background-secondary-hovered);
+    --btn-bg-active: var(--button-background-secondary-pressed);
+    --btn-bg-selected: var(--button-background-secondary-selected);
+    --btn-bg-disabled: var(--button-background-transparent-default);
+    --btn-color: var(--text-default);
+    --btn-border: var(--border-neutral-primary);
+    --btn-border-hover: var(--border-neutral-secondary);
+    --btn-border-active: var(--border-neutral-primary);
+    --btn-border-selected: var(--border-neutral-primary);
+    --btn-border-disabled: var(--border-neutral-secondary);
+  }
+
+  /* Subtle Button */
+  &.nds-subtle {
+    --btn-bg: var(--button-background-transparent-default);
+    --btn-bg-hover: var(--button-background-secondary-hovered);
+    --btn-bg-active: var(--button-background-secondary-pressed);
+    --btn-bg-selected: var(--button-background-secondary-selected);
+    --btn-bg-disabled: transparent;
+    --btn-color: var(--text-default);
+  }
+
+  /* Transparent Button */
+  &.nds-transparent {
+    --btn-bg: var(--button-background-transparent-default);
+    --btn-bg-hover: var(--button-background-transparent-hovered);
+    --btn-bg-active: var(--button-background-transparent-pressed);
+    --btn-bg-selected: var(--button-background-transparent-selected);
+    --btn-bg-disabled: transparent;
+    --btn-color: var(--text-default);
+    --btn-color-hover: var(--button-background-primary-hovered);
+    --btn-loading-color: var(--background-primary);
+
+    &.nds-color {
+      --btn-color: var(--button-background-primary-default);
+      --btn-color-hover: var(--text-default);
+    }
+
+    &:is([data-state~="selected"], [data-state~="open"], [data-state~="active"], [data-state~="current"]) {
+      color: var(--button-background-primary-selected);
+    }
+
+    &:is(:active, [data-state~="pressed"]) {
+      color: var(--button-background-primary-pressed);
+    }
+  }
+
+  // Button group border handling. The seam is the edge facing the previous
+  // button, so it follows the group's axis — tinting inline-start in a column
+  // would colour the group's outer side edge and leave the real seam plain.
+  // Disabled is excluded on every seam rule: they all outrank the base disabled
+  // rule, so without it a disabled button keeps an enabled-coloured inner edge.
+  @include btn-group-ends using ($first, $last) {
+    .nds-btn-group:not(.nds-vertical) &:not(#{$first}, #{$btn-disabled}) {
+      border-inline-start-color: var(--_btn-seam, var(--_btn-bg-hover));
+    }
+
+    .nds-btn-group.nds-vertical &:not(#{$first}, #{$btn-disabled}) {
+      border-block-start-color: var(--_btn-seam, var(--_btn-bg-hover));
+    }
+  }
+
+  // ==============================================
+  // ON-COLOR VARIANTS (Dark Backgrounds)
+  // ==============================================
+
+  &.nds-oncolor:is(.nds-primary, .nds-neutral) {
+    @include btn-oncolor-fill;
+  }
+
+  // The area gets these from its token rebind; the class alone rebinds nothing.
+  &.nds-oncolor:not(.nds-primary, .nds-neutral) {
+    --btn-indicator-color: var(--button-indicator-oncolor-default);
+    --btn-indicator-active: var(--button-indicator-oncolor-pressed);
+    --btn-indicator-selected: var(--button-indicator-oncolor-selected);
+  }
+
+  &:is(.nds-primary, .nds-neutral):not(.nds-destructive) {
+    @include oncolor {
+      @include btn-oncolor-fill;
+    }
+  }
+
+  // Dark neutral is the on-color fill: the dark-gray fill is lost on a dark page.
+  &.nds-neutral {
+    @include dark {
+      @include btn-oncolor-fill;
+    }
+  }
+
+  &:is(.nds-primary, .nds-neutral) {
+    @include dark {
+      --btn-bg-disabled: var(--button-background-oncolor-disabled);
+    }
+  }
+
+  @at-root {
+    .nds-btn.nds-oncolor,
+    :where(:root[data-theme~="dark"]) .nds-btn:not(.nds-primary, .nds-neutral),
+    .nds-btn:not(.nds-primary, .nds-neutral):where([data-theme~="dark"], [data-theme~="dark"] *),
+    .nds-btn:not(.nds-primary, .nds-neutral):where(#{$oncolor-area}) {
+      --btn-color-disabled: var(--text-default-oncolor-disabled);
+      // The alpha wash is an ONCOLOR treatment: the button sits on an arbitrary
+      // brand fill, so any fixed neutral would fight it. Dark overrides the
+      // surface below — the theme's backdrop is known, so the button gets to sit
+      // ON it instead of veiling it, which also keeps secondary distinct from
+      // subtle (whose hover is this very value).
+      &.nds-secondary {
+        --btn-bg: var(--button-background-transparent-hovered);
+        --btn-bg-hover: var(--button-background-transparent-hovered);
+        --btn-bg-active: var(--button-background-transparent-pressed);
+        --btn-bg-selected: var(--button-background-transparent-selected);
+        --btn-bg-disabled: var(--button-background-oncolor-disabled);
+        --btn-color: var(--text-oncolor-primary);
+        --btn-loading-color: var(--text-oncolor-primary);
+        --btn-loading-track: var(--colors-alpha-white-20);
+      }
+
+      &.nds-secondary-outline {
+        --btn-bg: var(--button-background-transparent-default);
+        --btn-bg-hover: var(--button-background-transparent-hovered);
+        --btn-bg-active: var(--button-background-transparent-pressed);
+        --btn-bg-selected: var(--button-background-transparent-selected);
+        --btn-bg-disabled: var(--button-background-transparent-default);
+        --btn-color: var(--text-oncolor-primary);
+        --btn-border: var(--border-oncolor);
+        --btn-border-hover: var(--border-oncolor);
+        --btn-border-active: var(--border-oncolor);
+        --btn-border-selected: var(--border-oncolor);
+        --btn-loading-color: var(--text-oncolor-primary);
+        --btn-loading-track: var(--colors-alpha-white-20);
+      }
+
+      &.nds-subtle {
+        --btn-bg: transparent;
+        --btn-bg-hover: var(--button-background-transparent-hovered);
+        --btn-bg-active: var(--button-background-transparent-pressed);
+        --btn-bg-selected: var(--button-background-transparent-selected);
+        --btn-bg-disabled: transparent;
+        --btn-color: var(--button-label-transparent-oncolor-default);
+        --btn-loading-color: var(--text-oncolor-primary);
+        --btn-loading-track: var(--colors-alpha-white-20);
+      }
+
+      &.nds-transparent {
+        --btn-bg: transparent;
+        --btn-bg-hover: transparent;
+        --btn-bg-active: transparent;
+        --btn-bg-selected: transparent;
+        --btn-color: var(--button-label-transparent-oncolor-default);
+        --btn-color-hover: var(--button-label-transparent-oncolor-hovered);
+        --btn-loading-color: var(--text-oncolor-primary);
+        --btn-loading-track: var(--colors-alpha-white-20);
+
+        &:is([data-state~="selected"], [data-state~="open"], [data-state~="active"], [data-state~="current"]) {
+          color: var(--button-label-transparent-oncolor-selected);
+        }
+
+        &:is(:active, [data-state~="pressed"]) {
+          color: var(--button-label-transparent-oncolor-pressed);
+        }
+      }
+    }
+
+  }
+
+  // ==============================================
+  // DESTRUCTIVE VARIANTS (Red Theme)
+  // ==============================================
+
+  &.nds-destructive {
+    &.nds-primary {
+      --btn-bg: var(--button-background-danger-primary-default);
+      --btn-bg-hover: var(--button-background-danger-primary-hovered);
+      --btn-bg-active: var(--button-background-danger-primary-pressed);
+      --btn-bg-selected: var(--button-background-danger-primary-selected);
+      --btn-color: var(--text-oncolor-primary);
+      --btn-loading-color: var(--text-oncolor-primary);
+      --btn-loading-track: var(--colors-alpha-white-20);
+    }
+
+    &.nds-secondary {
+      --btn-bg: var(--button-background-danger-secondary-default);
+      --btn-bg-hover: var(--button-background-danger-secondary-hovered);
+      --btn-bg-active: var(--button-background-danger-secondary-pressed);
+      --btn-bg-selected: var(--button-background-danger-secondary-selected);
+      --btn-color: var(--button-label-danger-secondary-default);
+      --btn-loading-color: var(--button-label-danger-secondary-default);
+    }
+
+    &.nds-secondary-outline {
+      --btn-bg: transparent;
+      --btn-bg-hover: var(--button-background-danger-secondary-hovered);
+      --btn-bg-active: var(--button-background-danger-secondary-pressed);
+      --btn-bg-selected: var(--button-background-danger-secondary-selected);
+      --btn-bg-disabled: var(--button-background-transparent-default);
+      --btn-color: var(--button-label-danger-secondary-default);
+      --btn-border: var(--button-border-danger);
+      --btn-border-hover: var(--button-border-danger);
+      --btn-border-active: var(--button-border-danger);
+      --btn-border-selected: var(--button-border-danger);
+      --btn-border-disabled: var(--border-neutral-secondary);
+      --btn-loading-color: var(--button-label-danger-secondary-default);
+    }
+
+    &.nds-subtle {
+      --btn-bg: transparent;
+      --btn-bg-hover: var(--button-background-danger-secondary-hovered);
+      --btn-bg-active: var(--button-background-danger-secondary-pressed);
+      --btn-bg-selected: var(--button-background-danger-secondary-selected);
+      --btn-bg-disabled: transparent;
+      --btn-color: var(--button-label-danger-secondary-default);
+      --btn-loading-color: var(--button-label-danger-secondary-default);
+    }
+
+    // No fill in any state: only the label deepens.
+    &.nds-transparent {
+      --btn-bg: transparent;
+      --btn-bg-hover: transparent;
+      --btn-bg-active: transparent;
+      --btn-bg-selected: transparent;
+      --btn-bg-disabled: transparent;
+      --btn-color: var(--button-label-danger-transparent-default);
+      --btn-color-hover: var(--button-label-danger-transparent-hovered);
+      --btn-loading-color: var(--button-label-danger-transparent-default);
+
+      &:is([data-state~="selected"], [data-state~="open"], [data-state~="active"], [data-state~="current"]) {
+        color: var(--button-label-danger-transparent-selected);
+      }
+
+      &:is(:active, [data-state~="pressed"]) {
+        color: var(--button-label-danger-transparent-pressed);
+      }
+    }
+  }
+
+  // ==============================================
+  // ON-COLOR DESTRUCTIVE VARIANTS
+  // ==============================================
+
+  @at-root {
+    // A brand fill looks the same in light and dark, so these reds are palette-direct.
+    .nds-btn.nds-oncolor.nds-destructive,
+    .nds-btn.nds-destructive#{$oncolor-area} {
+      --btn-loading-color: var(--text-oncolor-primary);
+      --btn-loading-track: var(--colors-alpha-white-20);
+
+      &.nds-secondary {
+        --btn-bg: var(--button-background-danger-secondary-oncolor-default);
+        --btn-bg-hover: var(--button-background-danger-secondary-oncolor-hovered);
+        --btn-bg-active: var(--button-background-danger-secondary-oncolor-pressed);
+        --btn-bg-selected: var(--button-background-danger-secondary-oncolor-selected);
+        --btn-color: var(--button-label-danger-secondary-oncolor-default);
+      }
+
+      &.nds-secondary-outline {
+        --btn-bg: transparent;
+        --btn-bg-hover: var(--button-background-danger-secondary-oncolor-hovered);
+        --btn-bg-active: var(--button-background-danger-secondary-oncolor-pressed);
+        --btn-bg-selected: var(--button-background-danger-secondary-oncolor-selected);
+        --btn-bg-disabled: var(--button-background-transparent-default);
+        --btn-color: var(--button-label-danger-oncolor-default);
+        --btn-color-hover: var(--button-label-danger-secondary-oncolor-hovered);
+        --btn-border: var(--button-border-danger-oncolor);
+        --btn-border-hover: var(--button-border-danger-oncolor);
+        --btn-border-active: var(--button-border-danger-oncolor);
+        --btn-border-selected: var(--button-border-danger-oncolor);
+        --btn-border-disabled: var(--border-neutral-secondary);
+
+        &:is([data-state~="selected"], [data-state~="open"], [data-state~="active"], [data-state~="current"]) {
+          color: var(--button-label-danger-secondary-oncolor-selected);
+        }
+
+        &:is(:active, [data-state~="pressed"]) {
+          color: var(--button-label-danger-secondary-oncolor-pressed);
+        }
+      }
+
+      &.nds-subtle {
+        --btn-bg: transparent;
+        --btn-bg-hover: var(--button-background-danger-secondary-oncolor-hovered);
+        --btn-bg-active: var(--button-background-danger-secondary-oncolor-pressed);
+        --btn-bg-selected: var(--button-background-danger-secondary-oncolor-selected);
+        --btn-bg-disabled: transparent;
+        --btn-color: var(--button-label-danger-oncolor-default);
+        --btn-color-hover: var(--button-label-danger-secondary-oncolor-hovered);
+
+        &:is([data-state~="selected"], [data-state~="open"], [data-state~="active"], [data-state~="current"]) {
+          color: var(--button-label-danger-secondary-oncolor-selected);
+        }
+
+        &:is(:active, [data-state~="pressed"]) {
+          color: var(--button-label-danger-secondary-oncolor-pressed);
+        }
+      }
+
+      &.nds-transparent {
+        --btn-color: var(--button-label-danger-oncolor-default);
+        --btn-color-hover: var(--button-label-danger-oncolor-hovered);
+        --btn-loading-color: var(--button-label-danger-oncolor-default);
+
+        &:is([data-state~="selected"], [data-state~="open"], [data-state~="active"], [data-state~="current"]) {
+          color: var(--button-label-danger-oncolor-selected);
+        }
+
+        &:is(:active, [data-state~="pressed"]) {
+          color: var(--button-label-danger-oncolor-pressed);
+        }
+      }
+    }
+  }
+
+  // ==============================================
+  // INDICATOR STYLES
+  // ==============================================
+
+  &.nds-indicator {
+    @include btn-indicator;
+
+    &:is(:hover, [data-state~="hover"])::before {
+      background-color: var(--_btn-indicator-color);
+    }
+
+    &:is(:focus-visible, [aria-selected="true"], [data-state~="open"], [data-state~="selected"], [data-state~="active"], [data-state~="current"], [data-state~="focused"])::before {
+      background-color: var(--_btn-indicator-selected);
+    }
+
+    &:is(:active, [data-state~="pressed"])::before {
+      background-color: var(--_btn-indicator-active);
+    }
+  }
+
+  // ==============================================
+  // ELLIPSIS BUTTON
+  // ==============================================
+
+  &.nds-ellipsis {
+    width: var(--_btn-size);
+    --btn-padding: 0;
+
+    &:not(.nds-loading)::after {
+      content: "";
+      display: inline-block;
+      width: var(--_btn-icon-size);
+      height: var(--_btn-icon-size);
+      background: currentColor;
+      mask: var(--nds-icon-more-horizontal) center / contain no-repeat;
+      opacity: var(--nds-icons-opacity);
+    }
+
+    // The dots only: while loading, ::after is the spinner.
+    &.nds-vertical:not(.nds-loading)::after {
+      rotate: 90deg;
+    }
+  }
+
+  // ==============================================
+  // ICON PSEUDO-ELEMENT BUTTONS (MENU, DIRECTIONAL)
+  // ==============================================
+
+  &:is(.nds-menu-btn, .nds-next, .nds-prev, .nds-up, .nds-down):not(.nds-loading)::after {
+    content: "";
+    display: inline-block;
+    position: relative;
+    width: var(--_btn-after-size, var(--_btn-icon-size));
+    height: var(--_btn-after-size, var(--_btn-icon-size));
+    flex-shrink: 0; // a squeezed button cuts its label, not the arrow
+    background: currentColor;
+    mask: var(--nds-icon-arrow-left-01) center / contain no-repeat;
+    opacity: var(--nds-icons-opacity);
+    rotate: -90deg;
+    transition: transform 0.1s ease;
+  }
+
+  &.nds-menu-btn {
+    --_btn-after-size: calc(var(--_btn-icon-size) - 4px);
+
+    // Self-only. A parent-state tail would put .nds-btn in the shared data-state
+    // set (PERF-06), so a toggle whose state lives on the parent writes
+    // aria-expanded on the button instead — mainnav dropdowns, sidemenu submenus.
+    &:is([data-state~="opening"], [data-state~="open"], [aria-expanded="true"])::after {
+      transform: rotate(180deg);
+    }
+  }
+
+  &.nds-next::after {
+    transform: rotate(90deg);
+
+    @include ltr {
+      transform: rotate(-90deg);
+    }
+  }
+
+  &.nds-prev {
+    flex-direction: row-reverse;
+
+    &::after {
+      transform: rotate(-90deg);
+
+      @include ltr {
+        transform: rotate(90deg);
+      }
+    }
+  }
+
+  &.nds-up::after {
+    transform: rotate(180deg);
+  }
+
+  // ==============================================
+  // LAYOUT MODIFIERS
+  // ==============================================
+
+  &.nds-lead-icon {
+    flex-direction: row;
+  }
+
+  &.nds-trail-icon {
+    flex-direction: row-reverse;
+  }
+
+  &.nds-full {
+    width: 100% !important;
+    justify-content: center !important;
+    min-width: var(--_btn-size);
+
+    .nds-label {
+      text-align: center !important;
+    }
+  }
+
+  &.nds-icon-only .nds-label {
+    @include label-hidden;
+  }
+
+  :is(&.nds-label-only, .nds-label-only) :is(i, svg, img) {
+    display: none;
+  }
+
+  /* Icon-Only Button Configurations */
+  &.nds-icon-only {
+    @include btn-icon-only;
+  }
+
+  // A label data-hidden hides in a range (data-hidden="sm", "sm sr") leaves the icon alone: the
+  // button is icon only there. Not a nav link (the nav sizes it) or a full-width bar. :where() keeps
+  // .nds-btn's weight, so a size knob still wins. ponytail: :has(), so a browser without it keeps the
+  // padded button; the label still hides.
+  @include mobile {
+    &:where(:not(.nds-nav-link, .nds-full, .nds-show-more):has(> .nds-label[data-hidden~="sm"])) { @include btn-icon-only; }
+  }
+  @include tablet {
+    &:where(:not(.nds-nav-link, .nds-full, .nds-show-more):has(> .nds-label[data-hidden~="md"])) { @include btn-icon-only; }
+  }
+  @include desktop('min') {
+    &:where(:not(.nds-nav-link, .nds-full, .nds-show-more):has(> .nds-label[data-hidden~="lg"])) { @include btn-icon-only; }
+  }
+
+  &.nds-circle {
+      border-radius: 999px;
+    }
+
+  /* Icon Sizing */
+  i {
+    flex-shrink: 0;
+    width: var(--_btn-icon-size);
+    height: var(--_btn-icon-size);
+    font-size: var(--_btn-icon-size);
+    line-height: var(--_btn-icon-size);
+  }
+
+  > .nds-avatar {
+    --_avatar-size-base: var(--_btn-icon-size);
+  }
+
+  // A photo ignores the transparent text color that hides the content under the spinner.
+  &.nds-loading > .nds-avatar {
+    visibility: hidden;
+  }
+
+  // ==============================================
+  // LOADING STATES
+  // ==============================================
+
+  &.nds-loading {
+    --loading-color: var(--_btn-loading-color);
+    --loading-track: var(--_btn-loading-track);
+    color: transparent !important;
+  }
+
+  // Icon-pseudo buttons: the icon ::after is an in-flow flex child that
+  // contributes to button width. While loading it becomes the absolute
+  // centered spinner, so a hidden in-flow ::before reserves the icon's
+  // box and the button keeps its width.
+  &:is(.nds-ellipsis, .nds-menu-btn, .nds-next, .nds-prev, .nds-up, .nds-down).nds-loading::before {
+    content: "";
+    width: var(--_btn-icon-size);
+    height: var(--_btn-icon-size);
+    visibility: hidden;
+  }
+
+  &.nds-menu-btn.nds-loading::before {
+    width: calc(var(--_btn-icon-size) - 4px);
+    height: calc(var(--_btn-icon-size) - 4px);
+  }
+
+  // ==============================================
+  // PROGRESS STATES
+  // ==============================================
+
+  &.nds-progress {
+    --_btn-icon-size: var(--btn-icon-size, calc(var(--_btn-size) / 2 + 2px));
+  }
+
+  .nds-progress-circle {
+    display: block;
+    position: absolute;
+    inset: 0;
+    margin: auto;
+    pointer-events: none;
+    // Inherit button colors
+    --progress-track-color: var(--_btn-loading-track, var(--colors-alpha-black-10));
+    --progress-color: var(--_btn-color);
+    --_progress-size-base: calc(var(--_btn-size) - 8px);
+
+    // Hide text/percentage display; the fill itself is Progress's, from --progress-value
+    .nds-progress-info {
+      display: none !important;
+    }
+  }
+
+  // Animated countdown when duration is set
+  &:not(.nds-progress-static) .nds-progress-circle {
+    svg circle.nds-progress-track {
+      // Override static value with animation
+      animation: button-progress-countdown linear forwards;
+      animation-duration: var(--progress-duration, 4000ms);
+    }
+  }
+
+  &:not(.nds-progress) .nds-progress-circle {
+    display: none;
+  }
+
+  // ==============================================
+  // NOTIFICATION BADGE
+  // ==============================================
+
+  :is(i, .nds-icon):has(.nds-badge) {
+    position: relative;
+  }
+
+  // Loading turns the icon into a spinner — the badge would sit on top of it.
+  &.nds-loading .nds-badge {
+    display: none;
+  }
+
+  .nds-badge {
+    // Follows the icon: 16px on a 24px icon, 14px on 20px, 12px on 16px.
+    --_badge-size: calc(var(--_btn-icon-size) / 2 + 4px);
+    position: absolute;
+    // 6px above a 24px icon, 4px above a smaller one, and never above the button: a scrolling
+    // parent (a tab list) cuts it there.
+    inset-block-start: max(-1 * clamp(4px, var(--_btn-icon-size) - 18px, 6px), (var(--_btn-icon-size) - var(--_btn-size)) / 2);
+    inset-inline-end: calc(var(--_badge-size) / -4);
+    font-size: calc(var(--_badge-size) / 2 + 2px);
+    font-family: var(--nds-font-family);
+    background-color: var(--background-error);
+    color: var(--text-oncolor-primary);
+    min-width: var(--_badge-size);
+    height: var(--_badge-size);
+    border-radius: 999px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    line-height: normal;
+    padding: var(--spacing-xs);
+    pointer-events: none;
+    z-index: 1;
+
+    // Drawn, not text: text would join the button's visible label and fail Label in Name.
+    &::after {
+      content: attr(data-count);
+    }
+  }
+}
+
+// ==============================================
+// BUTTON GROUPS
+// ==============================================
+
+.nds-btn-group {
+  @include btn-group-joined;
+
+  // Opt-in: no divider between the buttons (the 1px seam stays, transparent, so widths hold).
+  &.nds-seamless .nds-btn {
+    --_btn-seam: transparent;
+  }
+
+  // The group fills its container and the buttons share the width equally.
+  &.nds-full {
+    width: 100%;
+
+    > .nds-btn {
+      flex: 1 1 0;
+    }
+  }
+
+  // Stack down instead of across: the seam and the rounded ends move to the block
+  // axis (the row's rules skip .nds-vertical, so nothing here undoes them).
+  &.nds-vertical {
+    flex-direction: column;
+    // Every button takes the width of the widest one.
+    --btn-width: 100%;
+
+    .nds-btn {
+      padding-block: var(--_btn-padding);
+
+      &+.nds-btn {
+        border-block-start-width: 1px;
+      }
+
+      @include btn-group-ends using ($first, $last) {
+        &:not(#{$last}) {
+          border-block-end-width: 0;
+        }
+
+        &#{$first} {
+          border-start-start-radius: var(--btn-group-radius);
+          border-start-end-radius: var(--btn-group-radius);
+        }
+
+        &#{$last} {
+          border-end-start-radius: var(--btn-group-radius);
+          border-end-end-radius: var(--btn-group-radius);
+        }
+      }
+    }
+  }
+}
+
+// The seam tint above is the hover background, which assumes hover differs from
+// rest. Secondary sets them to one value on purpose, so its divider disappears —
+// and outline, borrowing the same hover value, draws its seam in the secondary
+// FILL colour rather than an edge colour. Both draw a real border instead:
+// --btn-border where the variant has one (so outline's seam matches its own edge
+// in either mode), falling back to the shared divider tint for solid secondary —
+// a 10% wash reads as an internal seam rather than an outer edge, and it stays
+// legible over the alpha fill secondary takes on a dark surface.
+@include btn-group-ends using ($first, $last) {
+  .nds-btn-group:not(.nds-vertical) .nds-btn:is(.nds-secondary, .nds-secondary-outline):not(#{$first}, #{$btn-disabled}) {
+    border-inline-start-color: var(--_btn-seam, var(--btn-border, var(--divider-color)));
+  }
+
+  .nds-btn-group.nds-vertical .nds-btn:is(.nds-secondary, .nds-secondary-outline):not(#{$first}, #{$btn-disabled}) {
+    border-block-start-color: var(--_btn-seam, var(--btn-border, var(--divider-color)));
+  }
+}
+
+// ==============================================
+// BUTTON PROGRESS ANIMATION
+// ==============================================
+
+@keyframes button-progress-countdown {
+  from {
+    stroke-dashoffset: 62.83px;
+  }
+
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+// ==============================================
+// ACCESSIBILITY & MEDIA QUERIES
+// ==============================================
+
+@include high-contrast {
+  .nds-btn {
+    border-width: 2px;
+
+    &:focus {
+      outline-width: 3px;
+    }
+  }
+}
+
+@include reduced-motion {
+  .nds-btn,
+  .nds-btn::after {
+    transition: none;
+    animation: none;
+  }
+}

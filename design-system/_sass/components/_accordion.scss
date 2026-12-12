@@ -1,0 +1,296 @@
+/**
+ * NDS Accordion Component
+ * Collapsible accordion component with NDS design tokens
+ *
+ * Structure:
+ * - Base accordion container (.nds-accordion)
+ * - Accordion items (.nds-accordion-item)
+ * - Interactive buttons (.nds-accordion-btn)
+ * - Collapsible content (.nds-accordion-collapse)
+ */
+
+@use '../mixins' as *;
+
+.nds-accordion {
+    --_accordion-header-height: var(--accordion-header-height, 56px);
+    --_accordion-header-padding: var(--accordion-header-padding, var(--spacing-xl, 16px));
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    gap: 0;
+
+    &.nds-lg {
+        --accordion-header-height: 56px;
+        --accordion-header-padding: var(--spacing-xl);
+    }
+
+    &.nds-md {
+        --accordion-header-height: 48px;
+        --accordion-header-padding: var(--spacing-lg);
+    }
+
+    &.nds-sm {
+        --accordion-header-height: 40px;
+        --accordion-header-padding: var(--spacing-md);
+    }
+
+
+    /* Accordion Items */
+    .nds-accordion-item {
+        position: relative;
+        border: none;
+        border-top: 1px solid var(--divider-color);
+        border-radius: 0;
+    }
+
+    /* Accordion Headers */
+    .nds-accordion-header {
+        margin: 0;
+        padding: 0;
+        font: inherit;
+    }
+
+    /* Accordion Buttons */
+    .nds-accordion-btn {
+        --btn-bg: var(--button-background-transparent-default);
+        --btn-bg-hover: var(--button-background-secondary-hovered);
+        --btn-bg-active: var(--button-background-secondary-pressed);
+        --btn-bg-selected: var(--button-background-transparent-default) !important;
+        --btn-height: var(--_accordion-header-height);
+        --nds-button-icon-size: 20px !important;
+        justify-content: space-between;
+        width: 100%;
+        border-radius: 0 !important;
+        padding: var(--_accordion-header-padding) var(--spacing-xl);
+        font-size: var(--typo-text-md-FS);
+        line-height: var(--typo-text-md-LH);
+        white-space: normal;
+
+        .nds-accordion-title {
+            display: block;
+            width: 100%;
+            text-align: start;
+            font-weight: var(--font-weight-semibold);
+        }
+    }
+
+    /* Accordion Collapse */
+    .nds-accordion-collapse {
+        display: grid;
+        grid-template-rows: 0fr;
+        overflow: clip;
+
+        .nds-accordion-content {
+            grid-row: 1 / span 2;
+            overflow: hidden;
+        }
+
+        &[data-state~="open"],
+        &[data-state~="opening"] {
+            grid-template-rows: 1fr;
+        }
+
+        // Only the moving states slide: a find-in-page open goes straight to open, so the match is already in place to scroll to.
+        &[data-state~="opening"],
+        &[data-state~="closing"] {
+            transition: grid-template-rows var(--nds-transition);
+        }
+
+        // until-found keeps the content in the box, or find-in-page could not reach it.
+        &:not([data-state], [hidden="until-found"]) .nds-accordion-content {
+            display: none;
+        }
+
+    }
+
+    /* Suppress init-time transition for auto-expanded sections. JS stamps
+       data-nds-accordion-initialized one rAF after setupInitialState so
+       the browser paints state="open" with this rule still applying — no
+       0fr → 1fr animation on load. User-driven toggles after init animate
+       normally via the .nds-accordion-collapse transition above. */
+    &:not([data-nds-accordion-initialized]) .nds-accordion-collapse {
+        transition: none;
+    }
+
+    /* Accordion Body */
+    .nds-accordion-body {
+        padding: var(--spacing-xl) var(--spacing-xl);
+        color: var(--text-default);
+    }
+
+    /* Minimal: no dividers, a flush fit-content toggle in neutral link colours at real button sizes */
+    &.nds-minimal {
+        .nds-accordion-item {
+            border-top: 0;
+        }
+
+        .nds-accordion-body {
+            padding: var(--_accordion-header-padding) 0;
+        }
+
+        .nds-accordion-btn {
+            --btn-bg-hover: transparent;
+            --btn-bg-active: transparent;
+            --btn-color: var(--link-neutral);
+            --btn-color-hover: var(--link-neutral-hovered);
+            --btn-height: var(--_btn-size);
+            --btn-icon-size: calc(var(--_btn-size) / 2);
+            --_btn-after-size: calc(var(--_btn-size) / 2); // chevron keeps its menu-btn size
+            width: fit-content;
+            padding: 0;
+            font-size: var(--_btn-FS);
+            line-height: var(--_btn-LH);
+
+            &:active {
+                color: var(--link-neutral-pressed);
+            }
+
+            .nds-accordion-title {
+                width: auto;
+            }
+        }
+
+        // Same values as .nds-btn.nds-md / .nds-sm
+        &.nds-md .nds-accordion-btn {
+            --_btn-size-base: 32px;
+            --_btn-gap-base: var(--spacing-sm);
+            --_btn-FS-base: var(--typo-text-sm-FS);
+            --_btn-LH-base: var(--typo-text-sm-LH);
+        }
+
+        &.nds-sm .nds-accordion-btn {
+            --_btn-size-base: 24px;
+            --_btn-gap-base: var(--spacing-xs);
+            --_btn-FS-base: var(--typo-text-xs-FS);
+            --_btn-LH-base: var(--typo-text-xs-LH);
+        }
+    }
+
+    /* Card View Styling */
+    &.nds-card {
+        --_card-gap-base: 0;
+        padding: 0;
+        overflow: hidden;
+
+        &:not(.nds-stroke) {
+            border: 0;
+        }
+
+        .nds-accordion-item:first-child {
+            border-top: 0;
+        }
+    }
+}
+
+
+
+
+// ==============================================
+// RESPONSIVE DESIGN & ACCESSIBILITY
+// ==============================================
+
+/* Accessibility Support */
+@include high-contrast {
+    .nds-accordion {
+        .nds-accordion-item {
+            border-color: var(--text-primary);
+        }
+
+        .nds-accordion-btn:focus {
+            outline-width: 3px;
+        }
+    }
+}
+
+@include reduced-motion {
+    .nds-accordion {
+        .nds-accordion-collapse {
+            transition: none;
+        }
+    }
+}
+
+@include print-media {
+    .nds-accordion {
+        .nds-accordion-collapse {
+            display: block !important;
+            height: auto !important;
+            content-visibility: visible !important;
+        }
+
+        .nds-accordion-content {
+            display: block !important;
+            overflow: visible !important;
+        }
+
+        .nds-accordion-btn {
+            background-color: transparent !important;
+        }
+    }
+}
+// ==============================================
+// PROCESSING SKELETON
+// ==============================================
+// While a filter pass runs on the accordion (e.g. faq-template targets it
+// with data-filter-items="nds-accordion-item"), items render as bars
+// instead of the spinner + dim (turned off at the end of this file). The same
+// look serves the pre-init hold: a not-yet-initialized filter target shows
+// shimmer (crit exempts accordions from its visibility hold and shapes the
+// item count; bar text is transparent so URL-filtered loads can't flash).
+// Skeleton is also the DEFAULT pre-init state: any accordion shows bars
+// until its own init stamp lands. The filter arm stays separate — a
+// filter-target accordion must keep its bars until the filter has applied
+// URL params, even after accordion init.
+:is(.nds-accordion.nds-loading,
+    .nds-accordion:not([data-nds-accordion-initialized]),
+    .nds-accordion[data-filter-items]:not([data-nds-filter-initialized])) {
+    @include skeleton-pulse;
+
+    .nds-accordion-item {
+
+        // The bar is fit-content, so space-between would center it between a
+        // leading icon and the chevron — auto margin keeps it at the start.
+        .nds-accordion-title {
+            margin-inline-end: auto;
+            @include skeleton-bar;
+        }
+
+        // Leading icons skeleton too — mask:none so
+        // masked icons paint their whole box as a block (a masked gradient
+        // would reveal the icon's shape); font glyphs die via the transparent
+        // color from skeleton-fill.
+        .nds-accordion-btn :is(.nds-icon, i) {
+            mask: none;
+            border-radius: var(--nds-skeleton-radius);
+            @include skeleton-fill;
+        }
+
+        // The chevron is the button's ::after — skeleton-fill's fit-content
+        // would collapse the empty pseudo, so it gets the fill alone.
+        .nds-accordion-btn::after {
+            mask: none;
+            background: var(--nds-skeleton-fill);
+            border-radius: var(--nds-skeleton-radius);
+            opacity: 1;
+        }
+
+        // Open items: one bar block over the body, inset to its padding (the
+        // content-box keyword sets origin+clip in one declaration, so the
+        // shorthand can't reset the clip); children hide so tag/button
+        // backgrounds don't paint through.
+        .nds-accordion-body {
+            background: var(--nds-skeleton-fill) content-box;
+            border-radius: var(--nds-skeleton-radius);
+            color: transparent !important;
+
+            >* {
+                visibility: hidden;
+            }
+        }
+    }
+}
+
+// Loading shows the skeleton above, not the spinner.
+.nds-accordion.nds-loading {
+    @include loading-skeleton-host;
+}

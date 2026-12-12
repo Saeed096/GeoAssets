@@ -1,0 +1,1014 @@
+/**
+ * NDS Cards - SCSS Version
+ * Card component for displaying content with featured icons, tags, ratings, buttons, and checkboxes
+ */
+
+@use '../mixins' as *;
+
+// ==============================================
+// BASE CARD STYLES
+// ==============================================
+
+// A card's knobs stop at a card nested inside it; a knob on any other parent (a list,
+// a section) reaches every card within. :where() keeps the reset at zero specificity,
+// so a consumer's single-class knob rule on the nested card still wins.
+// A list item skips it: a list in a card stops the outer card's knobs itself, and passes its own.
+// An outer size step stops at both.
+:where(.nds-card .nds-card:not(.nds-list > *), .nds-card .nds-list) {
+  @include card-knobs(initial);
+  @include card-md;
+}
+
+// A color or status card keeps its tint over a knob a parent sets; a knob on the card itself still wins.
+:where(.nds-card:is(.nds-color, [data-status], .nds-neutral, .nds-gray, .nds-yellow, .nds-red, .nds-blue, .nds-green)) {
+  --card-title-color: initial;
+  --card-subtitle-color: initial;
+  --card-number-color: initial;
+  --card-border-color-hover: initial;
+  --card-border-color-active: initial;
+}
+
+:where(.nds-card.nds-color) {
+  --card-bg: initial;
+  --card-bg-hover: initial;
+  --card-bg-active: initial;
+  --card-border-color: initial;
+}
+
+.nds-card {
+  // Internal custom properties with external fallbacks
+  --_card-bg-base: var(--background-card);
+  --_card-bg: var(--card-bg, var(--_card-bg-base));
+  --_card-bg-hover-base: var(--background-card-hovered);
+  --_card-bg-hover: var(--card-bg-hover, var(--_card-bg-hover-base));
+  // Pressed: the hover fill one step deeper, so every color variant gets one with no token of its own.
+  --_card-bg-active: var(--card-bg-active, color-mix(in srgb, var(--_card-bg-hover) 94%, var(--text-default)));
+  --_card-border-color-base: var(--border-neutral-primary);
+  --_card-border-color: var(--card-border-color, var(--_card-border-color-base));
+  --_card-border-color-hover-base: var(--border-primary);
+  --_card-border-color-hover: var(--card-border-color-hover, var(--_card-border-color-hover-base));
+  --_card-border-color-active-base: var(--border-neutral-primary);
+  --_card-border-color-active: var(--card-border-color-active, var(--_card-border-color-active-base));
+  // --card-padding sets both axes; the per-axis knobs fall back to it. A variant
+  // retunes the -base value, never --_card-padding-block itself, so the knob
+  // check is written once here instead of being restated at every override.
+  --_card-padding-base: var(--spacing-xl);
+  --_card-padding: var(--card-padding, var(--_card-padding-base));
+  --_card-padding-block-base: var(--_card-padding);
+  --_card-padding-inline-base: var(--_card-padding);
+  --_card-padding-block: var(--card-padding-block, var(--_card-padding-block-base));
+  --_card-padding-inline: var(--card-padding-inline, var(--_card-padding-inline-base));
+  // The size steps (gap, text, number, image width) keep their default in the fallback slot, as a
+  // part does, so a step a container sets reaches the card. The phone step retunes the default only.
+  --_card-gap-default: var(--spacing-3xl);
+  --_card-gap: var(--card-gap, var(--_card-gap-base, var(--_card-gap-default)));
+  --_card-corner-inset: 0px; // set here, so a nested card does not inherit an image card's inset
+
+  --_card-radius-base: var(--radius-lg);
+  --_card-radius: var(--card-radius, var(--_card-radius-base));
+  --_card-text-color-base: var(--text-primary-paragraph);
+  --_card-text-color: var(--card-text-color, var(--_card-text-color-base));
+  --_card-title-color-base: var(--text-display);
+  --_card-title-color: var(--card-title-color, var(--_card-title-color-base));
+  --_card-subtitle-color-base: var(--text-secondary);
+  --_card-subtitle-color: var(--card-subtitle-color, var(--_card-subtitle-color-base));
+  --_card-number-color-base: var(--text-primary-strong);
+  --_card-number-color: var(--card-number-color, var(--_card-number-color-base));
+  --_card-rating-color-base: var(--text-secondary-paragraph);
+  --_card-rating-color: var(--card-rating-color, var(--_card-rating-color-base));
+  // A card fills its box: what lays cards side by side (List, Grid, Swiper) sizes them.
+  // --card-width alone pins the width, so the max chains through it.
+  --_card-width-base: 100%;
+  --_card-width: var(--card-width, var(--_card-width-base));
+  --_card-width-min: var(--card-width-min, 0);
+  --_card-width-max: var(--card-width-max, var(--card-width, none));
+
+  font-family: var(--nds-font-family);
+  text-align: start;
+  background-color: var(--_card-bg);
+  // A card brings its own surface, so it has to bring its own ink: on a colored
+  // ancestor (oncolor content switcher, brand footer) unstructured content would
+  // otherwise inherit that ancestor's text colour and vanish. The named parts
+  // set their own colour and are unaffected; this only catches loose content.
+  color: var(--_card-text-color);
+  border: 1px solid transparent;
+  border-radius: var(--_card-radius);
+  padding: var(--_card-padding-block) var(--_card-padding-inline);
+
+  min-width: var(--_card-width-min);
+  width: var(--_card-width);
+  max-width: var(--_card-width-max);
+  position: relative;
+
+  // Display properties only for standard cards (cards with nds-card-* children)
+  display: flex;
+  flex-direction: column;
+  gap: var(--_card-gap);
+  flex-wrap: nowrap;
+
+  // Phones: a tighter gap leaves a narrow card, or a modal sheet, more room for its content.
+  @include mobile {
+    --_card-gap-default: var(--spacing-xl);
+  }
+
+  // Shadow variant
+  // A list's look class reaches its items: :where() keeps each rule at the card's own strength.
+  &:is(.nds-shadow, :where(.nds-list.nds-shadow) > *) {
+    box-shadow: var(--shadow-md);
+
+    &:not(.nds-stroke, :where(.nds-list.nds-stroke) > *) {
+      border: 1px solid var(--border-neutral-tertiary);
+
+      &.nds-oncolor,
+      &#{$oncolor-area} {
+        border-color: var(--colors-alpha-white-10);
+      }
+    }
+  }
+
+  // Stroke variant
+  &:is(.nds-stroke, :where(.nds-list.nds-stroke) > *) {
+    border: 1px solid var(--_card-border-color);
+  }
+
+  // Flush: the helper drops padding and border; a card loses its fill and shadow too, so it sits on the section.
+  &.nds-flush {
+    --_card-bg-base: transparent;
+    box-shadow: none;
+  }
+
+  &:is(.nds-horizontal, :where(.nds-list.nds-horizontal) > *) {
+    flex-direction: row;
+    // Actions are a SIBLING of the content, so a row card would line them up
+    // beside it — squeezing the text and pushing the buttons past the card
+    // edge. Wrapping puts them back on their own line under the row.
+    flex-wrap: wrap;
+    // The header sizes itself off the card's width, which only the card knows —
+    // a grid cell and the viewport are both the wrong ruler.
+    container-type: inline-size;
+
+    // An avatar or featured icon is its own size, so the header hugs it. An
+    // image is the one child that needs a real width, and asks for it here.
+    // The row breaks by content, not at a width: a part that no longer fits
+    // beside the text's reading room wraps. The content's huge grow keeps the
+    // free space in the row; a part alone on its line takes the line, so a
+    // wrapped image runs full width (its min-width follows the header).
+    .nds-card-header {
+      flex: 1 1 auto;
+      flex-direction: column;
+      flex-wrap: wrap;
+      align-content: flex-start;
+
+      .nds-card-image {
+        width: var(--card-image-width, var(--_card-image-width-base, 160px));
+        min-width: 100%;
+        max-width: 100%;
+        height: auto; // keeps its ratio: 100% would stretch it to the text's height
+
+      }
+    }
+
+    // 13rem keeps an icon, avatar or ring beside the text in a 360px card, and drops an image under it.
+    > .nds-card-content {
+      flex: 9999 1 13rem;
+      min-width: 0;
+    }
+
+    // A small header (an icon, an avatar) still fits beside 15rem on a narrow
+    // card: under 324px the header takes its own line and lays its children
+    // out as a row.
+    @container (width < 324px) {
+      .nds-card-header {
+        flex-basis: 100%;
+        flex-direction: row;
+      }
+    }
+
+    // The actions end the row when they fit beside the text, and take their own line when not.
+    // A 0 basis: the action row's 100% width would always push them onto a line of their own.
+    > .nds-card-actions {
+      flex: 1;
+    }
+
+    // In a row, the column's auto top margin drops the actions to the bottom; .nds-end keeps that.
+    > .nds-card-actions:not(.nds-end) {
+      margin-top: 0;
+    }
+
+    // A narrow card keeps the text its room, and .nds-wrap asks for it at every width: the actions go under it.
+    > .nds-card-actions.nds-wrap {
+      flex-basis: 100%;
+    }
+
+    @container (width < 480px) {
+      > .nds-card-actions {
+        flex-basis: 100%;
+      }
+    }
+
+    // Reverse: the header at the end side of the row, for a figure that closes it (a progress
+    // ring). row-reverse, not order: the header stays first, so once the row breaks it is on top.
+    &:is(.nds-reverse, :where(.nds-list.nds-reverse) > *) {
+      flex-direction: row-reverse;
+    }
+  }
+
+  // Color fill variant (tinted background) — default tracks brand primary.
+  // Status modifiers (.nds-green/.nds-yellow/etc. or [data-status]) override below.
+  &.nds-color {
+    --_card-bg-base: var(--background-primary-light);
+    --_card-bg-hover-base: var(--colors-primary-100);
+    --_card-border-color-base: var(--border-primary-light);
+    --_card-title-color-base: var(--text-primary-strong);
+
+    @include dark {
+      --_card-bg-hover-base: var(--colors-primary-alpha-20);
+    }
+  }
+
+  // Flat: no fill, no padding, a muted description, for items that read as text, not boxes.
+  // After the color fill, so a flat list keeps its items flat.
+  &:is(.nds-flat, :where(.nds-list.nds-flat) > *) {
+    --_card-bg-base: transparent;
+    --_card-padding-base: 0px; // a length: calc() drops a bare 0
+    --_card-text-color-base: var(--text-secondary-paragraph);
+  }
+
+  // Flow content: the block or prose margins space the children, so the flex gap would double them.
+  // A card with nds-card-* parts keeps its gap: the parts have no margins.
+  &:is(.nds-block, .nds-prose):not(:has(> [class*="nds-card-"])) {
+    --_card-gap-base: 0;
+  }
+
+  // Centers the content only: the global .nds-center utility would also center the
+  // card in its parent, which is the container's job. A modal keeps its own margin.
+  &.nds-center:not(.nds-modal) {
+    margin-inline: 0;
+  }
+
+  &:is(.nds-center, :where(.nds-list.nds-center) > *) {
+    text-align: center; // the list's .nds-center centers the list's text, and the card's own start would win over it
+
+    :is(.nds-card-header, .nds-card-content > *, .nds-card-text > *, .nds-card-tags, .nds-card-actions) {
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+    }
+
+    :is(.nds-card-rating) {
+      flex-direction: column;
+    }
+
+    // The text is a block: a narrow part (a logo) centers on its margins.
+    .nds-card-text > :not(.nds-card-corner) {
+      margin-inline: auto;
+    }
+
+  }
+
+  // Short content sits in the middle of a taller card, or beside a taller header in a row card.
+  &:is(.nds-middle, :where(.nds-list.nds-middle) > *) :is(.nds-card-content, .nds-card-text) {
+    justify-content: center;
+  }
+
+  // The text is a block: align-content centers its lines.
+  &:is(.nds-middle, :where(.nds-list.nds-middle) > *) .nds-card-text {
+    align-content: center;
+  }
+
+  // A part marked .nds-breakout runs to the nearest card's sides, and to its top or
+  // bottom edge when it sits there. The part re-pads its own content (drawer rows).
+  .nds-breakout {
+    --_breakout-start: initial;
+    --_breakout-end: initial;
+    --_breakout-radius-start: initial;
+    --_breakout-radius-end: initial;
+    width: calc(100% + 2 * var(--_card-padding-inline));
+    margin-inline: calc(-1 * var(--_card-padding-inline));
+    margin-block: calc(-1 * var(--_breakout-start, 0px)) calc(-1 * var(--_breakout-end, 0px));
+  }
+
+  > .nds-breakout:first-child,
+  > .nds-card-content:first-child > .nds-breakout:first-child {
+    --_breakout-start: var(--_card-padding-block);
+    --_breakout-radius-start: calc(var(--_card-radius) - 1px);
+  }
+
+  > .nds-breakout:last-child,
+  > .nds-card-content:last-child > .nds-breakout:last-child {
+    --_breakout-end: var(--_card-padding-block);
+    --_breakout-radius-end: calc(var(--_card-radius) - 1px);
+  }
+
+
+  // ==============================================
+  // CARD HEADER SECTION
+  // ==============================================
+
+  .nds-card-header {
+    position: relative;
+    display: flex;
+    gap: var(--spacing-xl);
+
+    &:is(:has(.nds-close), .nds-horizontal) {
+      width: 100%;
+      flex-direction: row;
+      justify-content: space-between;
+    }
+
+    // Title in the header (a variant): the text centers on the icon, whatever its size.
+    > :is(.nds-card-text, .nds-card-title) {
+      align-self: center;
+    }
+
+    > .nds-card-text > * + * {
+      margin-block-start: 0;
+    }
+  }
+
+  // A centred card centres its header too. Wins on source order over the
+  // space-between rule above, which would otherwise pin the featured icon to
+  // the start. The close button leaves the flow so it cannot pull it off-centre.
+  &:is(.nds-center, :where(.nds-list.nds-center) > *) .nds-card-header {
+    justify-content: center;
+
+    .nds-close {
+      position: absolute;
+      top: 0;
+      inset-inline-end: 0;
+    }
+  }
+
+  .nds-card-image:not(.nds-avatar) {
+    @include image-frame('2 / 1');
+    height: 100%;
+  }
+
+  &:not(.nds-center, :where(.nds-list.nds-center) > *) .nds-card-featured-icon {
+    align-self: flex-start;
+  }
+
+  // ==============================================
+  // CARD CONTENT SECTION
+  // ==============================================
+
+  .nds-card-content {
+    display: flex;
+    flex-direction: column;
+    gap: var(--_card-gap);
+    width: 100%;
+    flex: 1;
+
+    // As a Scroll More host its children are the scroller and Show more: they take --scroll-gap,
+    // and the card gap moves to the parts inside the scroller.
+    &.nds-scroll-more { gap: var(--_scroll-gap); }
+  }
+
+  // A block, not a flex column or a grid: a .nds-card-corner written first floats, and the
+  // title wraps around it, like the section head's float action. Margins space the parts.
+  .nds-card-text {
+    display: flow-root;
+    width: 100%;
+    white-space: wrap;
+    flex: 1;
+
+    // Small items (a status tag, a bare checkbox, small buttons) at the end of the title line.
+    > .nds-card-corner {
+      float: inline-end;
+      margin-inline-start: var(--spacing-md);
+      display: flex;
+      align-items: center;
+      gap: var(--spacing-md);
+      // One title line tall: a taller item (a 32px button) centers on the line and overflows evenly.
+      height: var(--card-title-LH, var(--_card-title-LH-base, var(--typo-text-lg-LH)));
+      --form-width: auto; // a bare checkbox keeps its own size beside a tag
+      // Small extras: a step below the card's parts. A part's class still wins.
+      @include tag-xs;
+      @include btn-sm;
+    }
+
+    > .nds-card-corner + * {
+      margin-block-start: 0;
+    }
+  }
+
+  // Block beat nds-truncate's zero-specificity -webkit-box and killed its clamp.
+  .nds-card-title:not(.nds-truncate) {
+    display: block;
+  }
+
+  .nds-card-title {
+    font-size: var(--card-title-FS, var(--_card-title-FS-base, var(--typo-text-lg-FS)));
+    line-height: var(--card-title-LH, var(--_card-title-LH-base, var(--typo-text-lg-LH)));
+    font-weight: var(--font-weight-bold);
+    color: var(--_card-title-color);
+    margin: 0;
+    width: 100%;
+  }
+
+  .nds-card-subtitle {
+    display: block;
+    font-size: var(--card-subtitle-FS, var(--_card-subtitle-FS-base, var(--typo-text-md-FS)));
+    line-height: var(--card-subtitle-LH, var(--_card-subtitle-LH-base, var(--typo-text-md-LH)));
+    font-weight: var(--font-weight-semibold);
+    color: var(--_card-subtitle-color);
+    margin: 0;
+    width: 100%;
+  }
+
+
+  .nds-card-description {
+    font-size: var(--card-description-FS, var(--_card-description-FS-base, var(--typo-text-md-FS)));
+    line-height: var(--card-description-LH, var(--_card-description-LH-base, var(--typo-text-md-LH)));
+    font-weight: var(--font-weight-regular);
+    color: var(--_card-text-color);
+    margin: 0;
+    width: 100%;
+  }
+
+  // Text sizes, like .nds-card-number's: each step drops title, subtitle and description one rung.
+  // LG is the default, as a class so the text keeps it in a sized card.
+  .nds-card-text.nds-lg {
+    --_card-title-FS-base: var(--typo-text-lg-FS);
+    --_card-title-LH-base: var(--typo-text-lg-LH);
+    --_card-subtitle-FS-base: var(--typo-text-md-FS);
+    --_card-subtitle-LH-base: var(--typo-text-md-LH);
+    --_card-description-FS-base: var(--typo-text-md-FS);
+    --_card-description-LH-base: var(--typo-text-md-LH);
+  }
+
+  .nds-card-text.nds-md {
+    --_card-title-FS-base: var(--typo-text-md-FS);
+    --_card-title-LH-base: var(--typo-text-md-LH);
+    --_card-subtitle-FS-base: var(--typo-text-sm-FS);
+    --_card-subtitle-LH-base: var(--typo-text-sm-LH);
+    --_card-description-FS-base: var(--typo-text-sm-FS);
+    --_card-description-LH-base: var(--typo-text-sm-LH);
+  }
+
+  .nds-card-text.nds-sm {
+    --_card-title-FS-base: var(--typo-text-sm-FS);
+    --_card-title-LH-base: var(--typo-text-sm-LH);
+    --_card-subtitle-FS-base: var(--typo-text-xs-FS);
+    --_card-subtitle-LH-base: var(--typo-text-xs-LH);
+    --_card-description-FS-base: var(--typo-text-xs-FS);
+    --_card-description-LH-base: var(--typo-text-xs-LH);
+  }
+
+  // After the parts' own margin: 0, so it wins on source order.
+  .nds-card-text > * + * {
+    margin-block-start: var(--spacing-md);
+  }
+
+  // ==============================================
+  // CARD TAGS SECTION
+  // ==============================================
+
+  .nds-card-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--spacing-md);
+    align-items: flex-start;
+  }
+
+  // ==============================================
+  // CARD RATING SECTION
+  // ==============================================
+
+  .nds-card-rating {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-xs);
+  }
+
+  // The --_card-*-FS/LH values below are steps a list's size sets on its items.
+  .nds-card-rating-text {
+    font-size: var(--_card-rating-text-FS-base, var(--typo-text-xs-FS));
+    line-height: var(--_card-rating-text-LH-base, var(--typo-text-xs-LH));
+    font-weight: var(--font-weight-regular);
+    color: var(--_card-rating-color);
+    margin: 0;
+  }
+
+  // ==============================================
+  // CARD PRICE SECTION
+  // ==============================================
+
+  // Value line — a price, a rate, a size. The wrapper's own type IS the muted
+  // suffix style, so bare text like "/ كجم" needs no class; an element child is
+  // the prominent value (a .nds-number-format, or a word such as "Free"); a <s>
+  // child is the crossed-out original.
+  .nds-card-value {
+    display: flex;
+    align-items: baseline;
+    gap: var(--spacing-sm);
+    font-size: var(--_card-value-unit-FS-base, var(--typo-text-sm-FS));
+    line-height: var(--_card-value-unit-LH-base, var(--typo-text-sm-LH));
+    color: var(--_card-text-color);
+
+    > :not(s) {
+      font-size: var(--_card-value-FS-base, var(--typo-text-xl-FS));
+      line-height: var(--_card-value-LH-base, var(--typo-text-xl-LH));
+      font-weight: var(--font-weight-bold);
+      color: var(--_card-title-color);
+    }
+
+    s {
+      font-size: var(--_card-value-was-FS-base, var(--typo-text-md-FS));
+      line-height: var(--_card-value-was-LH-base, var(--typo-text-md-LH));
+    }
+  }
+
+  // ==============================================
+  // CARD CORNER
+  // ==============================================
+
+  // The corner is always written first in the text. Below a header it leaves the title line
+  // for the card's top end corner, beside the header. A row card keeps it on the title line,
+  // which already sits in that corner, until a narrow one stacks.
+  &:not(.nds-horizontal, :where(.nds-list.nds-horizontal) > *) > .nds-card-header ~ .nds-card-content > .nds-card-text > .nds-card-corner {
+    position: absolute;
+    top: calc(var(--_card-padding-block) + var(--_card-corner-inset));
+    inset-inline-end: calc(var(--_card-padding-inline) + var(--_card-corner-inset));
+    z-index: 3;
+  }
+
+  // An image header starts at the padding, so the corner moves inside the image.
+  // ponytail: :has() for a static structure check, read once at first paint; a class on the card if it ever costs.
+  &:has(> .nds-card-header > .nds-card-image) {
+    --_card-corner-inset: var(--spacing-md);
+  }
+
+  &:is(.nds-horizontal, :where(.nds-list.nds-horizontal) > *) {
+    @container (width < 324px) {
+      > .nds-card-content > .nds-card-text > .nds-card-corner {
+        position: absolute;
+        top: calc(var(--_card-padding-block) + var(--_card-corner-inset));
+        inset-inline-end: calc(var(--_card-padding-inline) + var(--_card-corner-inset));
+        z-index: 3;
+      }
+    }
+  }
+
+
+  // ==============================================
+  // CARD ACTIONS SECTION
+  // ==============================================
+
+  .nds-card-actions {
+    align-items: flex-start;
+    width: 100%;
+    margin-top: auto;
+    @include action-row;
+  }
+}
+
+// ==============================================
+// CARD FORM SECTION
+// ==============================================
+
+// The meta block owns a flex column. A <form> inside a card deliberately does
+// NOT — it stays display:contents (see _form.scss) so the card's own flex
+// column reaches .nds-card-content directly. Making the form a flex item breaks
+// the shrink chain, and a long form in a modal then grows past max-height
+// instead of scrolling. Same gap either way, so nothing moves visually.
+.nds-card .nds-card-meta {
+  display: flex;
+  flex-direction: column;
+  gap: var(--_card-gap);
+  width: 100%;
+}
+
+
+// ==============================================
+// CARD VARIANTS
+// ==============================================
+
+// The card's big number, in any card; a centered card centers it.
+.nds-card .nds-card-number {
+  color: var(--_card-number-color);
+  font-size: var(--_card-number-FS-base, var(--typo-display-clamp-lg-FS));
+  line-height: 1;
+  letter-spacing: -0.96px;
+  direction: ltr;
+  display: flex; // a number format inside keeps its gap, symbol order and icon centering
+  width: 100%;
+  --nds-skeleton-width: 100%; // the loading bar spans the row the number does
+
+  &.nds-lg {
+    font-size: var(--typo-display-clamp-lg-FS);
+  }
+
+  &.nds-md {
+    font-size: var(--typo-display-clamp-md-FS);
+  }
+
+  &.nds-sm {
+    font-size: var(--typo-display-clamp-sm-FS);
+  }
+}
+
+// Starts on the card's side, not the forced ltr's: :dir() reads the dir attribute, not CSS direction.
+// Chrome resolves match-parent against the element's own direction, so it cannot do this.
+// start/end follow the forced ltr, not a number format's reversed row. text-align lines up a wrapped number.
+.nds-card .nds-card-number {
+  justify-content: start;
+  text-align: left;
+
+  &:where(:dir(rtl)) {
+    justify-content: end;
+    text-align: right;
+  }
+}
+
+
+// ==============================================
+// COLORED CARD VARIANTS
+// ==============================================
+
+// PERF-04 variant-grid: deliberate 4-axis composition (base × oncolor-guard × variant-color × variant-style); restructuring to Solution A would add ~12 class definitions to the bundle for a sub-ms per-match improvement. Tradeoff resolves toward keeping bytes off the wire.
+// --card-border-color and --card-title-color are scoped to &.nds-color so status alone never tints chrome;
+// alerts and cards both inherit this gate (no .nds-alert exclusion needed).
+// The featured-icon fill/glyph colors come from the featured-icon core, whose
+// status cascade keys on these same aliases — so only card-specific deltas live
+// here: neutral's softer --featuredicon-color, the .nds-color alpha tints, oncolor/disabled.
+// :where() keeps the on-color area out at no specificity cost.
+.nds-card:not(.nds-oncolor, [disabled]):not(:where(#{$oncolor-area})) {
+  &:is(.nds-neutral, .nds-gray, [data-status="neutral"]) {
+    --_card-border-color-hover-base: var(--colors-neutral-500);
+    --_card-border-color-active-base: var(--colors-neutral-300);
+    --_card-title-color-base: var(--text-display);
+    --_card-subtitle-color-base: var(--text-secondary-paragraph); // a neutral card carries no brand accent
+    --_card-number-color-base: var(--colors-neutral-600);
+    --featuredicon-color: var(--colors-neutral-600); // softer than the core's neutral-700
+
+    &.nds-color {
+      --_card-bg-base: var(--colors-neutral-50);
+      --_card-bg-hover-base: var(--colors-neutral-100);
+      --_card-border-color-base: var(--border-neutral-secondary);
+      --featuredicon-bg: var(--featuredicons-background-neutral-light);
+    }
+
+    @include dark {
+      --_card-number-color-base: var(--colors-neutral-400);
+      --featuredicon-color: var(--colors-neutral-400);
+
+      &.nds-color {
+        --_card-bg-base: var(--colors-alpha-white-10);
+        --_card-bg-hover-base: var(--colors-alpha-white-20);
+        --_card-border-color-base: var(--colors-neutral-500);
+      }
+    }
+  }
+
+  &:is(.nds-yellow, [data-status="warning"]) {
+    --_card-border-color-hover-base: var(--colors-yellow-600);
+    --_card-border-color-active-base: var(--colors-yellow-300);
+    --_card-title-color-base: var(--text-warning);
+    --_card-number-color-base: var(--text-warning);
+
+    &.nds-color {
+      --_card-bg-base: var(--background-warning-light);
+      --_card-bg-hover-base: var(--colors-yellow-100);
+      --_card-border-color-base: var(--border-warning-light);
+      --featuredicon-bg: var(--colors-yellow-alpha-10);
+    }
+
+    @include dark {
+      &.nds-color {
+        --_card-bg-hover-base: var(--colors-yellow-alpha-20);
+        --_card-border-color-base: var(--colors-yellow-700);
+      }
+    }
+  }
+
+  &:is(.nds-red, [data-status="error"], [data-status="critical"]) {
+    --_card-border-color-hover-base: var(--colors-red-600);
+    --_card-border-color-active-base: var(--colors-red-300);
+    --_card-title-color-base: var(--text-error);
+    --_card-number-color-base: var(--text-error);
+
+    &.nds-color {
+      --_card-bg-base: var(--background-error-light);
+      --_card-bg-hover-base: var(--colors-red-100);
+      --_card-border-color-base: var(--border-error-light);
+      --featuredicon-bg: var(--colors-red-alpha-10);
+    }
+
+    @include dark {
+      &.nds-color {
+        --_card-bg-hover-base: var(--colors-red-alpha-20);
+        --_card-border-color-base: var(--colors-red-700);
+      }
+    }
+  }
+
+  &:is(.nds-blue, [data-status="info"]) {
+    --_card-border-color-hover-base: var(--colors-blue-600);
+    --_card-border-color-active-base: var(--colors-blue-300);
+    --_card-title-color-base: var(--text-info);
+    --_card-number-color-base: var(--text-info);
+
+    &.nds-color {
+      --_card-bg-base: var(--background-info-light);
+      --_card-bg-hover-base: var(--colors-blue-100);
+      --_card-border-color-base: var(--border-info-light);
+      --featuredicon-bg: var(--colors-blue-alpha-10);
+    }
+
+    @include dark {
+      &.nds-color {
+        --_card-bg-hover-base: var(--colors-blue-alpha-20);
+        --_card-border-color-base: var(--colors-blue-700);
+      }
+    }
+  }
+
+  &:is(.nds-green, [data-status="success"]) {
+    --_card-border-color-hover-base: var(--colors-green-600);
+    --_card-border-color-active-base: var(--colors-green-300);
+    --_card-title-color-base: var(--text-success);
+    --_card-number-color-base: var(--text-success);
+
+    &.nds-color {
+      --_card-bg-base: var(--background-success-light);
+      --_card-bg-hover-base: var(--colors-green-100);
+      --_card-border-color-base: var(--border-success-light);
+      --featuredicon-bg: var(--colors-green-alpha-10);
+    }
+
+    @include dark {
+      &.nds-color {
+        --_card-bg-hover-base: var(--colors-green-alpha-20);
+        --_card-border-color-base: var(--colors-green-700);
+      }
+    }
+  }
+
+  // A card's status colours the icon and number, not the title; an alert keeps its own.
+  &:is(.nds-yellow, .nds-red, .nds-blue, .nds-green, [data-status]):not(.nds-alert) {
+    --_card-title-color-base: var(--text-display);
+  }
+}
+
+// ==============================================
+// ONCOLOR VARIANT (for dark backgrounds)
+// ==============================================
+
+.nds-card.nds-oncolor,
+.nds-card#{$oncolor-area} {
+  --_card-bg-base: var(--colors-alpha-white-10);
+  --_card-bg-hover-base: var(--colors-alpha-white-20);
+  --_card-border-color-base: var(--colors-alpha-white-20);
+  --_card-border-color-hover-base: var(--colors-alpha-white-40);
+  --_card-border-color-active-base: var(--colors-alpha-white-30);
+  --_card-text-color-base: var(--text-oncolor-primary);
+  --_card-title-color-base: var(--text-oncolor-primary);
+  --_card-subtitle-color-base: var(--text-oncolor-secondary);
+  --_card-number-color-base: var(--text-oncolor-primary);
+  --featuredicon-bg: var(--colors-alpha-white-10);
+  --featuredicon-color: var(--featuredicons-icon-oncolor);
+  --_card-rating-color-base: var(--colors-alpha-white-80);
+}
+
+// A card that is an area paints its fill. :not([popover]) matches the on-color block's weight, which
+// reaches the host too, so this later rule wins.
+.nds-card:is(#{$fill-any-host}):not([popover]) {
+  --_card-bg-base: var(--nds-area-color);
+  --_card-bg-hover-base: color-mix(in srgb, var(--nds-area-color) 90%, var(--colors-base-white));
+  background-image: var(--nds-area-image);
+}
+
+
+// ==============================================
+// INTERACTIVE STATES
+// ==============================================
+
+.nds-card:is(a, button) {
+  cursor: pointer;
+
+  &:hover {
+    background-color: var(--_card-bg-hover);
+  }
+
+  &:active {
+    transform: translateY(0);
+    background-color: var(--_card-bg-active);
+  }
+
+  // Shadow variant interactive states
+  &.nds-shadow {
+    &:hover {
+      box-shadow: var(--shadow-lg);
+    }
+
+    &:active {
+      box-shadow: var(--shadow-md);
+    }
+  }
+
+  // Stroke variant interactive states
+  &.nds-stroke {
+    &:hover {
+      border-color: var(--_card-border-color-hover);
+    }
+
+    &:active {
+      border-color: var(--_card-border-color-active);
+    }
+  }
+}
+
+// ==============================================
+// DISABLED STATE
+// ==============================================
+
+.nds-card:is([disabled], .nds-disabled) {
+  --_card-bg: var(--background-disabled);
+  --_card-text-color: var(--text-default-disabled);
+  --_card-title-color: var(--text-default-disabled);
+  --_card-subtitle-color: var(--text-default-disabled);
+  --_card-number-color: var(--text-default-disabled);
+  --_card-border-color: var(--border-disabled);
+  --featuredicon-color: var(--icon-default-disabled);
+  --featuredicon-bg: var(--background-inverse-disabled);
+  --_card-rating-color: var(--text-default-disabled);
+  box-shadow: none;
+  pointer-events: none;
+
+  :is(.nds-card-image, .nds-card-meta, .nds-card-tags, .nds-card-corner .nds-tag, .nds-progress-circle) {
+    opacity: 0.5;
+  }
+
+  // A control the page marked disabled shows its own disabled look; the fade only covers one it missed.
+  .nds-btn:not(:disabled, [aria-disabled="true"], [data-state~="disabled"]),
+  .nds-card-corner .nds-checkbox-input:not(:disabled) {
+    opacity: 0.5;
+  }
+}
+
+// ==============================================
+// PROCESSING SKELETON
+// ==============================================
+// While a filter/pagination pass runs, the loading container renders its
+// cards as skeleton placeholders instead of the spinner + dim (turned
+// off at the end of this file). The card chrome (bg, border, padding) stays; content
+// slots become gradient bars/fills. Bars pulse via the shared `processing`
+// keyframes; the a11y reduce-motion kill leaves them static.
+// The same look serves the pre-init hold: not-yet-initialized filter grids
+// and paged content show shimmer cards (crit exempts card grids from its
+// visibility hold and shapes the item count; text is transparent and
+// content hidden, so URL-filtered loads can't flash).
+// Also applies to a directly-marked card (.nds-loading on the card
+// root) — the "normal" single-component loading pattern — to a loading
+// swiper deck, and, since cards have no JS init sentinel, to every card
+// before the page stamp (html:not([data-nds-loaded])): the
+// no-JS-component default for the visible pre-stamp window (regions
+// revealed at main-CSS load).
+// One branch, so each nested rule prints the list once; every case takes the loading grid's weight.
+.nds-card:is(.nds-loading,
+  :is(.nds-grid, .nds-paged-content, .nds-swiper).nds-loading *,
+  .nds-grid[data-filter-items]:not([data-nds-filter-initialized]) *,
+  .nds-paged-content:not([data-paged-initialized]) *,
+  html:not([data-nds-loaded]) *) {
+  // Shown cards only: restyling a card that carries the pulse costs ~5x, and a
+  // paged list hides ~100 of them before the reveal (~100 ms at CPU ×6.6).
+  &:not([hidden]) {
+    @include skeleton-pulse;
+  }
+
+  :is(.nds-card-title, .nds-card-subtitle, .nds-card-description,
+    .nds-card-number, .nds-card-rating-text) {
+    @include skeleton-bar;
+  }
+
+  // One bar the width of the price line.
+  .nds-card-value {
+    @include skeleton-bar;
+
+    // Outranks the value line's own colour on the prominent value.
+    > * {
+      color: transparent;
+    }
+  }
+
+  .nds-card-image:not(.nds-avatar) {
+    aspect-ratio: var(--image-ratio, 2/1);
+    border-radius: var(--image-radius, var(--radius-md));
+    overflow: hidden;
+    // Not skeleton-fill: its fit-content width beats the row's image width and stacks the card.
+    background: var(--nds-skeleton-fill);
+
+    img {
+      visibility: hidden;
+    }
+  }
+
+  // A drawer's rows keep the drawer's own skeleton, not one block each.
+  .nds-drawer {
+    @include skeleton-drawer-rows;
+  }
+
+  :is(.nds-tag, .nds-chip, .nds-btn):not(.nds-tab, .nds-accordion-btn, .nds-drawer-list .nds-btn) {
+    border-color: transparent;
+    border-radius: var(--nds-skeleton-radius);
+    @include skeleton-fill;
+
+    >* {
+      visibility: hidden;
+    }
+  }
+
+  :is(.nds-featured-icon, .nds-avatar) {
+    @include skeleton-fill;
+
+    :is(i, .nds-icon, img) {
+      visibility: hidden;
+    }
+  }
+
+  .nds-date-tile {
+    @include skeleton-date-tile;
+  }
+
+  // A status chip as one disc, no ring. Not skeleton-fill: the chip keeps its own size.
+  .nds-feedback-icon {
+    --feedback-ring: transparent;
+    background: var(--nds-skeleton-fill);
+
+    > i {
+      visibility: hidden;
+    }
+  }
+
+  // A progress ring as its empty grey track: a stroke cannot take the gradient fill.
+  .nds-progress-circle {
+    --progress-color: transparent;
+
+    .nds-progress-info {
+      visibility: hidden;
+    }
+  }
+
+  // One bar per fact; its icon goes with the text color.
+  .nds-meta-item {
+    @include skeleton-bar;
+  }
+
+  // Rating renders as one bar (stars hidden, fit-content) like the other slots.
+  .nds-rating {
+    border-radius: var(--nds-skeleton-radius);
+    @include skeleton-fill;
+
+    .nds-rating-star {
+      visibility: hidden;
+    }
+  }
+}
+
+// Loading shows the skeleton above, not the spinner.
+:is(.nds-grid, .nds-paged-content, .nds-card).nds-loading {
+  @include loading-skeleton-host;
+}
+
+// The parts' card sizes, as the canon writes them: an LG icon, an XL avatar, an MD ring, SM tags and stars.
+// On the header and content only, so a part a card merely wraps keeps its own size; a step or a part's class wins.
+.nds-card:not(.nds-modal, .nds-definition-list, .nds-stepper) > :is(.nds-card-header, .nds-card-content) {
+  --_featuredicon-size-default: 48px;
+  --_avatar-size-default: 64px;
+  --_progress-size-default: 80px;
+  --_star-size-default: 24px;
+  --_tag-height-default: 24px;
+  --_tag-fs-default: var(--typo-text-sm-FS);
+  --_tag-padding-inline-default: var(--spacing-md);
+}
+
+// A status card's feedback chip, in the header: the card's step sizes it; a size class on the chip wins.
+:where(.nds-card > .nds-card-header) > .nds-feedback {
+  --_feedback-size-base: var(--_card-feedback-size-base, 48px);
+  --_feedback-spin-shrink: 8px;
+}
+
+// Size: every part one step. A container passes a step with the same mixin on itself (a list here);
+// the card's own class wins. Modal, Definition List and Stepper keep their size classes for their own sizes.
+// ponytail: a skip list; a new component built on a card with its own sizes joins it.
+.nds-card:not(.nds-modal, .nds-definition-list, .nds-stepper),
+.nds-list {
+  &.nds-sm {
+    @include card-sm;
+  }
+
+  &.nds-lg {
+    @include card-lg;
+
+    // ponytail: reaches a nested card's corner too; scope it if a nested card in an LG card needs a small corner.
+    .nds-card-corner {
+      @include tag-sm;
+      @include btn-md;
+    }
+  }
+}
+
+.nds-card:not(.nds-modal, .nds-definition-list, .nds-stepper).nds-md {
+  @include card-md;
+}

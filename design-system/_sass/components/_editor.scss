@@ -1,0 +1,212 @@
+/**
+ * NDS Editor Component
+ * Rich-text editing surface (contenteditable) mirrored into a hidden textarea
+ * form field, with toolbar formatting, link popover, and source view.
+ * Markup contract: a standard .nds-form-container.nds-textarea field wearing
+ * .nds-editor — the editable and toolbar are JS-generated at init around the
+ * field's own textarea (adopt-a-textarea; JS: _js/nds-editor.js).
+ * Status: BETA — ships with v1.4.0.
+ */
+
+@use '../mixins' as *;
+@use '../layout/prose' as *;
+
+.nds-editor {
+  --_min-size: var(--editor-min-size, 12rem);
+  // Growth cap — past it the surface scrolls internally, so the toolbar
+  // stays in reach instead of drifting out of the viewport.
+  --_max-size: var(--editor-max-size, 70vh);
+
+  .nds-editor-editable {
+    position: relative;
+    min-block-size: var(--_min-size);
+    max-block-size: var(--_max-size);
+    overflow-y: auto;
+    inline-size: 100%;
+    padding: var(--spacing-md);
+    border-radius: var(--radius-sm);
+    line-height: 1.6;
+    outline: none;
+    overflow-wrap: break-word;
+
+    &[data-state~="empty"]::before {
+      content: attr(data-placeholder);
+      color: var(--form-field-text-placeholder);
+      pointer-events: none;
+      position: absolute;
+      inset-block-start: var(--spacing-md);
+      inset-inline-start: var(--spacing-md);
+    }
+
+    // Flowing-content rhythm shared with .nds-prose (layout/_prose.scss):
+    // the editing surface previews what published prose renders.
+    @include prose-flow;
+
+    // Transient <div> Chrome injects during editing — the sanitizer strips it
+    // from the form value; keep it visually flush. Classless only: NDS
+    // component divs pasted as content keep their own margins.
+    div:not([class]) { margin: 0; }
+
+    // Pasted/inserted content images — never wider than the surface; the
+    // pointer signals click-to-select over the surrounding text I-beam.
+    img { max-inline-size: 100%; block-size: auto; cursor: pointer; }
+
+    // A selected image shows the focus ring below, not the selection wash.
+    img::selection { background: transparent; }
+
+    // Whole-selected component or image (click-select) — the selection wash
+    // only paints text runs, so textless atoms would show nothing; JS stamps
+    // this ephemeral marker (sanitize keeps it out of the value) and the
+    // system focus ring provides the feedback.
+    [data-editor-selected] {
+      outline: 2px solid var(--focus-outline);
+      outline-offset: 1px;
+    }
+  }
+
+  // One flex row: bar-start wraps its button groups internally; bar-end
+  // (source toggle) stays beside it instead of dropping to its own row,
+  // bottom-aligned so it hugs the line nearest the editing surface.
+  .nds-toolbar {
+    --toolbar-margin-block: 0;
+    flex-wrap: nowrap;
+    align-items: flex-end;
+  }
+
+  // The cluster fills the bar's height (height: stretch, _toolbar.scss), so the
+  // bar's align-items above stops at the cluster and the button centres inside
+  // it. Align the button itself to keep it on the editing surface's edge.
+  .nds-toolbar [data-source-toggle] {
+    align-self: end;
+  }
+
+  // Pressed state for toolbar toggles — aria-pressed is standard ARIA; NDS buttons don't style it natively.
+  .nds-toolbar .nds-btn[aria-pressed="true"] { background: var(--form-field-background-darker); }
+
+  // Disabled, the toolbar's buttons match the label, as a field's own buttons do (_form.scss).
+  .nds-toolbar .nds-btn { --btn-color-disabled: var(--icon-default-disabled); }
+
+  // Groups sit beside the single link, image and source buttons, so they share one radius.
+  .nds-toolbar .nds-btn-group { --btn-group-radius: var(--radius-sm); }
+
+  // Popover width via the dropmenu's own knob (the filter/date-picker
+  // pattern); min() keeps it inside small viewports.
+  [data-editor-link-dropmenu],
+  [data-editor-image-dropmenu] {
+    // Viewport padding per side (16px on mobile, where the min() bites).
+    --dropmenu-min-width: min(22rem, calc(100vw - var(--nds-viewport-padding) * 2));
+  }
+
+  // Popover field layout lives OUTSIDE this .nds-editor nesting (below the
+  // block) — with data-dropmenu-portal the menu detaches to <body> and an
+  // ancestor-scoped rule would stop matching.
+
+  // Readonly: forms kills pointer events container-wide (its label-toggles-
+  // control rationale) and restores only .nds-form-action. Nothing here can
+  // change the value — cmd buttons carry real [disabled], the surface is
+  // contenteditable=false, the textarea is readOnly — so restore the readonly
+  // affordances: text selection/copy, and the source-view toggle. The
+  // disabled state stays fully inert (no carve-out).
+  &[data-state~="readonly"] {
+    --_editor-ro-events: auto;
+  }
+
+  :is(.nds-toolbar, .nds-editor-editable, .nds-editor-source) {
+    pointer-events: var(--_editor-ro-events, inherit);
+  }
+
+  // Source textarea: clip-hidden in editor mode — NOT [hidden]/display:none, which
+  // NDS.Form isFieldVisible treats as invisible (required validation would skip it).
+  &:not([data-state~="source"]) .nds-editor-source {
+    position: absolute;
+    inline-size: 1px;
+    block-size: 1px;
+    min-block-size: 0;
+    padding: 0;
+    border: 0;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  // Source view: swap the editable for the textarea; the script disables the formatting commands.
+  &[data-state~="source"] .nds-editor-editable { display: none; }
+
+  .nds-editor-source {
+    // Code always reads LTR, even on an RTL page.
+    direction: ltr;
+    text-align: left;
+    unicode-bidi: isolate;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: var(--typo-text-sm-FS);
+    line-height: var(--typo-text-sm-LH);
+    min-block-size: var(--_min-size);
+    max-block-size: var(--_max-size);
+  }
+
+  // ==============================================
+  // PRE-INIT SKELETON
+  // ==============================================
+  // Default pre-init state (tabs/tables pattern): the editable and toolbar
+  // are JS-generated from the extras bundle, so until the init stamp lands
+  // the header reserves the toolbar slot with a shimmer bar and the field's
+  // own textarea shimmers as the writing surface. Interaction holds — a
+  // half-alive field must not invite typing.
+  &:not([data-nds-editor-initialized]) {
+    @include skeleton-pulse;
+    // Box-identical swap: md-button row height + the container gap the real
+    // bar gets. ponytail: one row — a wrapped mobile toolbar lands taller;
+    // reserve a second row here if CLS ever flags it.
+    &:not([data-editor-toolbar="none"]) .nds-form-header::after {
+      content: '';
+      block-size: 32px; // .nds-md --btn-size
+      margin-block-start: var(--spacing-md);
+      --nds-skeleton-width: 100%;
+      @include skeleton-fill;
+      border-radius: var(--nds-skeleton-radius);
+    }
+
+    // The not-yet-adopted textarea IS the skeleton surface: the field box
+    // shimmers at the editor's min size and its value/placeholder never paint.
+    .nds-form-control > textarea {
+      min-block-size: var(--_min-size);
+      resize: none;
+      pointer-events: none;
+      --nds-skeleton-width: 100%;
+      @include skeleton-fill;
+      border-radius: var(--nds-skeleton-radius);
+
+      &::placeholder { color: transparent; }
+    }
+  }
+}
+
+// Popover fields reuse the shared form-layout classes rather than editor-local
+// rules, so nothing is anchored on .nds-editor (which the menu leaves when it
+// portals to <body>): the field groups carry .nds-form-group (column stack,
+// spacing-xl gap) and the width/height row adds .nds-row. Only the image form's
+// divider override stays editor-specific — the group gap already spaces the
+// "or"/"attrs" dividers.
+.nds-editor-image-form { --divider: 0; }
+
+// The image popover stacks more than the shared 400px scroll cap allows (URL,
+// upload, alt, and the width/height row), so it gets a viewport-relative cap
+// instead. Anchored on the menu class, never .nds-editor — the menu portals to
+// <body>. svh, matching the sheet/modal caps: sized for the smaller mobile
+// viewport so the popover doesn't outgrow the screen when the URL bar shows.
+.nds-editor-image-menu .nds-dropmenu-scroll { max-height: 70svh; }
+
+// Remove picker rows — one destructive full-width row per removable level,
+// indented by nesting depth (shell first, nested components under it).
+[data-editor-remove-levels] {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-xs);
+  padding-inline: var(--spacing-md);
+  margin-block-end: var(--spacing-md);
+
+  .nds-btn {
+    justify-content: flex-start;
+    padding-inline-start: calc(var(--spacing-md) + var(--_remove-depth, 0) * var(--spacing-2xl));
+  }
+}

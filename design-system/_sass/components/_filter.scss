@@ -1,0 +1,86 @@
+/**
+ * NDS Filter Component - SCSS
+ * The filter anchor + submission states, the applied-chips / auto-fill rows, the
+ * result-count line. The controls row is a .nds-toolbar (_toolbar.scss).
+ */
+
+@use '../mixins' as *;
+
+// ==============================================
+// FILTER ANCHOR (.nds-filter)
+// ==============================================
+
+.nds-filter {
+    --dropmenu-min-width: 250px;
+
+    // Submission state — set on the anchor by nds-filter.js while a form
+    // submits. A failed submit signals through the error toast, not a ring on
+    // the search field.
+    &[data-state~="submitting"] {
+        pointer-events: none;
+    }
+}
+
+// Hidden inputs container lives inside the submission form; always invisible.
+.nds-filter-hidden-inputs {
+    display: none !important;
+}
+
+// ==============================================
+// LABELED-CHIPS ROWS — applied filters + auto-fill suggestions
+// ==============================================
+// Same structure: a .nds-label + .nds-chips group laid out as one wrapping row
+// that spans its line. Label colour comes from .nds-label (varies by context).
+
+:is(.nds-auto-fill, .nds-filter-applied) {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--spacing-md);
+    min-width: 0;
+    flex: 1 1 100%;
+
+    > .nds-label {
+        font-size: var(--typo-text-clamp-lg-FS);
+        line-height: var(--typo-text-clamp-lg-LH);
+        font-weight: var(--font-weight-medium);
+    }
+}
+
+// Filter group opted into accordion (data-filter-accordion). Retune the
+// accordion header to match the standard dropmenu-group legend (text-sm
+// bold, --text-display) instead of the default text-md button style, and
+// shrink the click target via the header-height/padding knobs.
+.nds-dropmenu-scroll > .nds-accordion {
+    --accordion-header-height: auto;
+    --accordion-header-padding: var(--spacing-md);
+
+    .nds-accordion-item {
+        border-top: 0;
+    }
+
+    .nds-accordion-btn {
+        font-size: var(--typo-text-sm-FS);
+        line-height: var(--typo-text-sm-LH);
+        font-weight: var(--font-weight-bold);
+        color: var(--text-display);
+        // The group's inline padding, less the button's 1px border, so the title starts where a legend does.
+        padding-inline: calc(var(--spacing-md) - 1px);
+
+        // Pushes the count tag to the end edge, whatever the title's length.
+        // Inherits the bold above: the accordion's own title weight is lighter.
+        .nds-accordion-title {
+            flex: 1;
+            font-weight: inherit;
+        }
+    }
+
+    // Applied-count tag on the header — knob-tuned to text-xs, a step under
+    // the header's text-sm, instead of the tag default (text-md, 32px).
+    .nds-tag[data-filter-count-for] {
+        --_tag-fs-base: var(--typo-text-xs-FS);
+        --_tag-height-base: var(--typo-text-xs-LH);
+        padding: var(--spacing-sm);
+    }
+}
+

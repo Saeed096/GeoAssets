@@ -1,0 +1,315 @@
+/**
+* NDS Definition List
+* Component for displaying term-description pairs with icons
+* Works with semantic dl/dt/dd; a list of features is a List
+*/
+
+@use '../mixins' as *;
+
+// ==============================================
+// LAYOUT MIXINS
+// ==============================================
+
+@mixin dl-tableView {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    height: 100%;
+
+    dd {
+        display: flex;
+        align-items: center;
+    }
+
+    .nds-definition-item {
+        grid-column: 1 / -1;
+        align-items: baseline; // title and value share a text line, whatever their line heights
+        display: grid;
+        grid-template-columns: subgrid;
+        row-gap: var(--_dl-gap);
+        column-gap: var(--_dl-col-gap, var(--spacing-xl));
+    }
+
+    // Reset stacked icon indent in tableView mode
+    .nds-definition-item:has(> dt :is(.nds-icon, i)) dd {
+        padding-inline-start: 0;
+    }
+}
+
+// rowView puts dt and dd on the same line per item with wrap fallback —
+// looser than tableView (no shared columns across items), so values flow
+// naturally beside their label and only break to a new line when space runs
+// out. Use for compact card meta where each row is independent.
+@mixin dl-rowView {
+    .nds-definition-item {
+        flex-direction: row;
+        flex-wrap: wrap;
+        align-items: baseline;
+        column-gap: var(--_dl-col-gap, var(--spacing-sm));
+    }
+
+    // Reset stacked icon indent in rowView mode
+    .nds-definition-item:has(> dt :is(.nds-icon, i)) dd {
+        padding-inline-start: 0;
+    }
+}
+
+@mixin dl-divided-stacked {
+    .nds-definition-item {
+        padding-bottom: var(--_dl-gap);
+        border-bottom: 1px solid var(--divider-color);
+
+        // Cards own their border + padding; don't strip them on the last row.
+        &:not(.nds-card):last-child,
+        &:not(.nds-card).nds-last-row {
+            border-bottom: none;
+            padding-bottom: 0;
+        }
+
+        // Non-stroke cards (shadow/plain) shouldn't pick up the divider border.
+        &.nds-card:not(.nds-stroke) {
+            border-bottom: none;
+        }
+    }
+}
+
+@mixin dl-stacked-icon-indent {
+    .nds-definition-item:has(> dt :is(.nds-icon, i)) dd {
+        padding-inline-start: calc(var(--_dl-icon-size) + var(--_dl-icon-gap) + 2px);
+    }
+}
+
+@mixin dl-divided-tableView {
+    gap: 0;
+
+    .nds-definition-item {
+        padding: var(--spacing-md) 0;
+        border-bottom: 1px solid var(--divider-color);
+
+        &:last-child,
+        &.nds-last-row {
+            border-bottom: none;
+        }
+    }
+}
+
+// ==============================================
+// BASE DEFINITION LIST STYLES
+// ==============================================
+
+.nds-definition-list {
+    // Default is MD: nds-md on the list is a no-op.
+    --_dl-icon-size: max(18px, var(--dl-icon-size, 24px)); // an icon never renders below 18px
+    --_dl-icon-gap: var(--dl-icon-gap, var(--spacing-md));
+    --_dl-title-FS: var(--dl-title-FS, var(--typo-text-md-FS));
+    --_dl-desc-FS: var(--dl-desc-FS, var(--typo-text-md-FS));
+    --_dl-desc-LH: var(--dl-desc-LH, var(--typo-text-md-LH));
+    --_dl-title-LH: var(--dl-title-LH, var(--typo-text-md-LH));
+    --_dl-gap: var(--row-gap, var(--gap, var(--spacing-xl)));
+    // Items read it, and --col-gap does not inherit. Unset stays invalid, so each layout keeps its own default.
+    --_dl-col-gap: var(--col-gap, var(--gap));
+    display: flex;
+    flex-direction: column;
+    row-gap: var(--_dl-gap);
+    // A button, tag or chip in the list steps with it; its own size class still wins.
+    @include btn-md;
+    @include tag-sm; // tags and chips take their two lowest steps
+    @include chip-md;
+
+    &.nds-sm {
+        --dl-icon-size: 20px;
+        // Fixed, not fluid: a clamp shrank the title below its value on phones.
+        --dl-title-FS: var(--typo-text-sm-FS);
+        --dl-title-LH: var(--typo-text-sm-LH);
+        --dl-desc-FS: var(--typo-text-sm-FS);
+        --dl-desc-LH: var(--typo-text-sm-LH);
+        --row-gap: var(--spacing-lg);
+        @include btn-sm;
+        @include tag-xs;
+        @include chip-sm;
+    }
+
+    // Always-on tableView
+    &.nds-table-view:not([class*="nds-table-view-"]) {
+        @include dl-tableView;
+    }
+
+    // Responsive variants
+    &.nds-table-view-sm {
+        @include mobile { @include dl-tableView; }
+    }
+    &.nds-table-view-md {
+        @include tablet { @include dl-tableView; }
+    }
+    &.nds-table-view-lg {
+        @include desktop('min') { @include dl-tableView; }
+    }
+
+    &.nds-horizontal {
+        @include dl-rowView;
+    }
+}
+
+// ==============================================
+// DEFINITION ITEM
+// ==============================================
+
+.nds-definition-item {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-xs);
+    text-align: start;
+    width: 100%;
+
+    // A value (dd) paired with one or more trailing action
+    // buttons (copy, edit, share…). Flex row so any number of buttons share one
+    // gap and stay aligned with the value — keeps small tap targets spaced apart
+    // without per-button margins.
+    .nds-definition-action {
+        display: flex;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: var(--spacing-md);
+        @include btn-sm; // a small action beside the value; a button's class still wins
+    }
+}
+
+// ==============================================
+// DEFINITION TERM (dt)
+// ==============================================
+
+.nds-definition-list dt {
+    display: flex;
+    align-items: center;
+    gap: var(--_dl-icon-gap);
+    font-size: var(--_dl-title-FS);
+    line-height: var(--_dl-title-LH);
+    color: var(--text-primary-paragraph);
+    margin: 0;
+
+    :is(.nds-icon, i) {
+        color: var(--icon-primary);
+        flex-shrink: 0;
+        width: var(--_dl-icon-size);
+        height: var(--_dl-icon-size);
+        font-size: var(--_dl-icon-size);
+    }
+
+    .nds-label {
+        flex: 1;
+        align-self: baseline; // the dt takes the label's baseline, not the icon's
+        font-weight: var(--font-weight-semibold);
+        margin-block-start: max(0px, (var(--_dl-icon-size) - var(--_dl-title-LH)) / 2);
+    }
+}
+
+// ==============================================
+// DEFINITION DESCRIPTION (dd)
+// ==============================================
+
+.nds-definition-list dd {
+    color: var(--text-secondary-paragraph);
+    font-size: var(--_dl-desc-FS);
+    line-height: var(--_dl-desc-LH);
+    margin: 0; // a <p> inside .nds-prose would take the paragraph gap
+}
+
+// The value leads: the title takes the value's look and the value the title's.
+.nds-definition-list.nds-highlight-value {
+    --_dl-title-LH: var(--dl-desc-LH, var(--typo-text-md-LH));
+    --_dl-desc-LH: var(--dl-title-LH, var(--typo-text-md-LH));
+
+    dt {
+        font-size: var(--_dl-desc-FS);
+        color: var(--text-secondary-paragraph);
+
+        .nds-label { font-weight: var(--font-weight-regular); }
+    }
+
+    dd {
+        font-size: var(--_dl-title-FS);
+        color: var(--text-primary-paragraph);
+        font-weight: var(--font-weight-semibold);
+    }
+}
+
+// Icon indent: always on by default, reset when tableView activates
+.nds-definition-list {
+    @include dl-stacked-icon-indent;
+}
+
+// ==============================================
+// DIVIDED VARIANT
+// ==============================================
+
+.nds-definition-list.nds-divided {
+
+    // Stacked divided; in a grid, the grid draws the lines.
+    &:where(:not(.nds-grid)) {
+        @include dl-divided-stacked;
+    }
+
+    // TableView divided overrides
+    &.nds-table-view:not([class*="nds-table-view-"]) {
+        @include dl-divided-tableView;
+    }
+    &.nds-table-view-sm {
+        @include mobile { @include dl-divided-tableView; }
+    }
+    &.nds-table-view-md {
+        @include tablet { @include dl-divided-tableView; }
+    }
+    &.nds-table-view-lg {
+        @include desktop('min') { @include dl-divided-tableView; }
+    }
+}
+
+// Broken out of a card (.nds-breakout, see _card.scss): dividers reach the card's sides
+// and the card padding moves into the items. Sideways only: items have no fill to meet an edge.
+// After the divided rules: it ties the table-view padding on specificity.
+.nds-card .nds-definition-list.nds-breakout {
+    margin-block: 0;
+
+    > .nds-definition-item:not(.nds-card) {
+        padding-inline: var(--_card-padding-inline);
+    }
+}
+
+// ==============================================
+// RESPONSIVE BEHAVIOR
+// ==============================================
+
+// ==============================================
+// PROCESSING SKELETON
+// ==============================================
+// A loading definition list bars its terms and descriptions (fit-content
+// width, per the legacy skeleton) — icons hide; spinner + dim off
+// at the end of this file. No JS owns this component, so its pre-init default
+// keys on the page stamp (html:not([data-nds-loaded])) — the
+// no-JS-component pattern, covering regions visible before the reveal.
+:is(.nds-definition-list.nds-loading,
+    html:not([data-nds-loaded]) .nds-definition-list) {
+    @include skeleton-pulse;
+
+    :is(dt, dd) {
+        width: fit-content;
+        @include skeleton-bar;
+    }
+
+    :is(.nds-icon, i) {
+        visibility: hidden;
+    }
+
+    // The value's own bar is the skeleton: the tile adds no second fill over it.
+    .nds-date-tile {
+        background: none;
+
+        > * {
+            visibility: hidden;
+        }
+    }
+}
+
+// Loading shows the skeleton above, not the spinner.
+.nds-definition-list.nds-loading {
+    @include loading-skeleton-host;
+}

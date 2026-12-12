@@ -1,0 +1,262 @@
+@use '../mixins' as *;
+
+.nds-upload {
+
+    // dropbox is a markup token; core mirrors it to .nds-dropbox (the loading
+    // pattern) so these descendant rules stay off the shared data-state set (PERF-06).
+    &.nds-dropbox {
+        // The zone shows the hint; the label stays the file input's name.
+        .nds-form-header {
+            @include label-hidden;
+        }
+
+        .nds-form-control {
+            flex-direction: column;
+            min-height: 120px;
+            height: auto;
+            padding: var(--spacing-3xl);
+            border: 2px dashed var(--border-neutral-primary) !important;
+            border-radius: var(--radius-sm);
+            background-color: var(--upload-background-dropbox-default);
+
+            .nds-upload-zone {
+                display: flex;
+            }
+
+            .nds-form-action {
+                justify-content: center;
+                margin-top: var(--spacing-md);
+                padding-top: var(--spacing-md);
+            }
+
+            &[data-state~="drag-over"] {
+                border-color: var(--border-success) !important;
+                background-color: var(--upload-background-dropbox-active);
+                color: var(--text-success);
+
+                .nds-upload-icon {
+                    color: var(--icon-success);
+                }
+
+                :is(.nds-upload-text, .nds-upload-hint) {
+                    color: var(--text-success);
+                }
+
+                .nds-upload-browse {
+                    color: var(--text-default-disabled);
+                }
+            }
+        }
+    }
+
+    &:not(.nds-dropbox) {
+        .nds-form-control {
+            min-width: 40px;
+            width: fit-content;
+
+            .nds-upload-zone {
+                display: none;
+            }
+
+            .nds-form-action {
+                justify-content: flex-start;
+                height: fit-content;
+                margin: 0;
+                padding: 0;
+                border: none;
+            }
+        }
+
+        .nds-upload-drop-hint {
+            display: none;
+        }
+    }
+
+    .nds-form-control {
+        position: relative;
+        flex-direction: row;
+        align-items: center;
+        height: unset;
+        --input-size: fit-content;
+        padding: 0;
+        border: none;
+        background: transparent;
+        box-shadow: unset;
+
+        &::before,
+        &::after {
+            display: none;
+        }
+
+        &[data-state~="disabled"] {
+            background-color: unset !important;
+        }
+    }
+
+    .nds-upload-zone {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+        gap: var(--spacing-3xl);
+        min-height: 80px;
+
+        .nds-upload-icon {
+            color: var(--text-default);
+            font-size: 40px;
+            line-height: 40px;
+        }
+
+        .nds-upload-text {
+            color: var(--text-display);
+            font-size: var(--typo-text-md-FS);
+            line-height: var(--typo-text-md-LH);
+            font-weight: var(--font-weight-medium);
+        }
+
+        .nds-upload-hint {
+            color: var(--text-primary-paragraph);
+            font-size: var(--typo-text-sm-FS);
+            line-height: var(--typo-text-sm-LH);
+        }
+    }
+
+    .nds-form-action {
+        display: flex;
+    }
+
+    input[type="file"] {
+        position: absolute;
+        inset: 0;
+        opacity: 0;
+        pointer-events: none;
+    }
+
+    .nds-file-list {
+        margin-top: var(--spacing-xl);
+        display: flex;
+        flex-direction: column;
+        gap: var(--spacing-sm);
+
+        &:empty {
+            display: none;
+        }
+    }
+
+    .nds-file-item {
+        display: flex;
+        align-items: center;
+        padding: var(--spacing-md);
+        border: 1px solid var(--border-neutral-primary);
+        border-radius: var(--radius-sm);
+        background-color: var(--upload-background-file-item);
+        gap: var(--spacing-md);
+        min-height: 36px;
+        --_feedback-size-base: 24px; // the status icon is MD; a size class on it still wins
+
+        // Status-driven visibility: feedback shown by default, progress hidden
+        .nds-feedback { display: var(--_file-feedback, flex); align-self: var(--_file-feedback-align, auto); }
+        // Size default lives here, not on a style attribute — a strict style-src blocks
+        // that form. Private name keeps --progress-size free for a consumer override.
+        .nds-progress-circle { --_progress-size-base: 24px; display: var(--_file-progress, none); }
+        .nds-file-error { display: var(--_file-error-display, none); }
+
+        // Uploading/processing: show progress, hide feedback
+        &[data-state~="uploading"],
+        &[data-state~="processing"] {
+            --_file-progress: flex;
+            --_file-feedback: none;
+        }
+
+        &[data-state~="processing"] {
+            animation: processing 1.5s ease-in-out infinite;
+        }
+
+        // Success: show feedback icon (auto-shows checkmark via data-status)
+        &[data-status="success"] {
+            --_file-progress: none;
+            --_file-feedback: flex;
+        }
+
+        // Error: show feedback (auto-shows X via data-status), show error message
+        &[data-status="error"] {
+            border-color: var(--feedback-icon-fill-error); // the disc beside it: same red in both modes
+
+            --_file-progress: none;
+            --_file-feedback: flex;
+            --_file-feedback-align: flex-start;
+            --_file-error-display: flex;
+        }
+
+        .nds-file-info {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            min-width: 100px;
+
+            .nds-file-name {
+                color: var(--text-default);
+                font-size: var(--typo-text-sm-FS);
+                line-height: var(--typo-text-sm-LH);
+                font-weight: var(--font-weight-medium);
+                // One line: the base ends in an ellipsis, the extension stays whole.
+                display: flex;
+                white-space: nowrap;
+
+                // The script's bdi holds the base and the extension in the name's own direction.
+                > bdi {
+                    display: flex;
+                    min-width: 0;
+                }
+
+                .nds-file-base {
+                    min-width: 0;
+                    overflow: hidden;
+                    text-overflow: ellipsis;
+                }
+
+                .nds-file-ext { flex: none; }
+            }
+
+            .nds-file-size {
+                color: var(--text-primary-paragraph);
+                font-size: var(--typo-text-xs-FS);
+                line-height: var(--typo-text-xs-LH);
+
+                &:empty { display: none; }
+            }
+        }
+
+        .nds-file-actions {
+            display: flex;
+            gap: var(--spacing-xs);
+        }
+
+        .nds-file-error {
+            align-items: center;
+            gap: var(--spacing-xs);
+            color: var(--text-error);
+            font-size: var(--typo-text-sm-FS);
+            font-weight: var(--font-weight-medium);
+        }
+    }
+
+    &[data-state~="disabled"] {
+        .nds-upload-zone :is(.nds-upload-icon, .nds-upload-text, .nds-upload-hint) {
+            color: var(--text-default-disabled);
+        }
+
+    }
+
+    &[data-state~="single"] {
+        .nds-file-list {
+            max-height: none;
+        }
+
+        .nds-file-item:not(:first-child) {
+            display: none;
+        }
+    }
+
+}

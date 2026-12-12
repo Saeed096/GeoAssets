@@ -1,0 +1,508 @@
+/**
+ * NDS Drawer Component
+ * A nested navigation drawer; nds-drawer.js animates each submenu's height
+ * Uses --_ prefix pattern for internal custom properties
+ * Uses CSS :has() for submenu detection - no .has-sub class needed
+ */
+
+@use '../mixins' as *;
+
+// ==============================================
+// BASE DRAWER STYLES
+// ==============================================
+
+.nds-drawer {
+    // Internal custom properties with external fallbacks
+    --_gap: var(--drawer-gap, 0px);
+    --_indent: var(--drawer-indent, calc(var(--_btn-padding, var(--spacing-xl))));
+    --_lined-block: var(--drawer-lined-block, 0px);
+    --_divider: var(--drawer-divider, var(--divider-color));
+    --_indicator-width: var(--drawer-indicator-width, 5px);
+    --_lined-width: var(--drawer-lined-width, 1px);
+    --_indicator: var(--drawer-indicator, transparent);
+    --truncate: var(--drawer-truncate, 1);
+    --_transition: var(--drawer-transition, var(--nds-transition));
+    --_max-height: var(--drawer-max-height, 400px);
+
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+
+    /* Scrollbar Hiding */
+    ::-webkit-scrollbar {
+        display: none;
+    }
+
+    * {
+        scrollbar-width: none;
+        -ms-overflow-style: none;
+    }
+
+    &.nds-oncolor,
+    &#{$oncolor-area} {
+        --drawer-divider: var(--colors-alpha-white-10);
+    }
+
+
+}
+
+// Broken out of a card (.nds-breakout, see _card.scss): rows run edge to edge so dividers,
+// hover and status fills meet the border, and the card padding moves into the rows.
+.nds-card .nds-drawer.nds-breakout > .nds-drawer-list > li {
+    > .nds-btn {
+        --btn-radius: 0;
+        padding-inline: var(--_card-padding-inline);
+
+        // An indicator here would sit on the card border.
+        &.nds-indicator::before { display: none; }
+    }
+
+    &:first-child > .nds-btn {
+        padding-block-start: var(--_breakout-start, var(--_row-pad));
+        border-start-start-radius: var(--_breakout-radius-start, 0px);
+        border-start-end-radius: var(--_breakout-radius-start, 0px);
+    }
+
+    &:last-child > .nds-btn {
+        padding-block-end: var(--_breakout-end, var(--_row-pad));
+        border-end-start-radius: var(--_breakout-radius-end, 0px);
+        border-end-end-radius: var(--_breakout-radius-end, 0px);
+    }
+}
+
+// ==============================================
+// DRAWER LIST
+// ==============================================
+
+.nds-drawer-list {
+    display: flex;
+    flex-direction: column;
+    gap: var(--_gap);
+    list-style: none;
+    margin: 0;
+    padding: 0;
+
+    // Reset nested lists
+    ul {
+        list-style: none;
+        margin: 0;
+        padding: 0;
+    }
+}
+
+// ==============================================
+// DRAWER ITEMS
+// ==============================================
+
+.nds-drawer-list li {
+    display: flex;
+    flex-direction: column;
+    // A rounded row (a Calendar grid card) keeps its button's hover fill inside its corners. The focus ring is inset.
+    overflow: clip;
+
+    // Button/link styling within drawer
+    >.nds-btn {
+        --_btn-size-base: 32px;
+        --btn-height: var(--drawer-btn-height, fit-content);
+        --btn-height-min: 36px;
+        --btn-width: 100%;
+        --_btn-gap-base: var(--drawer-btn-gap, var(--spacing-md));
+        --_row-pad: calc(var(--_btn-padding)/2);
+        padding-block: var(--_row-pad);
+        justify-content: flex-start;
+        
+
+        // Label takes available space
+        .nds-label {
+            flex: 1;
+            white-space: normal;
+        }
+
+        // Set on the button, not on the icon: a `.nds-featured-icon` tail here would
+        // sit in the shared data-state set (PERF-06). -forced out-ranks the icon's
+        // own variant class, which a plain inherited knob cannot.
+        &:is(:hover,[data-state~="active"]) {
+            --featuredicon-bg-forced: var(--featuredicons-background-default-light);
+            --featuredicon-color-forced: var(--featuredicons-icon-neutral);
+            --featuredicon-dark-bg-forced: var(--featuredicons-icon-default);
+        }
+    }
+}
+
+// ==============================================
+// INDICATOR STYLES
+// ==============================================
+
+.nds-drawer .nds-btn.nds-indicator {
+    --_btn-indicator-size-base: var(--_indicator-width);
+    @include btn-indicator('v');
+}
+
+// ==============================================
+// ACTIVE STATE
+// ==============================================
+
+.nds-drawer-list .nds-btn {
+
+    &.nds-menu-btn {
+        --btn-bg: var(--button-background-transparent-default);
+        --btn-bg-selected: var(--button-background-transparent-default);
+
+        // An open group's mark is neutral; the primary color marks the current page's path only.
+        &[data-state~="current"] {
+            --btn-indicator-selected: var(--button-indicator-mark);
+        }
+
+        .nds-label{
+            font-weight: var(--font-weight-semibold);
+        }
+    }
+
+    // :where() keeps the match logic but contributes 0 specificity, so
+    // variant overrides (e.g. .nds-toc .nds-drawer) can win without needing
+    // to replicate the whole :not/:is chain.
+    &:where(:not(.nds-menu-btn, :active, .nds-oncolor)):where([data-state~="active"], [data-state~="selected"]) {
+        --btn-indicator-color: var(--button-indicator-mark);
+        --btn-indicator-selected: var(--button-indicator-mark);
+
+        :where(:root:not([data-theme~="dark"])) & {
+            --btn-color: var(--text-primary-strong);
+        }
+    }
+}
+
+// ==============================================
+// RICH LIST ITEM — title + description + optional accessory
+// Button adopts a 2-row layout when it contains an
+// `.nds-drawer-item` wrapper. Accessory (tag, badge, etc.) stays
+// inline with the title on row 1; `.nds-description` spans the
+// full button width on row 2.
+// ==============================================
+
+.nds-drawer-list > li > .nds-btn:has(> .nds-drawer-item) {
+    height: auto;
+    min-height: 0;
+    align-items: flex-start;
+    --_row-pad: var(--spacing-md);
+    // The row is the ruler: a narrow row reflows before it shrinks, on any screen.
+    container: nds-drawer-row / inline-size;
+}
+
+// A date tile is taller than the title beside it, so the text centers on the tile.
+.nds-drawer-list > li > .nds-btn:has(> .nds-date-tile) {
+    align-items: center;
+}
+
+.nds-drawer-list .nds-drawer-item {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-xs);
+    flex: 1;
+    min-width: 0;
+    align-items: flex-start;
+    width: 100%;
+}
+
+.nds-drawer-list .nds-drawer-item-head {
+    width: 100%;
+
+    >.nds-label:not(.nds-truncate) {
+        display: block;
+        font-size: var(--typo-text-md-FS);
+        line-height: var(--typo-text-md-LH);
+    }
+
+    // XS whatever size class it carries, so the tag leaves the title its room.
+    // A float, like the card corner: a long title wraps under it.
+    .nds-tag {
+        float: inline-end;
+        margin-inline-start: var(--spacing-md);
+        // Centered on the title's first line.
+        margin-block-start: calc((var(--typo-text-md-LH) - 20px) / 2);
+        @include tag-xs;
+    }
+    .nds-description {
+        width: 100%;
+    }
+}
+
+@container nds-drawer-row (width < 400px) {
+    // A default date tile steps down to SM.
+    .nds-drawer-list > li > .nds-btn > .nds-date-tile:not(.nds-sm, .nds-md, .nds-lg) {
+        @include date-tile-sm;
+    }
+}
+
+
+// ==============================================
+// SUBMENU - CSS :has() DETECTION
+// Descendant combinator so any nesting depth gets the same treatment.
+// ==============================================
+
+// Detect items with nested menus using :has()
+.nds-drawer-list li:has(> ul) {
+    >.nds-btn {
+        // Ensure proper cursor
+        cursor: pointer;
+    }
+}
+
+// ==============================================
+// SEARCH (data-search): JS injects the box and its empty message above the list
+// ==============================================
+
+.nds-drawer > .nds-drawer-search {
+    margin-block-end: var(--spacing-md);
+}
+
+.nds-drawer > .nds-empty-placeholder {
+    padding: var(--spacing-2xl) var(--spacing-lg);
+}
+
+// ==============================================
+// SUBMENU - HEIGHT ANIMATION
+// ==============================================
+
+.nds-drawer-list li>ul {
+    display: none;
+    height: 0;
+    transition: height var(--_transition);
+    margin-inline-start: var(--_indent);
+
+    // Submenu items with list markers (like sidemenu)
+    >li {
+        display: list-item;
+        color: var(--colors-neutral-400);
+        position: relative;
+
+        &:first-child {
+            padding-block-start: var(--spacing-md);
+        }
+
+        &:last-child {
+            padding-block-end: var(--spacing-md);
+        }
+
+        // Increased specificity to avoid !important
+        .nds-btn {
+            font-weight: var(--font-weight-regular);
+
+            &.nds-indicator:not(:hover, :active, [data-state~="active"], [data-state~="selected"]) {
+                &::before {
+                    height: var(--_indicator-width);
+                    display: block;
+                    background-color: var(--_indicator);
+                }
+            }
+        }
+    }
+}
+
+// ==============================================
+// DIVIDED SUB-LIST
+// ul.nds-divided inside a drawer adds dividers between its li children.
+// ==============================================
+
+.nds-drawer-list li > ul.nds-divided > li {
+    border-block-end: 1px solid var(--_divider);
+
+    &:last-child {
+        border-block-end: none;
+    }
+}
+
+// ==============================================
+// GROUP HEADER (3-level drawer)
+// A collapsible group within a section submenu.
+// Overrides the muted list-item styling applied to all ul > li.
+// ==============================================
+
+.nds-drawer-list li > ul > li {
+    display: flex;
+    color: inherit;
+
+    > .nds-btn {
+        font-weight: var(--font-weight-semibold);
+    }
+
+    > ul {
+        margin-inline-start: calc(var(--_indent));
+    }
+}
+
+// Animation states - height set by JS during opening/closing
+.nds-drawer-list li>ul:is([data-state~="opening"], [data-state~="open"], [data-state~="closing"]) {
+    display: unset;
+}
+
+.nds-drawer-list li>ul:is([data-state~="opening"], [data-state~="closing"]) {
+    overflow-y: clip;
+}
+
+.nds-drawer-list li>ul[data-state~="open"] {
+    height: auto;
+}
+
+
+// ==============================================
+// SUB-LIST SIDE LINE (opt-in)
+// Add .nds-lined to .nds-drawer to enable the TOC-style vertical rail.
+// ==============================================
+
+.nds-drawer.nds-lined {
+    .nds-drawer-list li>ul {
+        position: relative;
+
+        &::before {
+            content: '';
+            position: absolute;
+            inset-inline-start: 0;
+            inset-block: var(--_lined-block);
+            width: var(--_lined-width);
+            background-color: var(--_divider);
+        }
+
+        // The indicator straddles the line, half outside the row: the row's clip would cut it.
+        >li {
+            overflow: visible;
+        }
+
+        >li .nds-btn::before {
+            inset-inline-start: calc((var(--_indicator-width)/2) * -1);
+        }
+    }
+}
+
+// ==============================================
+// SIZE VARIANTS
+// ==============================================
+
+.nds-drawer.nds-lg {
+    --drawer-indent: var(--spacing-2xl);
+
+    .nds-btn { --_btn-size-base: 48px; }
+}
+
+// ==============================================
+// CONSTRAINED MODE
+// Auto-enabled when a .nds-scroll-more wrapper is present
+// ==============================================
+
+.nds-drawer:has(> .nds-scroll-more) {
+    position: relative;
+    max-height: var(--_max-height);
+}
+
+// Map drawer tokens to scroll-more tokens so drawer authors can keep
+// using --drawer-max-height. Scroll-more owns the actual overflow/mask layout.
+.nds-drawer > .nds-scroll-more {
+    --scroll-max-height: var(--drawer-max-height, 400px);
+    --scroll-divider: var(--_divider);
+
+    // Drawer is a flex column; let the scroll wrapper fill it so fit mode
+    // (height: 100%) and max-height constraints resolve correctly.
+    flex: 1;
+    min-height: 0;
+}
+
+// ==============================================
+// MORE BUTTON (drawer-specific theming only)
+// Layout/visibility/icon-rotation come from .nds-scroll-more > .nds-show-more
+// ==============================================
+
+.nds-drawer .nds-show-more {
+    --btn-height: var(--drawer-btn-height);
+}
+
+// ==============================================
+// DIVIDER VARIANT
+// ==============================================
+
+.nds-drawer.nds-divided {
+    .nds-drawer-list>li {
+        border-block-end: 1px solid var(--_divider);
+        padding-bottom: var(--_gap);
+
+        &:last-child {
+            border-block-end: none;
+            padding-bottom: 0;
+        }
+    }
+}
+
+
+// In columns, rows keep the drawer's row gap and columns take the grid's.
+.nds-drawer-list.nds-grid {
+    --row-gap: var(--_gap);
+    row-gap: var(--_row-gap);
+    column-gap: var(--_col-gap);
+}
+
+// Divided in columns: the Grid script marks the last row, which draws no line.
+.nds-drawer.nds-divided .nds-drawer-list.nds-grid > li.nds-last-row {
+    border-block-end: none;
+    padding-bottom: 0;
+}
+
+// ==============================================
+// FIT MODE
+// ==============================================
+
+.nds-grid .nds-drawer.nds-fit {
+    --drawer-btn-height: 100%;
+    // Plus any card padding a breakout drawer covers at its top and bottom edges.
+    height: calc(100% + var(--_breakout-start, 0px) + var(--_breakout-end, 0px));
+
+    .nds-drawer-list {
+        height: 100%;
+
+        >li {
+             flex: 1;
+        }
+
+        // Fills the share a rich row's height: auto skips; the wrap lets align-content center icon and text as one group.
+        >li>.nds-btn:has(>.nds-drawer-item) {
+            height: 100%;
+            flex-wrap: wrap;
+            align-content: center;
+        }
+    }
+}
+
+// ==============================================
+// LOADING SKELETON
+// ==============================================
+// A loading drawer bars its titles, descriptions and tags, and fills its icons and date
+// tiles. The spinner and the dim go: the skeleton is the feedback.
+.nds-drawer.nds-loading {
+    @include skeleton-pulse;
+    @include loading-skeleton-host;
+    @include skeleton-drawer-rows;
+
+    .nds-tag {
+        border-color: transparent;
+        border-radius: var(--nds-skeleton-radius);
+        @include skeleton-fill;
+
+        > * {
+            visibility: hidden;
+        }
+    }
+
+    :is(.nds-featured-icon, .nds-avatar) {
+        @include skeleton-fill;
+
+        :is(i, .nds-icon, img) {
+            visibility: hidden;
+        }
+    }
+
+    .nds-date-tile {
+        @include skeleton-date-tile;
+    }
+
+    // One bar per fact; its icon goes with the text color.
+    .nds-meta-item {
+        @include skeleton-bar;
+    }
+}

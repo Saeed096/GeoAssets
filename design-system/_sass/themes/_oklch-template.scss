@@ -1,0 +1,164 @@
+@use 'sass:list';
+@use 'sass:math';
+@use 'sass:color';
+
+// ═══════════════════════════════════════════════════════════════════════════
+// NDS auto-theme engine — seed → ramp (for predefined / "auto" brands)
+// ═══════════════════════════════════════════════════════════════════════════
+// Derive a full brand ramp from ONE seed colour per family using OKLCH relative
+// colour (perceptually-uniform lightness — unlike HSL). This is the AUTO path:
+// a few seeds → a whole palette, used to ship predefined brands quickly. For a
+// consumer's real, full brand, use authored hex instead (exact + universal).
+//
+// Usage — in your _sass/themes/_<brand>.scss:
+//
+//   @use 'oklch-template' as oklch;
+//   @supports (color: oklch(from white l c h)) {
+//     :root {
+//       --brand-primary: #3538cd;                 // anchor = the 600 step
+//       @include oklch.brand-ramp('primary',  '--brand-primary');
+//       @include oklch.brand-ramp('secondary','--brand-secondary');
+//       @include oklch.brand-ramp('tertiary', '--brand-tertiary', 500);
+//       @include oklch.brand-alpha('primary',  '--brand-primary');
+//     }
+//   }
+//
+// ⚠ Browser support: relative-colour syntax ≈ Chrome 119 / Safari 16.4 /
+//   Firefox 128 (mid-2024). The @supports gate makes the fallback automatic —
+//   on older engines the slots keep whatever was set before this block (your
+//   MODE-A hex, or the DGA base). Ship a hex fallback first if you must support
+//   them.
+// ⚠ Derived steps are NOT contrast-guaranteed. Verify WCAG (4.5:1 text / 3:1
+//   UI) for primary-600-on-white and on-colour-on-primary-600 before shipping.
+//
+// NOTE: this partial contains NO literal oklch()/calc() — the mixins emit those
+// as interpolated strings, so the partial itself always compiles. The output
+// only runs in browsers that pass the @supports gate the consumer wraps it in.
+
+// step → (lightness  chroma-scale). Lightness is DGA's OWN primary-ramp curve,
+// measured in OKLCH from the frozen DGA hexes (same anchoring idea as the
+// $_neutral-ramp map below) so a derived brand sits on DGA's contrast-tuned ladder
+// and only carries the seed's hue + scaled chroma. The anchor step is replaced
+// by the exact seed, so tune the seed, not this ladder.
+$_ramp: (
+  25:  (0.988 0.16),
+  50:  (0.983 0.28),
+  100: (0.952 0.46),
+  200: (0.894 0.66),
+  300: (0.819 0.82),
+  400: (0.730 0.94),
+  500: (0.590 1),
+  600: (0.541 1),
+  700: (0.466 0.96),
+  800: (0.408 0.88),
+  900: (0.353 0.80),
+  950: (0.257 0.68),
+);
+
+// Emit the 13 ramp steps for one family. $seed is a custom-property NAME (string,
+// e.g. '--brand-primary'); $anchor is the step the seed maps to exactly
+// (600 for primary/secondary, 500 for tertiary).
+@mixin brand-ramp($family, $seed, $anchor: 600) {
+  @each $step, $lc in $_ramp {
+    @if $step == $anchor {
+      --colors-#{$family}-#{$step}: var(#{$seed});
+    } @else {
+      --colors-#{$family}-#{$step}: #{'oklch(from var(' + $seed + ') ' + list.nth($lc, 1) + ' calc(c * ' + list.nth($lc, 2) + ') h)'};
+    }
+  }
+}
+
+// Emit the brand-tint alpha ramp (chips, table-selection, autocomplete, footer).
+@mixin brand-alpha($family, $seed) {
+  @each $a in 10, 20, 30, 40, 50, 60, 70, 80, 90 {
+    --colors-#{$family}-alpha-#{$a}: #{'color-mix(in srgb, var(' + $seed + ') ' + $a + '%, transparent)'};
+  }
+  --colors-#{$family}-alpha-100: var(#{$seed});
+}
+
+// step → (lightness  chroma) for neutrals. Lightness is the neutral curve (DGA's
+// grays). Chroma is ABSOLUTE (not a fraction of the seed) so the temperature
+// registers the same whether the seed is vivid or muted, warm or cool — the gray
+// just takes the seed's HUE. It's heavier at the DARK end (where DGA's own slate
+// is bluest) so a warm seed overpowers that blue instead of tapering away. Scaled
+// at runtime by var(--neutral-tint, 1) — a per-brand dial (0 = true gray). Keep it
+// small; temperature is felt, not seen.
+$_neutral-ramp: (
+  25:  (0.991 0.002),
+  50:  (0.985 0.003),
+  100: (0.967 0.004),
+  200: (0.928 0.006),
+  300: (0.874 0.008),
+  400: (0.716 0.010),
+  500: (0.551 0.011),
+  600: (0.452 0.012),
+  700: (0.376 0.013),
+  750: (0.328 0.014),
+  800: (0.281 0.014),
+  850: (0.246 0.015),
+  900: (0.213 0.015),
+  950: (0.178 0.014),
+);
+
+// Temperature-matched neutral ramp from the brand $seed (a custom-property NAME,
+// e.g. '--brand-primary'): the seed's HUE + an absolute whisper of chroma (scaled
+// by the per-brand --neutral-tint), on the neutral lightness ladder.
+@mixin neutral-ramp($seed) {
+  @each $step, $lc in $_neutral-ramp {
+    --colors-neutral-#{$step}: #{'oklch(from var(' + $seed + ') ' + list.nth($lc, 1) + ' calc(' + list.nth($lc, 2) + ' * var(--neutral-tint, 1)) h)'};
+  }
+}
+
+// ─── BUILD-TIME (static) counterparts ────────────────────────────────────────
+// Same curves as the runtime mixins above, but resolved to sRGB hex at Sass
+// compile time. No @supports gate, no browser OKLCH requirement, no silent
+// DGA fallback. Use for dedicated/authored brands; use the runtime mixins for
+// quick event brands where a fallback is acceptable.
+
+// Private: gamut-map an OKLCH color into sRGB and return a legacy rgb() value.
+@function _to-hex($color) {
+  $srgb: color.to-space(
+    color.to-gamut($color, $space: srgb, $method: local-minde),
+    srgb);
+  $r: math.clamp(0, math.round(color.channel($srgb, 'red',   $space: srgb) * 255), 255);
+  $g: math.clamp(0, math.round(color.channel($srgb, 'green', $space: srgb) * 255), 255);
+  $b: math.clamp(0, math.round(color.channel($srgb, 'blue',  $space: srgb) * 255), 255);
+  @return rgb($r, $g, $b);
+}
+
+// Emit the full color ramp for one family as static hex. $seed is a hex color;
+// $anchor is the step the seed maps to exactly (600 for primary/secondary, 500 for tertiary).
+@mixin brand-ramp-static($family, $seed, $anchor: 600) {
+  $seed-oklch: color.to-space($seed, oklch);
+  $c: color.channel($seed-oklch, 'chroma', $space: oklch);
+  @each $step, $lc in $_ramp {
+    $l: list.nth($lc, 1);
+    $c-scale: list.nth($lc, 2);
+    @if $step == $anchor {
+      --colors-#{$family}-#{$step}: #{$seed};
+    } @else {
+      $computed: color.change($seed-oklch, $lightness: $l, $chroma: $c * $c-scale, $space: oklch);
+      --colors-#{$family}-#{$step}: #{_to-hex($computed)};
+    }
+  }
+}
+
+// Emit the brand-tint alpha ramp as static rgba() values.
+@mixin brand-alpha-static($family, $seed) {
+  @each $a in 10, 20, 30, 40, 50, 60, 70, 80, 90 {
+    --colors-#{$family}-alpha-#{$a}: #{color.change($seed, $alpha: $a * 0.01)};
+  }
+  --colors-#{$family}-alpha-100: #{$seed};
+}
+
+// Emit a temperature-tinted neutral ramp as static hex. $seed provides the hue;
+// $neutral-tint scales the chroma (matches the runtime --neutral-tint dial; 0 = true gray).
+@mixin neutral-ramp-static($seed, $neutral-tint: 1) {
+  $seed-oklch: color.to-space($seed, oklch);
+  @each $step, $lc in $_neutral-ramp {
+    $l: list.nth($lc, 1);
+    $c-abs: list.nth($lc, 2) * $neutral-tint;
+    $computed: color.change($seed-oklch, $lightness: $l, $chroma: $c-abs, $space: oklch);
+    --colors-neutral-#{$step}: #{_to-hex($computed)};
+  }
+}

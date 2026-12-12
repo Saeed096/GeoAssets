@@ -1,0 +1,104 @@
+/* ── Grid system ── */
+@use './mixins' as *;
+
+// Reset public props so they don't inherit from an ancestor grid — a direct
+// declaration beats any inherited value regardless of specificity. :where()
+// keeps the reset at zero specificity so a consumer's single-class knob rule
+// wins even though this sheet is re-inserted at the end of <head>.
+:where(.nds-grid) {
+  --max-col: initial;
+  --mid-col: initial;
+  --min-col: initial;
+  --max-track: initial;
+  --mid-track: initial;
+  --min-track: initial;
+  --min-width: initial;
+}
+
+.nds-grid {
+  --_gap-min: var(--spacing-md);
+  --_gap-scale: 1;
+  --_cols: var(--max-col, auto-fit);
+  --_tracks: var(--max-track);
+  --_row-gap: var(--row-gap, var(--gap, calc(var(--spacing-2xl) * var(--_gap-scale))));
+  --_col-gap: var(--col-gap, var(--gap, calc(var(--spacing-2xl) * var(--_gap-scale))));
+
+  display: grid !important;
+  grid-template-columns: var(--_tracks, repeat(var(--_cols), minmax(var(--min-width, 0), 1fr)));
+  row-gap: var(--_row-gap);
+  column-gap: var(--_col-gap);
+  justify-items: var(--justify, stretch);
+  align-items: var(--align, start);
+  width: 100%;
+
+  // The important display above outranks the global hide rule, so a hidden grid restates it.
+  &:is(.nds-hidden, [hidden]:not([hidden="until-found"]), [data-state~=hidden], [data-filtered]) { display: none !important; }
+
+  > * {
+    max-width: 100% !important;
+    min-width: 0;
+    height: 100%;
+  }
+
+  @include tablet(max) {
+    --_cols: var(--mid-col, var(--max-col, auto-fit));
+    --_tracks: var(--mid-track, var(--max-track));
+    --_row-gap: max(var(--_gap-min), calc(var(--row-gap, var(--gap, var(--spacing-4xl) / 2 * var(--_gap-scale)))));
+    --_col-gap: max(var(--_gap-min), calc(var(--col-gap, var(--gap, var(--spacing-4xl) / 2 * var(--_gap-scale)))));
+  }
+
+  @include mobile {
+    --_cols: var(--min-col, var(--mid-col, var(--max-col, auto-fit)));
+    --_tracks: var(--min-track, var(--mid-track, var(--max-track)));
+  }
+
+  /* Container query overrides — opt-in via a `.nds-cq` ancestor.
+     Unnamed @container resolves to the nearest container ancestor; when none
+     exists these rules are silently skipped and the @media rules above remain
+     the fallback. Opt-in: a container's width ignores its content, so one
+     that sizes to its content (an inline-block, a flex item without a width) collapses to 0. */
+  @container (width <= 768px) {
+    --_cols: var(--mid-col, var(--max-col, auto-fit));
+    --_tracks: var(--mid-track, var(--max-track));
+    --_row-gap: max(var(--_gap-min), calc(var(--row-gap, var(--gap, var(--spacing-4xl) / 2 * var(--_gap-scale)))));
+    --_col-gap: max(var(--_gap-min), calc(var(--col-gap, var(--gap, var(--spacing-4xl) / 2 * var(--_gap-scale)))));
+  }
+
+  @container (width <= 480px) {
+    --_cols: var(--min-col, var(--mid-col, var(--max-col, auto-fit)));
+    --_tracks: var(--min-track, var(--mid-track, var(--max-track)));
+  }
+
+  &.nds-center {
+    --justify: center;
+  }
+
+  // Divided: a line in the middle of each row gap. The line halves the gap, so the default gap doubles.
+  // Each item above the last row draws one under itself; the Grid script marks the last row.
+  // A pseudo-element, not a border: nds-flush zeroes a card's border and padding.
+  // ponytail: rows only; column lines need gap decorations, in new Chrome only. Add them when every engine draws them.
+  &.nds-divided {
+    --_gap-scale: 2;
+
+    > :not(.nds-last-row)::after {
+      content: '';
+      position: absolute;
+      inset-inline: 0;
+      bottom: calc(var(--_row-gap) / -2);
+      border-bottom: 1px solid var(--divider-color);
+      pointer-events: none;
+    }
+  }
+}
+
+// The row line's anchor; :where() lets an item's own position win.
+:where(.nds-grid.nds-divided > *) {
+  position: relative;
+}
+
+// Container-query opt-in — grid's companion. Add to any ancestor to make
+// nested grids respond to that ancestor's width via the @container rules
+// above. Opt-in: a container's width ignores its content (see above).
+.nds-cq {
+  container-type: inline-size;
+}

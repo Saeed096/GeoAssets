@@ -1,0 +1,138 @@
+/**
+ * NDS Checkbox Component
+ * Multi-selection input controls with clear visual states and accessibility support
+ */
+
+@use '../mixins' as *;
+
+// Container head (sizes, label, focus) and group are shared with radio in _form.scss.
+// Public colour tokens read inline below: --checkbox-tile-bg, --checkbox-tile-border, --checkbox-glyph-bg
+
+// ==============================================
+// CHECKBOX INPUT
+// ==============================================
+
+// Two classes: `.nds-form-control > input` (_form.scss) sizes every input to 100%.
+.nds-checkbox .nds-checkbox-input {
+    width:  var(--nds-input-size, 16px);
+    height: var(--nds-input-size, 16px);
+    appearance: none;
+    position: relative;
+    z-index: 1;
+
+    &:not(:disabled) { cursor: pointer; }
+
+    // Custom keyboard focus ring — the tile is drawn by ::before, so the
+    // native outline on the input box surrounds the tile cleanly with a
+    // small offset. :focus-visible keeps it keyboard-only.
+    &:focus-visible {
+        outline: 2px solid var(--focus-outline);
+        outline-offset: 2px;
+        border-radius: var(--radius-xs);
+    }
+
+    &::before,
+    &::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        border-radius: var(--radius-xs);
+    }
+
+    // TILE — reads public token; state rules override it on the same element.
+    &::before {
+        background-color: var(--checkbox-tile-bg, var(--_checkbox-surface, var(--background-default)));
+        box-shadow: 0 0 0 1px var(--checkbox-tile-border, var(--controls-border));
+        z-index: 1;
+    }
+
+    // GLYPH — masked icon. Paints through the mask alpha.
+    &::after {
+        background: var(--checkbox-glyph-bg, var(--_checkbox-surface, var(--background-default)));
+        mask: center / 80% no-repeat;
+        z-index: 2;
+    }
+
+    // ==============================================
+    // STATE TINTS
+    // ==============================================
+
+    // The --_checkbox-ro-* hooks let a readonly container override these from
+    // above without an `input[type]` tail in the shared data-state set (PERF-06).
+    &:is(:checked, :indeterminate) {
+        &::before {
+            --checkbox-tile-bg:     var(--_checkbox-ro-tile-bg, var(--checkbox-primary-checked));
+            --checkbox-tile-border: var(--_checkbox-ro-tile-border, var(--checkbox-tile-bg));
+        }
+        &::after {
+            --checkbox-glyph-bg: var(--_checkbox-ro-glyph, var(--_checkbox-mark, var(--icon-oncolor)));
+            mask-image: var(--nds-icon-checkmark);
+        }
+
+        &:not(:disabled) {
+            &:hover::before  { --checkbox-tile-bg: var(--checkbox-primary-hovered); }
+            &:active::before { --checkbox-tile-bg: var(--checkbox-primary-pressed); }
+        }
+    }
+
+    &:indeterminate::after { mask-image: var(--nds-icon-dash); }
+
+    // Unchecked hover / pressed
+    &:not(:checked, :indeterminate, :disabled) {
+        &:hover::before  { --checkbox-tile-border: var(--controls-neutral-hovered); }
+        &:active::before { --checkbox-tile-border: var(--controls-neutral-pressed); }
+    }
+
+    // Neutral variant
+    &.nds-neutral:is(:checked, :indeterminate) {
+        &::before { --checkbox-tile-bg: var(--_checkbox-ro-tile-bg, var(--checkbox-neutral-checked)); }
+        &::after  { --checkbox-glyph-bg: var(--_checkbox-ro-glyph-neutral, var(--_checkbox-mark-neutral, var(--icon-oncolor))); }
+
+        &:not(:disabled) {
+            &:hover::before  { --checkbox-tile-bg: var(--checkbox-neutral-hovered); }
+            &:active::before { --checkbox-tile-bg: var(--checkbox-neutral-pressed); }
+        }
+    }
+
+    // ==============================================
+    // DISABLED STATE
+    // ==============================================
+
+    &:disabled::before {
+        --checkbox-tile-border: var(--background-disabled);
+    }
+
+    &:is(:checked, :indeterminate):disabled {
+        &::before {
+            --checkbox-tile-bg:     var(--background-disabled);
+            --checkbox-tile-border: var(--checkbox-tile-bg);
+        }
+        &::after { --checkbox-glyph-bg: var(--controls-icon-disabled); }
+    }
+
+    // On color: the fill shows through an empty tile; a checked tile is white with a primary mark, neutral a black one.
+    @include oncolor {
+        --_checkbox-surface: transparent;
+        --_checkbox-mark: var(--background-primary);
+        --_checkbox-mark-neutral: var(--colors-base-black);
+    }
+}
+
+// ==============================================
+// READONLY STATE
+// ==============================================
+
+// Set on the container and inherited: the unchecked tile reads the public token,
+// the checked rules read the --_checkbox-ro-* hooks above. Hover/active never
+// fire here — the readonly container drops pointer events.
+.nds-checkbox[data-state~="readonly"] {
+    --checkbox-tile-border: var(--background-disabled);
+    --_checkbox-ro-tile-border: var(--background-disabled);
+    --_checkbox-ro-tile-bg: var(--background-default);
+    --_checkbox-ro-glyph: var(--checkbox-primary-checked);
+    --_checkbox-ro-glyph-neutral: var(--checkbox-neutral-checked);
+
+    @include dark {
+        --_checkbox-ro-glyph-neutral: var(--icon-oncolor);
+    }
+}

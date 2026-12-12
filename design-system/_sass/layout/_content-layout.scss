@@ -1,0 +1,287 @@
+@use '../mixins' as *;
+
+/* ── Content layout ── */
+
+main {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    // clip, not auto: auto turns main into a scroll container, which re-anchors
+    // sticky descendants (sidemenu, tabs) to main instead of the viewport.
+    overflow-x: clip;
+}
+
+.nds-content-layout {
+    --_layout-min-height: var(--layout-min-height, 400px);
+    --_layout-gap: var(--layout-gap, 0);
+    --_content-padding-block: var(--content-padding-block, 0);
+    --_content-padding-inline: var(--content-padding-inline, 0);
+    --_content-gap: var(--content-gap, 0);
+
+    position: relative;
+    flex: 1; // fills the leftover space in main's column; siblings stay auto
+    min-height: var(--_layout-min-height);
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--_layout-gap);
+    width: 100%;
+
+    @include desktop(min) {
+        &.nds-has-sidemenu {
+            grid-template-columns: var(--nds-sidemenu-width) 1fr;
+        }
+    }
+
+    // Row 1 holds a top bar side menu at its own height (empty for the fixed slide-in
+    // one); stretched auto rows would grow the bar on a short page.
+    @include tablet(max) {
+        &.nds-has-sidemenu {
+            grid-template-rows: auto 1fr;
+            row-gap: 0;
+
+            >.nds-content {
+                grid-row: 2;
+            }
+        }
+    }
+
+    // Rail side menu: a folded column from 960px; below, the slide-in menu's grid.
+    &.nds-has-sidemenu.nds-rail {
+        // The column eases with the menu's width. It lays the page out each frame: measured on the
+        // console demo, every frame still fits at 1x CPU, and the snap it replaced froze longer at 4x.
+        @include desktop(min) {
+            transition: grid-template-columns var(--nds-transition);
+
+            &#{$rail-collapsed} {
+                grid-template-columns: var(--nds-sidemenu-rail-width) 1fr;
+            }
+        }
+
+        @include reduced-motion {
+            transition: none;
+        }
+    }
+
+    .nds-content {
+        display: flex;
+        flex-direction: column;
+        flex-wrap: wrap;
+        // Stretch, not flex-start: the column fills the page, so a max-width card
+        // (card view, no side menu) has room to center on its auto margins.
+        align-content: stretch;
+        position: relative;
+        padding-block: var(--_content-padding-block);
+        padding-inline: var(--_content-padding-inline);
+        gap: var(--_content-gap);
+        min-width: 0;
+
+        // Basis auto, not 0: with a 0 basis the pre-stamp layout (cv holds, definite
+        // column) gave every section the same height, so a restored scroll landed
+        // ~300px off until the stamp. Auto keeps "fill leftover space" on short pages.
+        .nds-content-section {
+            flex: 1 1 auto;
+        }
+    }
+
+    /* ── Middle (centered/hero) ── */
+
+    &.nds-middle {
+        --layout-min-height: 100dvh;
+        align-items: center;
+
+        &.nds-content-wrapper {
+            padding: var(--nds-viewport-padding);
+        }
+
+        .nds-content {
+            justify-content: center;
+            align-content: center;
+        }
+    }
+
+    /* ── Edge-to-edge ──
+       nds-full-width on this layout (_reset.scss) sets
+       --nds-content-max-width: 100%, which widens the chrome. These rules take
+       the layout's own gutters off to match. */
+
+    // cardView is exempt: its gutters and card gaps ARE the presentation, so
+    // full-width widens the page around it without flattening the cards.
+    // (0,3,0) beats the side menu's centring gutter below in any source order.
+    &.nds-full-width:not(.nds-card-view) {
+        padding: 0;
+
+        // The knobs sit on .nds-content, so they beat cardView's
+        // root-level values by inheritance proximity — hence the exemption
+        // has to repeat here, not just on the padding above.
+        &:is(.nds-has-sidemenu, .nds-has-sideinfo) .nds-content {
+            --content-padding-block: 0;
+            --content-padding-inline: 0;
+            --content-gap: 0;
+        }
+    }
+
+    /* ── No sidebar ── */
+
+    &:not(.nds-has-sidemenu, .nds-has-sideinfo) {
+        @include desktop(min) {
+            --section-padding-block: var(--spacing-7xl);
+        }
+
+        &:not(.nds-card-view) .nds-user-feedback-section {
+            --section-padding-block: var(--spacing-5xl);
+        }
+
+        >aside {
+            // keep: !important — sidemenu's own display rules outrank this hide.
+            display: none !important;
+        }
+    }
+
+    /* ── Post layout ── */
+
+    &.nds-post .nds-content section:first-of-type {
+        --_section-padding-block-start-base: 0;
+    }
+
+    /* ── Card view ── */
+
+    &.nds-card-view {
+        --section-padding-block: var(--nds-viewport-padding);
+        --layout-gap: var(--spacing-xl);
+        --content-padding-block: var(--spacing-xl);
+        --content-gap: var(--spacing-4xl);
+
+        @include desktop(min) {
+            --content-padding-block: 0;
+            padding-inline: var(--nds-viewport-padding);
+            padding-block: var(--spacing-xl);
+        }
+
+        .nds-content {
+            section:not(.nds-hero-section, .nds-ghost) {
+                --_section-shadow-base: var(--shadow-md);
+                --_section-border-radius-base: var(--radius-md);
+                max-width: var(--nds-content-max-width);
+                margin-inline: auto;
+                padding-inline: var(--nds-viewport-padding);
+
+                @include tablet(max) {
+                    // keep: !important — section-layout has margin-inline:auto writers.
+                    margin-inline: var(--nds-viewport-padding) !important;
+                    max-width: calc(100% - var(--nds-viewport-padding) * 2);
+                }
+            }
+        }
+
+        .nds-content-section {
+            --_section-title-FS-base: var(--typo-display-clamp-sm-FS);
+            --_section-title-LH-base: var(--typo-display-clamp-sm-LH);
+            --_section-title-MB-base: var(--typo-display-clamp-sm-MB);
+        }
+
+        .nds-content-section.nds-ghost {
+            --section-padding-block: 0;
+
+            @include desktop(min) {
+                --_wrapper-padding: 0px;
+                // Insets to the cards' column.
+                padding-inline: max(0px, calc((100% - var(--nds-content-max-width)) / 2));
+            }
+
+            @include tablet(max) {
+                --_wrapper-padding: 0px;
+
+                .nds-section-body:has(> :is(.nds-card, .nds-grid, .nds-swiper)) {
+                    padding-inline: var(--nds-viewport-padding);
+                }
+
+                .nds-section-head {
+                    padding-inline: var(--nds-viewport-padding);
+                }
+            }
+        }
+    }
+
+    /* ── Side menu layout ── */
+
+    // One surface by default, with only the menu's shadow. .nds-compact lifts the
+    // sections off the body color too; cardView keeps its cards.
+    &.nds-has-sidemenu:not(.nds-compact, .nds-card-view) {
+        background-color: var(--background-default);
+    }
+
+    // The column gap splits menu and content, not the sections' gutters. Full width
+    // has no layout gutter, so the sections keep theirs there.
+    @include desktop(min) {
+        &.nds-has-sidemenu:not(.nds-compact, .nds-card-view, .nds-full-width) {
+            --_layout-gap: var(--layout-gap, var(--nds-viewport-padding));
+
+            // A filled section keeps its gutter, so its text clears the fill.
+            .nds-content:not(.nds-stripe) .nds-content-section:not(.nds-primary, .nds-gradient-primary, .nds-neutral, .nds-brand, #{$fill-words}) {
+                --_wrapper-padding: 0px;
+            }
+        }
+    }
+
+    &:is(.nds-compact, .nds-has-sidemenu.nds-card-view) .nds-content-section {
+        @include desktop(min) {
+            --_section-shadow-base: var(--shadow-md);
+        }
+    }
+
+    &.nds-has-sidemenu {
+        .nds-content-section {
+            @include tablet(max) {
+                &:first-child {
+                    --_section-padding-block-start-base: var(--spacing-4xl);
+                }
+
+                &:first-child:is(.nds-hero-section) {
+                    --_section-padding-block-start-base: var(--spacing-6xl);
+                }
+            }
+        }
+    }
+
+    @include desktop(min) {
+        &.nds-has-sidemenu {
+            margin-inline: auto;
+            padding-inline: max(var(--nds-viewport-padding), calc((100% - var(--nds-content-max-width)) / 2));
+        }
+    }
+
+    /* ── Section striping ── */
+
+    // The slim last-edit strip reads as part of the section above it, so it
+    // takes the INVERSE parity: its predecessor always has the other parity, so
+    // inverse-strip + excluded-from-the-list = always matching the section above.
+    @mixin _section-striping($sections, $last-edit) {
+        .nds-content-section:not(.nds-user-feedback-section, .nds-primary, .nds-gradient-primary, .nds-neutral, .nds-brand, #{$fill-words}, .nds-last-edit):nth-of-type(#{$sections}) {
+            --_section-bg-base: var(--background-stripe);
+        }
+
+        .nds-last-edit:nth-of-type(#{$last-edit}) {
+            --_section-bg-base: var(--background-stripe);
+        }
+    }
+
+    // Opt-in: .nds-stripe on .nds-content, at every width and with or
+    // without a side menu. The :not() list is the per-section opt-out.
+    // .nds-odd flips the parity, for pages whose first section should be tinted.
+    &:not(.nds-card-view) .nds-content.nds-stripe {
+        &:not(.nds-odd) {
+            @include _section-striping(even, odd);
+        }
+
+        &.nds-odd {
+            @include _section-striping(odd, even);
+        }
+    }
+
+    /* ── Mobile ── */
+
+    @include mobile {
+        // keep: !important — must beat cardView's higher-specificity knob write.
+        --layout-gap: 0 !important;
+    }
+}

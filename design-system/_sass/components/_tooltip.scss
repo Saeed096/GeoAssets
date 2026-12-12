@@ -1,0 +1,228 @@
+/**
+ * NDS Tooltip Component
+ * Floating balloon with a title + body (and optional leading icon),
+ * anchored to a trigger via a visible arrow. Viewport-aware placement
+ * with flip-up and horizontal clamping.
+ */
+
+@use '../mixins' as *;
+
+// ==============================================
+// 1. CONFIGURATION
+// ==============================================
+
+.nds-tooltip {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  // Term and chip roots sit on the text's bottom line. A button root keeps
+  // its own inline alignment — text-bottom dropped a nav action below its row.
+  &:not(.nds-btn) { vertical-align: text-bottom; }
+
+  // ==============================================
+  // 2. TRIGGER
+  // ==============================================
+
+  // The trigger is a <button> wrapping an `.nds-feedback-icon` chip, so
+  // strip default button chrome — the inner chip paints the whole visual.
+  &-trigger {
+    display: inline-flex;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: inherit;
+    cursor: help;
+
+    // 20px trigger icon (the markup's .nds-sm would otherwise be 16px).
+    .nds-feedback-icon {
+      --_feedback-size-base: 20px;
+    }
+  }
+
+  // Term mode — OPT-IN via .nds-term on the root: the dotted "defined term"
+  // treatment for inline text triggers. Chip, button, and custom triggers
+  // keep their own affordance by default, no exclusions needed.
+  &.nds-term {
+    cursor: help;
+    text-decoration: underline dotted;
+    text-underline-offset: 3px;
+    vertical-align: unset;
+  }
+
+  // Declarative root ships empty; JS (extras bundle, post-reveal) inserts the
+  // 20px chip. Reserve its box until then so the text after it doesn't shift.
+  &:not([data-nds-tooltip-initialized]):is([data-tooltip-title], [data-tooltip-message]) {
+    min-inline-size: 20px;
+    min-block-size: 20px;
+  }
+
+  // Idle help-trigger — a lighter neutral disc so it reads as "there's a
+  // tooltip here" rather than an active status chip (open → the default
+  // darker neutral). Set via the disc-fill knob (--feedback-icon-color) so
+  // it tints the one solid disc instead of adding a second circle behind it.
+  // Scoped by the icon's own feedback wrapper having `data-status="help"`,
+  // leaving the tooltip's outer data-status free; skipped for `.nds-outline`.
+  // The colour rides --_tooltip-help-color from the tooltip. While open it is unset,
+  // the icon's knob goes invalid and its own neutral fill applies — no
+  // `.nds-feedback-icon` tail after [data-state] (PERF-06).
+  &:not([data-state~="open"]) {
+    --_tooltip-help-color: var(--tooltip-help-idle);
+  }
+
+  // On the help wrapper itself, inherited by its icon; an outline icon has no disc
+  // and never reads the fill, so the old outline exclusion is implicit.
+  &-trigger .nds-feedback:is([data-status="help"], :not([data-status])) {
+    --feedback-icon-color: var(--_tooltip-help-color);
+  }
+
+}
+
+// A status-less chip in a tooltip draws the help "?". In the var() default, so a
+// data-status on the chip still wins.
+:is(.nds-tooltip-trigger, .nds-tooltip-balloon) .nds-feedback .nds-feedback-icon {
+  --_feedback-icon-stroke: var(--feedback-icon-stroke, var(--nds-icon-help-circle));
+  --_feedback-icon-symbol: var(--feedback-icon-symbol, var(--nds-icon-help));
+}
+
+// ==============================================
+// 3. BALLOON
+// ==============================================
+// A [popover] in the top layer while open (NDS.setTopLayer), still a DOM child of
+// its .nds-tooltip.
+
+.nds-tooltip-balloon {
+  --_tooltip-bg: var(--tooltip-background-default);
+  --_tooltip-title: var(--tooltip-text-heading-default);
+  --_tooltip-body: var(--tooltip-text-paragraph-default);
+  --_tooltip-padding: var(--tooltip-padding, var(--spacing-md));
+  --_tooltip-gap: var(--tooltip-gap, var(--spacing-md));
+  --_tooltip-arrow-size: var(--tooltip-arrow-size, 10px);
+  --_tooltip-max-width: var(--tooltip-max-width, 240px);
+  --_arrow-inline-start: 16px;
+
+  // Balloon is marked `hidden` in source; the attribute controls visibility.
+  display: flex;
+  gap: var(--_tooltip-gap);
+  align-items: flex-start;
+  @include top-layer;
+  z-index: 998; // only without popover support: under the mainnav and an open panel
+  width: max-content;
+  max-width: var(--_tooltip-max-width);
+  // Built inside its trigger, so a nowrap host (.nds-tag) would otherwise leak in.
+  white-space: normal;
+  overflow-wrap: anywhere; // a long unbroken string (file name, URL) wraps instead of spilling out
+  padding: var(--_tooltip-padding);
+  background-color: var(--_tooltip-bg);
+  color: var(--_tooltip-body);
+  border: 1px solid var(--border-neutral-secondary);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-lg);
+
+  font-size: var(--typo-text-xs-FS);
+  line-height: var(--typo-text-xs-LH);
+  // It inherits from where it is authored now, not from <body>: a bold or centred host stays out.
+  font-weight: var(--font-weight-regular);
+  text-align: start;
+
+  // CSS-only arrow: rotated square inheriting background + border so only
+  // the two edges facing away from the balloon body are visible.
+  //
+  // The rotation is purely visual, so logical border properties produce
+  // the wrong chevron in RTL. RTL is the default; `@include ltr` swaps the
+  // hidden edges so the same physical pair (top + left for "arrow-up",
+  // bottom + right for "arrow-down") remains visible.
+  &::before {
+    content: "";
+    position: absolute;
+    width: var(--_tooltip-arrow-size);
+    height: var(--_tooltip-arrow-size);
+    background: inherit;
+    border: inherit;
+    transform: rotate(45deg);
+    top: calc(var(--_tooltip-arrow-size) / -2 - 1px);
+    // JS computes a physical left-offset from the balloon's left edge, so
+    // use `left` (not `inset-inline-start`) — the value is the same in
+    // both directions.
+    left: var(--_arrow-inline-start);
+
+    // RTL default: hide physical bottom + right.
+    border-block-end: 0;
+    border-inline-start: 0;
+  }
+
+  // Flipped above trigger → arrow points down from balloon bottom.
+  // JS mirrors the attribute onto the balloon.
+  &[data-position-vertical="top"]::before {
+    top: auto;
+    bottom: calc(var(--_tooltip-arrow-size) / -2 - 1px);
+    border-block-end: inherit;
+    border-inline-start: inherit;
+    border-block-start: 0;
+    border-inline-end: 0;
+  }
+
+  @include ltr {
+    &::before {
+      border-inline-start: inherit;
+      border-inline-end: 0;
+    }
+
+    &[data-position-vertical="top"]::before {
+      border-inline-start: 0;
+      border-inline-end: inherit;
+    }
+
+    &[data-position-horizontal="left"]::before {
+      border-left: 0;
+      border-right: inherit;
+    }
+  }
+
+  // Beside the trigger (data-position="start|end"): the arrow points at it from the near
+  // edge. JS writes the physical side, so physical borders.
+  &[data-position-horizontal]::before {
+    top: var(--_arrow-block-start, 12px);
+    border: inherit;
+  }
+
+  &[data-position-horizontal="right"]::before {
+    left: calc(var(--_tooltip-arrow-size) / -2 - 1px);
+    border-top: 0;
+    border-right: 0;
+  }
+
+  &[data-position-horizontal="left"]::before {
+    left: auto;
+    right: calc(var(--_tooltip-arrow-size) / -2 - 1px);
+    border-bottom: 0;
+    border-left: 0;
+  }
+
+  // ============================================================
+  // 4. CONTENT — body / title / message live inside the balloon
+  // ============================================================
+
+  // 20px leading icon chip (the markup's .nds-sm would otherwise be 16px).
+  .nds-feedback-icon {
+    --_feedback-size-base: 20px;
+  }
+
+  .nds-tooltip-body {
+    display: block;
+    flex: 1;
+    color: var(--_tooltip-body);
+  }
+
+  .nds-tooltip-title {
+    display: block;
+    font-weight: var(--font-weight-semibold);
+    color: var(--_tooltip-title);
+    margin-block-end: var(--_tooltip-gap);
+  }
+
+  .nds-tooltip-message {
+    display: block;
+    margin: 0;
+    color: var(--_tooltip-body);
+  }
+}

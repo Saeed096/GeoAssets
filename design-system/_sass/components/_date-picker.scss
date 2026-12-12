@@ -1,0 +1,268 @@
+/**
+ * NDS Date Picker - SCSS Version
+ * Interactive calendar component with support for Gregorian and Hijri calendars
+ * Features date range selection, flexible year ranges, and responsive design
+ */
+
+@use '../mixins' as *;
+
+// ==============================================
+// DATE PICKER WRAPPER (form-control container)
+// ==============================================
+// The calendar dropdown lives inside `.nds-form-control` (which date-picker.js
+// promotes to an NDS.Dropmenu wrapper). The dropdown carries both
+// `.nds-date-picker-menu` and `.nds-dropmenu-menu`, so dropmenu's
+// default positioning (`position: absolute`, anchored to the form-control)
+// applies — the calendar scrolls naturally with its trigger.
+
+.nds-date-picker {
+    position: relative;
+
+    // A range's text has a fixed length ("DD/MM/YYYY - DD/MM/YYYY"): the field asks for it, so a
+    // menu or a narrow column grows to show it whole instead of cutting it. Never more than a
+    // phone leaves beside a menu's padding and the calendar button (6.5rem), or it spills out.
+    &.nds-date-range .nds-date-input {
+        min-inline-size: min(23ch, calc(100vw - 2 * var(--nds-viewport-padding) - 6.5rem));
+    }
+
+    // Month/year mode (data-format has no D token) — the day grid is replaced
+    // with a month/year picker grid, and the header controls that overlap the
+    // grid semantics are hidden.
+    &:is([data-picker-mode="month"], [data-picker-mode="year"]) {
+        .nds-date-picker-weekdays { display: none; }
+        .nds-date-picker-dates {
+            grid-template-columns: repeat(3, 1fr);
+            gap: var(--spacing-md);
+            .nds-date-cell {
+                border-radius: var(--radius-md) !important;
+                aspect-ratio: 2 / 1;
+                min-height: unset;
+                width: 100%;
+            }
+        }
+    }
+    // Month grid: 3×4. Also hide the (now-redundant) month dropmenu.
+    &[data-picker-mode="month"] .nds-month-dropmenu {
+        display: none;
+    }
+    // Year grid: 4×3. The whole header is hidden — grid shows years directly
+    // (across the data-year-before / data-year-after range), no anchor needed.
+    &[data-picker-mode="year"] {
+        .nds-date-picker-header { display: none; }
+        .nds-date-picker-dates { grid-template-columns: repeat(4, 1fr); }
+    }
+}
+
+// ==============================================
+// DATE PICKER DROPDOWN (anchored to .nds-form-control)
+// ==============================================
+
+.nds-date-picker-menu {
+    --_date-picker-cell: 32px; // the day cells' size; the weekdays line up with it
+    // Drive sizing through NDS.Dropmenu tokens so the menu picks up the
+    // calendar's width/clamp/padding without an inline-style stomp from JS.
+    // `--dropmenu-width: 100%` fills the form-control (the absolute-positioned
+    // wrapper); min/max-width clamp it on narrow / wide screens. menu-padding
+    // is 0 because the calendar sections supply their own internal padding.
+    --dropmenu-width: 100%;
+    // A min-width beats max-width, so cap it at the viewport too: 350px overflowed a 320px phone.
+    --dropmenu-min-width: min(350px, calc(100vw - 2 * var(--nds-viewport-padding)));
+    --dropmenu-max-width: min(500px, calc(100vw - 2 * var(--nds-viewport-padding)));
+    --menu-padding: 0;
+    background-color: var(--form-field-background-default);
+    border: 1px solid var(--form-field-border-default);
+    box-shadow: var(--shadow-md);
+    .nds-btn {
+        --_btn-size-base: var(--_date-picker-cell);
+    }
+    // ==============================================
+    // CALENDAR HEADER STYLES
+    // ==============================================
+    .nds-date-picker-header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: var(--spacing-md);
+        border-bottom: 1px solid var(--divider-color);
+    }
+    .nds-date-picker-title {
+        flex: 1;
+        display: flex;
+        justify-content: space-between;
+        min-width: 0;
+    }
+    .nds-month-year-selectors {
+        display: flex;
+        min-width: 0;
+    }
+    .nds-date-picker-month-switch {
+        display: flex;
+        flex-shrink: 0;
+    }
+    // A long month name (Hijri) shrinks to the menu's width, not the viewport's:
+    // the menu is narrow on any screen. Trigger never portals, so wrapper scoping is fine.
+    .nds-month-year-selectors > .nds-dropmenu,
+    :is(.nds-month-dropmenu, .nds-year-dropmenu) .nds-dropmenu-trigger {
+        min-width: 0;
+    }
+    :is(.nds-month-dropmenu, .nds-year-dropmenu) .nds-dropmenu-trigger .nds-label {
+        min-width: 0;
+        overflow: clip;
+        white-space: nowrap;
+        text-overflow: ellipsis;
+    }
+    // ==============================================
+    // CALENDAR BODY STYLES
+    // ==============================================
+    .nds-date-picker-body {
+        padding: var(--spacing-md);
+    }
+    .nds-date-picker-weekdays {
+        display: grid;
+        grid-template-columns: repeat(7, 1fr);
+        gap: var(--spacing-xs);
+        margin-bottom: var(--spacing-md);
+        .nds-weekday {
+            text-align: center;
+            font-size: var(--typo-text-md-FS);
+            font-weight: var(--font-weight-regular);
+            color: var(--text-primary-paragraph);
+            padding: var(--spacing-md) var(--spacing-xs);
+            min-width: var(--_date-picker-cell);
+            @include mobile {
+                font-size: var(--typo-text-sm-FS);
+            }
+        }
+    }
+    .nds-date-picker-dates {
+        display: grid;
+        grid-template-columns: repeat(7, 1fr);
+        row-gap: var(--spacing-xs);
+        overflow: hidden;
+
+        // Slot wrapper = grid child. Slots tile with no column gap, so the
+        // range bar is contiguous opaque-free paint — a true alpha tint with
+        // no overlapping layers (the old scaleX(2) ::before needed opaque
+        // colors to hide its overlaps).
+        .nds-date-slot {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            &[data-state~="in-range"] {
+                background-color: var(--form-datecell-background-range);
+            }
+            // Endpoints tint only the half facing the range interior. A
+            // single-day range is both endpoints at once — no interior,
+            // no bar (the :not() excludes the double-endpoint slot).
+            &[data-state~="range-start"][data-state~="has-range-end"]:not([data-state~="range-end"]) {
+                background: linear-gradient(to right, var(--form-datecell-background-range) 50%, transparent 50%);
+                @include ltr {
+                    background: linear-gradient(to right, transparent 50%, var(--form-datecell-background-range) 50%);
+                }
+            }
+            &[data-state~="range-end"][data-state~="has-range-start"]:not([data-state~="range-start"]) {
+                background: linear-gradient(to right, transparent 50%, var(--form-datecell-background-range) 50%);
+                @include ltr {
+                    background: linear-gradient(to right, var(--form-datecell-background-range) 50%, transparent 50%);
+                }
+            }
+        }
+        .nds-date-cell {
+            border-radius: 50% !important;
+            width: var(--_btn-size);
+            height: var(--_btn-size);
+            font-weight: var(--font-weight-regular);
+            padding: 0;
+            .nds-label {
+                text-align: center;
+            }
+            &[data-state~="other-month"] {
+                color: var(--text-default-disabled);
+            }
+            &[data-state~="today"] {
+                background-color: unset;
+                border: 2px solid var(--form-datecell-background-default);
+                color: var(--text-primary);
+                font-weight: var(--font-weight-bold);
+                &[data-state~="selected"] {
+                    outline: 2px solid var(--form-datecell-background-default);
+                    outline-offset: -2px !important;
+                    box-shadow: inset 0 0 0 2px var(--colors-base-white);
+                }
+                &[data-state~="selected"]:hover {
+                    outline: 2px solid var(--form-datecell-background-hovered);
+                }
+            }
+            &[data-state~="selected"] {
+                background-color: var(--form-datecell-background-default);
+                color: var(--text-oncolor-primary);
+                &:hover {
+                    background-color: var(--form-datecell-background-hovered);
+                }
+            }
+            // ==============================================
+            // DATE RANGE STYLES
+            // ==============================================
+            &:is([data-state~="range-start"], [data-state~="range-end"]) {
+                background-color: var(--form-datecell-background-default);
+                color: var(--text-oncolor-primary);
+                &[data-state~="today"] {
+                    outline: 2px solid var(--form-datecell-background-default);
+                    outline-offset: -2px !important;
+                    &:hover {
+                        background-color: var(--form-datecell-background-hovered);
+                        outline: 2px solid var(--form-datecell-background-hovered);
+                    }
+                }
+                &:hover {
+                    background-color: var(--form-datecell-background-hovered);
+                }
+            }
+            &[data-state~="in-range"]:not([data-state~="range-start"], [data-state~="range-end"]) {
+                background-color: var(--form-datecell-background-in-range);
+                &:hover {
+                    background-color: var(--form-datecell-background-in-range-hovered);
+                }
+                &:active {
+                    background-color: var(--form-datecell-background-in-range-pressed);
+                }
+            }
+        }
+    }
+    // ==============================================
+    // CALENDAR FOOTER STYLES
+    // ==============================================
+    .nds-date-picker-footer {
+        display: flex;
+        justify-content: space-between;
+        padding: var(--spacing-md);
+        border-top: 1px solid var(--divider-color);
+        gap: var(--spacing-2xl);
+        :is(.nds-date-picker-action-start, .nds-date-picker-action-end) {
+            display: flex;
+            gap: var(--spacing-md);
+        }
+    }
+}
+
+// Month/year dropmenu — class-on-menu so styles match whether the menu
+// is nested in `.nds-date-picker-menu` or portaled to <body>.
+.nds-dropmenu-menu:is(.nds-month-dropmenu, .nds-year-dropmenu) {
+    // Reset all `--dropmenu-*` tokens — the parent .nds-date-picker-menu
+    // sets them for the calendar (width: 100%, min: 350, max: 500, padding: 0)
+    // and CSS custom property inheritance carries those into THIS nested
+    // sub-dropmenu. Use `initial` to fall back to .nds-dropmenu-menu's own
+    // defaults so the month/year menu sizes to its content.
+    --dropmenu-width: initial;
+    --dropmenu-min-width: initial;
+    --dropmenu-max-width: initial;
+    --menu-padding: initial;
+    padding: var(--spacing-md);
+    .nds-dropmenu-scroll {
+        max-height: 200px;
+        display: flex;
+        flex-direction: column;
+        gap: var(--spacing-xs);
+    }
+}

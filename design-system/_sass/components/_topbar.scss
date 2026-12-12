@@ -1,0 +1,90 @@
+@use '../mixins' as *;
+
+/* ========================================
+   TOPBAR STYLES
+   ======================================== */
+
+.nds-topbar {
+    background-color: var(--background-topbar);
+    height: var(--nds-topbar-height);
+    z-index: 1001;
+    position: relative;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    /* Fallback for older browsers */
+
+    // Over a hero, see-through: a line under it. Its fill fades with the nav's (_main-nav.scss, Over-Hero Bars).
+    [data-theme~="over-hero"]:not([data-over-hero-solid]) & {
+        border-block-end: 1px solid var(--divider-color);
+    }
+
+    .nds-btn {
+        align-self: center;
+        --_btn-size-base: 32px;
+    }
+
+    .nds-topbar-info {
+        display: flex;
+        gap: var(--spacing-xl);
+        margin-inline-start: auto;
+        align-items: center;
+        // Today, the clock and the weather are Meta lines: the body text color, on one line.
+        --meta-color: var(--text-default);
+
+        > .nds-meta {
+            flex-shrink: 0;
+
+            // LG unless the author picked a size.
+            &:not(.nds-sm, .nds-md) {
+                @include meta-lg;
+            }
+        }
+    }
+}
+
+/* Expander: a strip under the top bar that pushes the page down (not Panel, which floats). */
+.nds-topbar-expander {
+    background-color: var(--background-topbar);
+    position: relative;
+    transition: grid-template-rows var(--nds-transition);
+    grid-template-rows: 0fr;
+    overflow: clip;
+    z-index: 1000;
+
+    &[data-state~="open"] {
+        display: grid;
+        grid-template-rows: 1fr;
+    }
+
+    &:is([data-state~="opening"], [data-state~="closing"]) {
+        grid-template-rows: 0fr;
+    }
+
+    > * {
+        grid-row: 1 / span 2;
+    }
+
+    @include reduced-motion {
+        transition: none;
+    }
+}
+
+// Inside the wrapper, never on it: padding on the sliding grid item stops the slide short of 0.
+.nds-topbar-expander-content {
+    padding-block: var(--topbar-expander-padding, var(--spacing-2xl));
+}
+
+/* Brand switcher — active brand. The menu portals to <body>, so scope by the
+   menu's own class (.nds-theme-menu), not the .nds-theme-switcher wrapper. */
+.nds-theme-menu .nds-dropmenu-item[aria-current="true"] {
+    font-weight: var(--font-weight-semibold);
+    background-color: var(--background-neutral-light);
+}
+
+/* data-hidden on an item hides it per width band (_utilities.scss) */
+@include mobile {
+    .nds-topbar .nds-topbar-info {
+        gap: var(--spacing-sm);
+    }
+}

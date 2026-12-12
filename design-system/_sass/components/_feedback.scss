@@ -1,0 +1,273 @@
+/**
+ * NDS Feedback Component - SCSS Version
+ * Standalone feedback messages with status-based styling
+ * Uses data-status: error, success, warning, info, critical, neutral, help
+ */
+
+@use '../mixins' as *;
+
+// ==============================================
+// STANDALONE FEEDBACK COMPONENT
+// ==============================================
+
+.nds-feedback {
+    align-items: center;
+    // Default message colour. A status overrides it below; without one the
+    // message reads as body text instead of inheriting whatever surrounds it.
+    color: var(--_feedback-text, var(--text-primary-paragraph));
+    font-size: var(--_feedback-FS-base, var(--typo-text-sm-FS));
+    line-height: var(--_feedback-LH-base, var(--typo-text-sm-LH));
+    font-weight: var(--font-weight-medium);
+    gap: var(--spacing-sm);
+
+    // Both self branches together cover every element; the old `[data-status] &`
+    // branch was the same result at the price of a .nds-feedback tail in the shared
+    // data-status invalidation set (PERF-06). Hosts switch the value via
+    // --_feedback-display (forms uses flex).
+    &:not([data-status]),
+    &[data-status] {
+        display: var(--_feedback-display, inline-flex);
+    }
+
+    // ==============================================
+    // TEXT COLOR (scoped to .nds-feedback — `color` inherits to every
+    // descendant, so it must not be set on the ancestor `[data-status]`)
+    // ==============================================
+
+    // Own status: direct. Ancestor status: the host sets --_feedback-text next to its
+    // --feedback-* knobs below and the message reads it (PERF-06).
+    &[data-status="error"]    { color: var(--text-error); }
+    &[data-status="critical"] { color: var(--text-error); }
+    &[data-status="success"]  { color: var(--text-success); }
+    &[data-status="warning"]  { color: var(--text-warning); }
+    &[data-status="info"]     { color: var(--text-info); }
+
+    // ==============================================
+    // SIZE VARIANTS
+    // ==============================================
+
+    &.nds-sm {
+        @include feedback-sm;
+    }
+
+    &.nds-md {
+        @include feedback-md;
+    }
+
+    &.nds-lg {
+        @include feedback-lg;
+    }
+
+    .nds-feedback-message {
+        flex: 1;
+    }
+}
+
+// ==============================================
+// STATUS TOKENS — each [data-status] sets only what differs from the neutral
+// default; the .nds-feedback-icon consumers below supply the disc glyph, the
+// white symbol paint, the fallback "i" symbol, and the neutral disc fill.
+// --feedback-* tokens cascade from any ancestor with [data-status] and are
+// consumed only by .nds-feedback-icon, so setting them bare here is safe.
+//
+//   --feedback-color        outline glyph color (re-tints in dark)
+//   --feedback-ring         ring-accent halo color
+//   --feedback-icon-color   solid disc fill (see tokens)
+//   --feedback-icon-stroke  outline glyph (.nds-outline)
+//   --feedback-icon-symbol  white symbol painted on the solid disc
+// ==============================================
+
+[data-status="error"] {
+    --_feedback-text: var(--text-error);
+    --feedback-color: var(--icon-error);
+    --feedback-ring: var(--icon-error-ring);
+    --feedback-icon-color: var(--feedback-icon-fill-error);
+    --feedback-symbol-color: var(--feedback-icon-symbol-error);
+    --feedback-icon-stroke: var(--nds-icon-cancel-circle);
+    --feedback-icon-symbol: var(--nds-icon-cancel);
+}
+
+// Critical (severe error, used by alert) — error color + the alert "!" symbol.
+[data-status="critical"] {
+    --_feedback-text: var(--text-error);
+    --feedback-color: var(--icon-error);
+    --feedback-ring: var(--icon-error-ring);
+    --feedback-icon-color: var(--feedback-icon-fill-error);
+    --feedback-symbol-color: var(--feedback-icon-symbol-error);
+    --feedback-icon-stroke: var(--nds-icon-alert-circle);
+    --feedback-icon-symbol: var(--nds-icon-alert);
+}
+
+[data-status="success"] {
+    --_feedback-text: var(--text-success);
+    --feedback-color: var(--icon-success);
+    --feedback-ring: var(--icon-success-ring);
+    --feedback-icon-color: var(--feedback-icon-fill-success);
+    --feedback-symbol-color: var(--feedback-icon-symbol-success);
+    --feedback-icon-stroke: var(--nds-icon-checkmark-circle-02);
+    --feedback-icon-symbol: var(--nds-icon-checkmark-solid);
+}
+
+[data-status="warning"] {
+    --_feedback-text: var(--text-warning);
+    --feedback-color: var(--icon-warning);
+    --feedback-ring: var(--icon-warning-ring);
+    --feedback-icon-color: var(--feedback-icon-fill-warning);
+    --feedback-symbol-color: var(--feedback-icon-symbol-warning);
+    --feedback-icon-stroke: var(--nds-icon-alert-circle);
+    --feedback-icon-symbol: var(--nds-icon-alert);
+}
+
+[data-status="info"] {
+    // Outline stroke defaults to information-circle; the "i" symbol must be
+    // explicit (the symbol-less ::after default is inert).
+    --_feedback-text: var(--text-info);
+    --feedback-color: var(--icon-info);
+    --feedback-ring: var(--icon-info-ring);
+    --feedback-icon-color: var(--feedback-icon-fill-info);
+    --feedback-symbol-color: var(--feedback-icon-symbol-info);
+    --feedback-icon-symbol: var(--nds-icon-info);
+}
+
+// Neutral + help share the gray status color and the "i" symbol; help swaps in
+// its own "?" below. Dark tweaks live in .nds-feedback.
+:is([data-status="neutral"], [data-status="help"]) {
+    --feedback-color: var(--icon-neutral);
+    --feedback-ring: var(--icon-neutral-ring);
+    --feedback-icon-symbol: var(--nds-icon-info);
+}
+
+[data-status="help"] {
+    --feedback-icon-stroke: var(--nds-icon-help-circle);
+    --feedback-icon-symbol: var(--nds-icon-help);
+}
+
+// Loading: the disc becomes a grey track and the symbol a spinning brand arc; no halo.
+[data-status="loading"] {
+    --feedback-ring: transparent;
+    --feedback-color: var(--icon-neutral-ring);
+    --feedback-icon-color: var(--icon-neutral-ring);
+    --feedback-symbol-color: var(--icon-primary);
+    --_feedback-outline-symbol: var(--icon-primary);
+    --feedback-icon-disc: url("data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Ccircle cx='12' cy='12' r='10.75' fill='none' stroke='%23000' stroke-width='2.5'/%3E%3C/svg%3E");
+    --feedback-icon-stroke: var(--feedback-icon-disc);
+    --feedback-icon-symbol: url("data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Ccircle cx='12' cy='12' r='10.75' fill='none' stroke='%23000' stroke-width='2.5' stroke-linecap='round' stroke-dasharray='16.9 67.6'/%3E%3C/svg%3E");
+    --feedback-spin: nds-spin;
+    --_feedback-loading: 1;
+}
+
+// ==============================================
+// FEEDBACK ICON (always inside .nds-feedback)
+// ==============================================
+
+.nds-feedback-icon {
+    // PUBLIC knobs (--feedback-*) resolve to PRIVATE (--_feedback-*) with the
+    // component defaults here, so any consumer can override a single knob:
+    //   --feedback-size          chip diameter
+    //   --feedback-color         outline glyph color (re-tints in dark)
+    //   --feedback-ring          ring-accent halo color
+    //   --feedback-icon-color    solid disc fill (the status color)
+    //   --feedback-icon-disc     ::before disc shape
+    //   --feedback-icon-stroke   outline glyph shape
+    //   --feedback-icon-symbol   ::after symbol shape (inert when unset)
+    //   --feedback-symbol-color  ::after symbol paint (the status's --feedback-icon-symbol-* token)
+    //   --feedback-ring-inset    inset bridging the disc↔ring gap
+    --_feedback-size: var(--feedback-size, var(--_feedback-size-base, 16px));
+    --_feedback-color: var(--feedback-color, var(--icon-neutral));
+    --_feedback-ring: var(--feedback-ring, var(--icon-neutral-ring));
+    --_feedback-ring-inset: var(--feedback-ring-inset, calc(var(--_feedback-size) * 0.06));
+    --_feedback-icon-color: var(--feedback-icon-color, var(--feedback-icon-fill-neutral));
+    --_feedback-icon-disc: var(--feedback-icon-disc, var(--nds-icon-disc));
+    --_feedback-icon-stroke: var(--feedback-icon-stroke, var(--nds-icon-information-circle));
+    --_feedback-icon-symbol: var(--feedback-icon-symbol, linear-gradient(#0000 0 0));
+    --_feedback-symbol-color: var(--feedback-symbol-color, var(--feedback-icon-symbol-neutral));
+
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    border-radius: 50%;
+    position: relative;
+    width: var(--_feedback-size);
+    height: var(--_feedback-size);
+    font-size: var(--_feedback-size);
+    line-height: var(--_feedback-size);
+    padding: 0;
+    border: unset;
+    color: var(--_feedback-color);
+
+    & i {
+        position: relative;
+        z-index: 1;
+    }
+
+    // ==============================================
+    // ICON LAYERS — solid status disc by default, .nds-outline opt-in.
+    // ::before is the disc/glyph, ::after the symbol over it. An unset status
+    // falls through to the neutral default: gray disc + white "i".
+    // ==============================================
+
+    // Solid (default): disc glyph filled in the status color.
+    & > i {
+        // A host's spinner shrink applies only while loading; both multiply here, where each resolves.
+        width: calc(1em - var(--_feedback-loading, 0) * var(--_feedback-spin-shrink, 0px));
+        height: calc(1em - var(--_feedback-loading, 0) * var(--_feedback-spin-shrink, 0px));
+        color: var(--_feedback-icon-color);
+        animation: var(--feedback-spin, none) 1s linear infinite;
+    }
+
+    // ::before shape — the solid disc; .nds-outline swaps it for the stroke glyph.
+    .nds-icon {
+        --nds-icon: var(--_feedback-icon-disc);
+    }
+
+    // ::after symbol — painted over the disc in --_feedback-symbol-color.
+    // Inert unless a status sets --feedback-icon-symbol: the private's
+    // default is a fully-transparent mask (NOT `none`, which would unmask the
+    // whole box and paint a solid square — e.g. on alert's `critical`, an outline
+    // chip with no symbol). Shared by alert/tooltip/progress, so it must stay
+    // inert for any chip that doesn't opt in with a symbol.
+    & > i::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: var(--_feedback-symbol-color);
+        mask: var(--_feedback-icon-symbol) center / contain no-repeat;
+        opacity: var(--nds-icons-opacity, 1);
+    }
+
+    // Outline opt-in: transparent chip, stroke glyph painted in the status
+    // color; the symbol layer matches it (a white symbol would vanish with no
+    // disc behind it). On the chip itself OR a `.nds-feedback.nds-outline` ancestor.
+    &:is(.nds-outline, .nds-feedback.nds-outline > *) {
+        --feedback-symbol-color: var(--_feedback-outline-symbol, var(--_feedback-color));   // symbol matches the stroke glyph; loading keeps its arc
+        --feedback-ring-inset: 0;                          // empty interior — no gap to bridge
+
+        > i {
+            color: var(--_feedback-color);
+        }
+
+        .nds-icon {
+            --nds-icon: var(--_feedback-icon-stroke);
+        }
+    }
+
+    // Ring accent — on the chip itself OR on a `.nds-feedback.nds-ring` ancestor.
+    // The same-color inset bridges the disc glyph's ~5% transparent margin (it
+    // renders inset within the chip box) so the halo meets the disc edge with no
+    // gap. Zeroed for outline (--feedback-ring-inset), whose interior is empty.
+    &:is(.nds-ring, .nds-feedback.nds-ring > *) {
+        box-shadow:
+            0 0 0 4px var(--_feedback-ring),
+            inset 0 0 0 var(--_feedback-ring-inset) var(--_feedback-ring);
+    }
+}
+
+// A status-less standalone feedback renders the neutral style. The shared
+// bare-icon defaults leave the symbol transparent (inert for icon-only chips
+// elsewhere): restore it here, scoped to .nds-feedback. It sits in the var()
+// DEFAULT, so any real status (own or inherited from a parent) sets the public
+// token and wins, leaving parent-status inheritance intact.
+.nds-feedback .nds-feedback-icon {
+    --_feedback-icon-symbol: var(--feedback-icon-symbol, var(--nds-icon-info));
+}

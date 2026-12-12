@@ -1,0 +1,58 @@
+/**
+ * NDS List
+ * A set of cards in a grid (ul.nds-list.nds-grid > li.nds-card) that share one look.
+ * The card's own rules answer to the list's look classes (nds-stroke, nds-shadow, nds-flat,
+ * nds-horizontal, nds-reverse, nds-middle, nds-center); this file holds the size and the layout.
+ */
+
+@use '../mixins' as *;
+
+.nds-list {
+  list-style: none;
+  padding: 0;
+  width: 100%; // it measures itself, so it cannot take its content's width: in a centering parent it would be 0
+
+  line-height: inherit; // the reset's 1.5 is for text items
+  // The list is the ruler: a narrow list steps its items down, on any screen.
+  container: nds-list / inline-size;
+
+  // A block keeps its gap below; this sheet comes after Block's.
+  &:not(.nds-block) {
+    margin: 0;
+  }
+}
+
+// The list passes its size to its items as a container does; an item's own class wins.
+// MD is the card's own size; the SM and LG rules are the card's (_card.scss), one rule for a card and a list.
+
+// Only a list with no size class steps; the text keeps its size and wraps.
+@container nds-list (width < 400px) {
+  :where(.nds-list:not(.nds-sm, .nds-lg)) > .nds-card {
+    @include card-sm-box;
+  }
+}
+
+// One column until the author sets --max-col: a list stacks, where a bare grid puts every item in one row.
+// A --min-width in the style fits columns like a grid. After Grid's sheet, so it wins the tie with Grid's reset.
+// ponytail: only the inline style is read; a --min-width set in a class is missed, so set --max-col there. Upgrade: a fit modifier class.
+:where(.nds-list:not([style*="--min-width"])) {
+  --max-col: 1;
+}
+
+// Flex: rows that wrap, and items that grow from --card-width to fill each row, the last one too.
+// The card's 360px cap is off: --card-width-max sets one.
+.nds-list.nds-flex {
+  flex-wrap: wrap;
+  gap: var(--gap, var(--spacing-xl)); // cards need more room than flex's 8px
+
+  > .nds-card {
+    flex: var(--grow, 1) 1 var(--card-width, 320px);
+    width: auto;
+    max-width: var(--card-width-max, none);
+  }
+}
+
+// In a card, the list is a fresh start: the card's sheet stops the outer knobs and size here; the list's own reach its items.
+:where(.nds-card .nds-list) {
+  --grow: initial;
+}

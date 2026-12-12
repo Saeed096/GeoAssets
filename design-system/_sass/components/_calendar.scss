@@ -1,0 +1,494 @@
+@use 'sass:list';
+@use '../mixins' as *;
+
+// One week of events: the same list draws as 7 columns (grid) or as an agenda (rows). The month
+// view is a month of day buttons over the agenda.
+// The script stamps each event's column; until it runs the list reads as rows.
+// The root is the ruler: a calendar under 860px shows rows, on any screen; 7 columns any narrower
+// break a title into a word per line.
+
+.nds-calendar {
+    --_calendar-gap: var(--calendar-gap, var(--spacing-4xl));
+    --_calendar-day-gap: var(--calendar-day-gap, var(--spacing-md));
+    container: nds-calendar / inline-size;
+    // A size container takes no width from its content: in a centering parent it would shrink to nothing.
+    inline-size: 100%;
+    max-inline-size: var(--calendar-max-width, none);
+    display: flex;
+    flex-direction: column;
+    gap: var(--_calendar-gap);
+    // The calendar's own gap spaces its toolbar.
+    --toolbar-margin-block: 0;
+}
+
+.nds-calendar-title {
+    margin: 0;
+    font-size: var(--typo-text-lg-FS);
+    line-height: var(--typo-text-lg-LH);
+    font-weight: var(--font-weight-semibold);
+    color: var(--text-default);
+}
+
+.nds-calendar-week-tag {
+    margin-inline-start: var(--spacing-sm);
+    vertical-align: middle;
+}
+
+// The week in data-calendar-second, on its own line.
+.nds-calendar-title-second {
+    display: block;
+    font-size: var(--typo-text-sm-FS);
+    line-height: var(--typo-text-sm-LH);
+    font-weight: var(--font-weight-regular);
+    color: var(--text-secondary-paragraph);
+}
+
+.nds-calendar-days {
+    display: grid;
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+    gap: var(--_calendar-day-gap);
+}
+
+.nds-calendar-day {
+    --btn-height: auto;
+    --btn-width: 100%;
+    flex-direction: column;
+    gap: var(--spacing-xxs);
+    min-width: 0;
+    // Room under the number for the dot, out of flow so a day with none keeps the row's height.
+    // The same room on top keeps the number in the middle.
+    position: relative;
+    padding: var(--spacing-lg) 0;
+}
+
+// A day with events, in every view.
+.nds-calendar-day-dot {
+    position: absolute;
+    inset-block-end: var(--spacing-xs);
+    left: 50%;
+    translate: -50% 0;
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background-color: var(--background-primary);
+
+    // A primary dot vanishes on a primary fill.
+    @include oncolor {
+        background-color: var(--colors-primary-400);
+    }
+}
+
+.nds-calendar-day-name,
+.nds-calendar-day-initial {
+    font-size: var(--typo-text-sm-FS);
+    line-height: var(--typo-text-sm-LH);
+    font-weight: var(--font-weight-regular);
+}
+
+.nds-calendar-day-initial {
+    display: none;
+}
+
+.nds-calendar-day-number {
+    font-size: var(--typo-text-lg-FS);
+    line-height: var(--typo-text-lg-LH);
+    font-weight: var(--font-weight-semibold);
+}
+
+// The day in data-calendar-second: smaller and quieter, as the title's second line.
+.nds-calendar-day-second {
+    font-size: var(--typo-text-xs-FS);
+    line-height: var(--typo-text-xs-LH);
+    font-weight: var(--font-weight-regular);
+    color: var(--text-secondary-paragraph);
+}
+
+// Picked: the main nav's current item, a primary fill.
+// .nds-btn: as strong as dark mode's subtle colors, and later.
+.nds-btn.nds-calendar-day[data-state~="selected"] {
+    --btn-bg: var(--button-background-primary-default);
+    --btn-bg-hover: var(--button-background-primary-hovered);
+    --btn-bg-active: var(--button-background-primary-pressed);
+    --btn-bg-selected: var(--button-background-primary-default);
+    --btn-color: var(--text-oncolor-primary);
+
+    // The gray fails on the fill: the button's own color.
+    .nds-calendar-day-second {
+        color: inherit;
+    }
+}
+
+// Today: a brand border, as the Date Picker rings today's cell; the button keeps it in every state.
+.nds-calendar-day[aria-current="date"] {
+    --btn-border: var(--border-primary);
+}
+
+// Today picked: the fill hides the border, so a gap ring inside it keeps today in view, as the Date Picker does.
+.nds-btn.nds-calendar-day[data-state~="selected"][aria-current="date"] {
+    box-shadow: inset 0 0 0 2px var(--background-default);
+}
+
+// ----------------------------------------------
+// Month
+// ----------------------------------------------
+// The weekday names head the columns; a day button holds its number.
+
+.nds-calendar-weekday {
+    display: none;
+}
+
+// Month and a narrow Grid lay the calendar out as a grid: the bar keeps the full row.
+.nds-calendar > .nds-toolbar {
+    grid-column: 1 / -1;
+}
+
+// The events beside the month from 860px. The calendar is its own container and cannot query
+// itself: auto-fit opens the second column at that width.
+.nds-calendar[data-view="month"] {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, calc((860px - var(--_calendar-gap)) / 2)), 1fr));
+    align-items: start;
+
+    // The empty message takes the events' cell, not Empty's full row.
+    &[data-state~="empty"] > .nds-drawer {
+        display: none;
+    }
+
+    > .nds-calendar-empty {
+        grid-column: -2 / -1;
+        align-self: center;
+    }
+
+    .nds-calendar-weekday {
+        display: block;
+        text-align: center;
+        color: var(--text-secondary-paragraph);
+    }
+
+    // The column's head names the day on screen; a screen reader still hears the name.
+    .nds-calendar-day > .nds-calendar-day-name {
+        @include label-hidden;
+    }
+
+    .nds-calendar-day > .nds-calendar-day-initial {
+        display: none;
+    }
+}
+
+// The picked day's fill: the dot takes the button's own color.
+.nds-btn.nds-calendar-day[data-state~="selected"] .nds-calendar-day-dot {
+    background-color: currentColor;
+
+    // Over the dot's on-color rule.
+    @include oncolor {
+        background-color: currentColor;
+    }
+}
+
+// A day of the month before or after: quieter, in the weekday names' gray. Not the Date Picker's
+// disabled gray: the button still works, so its text keeps 4.5:1. .nds-btn: as the picked day's rule.
+.nds-btn.nds-calendar-day[data-state~="other-month"] {
+    --btn-color: var(--text-secondary-paragraph);
+
+    .nds-calendar-day-number {
+        font-weight: var(--font-weight-regular);
+    }
+}
+
+// An event outside the week, or off the picked day.
+.nds-calendar[data-nds-calendar-initialized] .nds-calendar-events > li:not([data-calendar-day]) {
+    display: none;
+}
+
+// Hidden events follow the last one shown, so it takes the divided drawer's last-row look itself.
+// Not on Grid's cards, which keep a whole border.
+.nds-calendar[data-nds-calendar-initialized]:not([data-view="grid"]) .nds-drawer.nds-divided .nds-calendar-events > li:nth-last-child(1 of [data-calendar-day]:not([data-filtered])) {
+    border-block-end: none;
+    padding-bottom: 0;
+}
+
+// Rows break out by their own padding, as a drawer does in a card: a row's tile lines up with the
+// title and the days, and its hover fill takes the margin. Not Grid's columns, which sit under their days.
+.nds-calendar:not([data-view="grid"]) > .nds-drawer {
+    // And the row button's 1px border. The drawer's width: 100% grows by both sides, as a card breakout does.
+    --_calendar-breakout: calc(var(--spacing-lg) + 1px);
+    width: calc(100% + 2 * var(--_calendar-breakout));
+    margin-inline: calc(-1 * var(--_calendar-breakout));
+
+    // Descendant: the list sits in its Scroll More.
+    .nds-calendar-events > li > .nds-btn {
+        padding-inline: var(--spacing-lg);
+    }
+}
+
+// Rows: a line between the days and the list, in the middle of the calendar's gap.
+.nds-calendar[data-view="rows"] > .nds-calendar-days {
+    padding-block-end: calc(var(--_calendar-gap) / 2);
+    margin-block-end: calc(var(--_calendar-gap) / -2);
+    border-block-end: 1px solid var(--divider-color);
+}
+
+// The list's Scroll More only scrolls beside the month: not the Drawer's 400px cap.
+.nds-calendar > .nds-drawer {
+    --drawer-max-height: none;
+}
+
+.nds-calendar .nds-calendar-empty {
+    display: none;
+}
+
+.nds-calendar[data-state~="empty"] .nds-calendar-empty {
+    display: flex;
+}
+
+// A phone's 7 columns cannot hold Arabic short names, which are whole words: the initial stands in.
+// Not Grid's day rows, which have the room, and where S would be Saturday or Sunday.
+@container nds-calendar (width < 480px) {
+    .nds-calendar:not([data-view="grid"]) {
+        .nds-calendar-day-name {
+            @include label-hidden;
+        }
+        .nds-calendar-day-initial {
+            display: block;
+        }
+    }
+    // A short value in a narrow box steps down with it.
+    .nds-calendar-day-number {
+        font-size: var(--typo-text-md-FS);
+        line-height: var(--typo-text-md-LH);
+    }
+}
+
+@container nds-calendar (width >= 860px) {
+    // Rows: the list in two columns, read across then down. The two events of a row share
+    // its height, so their dividers line up and each button fills it. Month's list is its own column.
+    .nds-calendar:not([data-view="grid"], [data-view="month"]) .nds-calendar-events {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        column-gap: var(--spacing-3xl);
+
+        > li > .nds-btn {
+            flex-grow: 1;
+        }
+    }
+
+    // Month: the list takes the days' height and scrolls in it, as Scroll More's nds-fit.
+    .nds-calendar[data-view="month"] > .nds-drawer {
+        align-self: stretch;
+
+        > .nds-scroll-more > .nds-scroll-more-content {
+            contain: size;
+        }
+    }
+
+    // A last row of two: its first event drops the divider too.
+    .nds-calendar[data-nds-calendar-initialized]:not([data-view="grid"], [data-view="month"]) .nds-drawer.nds-divided .nds-calendar-events > li:nth-last-child(2 of [data-calendar-day]:not([data-filtered])):nth-child(odd of [data-calendar-day]:not([data-filtered])) {
+        border-block-end: none;
+        padding-bottom: 0;
+    }
+
+    .nds-calendar[data-view="grid"] {
+        // A line between days, behind the day buttons and the events, so a day with none still
+        // shows its column. The days and the events share the 7 columns and their gap.
+        $lines: ();
+        @for $k from 1 through 6 {
+            $x: calc((100% - 6 * var(--_calendar-day-gap)) / 7 * #{$k} + var(--_calendar-day-gap) * #{$k - 0.5});
+            $lines: list.append($lines, linear-gradient(var(--divider-color), var(--divider-color)) $x 0 / 1px 100% no-repeat, comma);
+        }
+
+        .nds-calendar-days {
+            padding-block-end: var(--spacing-md);
+            background: $lines;
+        }
+
+        .nds-calendar-events {
+            background: $lines;
+            min-height: 160px;
+            // Up through the calendar's gap, so the day lines run on from the day buttons.
+            margin-block-start: calc(-1 * var(--_calendar-gap));
+            padding-block-start: var(--_calendar-gap);
+            display: grid;
+            grid-template-columns: repeat(7, minmax(0, 1fr));
+            // 1px rows: the script spans each event over its height plus the gap, and dense puts it
+            // in the first free rows of its column, so a day stacks its events with no shared rows.
+            grid-auto-rows: 1px;
+            grid-auto-flow: dense;
+            // Start, not stretch: a stretched event would grow to its span and be measured again.
+            align-items: start;
+            column-gap: var(--_calendar-day-gap);
+        }
+
+        .nds-calendar-events > li {
+            grid-row-end: span var(--_calendar-rows, 1);
+        }
+
+        // Seven fixed columns, one per day of the week.
+        @for $column from 0 through 6 {
+            .nds-calendar-events > li[data-calendar-day="#{$column}"] {
+                grid-column: #{$column + 1};
+            }
+        }
+    }
+}
+
+// Grid's events are cards, in a day's column or beside its button in a narrow calendar.
+.nds-calendar[data-view="grid"] .nds-calendar-events > li {
+    padding: 0;
+    // A card's surface and border, as on a stroke card: meta text needs the card's background for contrast.
+    border: 1px solid var(--border-neutral-primary);
+    border-radius: var(--radius-md);
+    background-color: var(--background-card);
+
+    // A divided drawer drops its last row's divider; here it is the card's bottom edge.
+    &:last-child {
+        border-block-end: 1px solid var(--border-neutral-primary);
+    }
+
+    // On color: the on-color card's wash, not the dark card surface.
+    @include oncolor {
+        border-color: var(--colors-alpha-white-20);
+        background-color: var(--colors-alpha-white-10);
+    }
+
+    // The day's column or row names it on screen; a screen reader still reads the tile.
+    > .nds-btn > .nds-date-tile {
+        @include label-hidden;
+    }
+
+    // A card is narrow: the padding steps down, the title takes the SM size,
+    // and a default-size meta its SM step.
+    // The tag still floats; a title line that wraps under it keeps a gap.
+    > .nds-btn {
+        padding: var(--spacing-sm);
+    }
+
+    // A card that a taller neighbor stretches keeps its text at the top.
+    .nds-drawer-item {
+        align-self: flex-start;
+    }
+
+    .nds-drawer-item-head .nds-tag {
+        margin-block-end: var(--spacing-xs);
+    }
+
+    .nds-drawer-item-head > .nds-label {
+        font-size: var(--typo-text-sm-FS);
+        line-height: var(--typo-text-sm-LH);
+        font-weight: var(--font-weight-medium);
+    }
+
+    .nds-meta:not(.nds-sm, .nds-md, .nds-lg) {
+        @include meta-sm;
+    }
+}
+
+// ----------------------------------------------
+// Grid in a narrow calendar: a row per day
+// ----------------------------------------------
+// The day button heads its row and the day's events wrap two to a line beside it. The script writes
+// the lines each button spans, and the narrow state at the same 860px: the calendar cannot query
+// its own width. The state styles the calendar only; its parts take the container query, as a
+// data-state rule that reaches into the parts restyles them on every state write on the page.
+
+// Over Empty's flex, which the hidden attribute does not beat.
+.nds-calendar .nds-calendar-day-none {
+    display: none;
+}
+
+.nds-calendar {
+    --_calendar-row-gap: var(--spacing-md);
+}
+
+.nds-calendar[data-view="grid"][data-state~="narrow"] {
+    // The calendar's gap under the bar, not the cards' gap.
+    --toolbar-margin-block: 0 calc(var(--_calendar-gap) - var(--_calendar-row-gap));
+    display: grid;
+    grid-template-columns: auto repeat(2, minmax(0, 1fr));
+    gap: var(--_calendar-row-gap);
+    align-items: start;
+}
+
+@container nds-calendar (width < 860px) {
+    .nds-calendar[data-view="grid"] {
+        // One grid for the day buttons and the events: the boxes between step aside.
+        :is(.nds-calendar-days, .nds-drawer, .nds-scroll-more, .nds-calendar-events) {
+            display: contents;
+        }
+
+        // An empty week shows the message alone, as wide Grid drops its columns: rows of nothing look broken.
+        &[data-state~="empty"] .nds-calendar-days {
+            display: none;
+        }
+
+        // Empty spans the row already; after the days.
+        > .nds-calendar-empty {
+            order: 99;
+        }
+
+        .nds-calendar-day {
+            grid-column: 1;
+            grid-row-end: span var(--_calendar-lines, 1);
+            align-self: stretch;
+            justify-content: center;
+            padding-inline: var(--spacing-lg);
+
+            // A line between days, across the row: 100cqi is the calendar's width, from the button's start.
+            &:not(:first-of-type)::before {
+                content: "";
+                position: absolute;
+                inset-inline-start: 0;
+                inset-block-start: calc(-0.5 * var(--_calendar-row-gap));
+                inline-size: 100cqi;
+                border-block-start: 1px solid var(--divider-color);
+                pointer-events: none;
+            }
+        }
+
+        // A day's row can be tall: the dot follows the number, not the cell's bottom.
+        .nds-calendar-day-dot {
+            position: static;
+            translate: none;
+        }
+
+        // The two cards of a line share its height: nothing here is measured, unlike wide Grid.
+        .nds-calendar-events > li {
+            align-self: stretch;
+
+            > .nds-btn {
+                flex-grow: 1;
+            }
+        }
+
+        .nds-calendar-day-none:not([hidden]) {
+            display: flex;
+            grid-column: 2 / -1;
+            align-self: center;
+            padding: var(--spacing-md);
+        }
+
+        // Each day's button, its events, then its empty message; the odd events of a day start a line.
+        @for $day from 0 through 6 {
+            .nds-calendar-day:nth-child(#{$day + 1} of .nds-calendar-day) {
+                order: #{$day * 3};
+            }
+
+            .nds-calendar-events > li[data-calendar-day="#{$day}"] {
+                order: #{$day * 3 + 1};
+                grid-column: 2;
+
+                &:nth-child(even of [data-calendar-day="#{$day}"]:not([data-filtered])) {
+                    grid-column: 3;
+                }
+            }
+
+            .nds-calendar-day-none:nth-child(#{$day + 1} of .nds-calendar-day-none) {
+                order: #{$day * 3 + 2};
+            }
+        }
+    }
+}
+
+// After the grid rule, which has the same weight: an empty week shows the message, not empty columns.
+.nds-calendar[data-state~="empty"] .nds-calendar-events {
+    display: none;
+}

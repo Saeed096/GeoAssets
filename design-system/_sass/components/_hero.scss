@@ -1,0 +1,263 @@
+@use '../mixins' as *;
+
+// Registered as <url> so a relative path resolves from the page that sets it,
+// not from this stylesheet's folder (an unregistered url() 404s from assets/css/).
+@property --hero-image {
+    syntax: '<url> | none';
+    inherits: true;
+    initial-value: none;
+}
+
+// ── Base ──
+.nds-hero-section {
+    --_hero-height: var(--hero-height, 550px);
+    background-color: var(--background-hero);
+    position: relative;
+    // public knob, not -base: it has to beat the value _content-layout sets on
+    // an ancestor, and an inherited public value outranks a base default.
+    --section-padding-block: 0;
+    height: var(--_hero-height);
+
+    // Under an over-hero header: it moves up under the bars, grows by their height and pads it. A page
+    // with no hero moves nothing, so its content stays below the header.
+    [data-theme~="over-hero"] ~ * & {
+        --_hero-cover: calc(var(--nds-topbar-height) + var(--nds-nav-height));
+        margin-block-start: calc(-1 * var(--_hero-cover));
+
+        // A fixed-height hero grows and pads its body; a sub hero, sized by its content, pads itself.
+        &:not(.nds-sub) {
+            height: calc(var(--_hero-height) + var(--_hero-cover));
+
+            .nds-section-body {
+                padding-block-start: var(--_hero-cover);
+            }
+        }
+
+        &.nds-sub {
+            --_section-padding-block-start-base: calc(var(--_section-padding-block) + var(--_hero-cover));
+        }
+
+        // A dark fade behind the bars of a dark header, so their light text reads on a light photo.
+        // It fades out with the bars' own switch, as the script drops dark.
+        .nds-hero-image-wrapper::after {
+            content: "";
+            position: absolute;
+            inset: 0 0 auto;
+            z-index: 1;
+            height: calc(var(--_hero-cover) * 2);
+            background: linear-gradient(var(--colors-alpha-black-70), transparent);
+            opacity: 0;
+            transition: opacity calc(var(--nds-transition-speed) * 1.5s) var(--nds-transition-effect);
+            pointer-events: none;
+        }
+    }
+
+    // A header with no top bar: the nav alone. :has() because the hero cannot see into the header, and a
+    // script would move the page after its first paint. Without :has() support, the top bar still counts.
+    [data-theme~="over-hero"]:not(:has(.nds-topbar)) ~ * & {
+        --_hero-cover: var(--nds-nav-height);
+    }
+
+    [data-theme~="over-hero"][data-theme~="dark"] ~ * & .nds-hero-image-wrapper::after {
+        opacity: 1;
+    }
+
+    &:not(.nds-sub) {
+        --_section-title-FS-base: var(--typo-display-clamp-lg-FS);
+        --_section-title-LH-base: var(--typo-display-clamp-lg-LH);
+        --_section-title-MB-base: var(--typo-display-clamp-lg-MB);
+        --_section-description-FS-base: var(--typo-text-clamp-xl-FS);
+        --_section-description-LH-base: var(--typo-text-clamp-xl-LH);
+        overflow: hidden;
+
+        img {
+            pointer-events: none;
+        }
+
+        // On the photo or the color, with or without a slider.
+        :is(.nds-section-title, .nds-section-description) {
+            color: var(--text-oncolor-primary);
+        }
+    }
+
+    .nds-section-head {
+
+        .nds-section-title {
+            position: relative;
+            font-weight: var(--font-weight-bold);
+        }
+    }
+
+    .nds-section-body {
+        position: relative;
+        height: 100%;
+        width: 100%;
+        display: flex;
+        align-items: flex-start;
+        flex-direction: column;
+        justify-content: center;
+        max-width: var(--nds-content-max-width);
+        margin: auto;
+    }
+
+    // On the hero for every slide, or on one slide.
+    &.nds-center:not(.nds-sub) .nds-section-body,
+    .nds-swiper-slide.nds-center > .nds-section-body {
+        align-items: center;
+        text-align: center;
+    }
+
+    // ── Image & overlay ──
+
+    .nds-hero-image-wrapper {
+        position: absolute;
+        inset: 0;
+        isolation: isolate; // the tint's z-index stays inside; the hero text paints above the wrapper
+
+        &::before {
+            --_overlay: var(--hero-overlay-opacity, 0.7);
+            content: "";
+            position: absolute;
+            inset: 0;
+            z-index: 1; // over the video too
+            background: color-mix(in srgb, var(--hero-overlay-color, var(--background-image-overlay)) calc(var(--_overlay) * 100%), transparent);
+            pointer-events: none;
+        }
+    }
+
+    .nds-hero-image {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        object-position: var(--hero-image-position, 50% 50%);
+        display: block;
+    }
+
+    // Lies on the picture, unseen until it plays (nds-hero.js), so the picture stays the first paint.
+    .nds-hero-video {
+        position: absolute;
+        inset: 0;
+        object-position: var(--hero-video-position, 50% 50%); // not the picture's: its framing is the photo's
+        opacity: 0;
+        transition: opacity 0.6s ease;
+
+        &[data-state~="ready"] {
+            opacity: 1;
+        }
+
+        @include reduced-motion {
+            transition: none;
+        }
+    }
+
+    // ── Controls: a hero with no slider puts the video's pause button here, where a slider's row sits ──
+    .nds-hero-controls {
+        position: absolute;
+        inset-inline: 0;
+        bottom: 0;
+        z-index: 5;
+        display: flex;
+        gap: var(--spacing-md);
+        padding-block: var(--spacing-xl);
+        padding-inline: max(var(--nds-viewport-padding), calc((100% - var(--nds-content-max-width)) / 2));
+    }
+
+    // Paused, it offers play. Its look is the button's own (nds-subtle nds-oncolor).
+    .nds-hero-video-toggle {
+        touch-action: manipulation;
+
+        &[aria-pressed="true"] .nds-icon {
+            --nds-icon: var(--nds-icon-play);
+        }
+    }
+
+    @include print-media {
+        :is(.nds-hero-controls, .nds-hero-video-toggle, .nds-hero-video) {
+            display: none;
+        }
+    }
+
+    // ── Sub variant ──
+
+    &.nds-sub {
+        --_fade-angle: var(--hero-image-fade-angle, 90deg);
+        --_fade-from: var(--hero-image-fade-from, 0%);
+        --_fade-to: var(--hero-image-fade-to, 70%);
+        --_image-position: var(--hero-image-position, left center);
+        --section-padding-block: var(--spacing-5xl);
+        --_section-title-FS-base: var(--typo-display-clamp-md-FS);
+        --_section-title-LH-base: var(--typo-display-clamp-md-LH);
+        --_section-title-MB-base: var(--typo-display-clamp-md-MB);
+        --hero-height: fit-content;
+        background-color: var(--background-sub-hero);
+        min-height: 220px;
+        box-shadow: var(--shadow-inset) !important;
+        border-radius: 0 !important;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        gap: var(--spacing-3xl);
+        // Image layer — mask fades it to transparent so background-color shows through.
+        //
+        // Deliberately ::before, not ::after: among positioned siblings paint order
+        // follows DOM order, and ::before comes first, so the image lands behind the
+        // content on its own. The ::after form needed z-index:-1, which in turn needed
+        // isolation:isolate to stay contained — and that stacking context silently
+        // trapped anything overflowing the hero, so an open share dropmenu painted
+        // behind the section below. No negative z-index here, so no isolate, so the
+        // menu escapes and the image still sits behind the text.
+        &::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: var(--hero-image) var(--_image-position) / cover no-repeat;
+            -webkit-mask-image: linear-gradient(var(--_fade-angle), black var(--_fade-from), transparent var(--_fade-to));
+            mask-image: linear-gradient(var(--_fade-angle), black var(--_fade-from), transparent var(--_fade-to));
+            // The main hero's tint knob: the tint is the background under the photo,
+            // so covering the photo by N is showing it at 1 - N.
+            opacity: calc(1 - var(--hero-overlay-opacity, 0.5));
+            pointer-events: none;
+        }
+
+        // Positioned, so they share the image's paint layer and DOM order puts them
+        // above it. Without this they are in-flow content and the image covers them.
+        > :is(.nds-breadcrumb-nav, .nds-section-wrapper) {
+            position: relative;
+        }
+
+        @include ltr {
+            --_fade-angle: var(--hero-image-fade-angle, 270deg);
+        }
+
+        .nds-hero-image-wrapper {
+            display: none;
+        }
+
+        &.nds-flat {
+            --_section-padding-block-end-base: var(--spacing-xl);
+            background: var(--background-default) !important;
+            box-shadow: unset !important;
+
+            &::before {
+                display: none;
+            }
+
+            .nds-section-description {
+                color: var(--text-primary-paragraph);
+            }
+        }
+
+        &.nds-aside {
+            @include desktop(min) {
+                :is(.nds-breadcrumb-nav, .nds-section-wrapper, .nds-section-head) {
+                    width: calc(100% - var(--nds-sideinfo-width, 400px) - var(--spacing-4xl));
+                }
+            }
+        }
+
+        // An area fill replaces the sub-hero tint; the section block maps the gradient.
+        &:where(#{$fill-any-host}) {
+            background-color: var(--nds-area-color);
+        }
+    }
+}

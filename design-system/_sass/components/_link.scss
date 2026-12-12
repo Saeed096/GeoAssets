@@ -1,0 +1,89 @@
+@use '../mixins' as *;
+
+// Primary by default; .nds-neutral opts out. Buttons, cards and avatars that are links keep their own look.
+:where(.nds-link, a):not(.nds-btn, .nds-card, .nds-avatar) {
+    color: var(--link-color, var(--link-primary));
+    text-decoration: var(--link-decoration, none);
+    word-wrap: break-word;
+
+    &:is(:hover, :active, .nds-underline) {
+        --link-decoration: underline;
+    }
+
+    // LVHA-ordered state colors. Setting `color` directly avoids the custom-property
+    // round-trip on :visited (which is inconsistent across engines).
+    &:visited {
+        color: var(--link-visited, var(--link-primary-visited));
+    }
+
+    &:focus {
+        color: var(--link-focused, var(--link-primary-focused));
+    }
+
+    // Padding gives the focus outline breathing room; negative margin
+    // cancels it so surrounding text doesn't shift.
+    &:focus-visible:not(:where(.nds-brand)) {
+        padding: 2px 4px;
+        margin: -2px -4px;
+    }
+
+    &:hover {
+        color: var(--link-hover, var(--link-primary-hovered));
+    }
+
+    &:active {
+        color: var(--link-pressed, var(--link-primary-pressed));
+    }
+
+    // Primary on a link inside a host that sets neutral links (a breadcrumb).
+    &:is(.nds-primary, .nds-color) {
+        @include link-colors(primary);
+    }
+
+    &.nds-neutral {
+        @include link-colors(neutral);
+    }
+
+    &.nds-oncolor {
+        @include link-colors(oncolor);
+    }
+
+    :where(.nds-content-section:not(.nds-demo-section)) & {
+        --link-decoration: underline;
+    }
+}
+
+:is(.nds-link, a):not(.nds-card):where(.nds-icon, .nds-external) {
+
+    >.nds-label{
+         flex: unset !important;
+    }
+
+    // Block content (`a > p`) moves the badge to the deepest last block:
+    // JS stamps .nds-external-block on the link, .nds-external-badge on the host.
+    &:not(.nds-external-block)::after,
+    .nds-external-badge::after {
+        content: "";
+        // Inline, not inline-block: an atomic box is a line-break chance, so the icon wrapped alone.
+        // Padding is its width inline; width/height take over where a flex link blockifies it.
+        display: inline;
+        box-sizing: border-box;
+        padding-inline-start: 1em;
+        width: 1em;
+        height: 1em;
+        background: currentColor;
+        vertical-align: middle;
+        margin-inline-start: var(--spacing-xs);
+        mask: var(--_link-icon) center / contain no-repeat;
+        opacity: var(--nds-icons-opacity, 1);
+    }
+
+    &.nds-icon {
+        --_link-icon: var(--nds-icon-link-04);
+    }
+
+    &.nds-external {
+        --_link-icon: var(--nds-icon-link-square-02);
+    }
+
+}

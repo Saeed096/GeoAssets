@@ -1,0 +1,60 @@
+/**
+ * NDS Autocomplete Component
+ * Styles for the dynamically-appended dropdown menu on form inputs
+ * Base dropmenu styles (display, animation, positioning) inherited via
+ * .nds-dropmenu + .nds-dropmenu-menu classes added by JS at init
+ */
+
+@use '../mixins' as *;
+
+// ==============================================
+// AUTOCOMPLETE MENU OVERRIDES
+// ==============================================
+
+// Rooted on the menu, not .nds-form-container: the menu may portal to <body>.
+.nds-autocomplete-menu {
+    // 100% of the .nds-form-control; the dropmenu converts it to px before a portal.
+    --dropmenu-min-width: 100%;
+
+    // ==============================================
+    // HIGHLIGHT & EMPTY STATE
+    // ==============================================
+
+    // A row from the field's template stacks its parts under the name, and grows to fit them,
+    // with a Custom Select option's padding.
+    .nds-dropmenu-item:has(> .nds-option-text) {
+        --btn-height: auto;
+        padding-block: var(--spacing-md);
+    }
+
+    .nds-option-text {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: var(--spacing-xs);
+    }
+
+    .nds-dropmenu-item mark {
+        background-color: var(--autocomplete-highlight);
+        color: inherit;
+        padding: 0;
+        border-radius: 2px;
+    }
+
+    // "No results" — the scroll area is an .nds-empty container (placeholder
+    // auto-managed by NDS.Empty). Compact the placeholder's spacious default
+    // to menu-row scale.
+    .nds-empty-placeholder {
+        padding: var(--spacing-xl) var(--spacing-md);
+        gap: var(--spacing-sm);
+
+        > i {
+            font-size: var(--typo-text-xl-FS);
+        }
+
+        .nds-empty-message {
+            font-size: var(--typo-text-sm-FS);
+            line-height: var(--typo-text-sm-LH);
+        }
+    }
+}

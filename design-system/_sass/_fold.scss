@@ -1,0 +1,180 @@
+/* ========================================
+   FOLD  ·  above-the-fold FCP gates + chrome reservations
+   The minimum that must paint before crit lands: page canvas, topbar/nav
+   heights, hero swiper first-slide collapse, page-level hide gate, pre-init
+   main overflow guard, skip-link hide, and the icon gate initial (its reveal lives with
+   the icon sheet). Heavier structural skeleton (content-layout grid,
+   hero CTA/swiper flex, critical-component safeguard) lives in _skeleton.scss
+   — crit-only, no inline weight.
+
+   ── One source, two compiles — in sync by construction ──
+   This file is the single source for the gate, compiled two ways:
+     • critical file  — _skeleton.scss `@use 'fold'`  ($inline:false) → ships
+                        inside nds.critical.min.css (the render-blocking <link>).
+     • inline <style> — `@use 'fold' with ($inline:true)` (scssify, in
+                        _includes/critical-inline.html).
+   The gate therefore ALWAYS lives in the critical file. The inline copy is an
+   optional accelerator (critical_inline: true) mirroring it at byte 0 for a
+   non-blocking first paint; with critical_inline: false there is no inline and
+   the render-blocking crit <link> carries the identical gate — nothing lost.
+   And because the inline is GENERATED from this file (never hand-written), it
+   can't drift from the crit gate when fold changes: edit here, rebuild, both
+   stay identical.
+
+   Shared rules emit bare var() for crit (tokens are resolved there) and a
+   literal fallback for the inline (it paints before the token layer loads).
+   The inline-only block (bootstraps + chrome box bgs + hero box stand-in +
+   the hero-body hide) emits only when $inline — crit owns those via the real
+   components, and reveals the hero body instead of hiding it.
+   Default discipline: reservations are UNCONDITIONAL (not gated on
+   data-nds-loaded) — they paint from the first byte and main CSS overrides
+   them by cascade. :where()-wrapped at zero specificity — main always wins.
+   Exceptions (rules that deliberately release at data-nds-loaded, because
+   main CSS then owns the property):
+     • the main overflow guard (html:not([data-nds-loaded]) main).
+   ======================================== */
+@use './mixins' as *;
+
+// true only for the inline <style> compile.
+$inline: false !default;
+
+// var() with a literal fallback for the inline; bare var() for crit.
+@function v($token, $fallback) {
+    @if $inline {
+        @return var(#{$token}, $fallback);
+    }
+    @return var(#{$token});
+}
+
+// ── Pre-crit skeleton colors ──────────────────────────────────────────────
+// Literal fallbacks the inline gate paints before the token layer resolves
+// (crit paints the real tokens; these ship only in the $inline compile).
+// TUNE THE ABOVE-THE-FOLD SKELETON COLORS HERE — every rule below refers back.
+$c-body-light:   #f9fafb;   // page canvas
+$c-body-dark:    #111927;
+$c-topbar-light: #f3f4f6;
+$c-topbar-dark:  #111927;
+$c-nav-light:    #fff;
+$c-nav-dark:     #1f2a37;
+$c-hero-overlay: #092a1e;   // hero image tint
+// ──────────────────────────────────────────────────────────────────────────
+
+html {
+    :where(header) {display: contents;}
+    /* Nav/topbar height reservations — prevent CLS before main lands. */
+    :where(.nds-topbar) { height: 40px; }
+    :where(.nds-main-nav) { height: v('--nds-nav-height', 72px); }
+
+    /* Deliberately NOT :where()-wrapped — must beat any main-CSS .nds-swiper-slide
+       rule. Released by the loader's data-swiper-preset (written with --slides
+       just before the reveal stamp, once main CSS has applied, so main's
+       formula sizes every slide at track width and the others sit off-track
+       in the scroll-snap row — no shift, swipeable before swiper JS lands),
+       or by data-nds-swiper-initialized when the loader is absent. */
+    .nds-swiper.nds-hero:not([data-nds-swiper-initialized], [data-swiper-preset]) .nds-swiper-slide:not(:first-child) {
+        display: none;
+    }
+    /* This only collapses the track to slide 1 for the inline-paint phase. The
+       crit-missing case — main styling the swiper without crit's sizing tokens —
+       is held by the main-load reveal in nds-main.min.scss, which hides the whole
+       hero swiper via visibility:var(--nds-crit-reveal). So no per-slide guard is
+       needed here, and it covers the gap before data-nds-loaded too. */
+}
+
+/* Brand logo → white silhouette on the dark nav bg (opt-in via .nds-oncolor on
+   the brand link). Literal filter — no token, identical inline and crit — so the
+   dark logo paints inverted from byte 0 and never flashes. Steady state (light
+   default, non-crit) lives in _main-nav.scss. */
+html[data-theme~=dark] :where(.nds-main-nav .nds-brand.nds-oncolor :is(img, svg)) {
+    filter: brightness(0) invert(1);
+}
+
+/* ── Hide gate ──
+   THE page gate: everything listed stays hidden until its matching reveal in
+   nds-main.min.scss lands — most chrome at html[data-nds-loaded] (after the
+   JS critical pass); .nds-content-layout / .nds-footer / hero .nds-section-action
+   reveal at main-CSS-load, gated through --nds-crit-reveal so they can't
+   un-hide before crit (the crit-vs-main load race). The inline additionally
+   hides the hero body/wrapper/breadcrumb (see $inline block) — the critical
+   file reveals the hero body/wrapper instead, main reveals the breadcrumb. */
+/* The accessibility FAB is not listed: it ships `hidden` and nds-fab.js strips
+   that once the button is routed into its dock, so the [hidden] rule below is
+   already its flash guard. Adding a visibility hold here would outlive the
+   route and leave it permanently invisible. */
+:where(.nds-topbar > *,
+    .nds-main-nav > *,
+    .nds-hero-section .nds-section-action,
+    .nds-hero-section .nds-hero-controls,
+    .nds-content-layout,
+    .nds-user-feedback-section,
+    .nds-footer) {
+    visibility: hidden;
+}
+
+/* ── Pre-init main overflow guard ──
+   Clip horizontal overflow on <main> until main CSS lands, so any unstyled
+   skeleton row (non-hero swiper, pagination skeleton, etc.) can't widen
+   the document during the gap. Released by data-nds-loaded — once main CSS
+   applies, components own their own overflow. */
+html:not([data-nds-loaded]) main { overflow-x: clip; }
+
+/* ── Skip link ── hidden until focused; here so it never flashes before main CSS.
+   Its focus look lives in _utilities.scss. */
+.nds-skip-link:not(:focus) { @include label-hidden; }
+
+/* ── Icon gate (initial) ──
+   Masked-icon pseudos write opacity:var(--nds-icons-opacity); ships 0 here.
+   The reveal (→ 1) is the :root block of _sass/_icons.scss itself, so it
+   lands in the same style pass as the icon tokens. */
+:root { --nds-icons-opacity: 0; }
+
+/* ── Universal hide ── !important so no author display beats it. [data-filtered] is here so
+   URL-active filters hide at first paint. until-found keeps its box for find-in-page. */
+:is(.nds-hidden, [hidden]:not([hidden="until-found"]), [data-state~=hidden], [data-filtered]) { display: none !important; }
+
+@if $inline {
+    /* ════ Inline-only (no critical-file counterpart) ════
+       Pre-crit bootstraps + the chrome/hero FCP skeleton. In the critical
+       file these come from reset.scss + the real topbar/nav/hero components;
+       here they paint first byte, then lose to those rules by specificity. */
+
+    /* No scroll anchoring until main turns it back on (_base.scss): a restored
+       reload offset otherwise drifts with the hidden pre-main geometry and lands
+       off once main re-lays the page out. Inline-only because the drift happens
+       during parsing — the deferred crit file lands too late (measured 2026-09-03). */
+    html { overflow-anchor: none; }
+
+   /* ── Colors — INLINE-ONLY; the FCP skeleton's fills, grouped for editing (tune the $c-* palette above).
+   Crit paints these via reset.scss + the real topbar/nav/hero components, so they live here only —
+   the inline gate has neither and carries the literal fallbacks, painting before the token layer loads. ── */
+    html { background-color: var(--background-body, #{$c-body-light}); }
+    html[data-theme~=dark] { background-color: var(--background-body, #{$c-body-dark}); }
+    :where(.nds-topbar) { background-color: var(--background-topbar, #{$c-topbar-light}); }
+    html[data-theme~=dark] :where(.nds-topbar) { background-color: var(--background-topbar, #{$c-topbar-dark}); }
+    :where(.nds-main-nav) { background-color: var(--background-nav, #{$c-nav-light}); }
+    html[data-theme~=dark] :where(.nds-main-nav) { background-color: var(--background-nav, #{$c-nav-dark}); }
+    :where(.nds-hero-image-wrapper)::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: color-mix(in srgb, var(--hero-overlay-color, var(--background-image-overlay, #{$c-hero-overlay})) calc(var(--hero-overlay-opacity, .7) * 100%), transparent);
+        pointer-events: none;
+    }
+
+    /* ── Bootstraps ── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    /* ── Hero box stand-in (structure; the real hero component owns these in crit) ── */
+    :where(.nds-hero-section) { position: relative; height: 550px; }
+    :where(.nds-hero-section.nds-sub) { height: auto; min-height: 220px; }
+    :where(.nds-hero-image-wrapper) { position: absolute; inset: 0; }
+    :where(.nds-hero-image) { width: 100%; height: 100%; object-fit: cover; display: block; }
+    :where(.nds-hero-video) { position: absolute; inset: 0; opacity: 0; }
+
+    /* ── Hero body hide (the critical file's reveal in _skeleton.scss un-hides it;
+       the breadcrumb waits for main's data-nds-loaded reveal — inits delegated) ── */
+    :where(.nds-hero-section :is(.nds-section-body, .nds-section-wrapper, .nds-breadcrumb-nav)) {
+        visibility: hidden;
+    }
+
+}

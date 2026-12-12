@@ -1,0 +1,455 @@
+@use '../mixins' as *;
+
+/* ── Section layout tokens ── */
+
+:is(.nds-hero-section, .nds-content-section) {
+    // A variant retunes the -base value, never the private itself, so the public
+    // knob check is written once here instead of at every override.
+    // --section-padding-block is the exception: layouts set it on an ancestor
+    // (_content-layout), and an inherited public value outranks a base default,
+    // so variants that must beat the layout keep writing the public name.
+    --_section-padding-block: var(--section-padding-block, var(--spacing-5xl));
+    --_section-padding-block-start-base: var(--_section-padding-block);
+    --_section-padding-block-start: var(--section-padding-block-start, var(--_section-padding-block-start-base));
+    --_section-padding-block-end-base: var(--_section-padding-block);
+    --_section-padding-block-end: var(--section-padding-block-end, var(--_section-padding-block-end-base));
+    --_section-margin-block-start-base: 0;
+    --_section-margin-block-start: var(--section-margin-block-start, var(--_section-margin-block-start-base));
+    --_section-margin-block-end-base: 0;
+    --_section-margin-block-end: var(--section-margin-block-end, var(--_section-margin-block-end-base));
+    --_section-col-gap: var(--section-col-gap, var(--spacing-xl));
+    --_section-row-gap: var(--section-row-gap, var(--spacing-4xl));
+
+    --_section-title-FS-base: var(--typo-display-clamp-md-FS);
+    --_section-title-FS: var(--section-title-FS, var(--_section-title-FS-base));
+    --_section-title-LH-base: var(--typo-display-clamp-md-LH);
+    --_section-title-LH: var(--section-title-LH, var(--_section-title-LH-base));
+    --_section-title-MB-base: var(--typo-display-clamp-md-MB);
+    --_section-title-MB: var(--section-title-MB, var(--_section-title-MB-base));
+    --_section-icon-size: var(--section-icon-size, var(--_section-title-FS));
+    --_section-subtitle-FS: var(--section-subtitle-FS, var(--typo-text-clamp-lg-FS));
+    --_section-subtitle-LH: var(--section-subtitle-LH, var(--typo-text-clamp-lg-LH));
+    --_section-subtitle-MB: var(--section-subtitle-MB, var(--_section-title-MB));
+    --_section-description-FS-base: var(--typo-text-lg-FS);
+    --_section-description-FS: var(--section-description-FS, var(--_section-description-FS-base));
+    --_section-description-LH-base: var(--typo-text-lg-LH);
+    --_section-description-LH: var(--section-description-LH, var(--_section-description-LH-base));
+    --_section-description-MB: var(--section-description-MB, var(--spacing-2xl));
+
+    width: 100%;
+    padding-block: var(--_section-padding-block-start) var(--_section-padding-block-end);
+    margin-block: var(--_section-margin-block-start) var(--_section-margin-block-end);
+}
+
+/* ── Section head ── */
+
+.nds-section-head {
+    position: relative;
+    column-gap: var(--spacing-xl);
+
+    // Centered beside the image as a flex item, not a flex column: a flex
+    // container ignores float, which the head's float action needs.
+    .nds-section-image~& {
+        text-align: start;
+        align-self: center;
+        // A reading-width floor: an image that leaves less wraps above the
+        // head instead of squeezing the text.
+        min-width: 13rem;
+    }
+}
+
+/* Gap between head and body, carried by the body (margin-block-start) so the
+   no-wrapper shape needs no :has(); the > scoping excludes the wrapper shape,
+   where row-gap owns spacing. */
+:is(.nds-hero-section, .nds-content-section)>.nds-section-head~.nds-section-body {
+    margin-block-start: var(--spacing-4xl);
+
+    .nds-content-layout.nds-card-view & {
+        margin-block-start: var(--spacing-2xl);
+    }
+}
+
+/* Spacing after a wrapper is carried by whatever follows it, so exactly one
+   margin exists per gap and nothing can double. The two rules cover the only
+   two things that ever follow a wrapper: a breakout body, or another wrapper.
+
+   Written as sibling rules rather than `:not(:last-child)` + margin-bottom
+   because that form relied on the two margins collapsing, which does not
+   happen once the section body is a flex container (any side-info page). */
+.nds-section-wrapper + .nds-section-body {
+    margin-block-start: var(--spacing-4xl);
+
+    .nds-content-layout.nds-card-view & {
+        margin-block-start: var(--spacing-2xl);
+    }
+}
+
+/* Stacked wrappers: each is a titled block in its own right, and nothing sits
+   between them — no card edge, no stripe, no section padding. They need more
+   air than a wrapper followed by its own breakout body. */
+.nds-section-wrapper + .nds-section-wrapper {
+    margin-block-start: var(--section-wrapper-gap, var(--spacing-6xl));
+}
+
+/* ── Section title ── */
+
+.nds-section-title {
+    display: flex;
+    gap: var(--spacing-md);
+    align-items: center;
+    font-size: var(--_section-title-FS);
+    line-height: var(--_section-title-LH);
+    font-weight: var(--font-weight-bold);
+    letter-spacing: -0.02rem;
+    margin-top: 0;
+    // Each child is its own flex item, so a tag inside the title drops to a new
+    // line instead of squeezing beside the text.
+    flex-wrap: wrap;
+    max-width: var(--paragraph-max-width);
+
+    // Same escape the subtitle and description carry.
+    &.nds-full {
+        max-width: none;
+    }
+
+    :is(.nds-center, .nds-status-section) &,
+    &.nds-center {
+        flex-direction: column;
+        gap: var(--spacing-xl);
+        // Stacked above the text it reads as an emblem, not a mark beside a
+        // word, so it stops tracking the title size. Re-declared rather than
+        // given a -base: the section root already resolved the knob above.
+        --_section-icon-size: var(--section-icon-size, 48px);
+
+        .nds-section-icon + * {
+            flex: initial;
+        }
+    }
+
+    // Zero basis always fits the row, so the text wraps beside the mark
+    // instead of wrapping below it.
+    .nds-section-icon + * {
+        flex: 1 1 0;
+        min-width: 0;
+    }
+
+    &:not(:last-child) {
+        margin-bottom: var(--_section-title-MB);
+    }
+
+    // Inside the title it is a mark beside the text, not the centering box it
+    // is as a sibling of the head.
+    .nds-section-icon {
+        // A featured icon sizes through its -base, so glyph, padding and
+        // radius scale together. A size class (.nds-sm) ties on specificity and
+        // ships in the later bundle, so it still wins: asking for one is asking
+        // to opt out of title sizing.
+        --_featuredicon-size-base: var(--_section-icon-size);
+        // normal, not unset: font-weight inherits, so unset would keep the
+        // title's bold and synthesize a heavier glyph.
+        font-weight: normal;
+
+        // A bare svg/img has no knob to read. Excluding the featured icon keeps
+        // its box and glyph on one size instead of half-overriding it.
+        &:not(.nds-featured-icon) {
+            height: var(--_section-icon-size);
+            width: auto;
+        }
+    }
+}
+
+/* ── Section subtitle + description ── */
+
+:is(.nds-section-subtitle, .nds-section-description) {
+    margin-block-start: 0;
+    max-width: var(--paragraph-max-width);
+
+    &.nds-full {
+        max-width: none;
+    }
+
+    &:not(:last-child) {
+        margin-bottom: var(--_section-description-MB);
+    }
+}
+
+.nds-section-subtitle {
+    font-size: var(--_section-subtitle-FS);
+    line-height: var(--_section-subtitle-LH);
+    font-weight: var(--font-weight-medium);
+    letter-spacing: -0.01rem;
+
+    &:not(:last-child) {
+        margin-bottom: var(--_section-subtitle-MB);
+    }
+}
+
+.nds-section-description {
+    font-size: var(--_section-description-FS);
+    line-height: var(--_section-description-LH);
+}
+
+/* ── Section image / icon ── */
+
+:is(.nds-section-image, .nds-section-icon) {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    max-width: 100%;
+    margin-bottom: 0;
+}
+
+/* ── Section body ──
+   In critical CSS so content spacing/sizing is present from first paint —
+   moved here from layout/_section.scss to avoid CLS. */
+
+.nds-section-brief {
+    font-size: var(--typo-text-lg-FS);
+    line-height: var(--typo-text-lg-LH);
+    font-weight: var(--font-weight-semibold);
+    margin-bottom: var(--spacing-xl);
+}
+
+.nds-section-body {
+    position: relative;
+    margin-block-end: var(--spacing-4xl);
+
+    &:last-child {
+        margin-block-end: 0;
+    }
+}
+
+/* ── Section meta ── */
+
+.nds-section-meta {
+    display: flex;
+    column-gap: var(--spacing-xl);
+    flex-wrap: wrap;
+    margin-block-end: var(--spacing-md);
+    row-gap: var(--spacing-md);
+    align-items: center;
+}
+
+:is(.nds-section-tags, .nds-section-rating) {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--spacing-sm);
+}
+
+.nds-section-rating {
+    font-size: var(--typo-text-clamp-sm-FS);
+    align-items: flex-end;
+    line-height: 1;
+    --btn-padding: var(--spacing-xs);
+}
+
+/* ── Section action ── */
+
+.nds-section-action {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-start;
+    align-items: center;
+    gap: var(--spacing-sm);
+    position: relative;
+}
+
+// In a body it sits among content, so it keeps a block's space.
+.nds-content-section .nds-section-body > .nds-section-action {
+    margin-block: var(--spacing-4xl);
+
+    &:first-child {
+        margin-block-start: 0;
+    }
+
+    &:last-child {
+        margin-block-end: 0;
+    }
+}
+
+/* ── Section wrapper ── */
+
+.nds-section-wrapper {
+    width: 100%;
+    position: relative;
+    display: flex;
+    flex-wrap: wrap;
+    column-gap: var(--_section-col-gap);
+    row-gap: var(--_section-row-gap);
+
+    .nds-section-image .nds-avatar {
+        --_avatar-size-base: 120px;
+
+        @include mobile {
+            --_avatar-size-base: 80px;
+        }
+    }
+
+    .nds-section-head {
+        flex: 1;
+        margin-bottom: 0;
+    }
+
+    .nds-section-action {
+        align-items: self-start;
+        align-self: self-start;
+
+        >.nds-btn>.nds-label {
+            text-align: center;
+        }
+    }
+
+    .nds-section-body {
+        flex: 1 1 100%;
+        min-width: 0;
+    }
+
+    @include mobile {
+
+        >.nds-section-action {
+            flex: 1 0 100%;
+            flex-direction: row;
+            --btn-width: 100%;
+            width: min-content;
+        }
+
+        .nds-section-body .nds-section-action {
+            --btn-width: 100%;
+        }
+    }
+}
+
+/* ── Centered layout ── */
+
+.nds-content-section.nds-center,
+:is(.nds-hero-section, .nds-content-section).nds-status-section {
+    >.nds-section-wrapper {
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+    }
+
+    .nds-section-head {
+        flex: unset;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        width: 100%;
+        // Beats the start alignment a head takes after .nds-section-image.
+        text-align: center;
+    }
+
+    .nds-section-description {
+        margin-inline: auto;
+    }
+
+    .nds-section-action {
+        align-self: center;
+        justify-content: center;
+        flex: 1;
+    }
+
+    .nds-section-body {
+        width: 100%;
+        flex: 1;
+        text-align: unset;
+    }
+}
+
+/* ── Float action ── */
+
+.nds-section-wrapper>.nds-section-head>.nds-section-action {
+    float: inline-end;
+    margin-inline-start: var(--_section-col-gap);
+    margin-block-end: calc(var(--_section-col-gap) / 2);
+    flex-direction: column;
+    flex-wrap: wrap;
+    --btn-width: 100%;
+
+    // The column aligns to the start, so a dropmenu stretches to fill it like the buttons.
+    &:not(.nds-horizontal) > .nds-dropmenu {
+        align-self: stretch;
+    }
+
+    &.nds-horizontal {
+        flex-direction: row;
+        --btn-width: unset;
+    }
+}
+
+.nds-section-wrapper>.nds-section-head:has(> .nds-section-action)~.nds-section-action {
+    flex: 1 0 100%;
+    flex-direction: row;
+    --btn-width: unset;
+}
+
+:is(.nds-center, .nds-status-section, :is(.nds-hero-section, .nds-content-section).nds-horizontal)>.nds-section-wrapper>.nds-section-head>.nds-section-action {
+    float: none;
+    order: 1;
+    margin-inline-start: 0;
+    margin-block: var(--_section-col-gap) 0;
+}
+
+@include mobile {
+
+    // .nds-wrap: collapse float to its own row below the title
+    .nds-section-head:has(> .nds-section-action.nds-wrap) {
+        display: flex;
+        flex-direction: column;
+    }
+
+    .nds-section-head>.nds-section-action.nds-wrap {
+        float: none;
+        order: 1;
+        margin-inline-start: 0;
+        margin-block: var(--_section-col-gap) 0;
+        --btn-width: unset;
+        flex-direction: row;
+    }
+}
+
+/* ── Status section (an outcome message: not found, submitted, failed) ──
+   Its parts center through the centered-layout rules above. ── */
+
+:is(.nds-hero-section, .nds-content-section).nds-status-section {
+    --_feedback-size-base: 56px;
+    --_feedback-spin-shrink: 8px;
+    display: flex;
+    align-items: center;
+    flex: 1;
+}
+
+// An outline chip takes the ring's place: one or the other, never both.
+.nds-section-icon > .nds-feedback.nds-outline {
+    --feedback-ring: transparent;
+}
+
+/* ── Horizontal layout ── */
+
+@include desktop(min) {
+    // --gap does not inherit: hand the section's down to its wrapper.
+    :is(.nds-hero-section, .nds-content-section).nds-horizontal {
+        --_section-gap: var(--gap);
+    }
+
+    :is(.nds-hero-section, .nds-content-section).nds-horizontal>.nds-section-wrapper {
+
+        &:not(.nds-grid) {
+            display: grid;
+            grid-template-columns: auto 1fr;
+        }
+
+        align-items: center;
+        gap: var(--gap, var(--_section-gap, var(--spacing-6xl)));
+
+        .nds-section-action {
+            --btn-width: fit-content;
+        }
+
+        .nds-section-head {
+            display: flex;
+            flex-direction: column;
+        }
+    }
+}

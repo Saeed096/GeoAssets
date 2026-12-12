@@ -1,0 +1,123 @@
+/* ========================================
+   ANIMATIONS - KEYFRAMES DEFINITIONS
+   ======================================== */
+
+/* ========================================
+   LOADING SPIN ANIMATION
+   ======================================== */
+
+// Rotation only — positioning stays on the element (translate property),
+// so in-flow spinners (e.g. icon-slot buttons) don't inherit a centering shift
+@keyframes nds-spin {
+  to {
+    rotate: 360deg;
+  }
+}
+
+/* ========================================
+   FADE ANIMATIONS
+   ======================================== */
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+
+/* ========================================
+   SLIDE ANIMATIONS
+   ======================================== */
+
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(100%);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes slideDown {
+  from {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  to {
+    opacity: 0;
+    transform: translateY(100%);
+  }
+}
+
+/* ========================================
+   COLOR ANIMATIONS
+   ======================================== */
+
+@keyframes colorCycle {
+  0% {
+    color: var(--colors-primary-400);
+  }
+
+  100% {
+    color: var(--text-default);
+  }
+}
+
+/* ========================================
+   PROCESSING ANIMATIONS
+   ======================================== */
+
+@keyframes processing {
+
+  0%,
+  100% {
+    opacity: 1;
+  }
+
+  50% {
+    opacity: 0.5;
+  }
+}
+
+/* Skeleton pulse is decorative (the bar itself is the feedback) — hold it
+   static under OS reduced motion. The a11y panel's reduce-motion toggle has
+   its own root-scoped kill (_variables-a11y.scss). */
+@media (prefers-reduced-motion: reduce) {
+  @keyframes processing {
+
+    0%,
+    100% {
+      opacity: 1;
+    }
+  }
+}
+
+@keyframes processing-spin {
+  0% {
+    transform: rotate(0deg);
+  }
+
+  100% {
+    transform: rotate(360deg);
+  }
+}

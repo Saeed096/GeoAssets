@@ -1,0 +1,30 @@
+/* ========================================
+   COOKIE CONSENT
+   Rides Panel (the bottom sheet), Scroll More, Switch and Flex. Only the views live here.
+   ======================================== */
+
+@use '../mixins' as *;
+
+// A view stands in for the panel's own column, so its body still scrolls.
+.nds-cookies-view {
+    flex: 1 1 auto;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+    gap: inherit;
+}
+
+// A view's content stacks 16px apart, not flex's 8px.
+.nds-cookies-view .nds-scroll-more-content {
+    gap: var(--gap, var(--spacing-xl));
+}
+
+// The done view's countdown ring freezes with its timer, as a toast's does.
+.nds-cookies-view[data-state~="paused"] {
+    --_cookies-play: paused;
+}
+
+// Beats the button's countdown shorthand (0,4,2), which resets play-state.
+.nds-cookies-view .nds-btn.nds-progress .nds-progress-circle svg circle.nds-progress-track {
+    animation-play-state: var(--_cookies-play, running);
+}

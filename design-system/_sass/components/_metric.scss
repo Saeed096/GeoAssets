@@ -1,0 +1,150 @@
+/**
+ * NDS Metric — content block for dashboard tiles
+ * Drops into .nds-card-content to render a stat with an inline sparkline.
+ * Card visual treatments (stroke, shadow, color) stay consumer-controlled.
+ */
+
+@use '../mixins' as *;
+
+// ==============================================
+// METRIC CONTAINER
+// ==============================================
+
+.nds-card-metric {
+  // Public custom properties (overridable per-card)
+  --_metric-trend-color: var(--metric-trend-color, var(--text-default));
+  --_metric-chart-color: var(--metric-chart-color, var(--colors-primary-600));
+
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--spacing-2xl);
+  // The metric's own width picks the layout, not its text: every metric of one width
+  // splits alike, and the charts line up across cards.
+  container-type: inline-size;
+
+  // Narrow: the chart sits below the stat.
+  > :is(.nds-card-metric-info, .nds-card-metric-chart) {
+    flex: 1 0 100%;
+  }
+}
+
+// Wide: the stat and the chart share the row, half each.
+@container (min-width: 400px) {
+  .nds-card-metric:not(.nds-full) {
+    > :is(.nds-card-metric-info, .nds-card-metric-chart) { flex: 1 1 0; min-width: 0; }
+  }
+}
+
+// ==============================================
+// METRIC SUB-ELEMENTS
+// ==============================================
+
+// The trend always sits under the value: a wrap here would follow the text length,
+// so two metrics side by side could lay out differently.
+.nds-card-metric-info {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--spacing-xs);
+}
+
+.nds-card-metric-value {
+  display: block;
+  // A list's size steps it: metric-sm and metric-lg.
+  font-size: var(--_metric-value-FS-base, var(--typo-display-clamp-md-FS));
+  line-height: var(--_metric-value-LH-base, var(--typo-display-clamp-md-LH));
+  font-weight: var(--font-weight-bold);
+  color: var(--text-display);
+}
+
+.nds-card-metric-trend {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--spacing-md);
+  margin: 0;
+  font-size: var(--_metric-trend-FS-base, var(--typo-text-sm-FS));
+  line-height: var(--_metric-trend-LH-base, var(--typo-text-sm-LH));
+  color: var(--text-secondary-paragraph);
+
+  > i {
+    color: var(--_metric-trend-color);
+    font-size: 24px;
+  }
+
+  > strong {
+    color: var(--_metric-trend-color);
+    font-weight: var(--font-weight-semibold);
+  }
+
+  // Modifier: swap the trade icon for a plain directional arrow (arrow-left-02 rotated).
+  // Default markup keeps trade-up/down; add .nds-arrow to opt into the arrow variant.
+  // Rotation is driven by the card's data-status, set in the block below.
+  &.nds-arrow > i.nds-icon {
+    --nds-icon: var(--nds-icon-arrow-left-02);
+
+    // The card's data-status sets --_metric-arrow-rotate (PERF-06: no tail).
+    &::before {
+      transform: rotate(var(--_metric-arrow-rotate, 0deg));
+    }
+  }
+}
+
+.nds-card-metric-chart {
+  // Sparkline always reads left-to-right (oldest → newest) regardless of page
+  // direction. The chart's JS reads the computed CSS direction, so this CSS
+  // setting is enough — no dir="ltr" attribute needed on the markup.
+  direction: ltr;
+
+  // Set --chart-color-1 (the chart's public override token) directly on .nds-chart
+  // so the chart's color-resolution chain picks up the metric's status-driven color.
+  .nds-chart {
+    --chart-color-1: var(--_metric-chart-color);
+    min-height: 0; // chart's hardcoded 200px floor in _chart.scss is too tall for sparklines
+  }
+}
+
+// ==============================================
+// CARD-LEVEL TREATMENT (scoped to metric-bearing cards)
+//   - data-status drives metric internals + featured-icon palette in one place
+//   - header uses centered alignment with a smaller card title
+//   - actions slot gets a divider above
+// ==============================================
+
+.nds-card:has(.nds-card-metric) {
+  // A small title, through the card's own size rungs: a size class or knob still wins.
+  --_card-title-FS-base: var(--typo-text-sm-FS);
+  --_card-title-LH-base: var(--typo-text-sm-LH);
+  // A compact header and actions, the same way.
+  @include featured-icon-sm;
+  @include btn-md;
+
+  &[data-status="positive"] {
+    --metric-trend-color: var(--text-success);
+    --metric-chart-color: var(--border-success);
+    --featuredicon-bg: var(--featuredicons-background-success-light);
+    --featuredicon-color: var(--featuredicons-icon-success);
+    --featuredicon-dark-bg: var(--background-success);
+    --_metric-arrow-rotate: 90deg;
+  }
+
+  &[data-status="negative"] {
+    --metric-trend-color: var(--text-error);
+    --metric-chart-color: var(--border-error);
+    --featuredicon-bg: var(--featuredicons-background-error-light);
+    --featuredicon-color: var(--featuredicons-icon-error);
+    --featuredicon-dark-bg: var(--background-error);
+    --_metric-arrow-rotate: -90deg;
+  }
+
+  > .nds-card-header {
+    align-items: center;
+  }
+
+  > .nds-card-actions {
+    justify-content: space-between;
+    border-block-start: 1px solid var(--divider-color);
+    padding-block-start: var(--spacing-xl);
+  }
+}

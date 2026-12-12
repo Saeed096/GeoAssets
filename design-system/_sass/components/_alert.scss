@@ -1,0 +1,401 @@
+/**
+ * NDS Alert Component - SCSS Version
+ * Alert notifications built on top of the card component
+ *
+ * Features:
+ * - Uses existing .nds-card component structure
+ * - Featured icons from nds-featured-icon
+ * - Close button (optional)
+ * - Color variants: success, info, warning, error, critical, neutral
+ * - Inline layout
+ */
+
+@use '../mixins' as *;
+
+// ==============================================
+// ALERT COMPONENT (extends card)
+// ==============================================
+
+.nds-alert.nds-card {
+  // Alert-only internal token (not in card)
+  --_alert-stripe: var(--alert-stripe, var(--border-neutral-primary));
+
+  // Extend card component styles
+  display: flex;
+  flex-direction: row;
+  align-items: flex-start;
+  gap: var(--spacing-lg);
+  padding: var(--spacing-lg);
+  padding-inline-start: calc(var(--spacing-lg) + 8px);
+  border-radius: var(--radius-md);
+  border: 1px solid var(--_card-border-color);
+  max-width: 100%;
+  width: 100%;
+  position: relative;
+  overflow: clip;
+  grid-column: 1 / -1;
+  isolation: isolate;
+
+  &::after {
+    content: '';
+    position: absolute;
+    inset-block-start: 0;
+    inset-inline-start: 0;
+    display: block;
+    width: 8px;
+    height: 100%;
+    background-color: var(--_alert-stripe);
+    opacity: 0.7;
+  }
+
+  @include mobile {
+      flex-direction: column;
+      padding-inline-start: var(--spacing-lg);
+      padding-block-start: calc(var(--spacing-lg) + 8px);
+      &::after {
+        width: 100%;
+        height: 8px;
+      }
+
+  }
+
+
+  // ==============================================
+  // ALERT ICON (uses feedback-icon)
+  // ==============================================
+
+  // The icon's glyph reads the feedback size; :where() lets a size class on it win.
+  :where(.nds-alert-icon) {
+    --_feedback-size-base: 24px;
+  }
+
+  .nds-feedback-icon {
+    --nds-icon-size: 20px;
+    width: calc(var(--nds-icon-size)*2);
+    height: calc(var(--nds-icon-size)*2);
+    // Light status tint behind the outline icon (set per status by the status
+    // block after this rule); --alert-icon-bg is the public override knob.
+    background-color: var(--alert-icon-bg, var(--background-neutral-light));
+  }
+
+  // ==============================================
+  // ALERT CONTENT
+  // ==============================================
+
+  .nds-alert-content {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-sm);
+    flex: 1;
+    min-width: 0;
+  }
+
+  .nds-alert-text {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-sm);
+  }
+
+  .nds-alert-title {
+    font-size: var(--typo-text-md-FS);
+    line-height: var(--typo-text-md-LH);
+    font-weight: var(--font-weight-semibold);
+    color: var(--_card-title-color);
+    margin: 0;
+  }
+
+  .nds-alert-description {
+    font-size: var(--typo-text-sm-FS);
+    line-height: var(--typo-text-sm-LH);
+    font-weight: var(--font-weight-regular);
+    color: var(--text-primary-paragraph);
+    margin: 0;
+  }
+
+  // ==============================================
+  // ALERT ACTIONS
+  // ==============================================
+
+  .nds-alert-actions {
+    display: flex;
+    gap: var(--spacing-md);
+    margin-top: var(--spacing-sm);
+    margin-inline-end: var(--spacing-md);
+  }
+
+  // Links inside an alert are neutral; the link default is primary.
+  a {
+    font-size: var(--typo-text-md-FS);
+    line-height: var(--typo-text-md-LH);
+    --link-color: var(--link-neutral);
+    --link-hover: var(--link-neutral-hovered);
+    --link-pressed: var(--link-neutral-pressed);
+    --link-focused: var(--link-neutral-focused);
+    --link-visited: var(--link-neutral-visited);
+  }
+
+  // ==============================================
+  // ALERT CLOSE BUTTON
+  // ==============================================
+
+  // MD by default; :where() lets a size class on the button win.
+  :where(.nds-alert-close) {
+    @include btn-md;
+  }
+
+  .nds-alert-close {
+    position: absolute;
+    inset-block-start: var(--spacing-md);
+    inset-inline-end: var(--spacing-md);
+    @include mobile{
+      inset-block-start: calc(8px + 8px);
+    }
+  }
+
+  // The close button is out of flow, so a long title would run under it.
+  &:not(.nds-inline) .nds-alert-content:has(~ .nds-alert-close) {
+    padding-inline-end: var(--spacing-4xl);
+  }
+
+  // Both .nds-color and .nds-inline are always colored via the alpha tint
+  // overlay below; .nds-color adds a solid backdrop so stacked alerts don't
+  // bleed through each other.
+  &.nds-color {
+    background-color: var(--background-default);
+  }
+
+  &:is(.nds-color, .nds-inline)::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    background-color: var(--_card-bg);
+    pointer-events: none;
+    z-index: -1;
+  }
+
+  // ==============================================
+  // STATUS VARIANTS (alert-exclusive)
+  // Cards set --card-title-color unconditionally for status (correct for cards).
+  // Alerts reset it for base (no fill) alerts; .nds-color re-inherits from
+  // cards, .nds-inline's title takes its description's status color.
+  // Alert overrides --card-bg to lighter *-25 shades (card uses *-light).
+  // --card-border-color stays in card's &.nds-color block; inherited automatically.
+  // --alert-stripe / --alert-icon-bg come from the status block after this rule.
+  // ==============================================
+
+  &:not(.nds-color, .nds-inline) {
+    --_card-title-color-base: initial;
+    // Repeated under dark: card's dark neutral rule outranks the light-only
+    // reset, so a base neutral alert kept a tinted title in dark alone.
+    @include dark { --_card-title-color-base: initial; }
+  }
+
+  &:is(.nds-color, .nds-inline) {
+    &:is(.nds-green, [data-status="success"])                        { --_card-bg-base: var(--background-success-faint); }
+    &:is(.nds-blue,  [data-status="info"])                           { --_card-bg-base: var(--background-info-faint); }
+    &:is(.nds-yellow,[data-status="warning"])                        { --_card-bg-base: var(--background-warning-faint); }
+    &:is(.nds-red,   [data-status="error"], [data-status="critical"]){ --_card-bg-base: var(--background-error-faint); }
+  }
+
+  &.nds-inline {
+    &:is(.nds-neutral,.nds-gray,[data-status="neutral"]) {
+      --_card-bg-base: var(--background-neutral-light);
+      @include dark { --_card-bg-base: var(--colors-alpha-white-10); }
+    }
+  }
+
+  // ==============================================
+  // LAYOUT VARIANTS
+  // ==============================================
+
+  // Inline variant (single line, bottom stripe, solid icon)
+  &.nds-inline {
+    flex-direction: row;
+    align-items: center;
+    padding: var(--spacing-md) var(--spacing-lg);
+    padding-inline-start: var(--spacing-lg);
+    gap: var(--spacing-lg);
+    border: none;
+
+    // Move stripe to bottom, 2px height
+    &::after {
+      inset-block-start: auto;
+      inset-block-end: 0;
+      inset-inline-start: 0;
+      width: 100%;
+      height: 2px;
+      opacity: 1;
+    }
+
+    // Smaller icon (no 2x multiplier). The solid feedback disc is the badge, so
+    // no tinted circle behind it.
+    .nds-feedback-icon {
+      width: var(--nds-icon-size);
+      height: var(--nds-icon-size);
+      background-color: transparent;
+    }
+
+    // Inline-only delta: colored description. (The tint overlay ::before is
+    // shared with .nds-color above.)
+    // Card tokens (--card-bg/-title) inherit from the alert-level status block above.
+    &:is(.nds-green, [data-status="success"])                         { --_inline-desc: var(--text-success); }
+    &:is(.nds-blue,  [data-status="info"])                            { --_inline-desc: var(--text-info); }
+    &:is(.nds-yellow,[data-status="warning"])                         { --_inline-desc: var(--text-warning); }
+    &:is(.nds-red,   [data-status="error"], [data-status="critical"]) { --_inline-desc: var(--text-error); }
+
+
+    .nds-alert-title,
+    .nds-alert-description {
+      font-size: var(--typo-text-clamp-md-FS);
+      line-height: var(--typo-text-clamp-md-LH);
+      display: inline;
+      white-space: normal;
+    }
+
+    .nds-alert-description {
+      color: var(--_inline-desc, var(--_card-title-color));
+    }
+
+    // The status color, not the card title's: an on-color card turns that white.
+    .nds-alert-title {
+      color: var(--card-title-color, var(--_inline-desc, var(--_card-title-color)));
+    }
+
+    :where(.nds-alert-icon) {
+      align-self: flex-start;
+      margin-block: var(--spacing-xs);
+    }
+
+    .nds-alert-content {
+      flex-direction: row;
+      flex-wrap: wrap;
+      align-items: self-start;
+      justify-content: space-between;
+      gap: var(--spacing-md);
+    }
+
+    .nds-alert-text {
+      display: block;
+      white-space: nowrap;
+    }
+
+    .nds-alert-title {
+      margin-inline-end: var(--spacing-sm);
+    }
+
+    @include mobile {
+      .nds-alert-actions {
+        flex: 1 1 100%;
+      }
+    }
+
+    .nds-alert-actions {
+      margin-top: 0;
+    }
+
+    .nds-alert-close {
+      position: relative;
+      inset-block-start: auto;
+      inset-inline-end: auto;
+    }
+  }
+}
+
+// ==============================================
+// STATUS COLORS — on the alert only, which carries its own status.
+// :where() keeps (0,1,0), so a consumer rule on the alert still wins by order.
+// ==============================================
+
+.nds-alert:where(.nds-green, [data-status="success"])                         { --alert-stripe: var(--background-success);   --alert-icon-bg: var(--featuredicons-background-success-light); }
+.nds-alert:where(.nds-blue,  [data-status="info"])                            { --alert-stripe: var(--background-info);      --alert-icon-bg: var(--featuredicons-background-info-light); }
+.nds-alert:where(.nds-yellow,[data-status="warning"])                         { --alert-stripe: var(--background-warning);   --alert-icon-bg: var(--featuredicons-background-warning-light); }
+.nds-alert:where(.nds-red,   [data-status="error"], [data-status="critical"]) { --alert-stripe: var(--background-error);     --alert-icon-bg: var(--featuredicons-background-error-light); }
+.nds-alert:where(.nds-neutral,.nds-gray,[data-status="neutral"])              { --alert-stripe: var(--border-neutral-light); --alert-icon-bg: var(--featuredicons-background-neutral-light); }
+
+// ==============================================
+// TOAST PLACEHOLDER CONTAINERS
+// ==============================================
+
+.nds-alert-placeholder {
+  // A [popover] in the top layer (NDS.Alert), fixed to the viewport, with none of the popover's own box
+  position: fixed;
+  inset: auto;
+  margin: 0;
+  overflow: visible;
+  color: inherit;
+  width: auto;
+  height: auto;
+  padding: 0;
+  border: 0;
+  background: none;
+  z-index: 9999;
+  // Content-edge offset shared by every anchored side
+  --_toast-edge: max(var(--nds-viewport-padding), calc((100vw - var(--nds-content-max-width)) / 2));
+  inset-inline-end: var(--_toast-edge);
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-xl);
+  pointer-events: none;
+  isolation: isolate;
+
+  // data-position = '{top|bottom}[-{start|end|left|right}]' — block edge by prefix
+  &[data-position^="top"] {
+    inset-block-start: calc(var(--_toast-top, var(--nds-nav-height)) + var(--spacing-md));
+  }
+  &[data-position^="bottom"] {
+    inset-block-end: var(--nds-viewport-padding);
+  }
+
+  // Inline edge by suffix — bare top/bottom and '-end' keep the inline-end default above;
+  // left/right are deliberate physical anchors that ignore text direction
+  &[data-position$="-start"] { inset-inline: var(--_toast-edge) auto; }
+  &[data-position$="-left"]  { inset-inline-end: auto; left: var(--_toast-edge); }
+  &[data-position$="-right"] { inset-inline-end: auto; right: var(--_toast-edge); }
+
+  // Mobile spans the viewport whatever the inline anchor — after the variants so it wins the tie
+  @include mobile {
+    &[data-position] { inset-inline: var(--nds-viewport-padding); }
+  }
+}
+
+// ==============================================
+// TOAST NOTIFICATIONS
+// ==============================================
+
+.nds-alert.nds-toast {
+  // Floats over content — deeper lift than the card's --shadow-md
+  &.nds-shadow { box-shadow: var(--shadow-2xl); }
+
+  width: fit-content;
+  min-width: 300px;
+  max-width: 600px;
+  opacity: 0;
+  transition: opacity var(--nds-transition);
+  pointer-events: auto;
+
+  @include mobile {
+    min-width: auto;
+    max-width: none;
+    width: auto;
+  }
+
+  &[data-state~="toast-show"] {
+    opacity: 1;
+  }
+
+  &[data-state~="toast-hide"] {
+    opacity: 0;
+  }
+
+  // JS stamps 'paused' on hover/focus/click — freeze the countdown ring in sync with the timer.
+  // The circle part keeps this above the button's countdown `animation:` shorthand (0,4,2), which resets play-state.
+  &[data-state~="paused"] {
+    --_toast-play: paused;
+  }
+
+  .nds-alert-close .nds-progress-circle .nds-progress-track {
+    animation-play-state: var(--_toast-play, running);
+  }
+
+}

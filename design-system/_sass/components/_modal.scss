@@ -1,0 +1,181 @@
+/**
+ * NDS Modal — a <dialog class="nds-modal nds-card"> opened modal through NDS.dialog.
+ * Sizes: SM (400px), MD (600px), LG (800px), Full. A bottom sheet on phones.
+ */
+
+@use '../mixins' as *;
+
+// ==============================================
+// MODAL CONTAINER (extends card)
+// ==============================================
+
+.nds-modal {
+  position: fixed;
+  inset: 0;
+  max-height: 80svh;
+  height: fit-content;
+  margin: auto;
+  overflow: visible;
+  transition: transform var(--nds-transition), opacity var(--nds-transition);
+  opacity: 0; // base hidden state; mobile overrides to 1 (slides instead)
+
+  // .nds-card's display would show a closed dialog.
+  &:not([open]) {
+    display: none;
+  }
+
+  // The dim layer: the top layer paints it under the dialog.
+  &::backdrop {
+    background-color: var(--backdrop-bg, var(--background-overlay));
+    opacity: 0;
+    transition: opacity var(--nds-transition);
+  }
+
+  &[data-state="open"]::backdrop {
+    opacity: 1;
+    backdrop-filter: var(--backdrop-blur, none);
+  }
+
+  // Under a newer modal dialog, which dims the page itself.
+  &[data-nds-under]::backdrop {
+    opacity: 0;
+  }
+
+  // Extend card component styles
+  &.nds-card {
+    max-width: 600px;
+    width: calc(100% - var(--spacing-xl) * 2);
+
+    // Only the content area scrolls — header and actions stay pinned.
+    // min-height:0 lets the flex child shrink below its intrinsic size
+    // so overflow actually engages inside the modal's max-height.
+    .nds-card-content {
+      overflow-y: auto;
+      min-height: 0;
+      // The card's flex:1 is a zero basis. Safari sizes this fit-content column
+      // from the bases, so the content area collapsed to 0 there.
+      flex-basis: auto;
+      // A gutter inside the scroll box, pulled back out by a margin so nothing moves: the box
+      // clipped a control's halo (half its size, 12px at most) and a focus ring at its edges.
+      --_modal-gutter-inline: min(var(--spacing-lg), var(--_card-padding-inline));
+      --_modal-gutter-block: min(var(--spacing-lg), var(--_card-gap));
+      margin: calc(-1 * var(--_modal-gutter-block)) calc(-1 * var(--_modal-gutter-inline));
+      padding: var(--_modal-gutter-block) var(--_modal-gutter-inline);
+      // The card's width: 100% would keep the margins from widening the box, so it sat off center.
+      width: auto;
+
+      // With Scroll More, its inner box is the one that scrolls: the side gutter moves there.
+      &.nds-scroll-more {
+        overflow: visible;
+        margin-inline: 0;
+        padding-inline: 0;
+
+        > .nds-scroll-more-content {
+          margin-inline: calc(-1 * var(--_modal-gutter-inline));
+          padding-inline: var(--_modal-gutter-inline);
+          // A flex column of fields keeps the content's own spacing; --gap still wins.
+          &.nds-flex { gap: var(--gap, var(--_card-gap)); }
+        }
+      }
+    }
+
+    // Canonical markup keeps .nds-card-actions a SIBLING of .nds-card-content.
+    // Consumer markup that still nests them inside the scrolling part gets them
+    // pinned, so a long form can't push them out of reach; the card's own
+    // background keeps scrolled content from showing through.
+    .nds-card-content > .nds-card-actions {
+      position: sticky;
+      bottom: 0;
+      background-color: var(--_card-bg);
+      padding-block-start: var(--spacing-md);
+    }
+
+    // Desktop: centered with margin auto
+    transform: translateY(0);
+
+    // Desktop: fade in on open (base opacity is 0)
+    &[data-state="open"] {
+      opacity: 1;
+    }
+
+    // Closing state - fade out on desktop
+    &[data-state="closing"] {
+      opacity: 0;
+    }
+
+    // Mobile: bottom sheet animation
+    @include mobile {
+      width: 100%;
+      max-width: 100%;
+      margin: 0;
+      inset: auto 0 0 0;
+      border-radius: var(--radius-lg) var(--radius-lg) 0 0;
+      min-height: 256px;
+      // Initial state - off screen at bottom
+      transform: translateY(100%);
+      opacity: 1;
+
+      // When modal is shown - slide up
+      &[data-state="open"] {
+        transform: translateY(0);
+      }
+
+      // When closing - slide back down. Keep it opaque: the desktop
+      // [data-state="closing"] opacity:0 rule out-specifities the mobile
+      // base, and a fade-while-sliding makes the sheet vanish before the
+      // slide finishes — reads as a shorter close than the open.
+      &[data-state="closing"] {
+        transform: translateY(100%);
+        opacity: 1;
+      }
+    }
+  }
+
+}
+
+.nds-modal-close{
+  padding: 0;
+}
+// ==============================================
+// SIZE VARIANTS
+// ==============================================
+
+.nds-modal.nds-sm {
+  max-width: 400px;
+
+  @include mobile {
+    max-width: 100%;
+  }
+}
+
+.nds-modal.nds-md {
+  max-width: 600px;
+}
+
+.nds-modal.nds-lg {
+  max-width: 800px;
+}
+
+.nds-modal.nds-full {
+  max-width: calc(100vw - var(--spacing-10xl));
+
+  @include mobile {
+    max-width: 100%;
+  }
+}
+
+
+// ==============================================
+// ACCESSIBILITY
+// ==============================================
+
+// open() focuses the box when it has no close control: a focus target, not a control, so no ring (alertdialog too).
+// :where() holds 0,1,0, so .nds-card.nds-shadow keeps its shadow.
+.nds-modal:where(:focus) {
+  outline: none;
+  box-shadow: none;
+}
+
+.nds-modal {
+  cursor: default;
+}

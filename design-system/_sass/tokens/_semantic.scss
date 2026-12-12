@@ -1,0 +1,402 @@
+// ════════════════════════════════════════════════════════════════════════════
+// SEMANTIC — meaning layer (background / text / border / icon / controls / shadow)
+// Indirects through the brand slots + primitives, so a re-brand re-resolves here
+// automatically. The dark block at the bottom of this file is the same layer's
+// dark half; component dials (+ their dark) live in tokens/_components.scss.
+// The light block is plain :root, so themes/_register.scss ([data-theme~=]) always
+// outranks it — but the dark block matches register's specificity, which is why the
+// critical bundle @use's this file AFTER register.
+// data-theme="dark" on any element makes a dark area: both blocks re-list it, because
+// an alias token resolves where it is declared and would keep its light value.
+// ════════════════════════════════════════════════════════════════════════════
+@use 'sass:map';
+@use '../mixins' as *;
+
+:root,
+[data-theme~="dark"]:not(:root),
+#{$area-popup} {
+    // ── Shadows ──
+    --shadow-xs: 0px 1px 2px 0px rgba(16, 24, 40, 0.05);
+    --shadow-sm: 0px 1px 2px 0px rgba(16, 24, 40, 0.06), 0px 1px 3px 0px rgba(16, 24, 40, 0.10);
+    --shadow-md: 0px 2px 4px -2px rgba(16, 24, 40, 0.06), 0px 4px 8px -2px rgba(16, 24, 40, 0.10);
+    --shadow-lg: 0px 4px 6px -2px rgba(16, 24, 40, 0.03), 0px 12px 16px -4px rgba(16, 24, 40, 0.08);
+    --shadow-xl: 0px 8px 8px -4px rgba(16, 24, 40, 0.03), 0px 20px 24px -4px rgba(16, 24, 40, 0.08);
+    --shadow-2xl: 0px 24px 48px -12px rgba(16, 24, 40, 0.18);
+    --shadow-3xl: 0px 32px 64px -12px rgba(16, 24, 40, 0.14);
+    --shadow-md-top: 0px -3.288px 6.575px -1.644px rgba(16, 24, 40, 0.10), 0px -1.644px 3.288px -1.644px rgba(16, 24, 40, 0.06);
+    --shadow-inset: inset 0px 0 4px 2px rgba(0, 0, 0, 0.05);
+
+    // ── Background — page surfaces ──
+    --background-default: var(--colors-base-white);
+    --background-body: var(--colors-neutral-50);
+    --background-nav: var(--colors-base-white);
+    --background-topbar: var(--colors-neutral-100);
+    --background-footer: var(--background-primary-strong);
+    --background-hero: var(--background-primary-strong); // own knob; defaults to the shared deep brand surface
+    --background-stripe: var(--colors-neutral-50);
+    --background-sub-hero: var(--background-primary-light);
+    --background-menu: var(--colors-base-white);
+    --background-card: var(--colors-base-white);
+    --background-card-hovered: var(--colors-neutral-50);
+    --background-surface-elevated: var(--colors-base-white);
+    --background-surface-sunken: var(--colors-neutral-200);
+    --background-surface-oncolor: var(--colors-base-white);
+    --background-overlay: var(--colors-alpha-black-50);
+    --background-mark: var(--colors-primary-100);
+    --background-image-overlay: var(--colors-primary-950); // hero/card image overlay — DGA green (mode-invariant); runtime brands switch to neutral (see themes/_register.scss)
+
+    // ── Background — brand & neutral scales ──
+    --background-primary-light: var(--colors-primary-50);
+    --background-primary-faint: var(--colors-primary-25);
+    --background-primary-strong: var(--colors-primary-900);
+    --background-neutral-light: var(--colors-neutral-100);
+    --background-primary: var(--colors-primary-600);
+    --background-secondary: var(--colors-secondary-600);
+    --background-tertiary: var(--colors-tertiary-600);
+
+    // ── Background — status ──
+    --background-success: var(--colors-green-600);
+    --background-success-light: var(--colors-green-50);
+    --background-success-faint: var(--colors-green-25);
+    --background-info: var(--colors-blue-600);
+    --background-info-light: var(--colors-blue-50);
+    --background-info-faint: var(--colors-blue-25);
+    --background-warning: var(--colors-yellow-600);
+    --background-warning-light: var(--colors-yellow-50);
+    --background-warning-faint: var(--colors-yellow-25);
+    --background-error: var(--colors-red-600);
+    --background-error-light: var(--colors-red-50);
+    --background-error-faint: var(--colors-red-25);
+
+    // ── Background — disabled ──
+    --background-disabled: var(--colors-neutral-200);
+    --background-disabled-primary: var(--colors-primary-200);
+    --background-inverse-disabled: var(--colors-neutral-100);
+
+    // ── Text ──
+    --text-default: var(--colors-base-black);
+    --text-display: var(--colors-neutral-800);
+    --text-primary-paragraph: var(--colors-neutral-700);
+    --text-secondary-paragraph: var(--colors-neutral-500);
+    --text-primary-strong: var(--colors-primary-700);
+    // NOTE: --text-{primary,secondary,tertiary} are BRAND-colored text (green/gold/
+    // lavender) — for text hierarchy use --text-default / --text-display /
+    // --text-{primary,secondary}-paragraph instead.
+    --text-primary: var(--colors-primary-600);
+    --text-secondary: var(--colors-secondary-800); // DGA's 600 is 2.3:1 on white; 800/400 pass AA on every theme, like --text-primary
+    --text-tertiary: var(--colors-tertiary-500);
+    --text-primary-light: var(--colors-primary-300);
+    --text-secondary-light: var(--colors-secondary-300);
+    --text-tertiary-light: var(--colors-tertiary-300);
+    --text-oncolor-primary: var(--colors-base-white);
+    --text-oncolor-secondary: var(--colors-alpha-white-80);
+    --text-oncolor-tertiary: var(--colors-alpha-white-70);
+    --text-success: var(--colors-green-700);
+    --text-info: var(--colors-blue-700);
+    --text-warning: var(--colors-yellow-700);
+    --text-error: var(--colors-red-700);
+    --text-default-disabled: var(--colors-neutral-400);
+    --text-default-oncolor-disabled: var(--colors-alpha-white-40);
+
+    // ── Border ──
+    --border-oncolor: var(--colors-alpha-white-40); // translucent border on colored fills
+    --border-primary: var(--colors-primary-600);
+    --border-primary-light: var(--colors-primary-200);
+    --border-secondary: var(--colors-secondary-600);
+    --border-secondary-light: var(--colors-secondary-200);
+    --border-tertiary: var(--colors-tertiary-500);
+    --border-tertiary-light: var(--colors-tertiary-200);
+    // Shares the light value with --border-neutral-primary but is NOT a synonym:
+    // it re-binds to neutral-400 in dark (primary goes to 600). Alert's neutral
+    // stripe reads it — before this existed the light mode fell through to
+    // --_alert-stripe's fallback, which resolved to this same neutral-300.
+    --border-neutral-light: var(--colors-neutral-300);
+    --border-neutral-primary: var(--colors-neutral-300);
+    --border-neutral-secondary: var(--colors-neutral-200);
+    --border-neutral-tertiary: var(--colors-neutral-100);
+    --border-success: var(--colors-green-700);
+    --border-success-light: var(--colors-green-200);
+    --border-info: var(--colors-blue-700);
+    --border-info-light: var(--colors-blue-200);
+    --border-warning: var(--colors-yellow-700);
+    --border-warning-light: var(--colors-yellow-200);
+    --border-error: var(--colors-red-700);
+    --border-error-light: var(--colors-red-200);
+    --border-disabled: var(--colors-neutral-300); // DGA uses neutral-400, spec is #D2D6DB (neutral-300)
+    --divider-color: var(--colors-alpha-black-10);
+
+    // ── Focus ──
+    --focus-outline: var(--colors-base-black);
+    --focus-inner: var(--colors-base-white);
+
+    // ── Icon ──
+    --icon-default: var(--colors-base-black);
+    --icon-primary: var(--colors-primary-600);
+    --icon-primary-light: var(--colors-primary-50);
+    --icon-neutral: var(--colors-neutral-700);
+    --icon-neutral-light: var(--colors-neutral-50);
+    --icon-secondary: var(--colors-secondary-600);
+    --icon-secondary-light: var(--colors-secondary-50);
+    --icon-tertiary: var(--colors-tertiary-500);
+    --icon-tertiary-light: var(--colors-tertiary-50);
+    --icon-success: var(--colors-green-700);
+    --icon-success-light: var(--colors-green-50);
+    --icon-info: var(--colors-blue-700);
+    --icon-info-light: var(--colors-blue-50);
+    --icon-warning: var(--colors-yellow-700);
+    --icon-warning-light: var(--colors-yellow-50);
+    --icon-error: var(--colors-red-700);
+    --icon-error-light: var(--colors-red-50);
+    --icon-oncolor: var(--colors-base-white);
+    --icon-separator: var(--colors-neutral-400);
+    --icon-neutral-ring: var(--colors-neutral-100);
+    --icon-success-ring: var(--colors-green-100);
+    --icon-info-ring: var(--colors-blue-100);
+    --icon-warning-ring: var(--colors-yellow-100);
+    --icon-error-ring: var(--colors-red-100);
+    --icon-default-disabled: var(--colors-neutral-400);
+    --icon-default-oncolor-disabled: var(--colors-alpha-white-40);
+
+    // ── Controls (checkbox / radio / switch / slider shared surface) ──
+    // Shared defaults for the form-control cluster; the per-control dials
+    // (--checkbox-*/--radio-*/--switch-*) alias the checked-state fills so dark
+    // can retune each control separately (tokens/_components.scss) — don't collapse them.
+    // TOK-04 partial-states: fill re-tints only on checked/hovered/pressed;
+    // focus = --focus-outline ring, readonly = --border-disabled swap.
+    --controls-primary-checked: var(--colors-primary-600);
+    --controls-primary-hovered: var(--colors-primary-500);
+    --controls-primary-pressed: var(--colors-primary-700);
+    --controls-neutral-checked: var(--colors-neutral-950);
+    --controls-neutral-hovered: var(--colors-neutral-600);
+    --controls-neutral-pressed: var(--colors-neutral-600);
+    --controls-ripple-effect: var(--colors-neutral-200);
+    --controls-border: var(--colors-neutral-500);
+    --controls-disabled: var(--colors-neutral-400);
+    --controls-icon-disabled: var(--colors-base-white);
+    --controls-text-error: var(--text-error);
+}
+
+/* ── Dark Mode — the same layer's dark half ──
+   Sections run in the SAME ORDER as the light block above, so a token and its
+   dark rebind sit at the same relative position in both halves.
+   Activated via: <html data-theme="dark">, or data-theme="dark" on a dark surface
+   ── */
+
+:root[data-theme~="dark"],
+[data-theme~="dark"]:not(:root),
+#{$area-popup} {
+    // ── Shadows (~2x light opacity for dark surfaces) ──
+    --shadow-xs: 0px 1px 2px 0px rgba(0, 0, 0, .10);
+    --shadow-sm: 0px 1px 2px 0px rgba(0, 0, 0, .12), 0px 1px 3px 0px rgba(0, 0, 0, .2);
+    --shadow-md: 0px 2px 4px -2px rgba(0, 0, 0, .12), 0px 4px 8px -2px rgba(0, 0, 0, .2);
+    --shadow-lg: 0px 4px 6px -2px rgba(0, 0, 0, .06), 0px 12px 16px -4px rgba(0, 0, 0, .16);
+    --shadow-xl: 0px 8px 8px -4px rgba(0, 0, 0, .06), 0px 20px 24px -4px rgba(0, 0, 0, .16);
+    --shadow-2xl: 0px 24px 48px -12px rgba(0, 0, 0, .35);
+    --shadow-3xl: 0px 32px 64px -12px rgba(0, 0, 0, .28);
+    --shadow-md-top: 0px -3.288px 6.575px -1.644px rgba(0, 0, 0, .2), 0px -1.644px 3.288px -1.644px rgba(0, 0, 0, .12);
+    --shadow-inset: inset 0px 0 4px 2px rgba(0, 0, 0, 0.10);
+
+    // ── Background — page surfaces ──
+    --background-default: var(--colors-neutral-800);
+    --background-body: var(--colors-neutral-900);
+    --background-nav: var(--background-default);
+    --background-topbar: var(--colors-neutral-900);
+    --background-footer: var(--colors-primary-alpha-30);
+    --background-stripe: var(--colors-neutral-850);
+    --background-menu: var(--background-default);
+    --background-card: var(--background-default);
+    --background-card-hovered: var(--colors-alpha-white-10);
+    // Directional surfaces around the base (neutral-800): elevated lifts
+    // one step lighter, sunken drops below page-body depth. oncolor stays
+    // white in both modes — it sits on colored fills that remain branded.
+    --background-surface-elevated: var(--colors-neutral-750);
+    --background-surface-sunken: var(--colors-neutral-950);
+    --background-overlay: var(--colors-alpha-black-70);
+    --background-mark: var(--colors-primary-alpha-50);
+
+    // ── Background — brand & neutral ──
+    // Brand surface knob — dark value. sub-hero + brand sections read this in both
+    // modes, so they need no dark special-case of their own. Brand-tracked (alpha
+    // follows the active --colors-primary). Brands are emitted before this block,
+    // so a brand's light brand-light (primary-25) is overridden here for brand+dark.
+    --background-primary-light: var(--colors-primary-alpha-10);
+    --background-primary-faint: var(--colors-primary-alpha-10);
+    --background-neutral-light: var(--colors-alpha-white-10);
+
+    // ── Background — status ──
+    // light/50/25 all collapse to the same alpha-10 overlay in dark mode (the
+    // shared pattern alert/cards/tag/button-status/featured-icons all used to
+    // re-state per-component). Solid --background-{status} stays bright.
+    --background-success-light: var(--colors-green-alpha-10);
+    --background-success-faint: var(--colors-green-alpha-10);
+    --background-info-light:    var(--colors-blue-alpha-10);
+    --background-info-faint:    var(--colors-blue-alpha-10);
+    --background-warning-light: var(--colors-yellow-alpha-10);
+    --background-warning-faint: var(--colors-yellow-alpha-10);
+    --background-error-light:   var(--colors-red-alpha-10);
+    --background-error-faint:   var(--colors-red-alpha-10);
+
+    // ── Background — disabled ──
+    --background-disabled: var(--colors-neutral-700);
+    --background-disabled-primary: var(--colors-primary-900);
+    --background-inverse-disabled: var(--colors-neutral-600);
+
+    // ── Text ──
+    --text-default: var(--colors-neutral-200);
+    --text-display: var(--colors-neutral-100);
+    --text-primary-paragraph: var(--colors-neutral-300);
+    --text-secondary-paragraph: var(--colors-neutral-400);
+    --text-primary-strong: var(--colors-primary-400);
+    --text-primary: var(--colors-primary-400);
+    --text-secondary: var(--colors-secondary-400);
+    --text-tertiary: var(--colors-tertiary-300); // 400 is 4.25:1 on a card, under AA for text
+    --text-success: var(--colors-green-400);
+    --text-info: var(--colors-blue-400);
+    --text-warning: var(--colors-yellow-400);
+    --text-error: var(--colors-red-400);
+
+    // ── Border ──
+    --border-primary-light: var(--colors-primary-400);
+    --border-secondary-light: var(--colors-secondary-400);
+    --border-tertiary: var(--colors-tertiary-400);
+    --border-tertiary-light: var(--colors-tertiary-400);
+    --border-neutral-light: var(--colors-neutral-400);
+    --border-neutral-primary: var(--colors-neutral-600);
+    --border-neutral-secondary: var(--colors-neutral-700);
+    --border-neutral-tertiary: var(--colors-neutral-750);
+    --border-success: var(--colors-green-500);
+    --border-success-light: var(--colors-green-400);
+    --border-info: var(--colors-blue-500);
+    --border-info-light: var(--colors-blue-400);
+    --border-warning: var(--colors-yellow-500);
+    --border-warning-light: var(--colors-yellow-400);
+    --border-error: var(--colors-red-500);
+    --border-error-light: var(--colors-red-400);
+    --border-disabled: var(--colors-neutral-600);
+    --divider-color: var(--colors-alpha-white-10);
+
+    // ── Focus ──
+    --focus-outline: var(--colors-base-white);
+    --focus-inner: var(--colors-base-black);
+
+    // ── Icon ──
+    --icon-default: var(--colors-neutral-100);
+    --icon-primary: var(--colors-primary-400);
+    --icon-neutral: var(--colors-neutral-300);
+    --icon-tertiary: var(--colors-tertiary-400);
+    --icon-success: var(--colors-green-400);
+    --icon-info: var(--colors-blue-400);
+    --icon-warning: var(--colors-yellow-400);
+    --icon-error: var(--colors-red-400);
+    --icon-separator: var(--colors-neutral-500);
+    // The neutral ring is a white wash, as on color.
+    --icon-neutral-ring: var(--colors-alpha-white-20);
+    --icon-success-ring: var(--colors-green-900);
+    --icon-info-ring: var(--colors-blue-900);
+    --icon-warning-ring: var(--colors-yellow-900);
+    --icon-error-ring: var(--colors-red-900);
+
+    // ── Controls (checkbox / radio / switch / slider shared surface) ──
+    --controls-neutral-checked: var(--colors-neutral-600);
+    --controls-neutral-hovered: var(--colors-neutral-400);
+    --controls-neutral-pressed: var(--colors-neutral-400);
+    --controls-ripple-effect: var(--colors-alpha-black-50);
+    --controls-border: var(--colors-neutral-400);
+    --controls-disabled: var(--colors-alpha-white-30);
+    --controls-icon-disabled: var(--colors-neutral-400);
+}
+
+// A dark area inherits its text as a resolved light-mode color: set it again.
+// Zero specificity, so a component that carries data-theme keeps its own color.
+:where([data-theme~="dark"]:not(:root)) {
+    color: var(--text-default);
+    color-scheme: dark;
+}
+
+// Area fill (data-theme="dark neutral"): any element paints it. A part with its own background reads
+// --nds-area-color / --nds-area-image instead. Every host resets the image, so a solid area inside
+// a gradient one stays solid.
+#{$fill-any-host} {
+    --_area-angle: var(--gradient-angle, -45deg);
+    --nds-area-image: none;
+}
+
+:is(html[dir="ltr"], .ltr) #{$fill-host} {
+    --_area-angle: var(--gradient-angle, 45deg);
+}
+
+@each $word, $fill in $area-fills {
+    #{fill-host($word)} {
+        --nds-area-color: #{map.get($fill, start)};
+
+        @if map.get($fill, gradient) {
+            &[data-theme~="gradient"] {
+                --nds-area-image: linear-gradient(var(--_area-angle), #{map.get($fill, start)}, #{map.get($fill, end)});
+            }
+        }
+    }
+
+    @if map.get($fill, light) {
+        #{fill-light-host($word)} {
+            --nds-area-color: #{map.get($fill, light)};
+        }
+    }
+}
+
+:where(#{$fill-any-host}) {
+    background-color: var(--nds-area-color);
+    background-image: var(--nds-area-image);
+}
+
+// On-color area (data-theme="dark oncolor"): the dark values, but a primary mark or ink on a primary
+// fill turns white, as the on-color button does. Status colors step to their 200 shade, as the
+// on-color danger button's red does.
+#{$oncolor-host} {
+    --text-default: var(--text-oncolor-primary);
+    --text-display: var(--text-oncolor-primary);
+    --text-primary-paragraph: var(--text-oncolor-secondary);
+    --text-secondary-paragraph: var(--text-oncolor-tertiary);
+    --text-primary-strong: var(--text-oncolor-primary);
+    --text-primary: var(--text-oncolor-primary);
+    --text-default-disabled: var(--text-default-oncolor-disabled);
+    --background-disabled: var(--colors-alpha-white-20);
+    --border-disabled: var(--colors-alpha-white-20);
+    --border-neutral-primary: var(--colors-alpha-white-30);
+    --border-neutral-secondary: var(--colors-alpha-white-20);
+    --border-neutral-tertiary: var(--colors-alpha-white-10);
+    --icon-default-disabled: var(--icon-default-oncolor-disabled);
+    --text-success: var(--colors-green-200);
+    --text-info: var(--colors-blue-200);
+    --text-warning: var(--colors-yellow-200);
+    --text-error: var(--colors-red-200);
+    --border-success: var(--colors-green-200);
+    --border-info: var(--colors-blue-200);
+    --border-warning: var(--colors-yellow-200);
+    --border-error: var(--colors-red-200);
+    --border-error-light: var(--colors-red-200);
+    --icon-error: var(--colors-red-200);
+    --icon-success: var(--colors-green-200);
+    --icon-info: var(--colors-blue-200);
+    --icon-warning: var(--colors-yellow-200);
+    --controls-primary-checked: var(--colors-base-white);
+    --controls-primary-hovered: var(--colors-alpha-white-80);
+    --controls-primary-pressed: var(--colors-alpha-white-70);
+    --controls-neutral-checked: var(--colors-base-white);
+    --controls-neutral-hovered: var(--colors-alpha-white-80);
+    --controls-neutral-pressed: var(--colors-alpha-white-70);
+    --controls-ripple-effect: var(--colors-alpha-white-10);
+    --controls-border: var(--border-oncolor);
+    --controls-disabled: var(--colors-alpha-white-20);
+    --controls-icon-disabled: var(--icon-default-oncolor-disabled);
+}
+
+// Parts inside an on-color part (.nds-oncolor) or area: a status ring is a wash of its light disc
+// shade (the palette's status alphas are the dark 600s, muddy on a primary fill), neutral a white one.
+.nds-oncolor,
+#{$oncolor-host} {
+    --icon-neutral-ring: var(--colors-alpha-white-20);
+    --icon-success-ring: color-mix(in srgb, var(--colors-green-200) 30%, transparent);
+    --icon-info-ring: color-mix(in srgb, var(--colors-blue-200) 30%, transparent);
+    --icon-warning-ring: color-mix(in srgb, var(--colors-yellow-200) 30%, transparent);
+    --icon-error-ring: color-mix(in srgb, var(--colors-red-200) 30%, transparent);
+}

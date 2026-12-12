@@ -1,0 +1,163 @@
+// ════════════════════════════════════════════════════════════════════════════
+// PRIMITIVES — the dimension vocabulary (no color)
+// Spacing / radius / typo scales, app-shell dimensions, transition and font
+// knobs — direct values on the size names (no numeric rungs). The full color
+// palette lives in themes/_dga.scss; semantic meanings in tokens/_semantic.scss.
+// ════════════════════════════════════════════════════════════════════════════
+@use '../mixins' as *;
+
+// A length, so scripts read it in px: floating layers keep it from the side edges.
+@property --nds-viewport-padding { syntax: '<length>'; inherits: true; initial-value: 32px; }
+
+:root {
+    // Spacing — 4px grid. Comments = DGA Figma sheet numbers (spacing/{n}).
+    --spacing-none: 0px;   // 0
+    --spacing-xxs: 2px;    // 0.5
+    --spacing-xs: 4px;     // 1
+    --spacing-sm: 6px;     // 1.5
+    --spacing-md: 8px;     // 2
+    --spacing-lg: 12px;    // 3
+    --spacing-xl: 16px;    // 4
+    --spacing-2xl: 20px;   // 5
+    --spacing-3xl: 24px;   // 6
+    --spacing-4xl: 32px;   // 8
+    --spacing-5xl: 40px;   // 10
+    --spacing-6xl: 48px;   // 12
+    --spacing-7xl: 64px;   // 16
+    --spacing-8xl: 80px;   // 20
+    --spacing-9xl: 96px;   // 24
+    --spacing-10xl: 128px; // 32
+    --spacing-11xl: 160px; // 40
+
+    --radius-none: 0;
+    --radius-xs: 2px;
+    --radius-sm: 4px;
+    --radius-md: 8px;
+    --radius-lg: 16px;
+    --radius-xl: 24px;
+    --radius-full: 9999px;
+
+    // Global user font scale — set by the accessibility panel's Font
+    // Sizing tile (font-step ladder) to reflect the user's chosen
+    // accessibility scale. Undefined by default
+    // ("no choice made"); every consumer's calc carries `, 1` as the
+    // var() fallback so default pages never scale. Components like the
+    // accessibility panel pin this to 1 inside their subtree to keep
+    // their typo tokens at canonical sizes regardless of the user's
+    // page-level setting.
+
+    // Fluid typography — display sizes. FS and LH wrap in calc * --user-font-scale
+    // so the user's a11y font-step setting propagates through every consumer
+    // automatically. MB (margin-bottom) stays unscaled — it's spacing, not type.
+    --typo-display-clamp-2xl-FS: calc(clamp(48px, 6vw, 72px) * var(--user-font-scale, 1));
+    --typo-display-clamp-2xl-LH: calc(clamp(58px, 7.5vw, 90px) * var(--user-font-scale, 1));
+    --typo-display-clamp-2xl-MB: clamp(14.5px, 1.875vw, 22.5px);
+
+    --typo-display-clamp-xl-FS: calc(clamp(40px, 5vw, 60px) * var(--user-font-scale, 1));
+    --typo-display-clamp-xl-LH: calc(clamp(44px, 6vw, 72px) * var(--user-font-scale, 1));
+    --typo-display-clamp-xl-MB: clamp(11px, 1.5vw, 18px);
+
+    --typo-display-clamp-lg-FS: calc(clamp(32px, 3.75vw, 48px) * var(--user-font-scale, 1));
+    --typo-display-clamp-lg-LH: calc(clamp(38px, 5vw, 60px) * var(--user-font-scale, 1));
+    --typo-display-clamp-lg-MB: clamp(9.5px, 1.25vw, 15px);
+
+    --typo-display-clamp-md-FS: calc(clamp(24px, 3vw, 36px) * var(--user-font-scale, 1));
+    --typo-display-clamp-md-LH: calc(clamp(30px, 3.67vw, 44px) * var(--user-font-scale, 1));
+    --typo-display-clamp-md-MB: clamp(7.5px, 0.9175vw, 11px);
+
+    --typo-display-clamp-sm-FS: calc(clamp(20px, 2.5vw, 30px) * var(--user-font-scale, 1));
+    --typo-display-clamp-sm-LH: calc(clamp(26px, 3.17vw, 38px) * var(--user-font-scale, 1));
+    --typo-display-clamp-sm-MB: clamp(6.5px, 0.7925vw, 9.5px);
+
+    --typo-display-clamp-xs-FS: calc(clamp(18px, 2vw, 24px) * var(--user-font-scale, 1));
+    --typo-display-clamp-xs-LH: calc(clamp(24px, 2.5vw, 30px) * var(--user-font-scale, 1));
+    --typo-display-clamp-xs-MB: clamp(6px, 0.625vw, 7.5px);
+
+    // Fluid typography — text sizes
+    --typo-text-clamp-xl-FS: calc(clamp(16px, 1.875vw, 20px) * var(--user-font-scale, 1));
+    --typo-text-clamp-xl-LH: calc(clamp(26px, 2.33vw, 28px) * var(--user-font-scale, 1));
+
+    --typo-text-clamp-lg-FS: calc(clamp(14px, 1.67vw, 18px) * var(--user-font-scale, 1));
+    --typo-text-clamp-lg-LH: calc(clamp(24px, 2.17vw, 26px) * var(--user-font-scale, 1));
+
+    --typo-text-clamp-md-FS: calc(clamp(12px, 1.46vw, 16px) * var(--user-font-scale, 1));
+    --typo-text-clamp-md-LH: calc(clamp(22px, 2vw, 24px) * var(--user-font-scale, 1));
+
+    --typo-text-clamp-sm-FS: calc(clamp(10px, 1.25vw, 14px) * var(--user-font-scale, 1));
+    --typo-text-clamp-sm-LH: calc(clamp(20px, 1.83vw, 22px) * var(--user-font-scale, 1));
+
+    --typo-text-clamp-xs-FS: calc(clamp(8px, 1.04vw, 12px) * var(--user-font-scale, 1));
+    --typo-text-clamp-xs-LH: calc(clamp(16px, 1.67vw, 20px) * var(--user-font-scale, 1));
+
+    --typo-text-clamp-2xs-FS: calc(clamp(8px, 0.83vw, 10px) * var(--user-font-scale, 1));
+    --typo-text-clamp-2xs-LH: calc(clamp(14px, 1.33vw, 16px) * var(--user-font-scale, 1));
+
+    // Static display sizes
+    --typo-display-2xl-FS: calc(72px * var(--user-font-scale, 1));
+    --typo-display-2xl-LH: calc(90px * var(--user-font-scale, 1));
+    --typo-display-xl-FS:  calc(60px * var(--user-font-scale, 1));
+    --typo-display-xl-LH:  calc(72px * var(--user-font-scale, 1));
+    --typo-display-lg-FS:  calc(48px * var(--user-font-scale, 1));
+    --typo-display-lg-LH:  calc(60px * var(--user-font-scale, 1));
+    --typo-display-md-FS:  calc(36px * var(--user-font-scale, 1));
+    --typo-display-md-LH:  calc(44px * var(--user-font-scale, 1));
+    --typo-display-sm-FS:  calc(30px * var(--user-font-scale, 1));
+    --typo-display-sm-LH:  calc(38px * var(--user-font-scale, 1));
+    --typo-display-xs-FS:  calc(24px * var(--user-font-scale, 1));
+    --typo-display-xs-LH:  calc(32px * var(--user-font-scale, 1));
+
+    // Static text sizes
+    --typo-text-xl-FS:  calc(20px * var(--user-font-scale, 1));
+    --typo-text-xl-LH:  calc(30px * var(--user-font-scale, 1));
+    --typo-text-lg-FS:  calc(18px * var(--user-font-scale, 1));
+    --typo-text-lg-LH:  calc(28px * var(--user-font-scale, 1));
+    --typo-text-md-FS:  calc(16px * var(--user-font-scale, 1));
+    --typo-text-md-LH:  calc(24px * var(--user-font-scale, 1));
+    --typo-text-sm-FS:  calc(14px * var(--user-font-scale, 1));
+    --typo-text-sm-LH:  calc(20px * var(--user-font-scale, 1));
+    --typo-text-xs-FS:  calc(12px * var(--user-font-scale, 1));
+    --typo-text-xs-LH:  calc(18px * var(--user-font-scale, 1));
+    --typo-text-2xs-FS: calc(10px * var(--user-font-scale, 1));
+    --typo-text-2xs-LH: calc(16px * var(--user-font-scale, 1));
+
+    // ── App shell — layout dimensions, transition, font ──
+    --nds-nav-height: 72px;
+    --nds-topbar-height: 40px;
+    --nds-minimal-nav-item-height: 40px;
+    --nds-sidemenu-width: 260px;
+    --nds-sidemenu-rail-width: 56px;
+    --nds-sidemenu-toggle-height: 56px;
+    --nds-minimal-nav-bp: 960px;
+    --nds-content-max-width: 1280px;
+    --nds-viewport-base-padding: 32px;
+    --nds-viewport-padding: var(--nds-viewport-base-padding);
+
+    --nds-transition-speed: .2;
+    --nds-transition-effect: ease;
+    --nds-transition: calc(var(--nds-transition-speed) * 1s) var(--nds-transition-effect);
+
+    // Font family. --nds-font-brand is the brand typeface KNOB (DGA default here;
+    // runtime brands override it — see themes/_register.scss). --nds-font-family is the
+    // EFFECTIVE font everything consumes; it reads the knob, and the a11y dyslexia
+    // mode overrides it. a11y references --nds-font-brand so it follows the brand.
+    --nds-font-brand: 'IBM Plex Sans Arabic', sans-serif;
+    --nds-font-family: var(--nds-font-brand);
+
+    // Per-theme font-weight scale. DGA defaults (IBM Plex faces: Regular 300-400,
+    // Medium 500, SemiBold 600, Bold 700) sit one step heavier than the runtime
+    // brand fonts; themes/_register.scss shifts the Cairo/Readex Pro themes' scale
+    // down a step so they render at their natural lighter baseline. Custom
+    // [data-palette] inline themes inherit the DGA defaults unless they set their own.
+    --font-weight-regular: 400;
+    --font-weight-medium: 500;
+    --font-weight-semibold: 600;
+    --font-weight-bold: 700;
+
+    --paragraph-max-width: 720px; // readable paragraph line-length
+}
+
+@include mobile {
+    :root {
+        --nds-viewport-padding: calc(var(--nds-viewport-base-padding) / 2);
+    }
+}

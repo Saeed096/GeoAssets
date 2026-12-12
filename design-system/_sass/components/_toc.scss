@@ -1,0 +1,102 @@
+/* ========================================
+   TOC COMPONENT
+   Container for an in-page table of contents. Composes `.nds-drawer`
+   for the interactive list and adjusts its styling for a flat link
+   layout with an inline-start active indicator.
+   ======================================== */
+
+@use '../mixins' as *;
+
+.nds-toc {
+    --drawer-lined-block: 0px;
+    --drawer-lined-width: 2px;
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-md);
+}
+
+.nds-toc-head {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-md);
+
+    .nds-label { color: var(--text-primary-paragraph); }
+}
+
+.nds-toc-title {
+    font-size: var(--typo-text-xl-FS);
+    line-height: var(--typo-text-xl-LH);
+    font-weight: var(--font-weight-semibold);
+    color: var(--text-display);
+    margin: 0;
+}
+
+/* ── Loading / skeleton state ──
+   The tables/tabs/accordion contract: item labels bar out when the consumer
+   marks the TOC loading (.nds-loading) and as the
+   default pre-init state (authored lists sit behind the critical-component
+   safeguard until the reveal, so that arm only shows if a list is revealed
+   early). */
+:is(.nds-toc.nds-loading,
+    .nds-toc:not([data-nds-toc-initialized])) {
+    @include skeleton-pulse;
+
+    .nds-drawer-list .nds-btn .nds-label {
+        @include skeleton-bar;
+    }
+}
+
+/* An auto-populate list is EMPTY until the JS critical pass fills it, and
+   that pass can land after main CSS reveals the content layout: on a
+   stacked (mobile) sideinfo the fill pushes the article down (CLS). Until
+   the init stamp lands, reserve the expected height — no shimmer; the crit
+   safeguard (_skeleton.scss) holds the region hidden meanwhile.
+   --toc-skeleton-rows: expected link count (36px ≈ one drawer row) — set
+   it to the page's real count for a shift-free load. */
+.nds-toc[data-toc-source]:not([data-nds-toc-initialized]) .nds-drawer-list {
+    min-height: calc(var(--toc-skeleton-rows, 6) * 36px);
+}
+
+/* Drawer tuned for TOC use */
+.nds-toc .nds-drawer {
+    --drawer-indicator-width: 3px;
+
+    .nds-drawer-list .nds-btn {
+        --btn-bg: transparent;
+        --btn-bg-selected: transparent;
+        --btn-color: var(--text-display);
+        --btn-indicator-color: var(--button-indicator-mark);
+        --btn-indicator-selected: var(--button-indicator-mark);
+
+        // Set on the button, read by the label: no `.nds-label` tail after [data-state] (PERF-06).
+        &[data-state~="active"] { --_toc-label-weight: var(--font-weight-semibold); }
+    }
+
+    // (0,3,0): above the button's own medium, below the drawer's menu-btn semibold.
+    :where(.nds-drawer-list .nds-btn) .nds-label { font-weight: var(--_toc-label-weight, var(--font-weight-medium)); }
+
+    .nds-drawer-list li > ul {
+        display: flex;
+        flex-direction: column;
+        height: auto;
+        overflow: visible;
+        margin-inline-start: var(--_indent);
+
+        > li {
+            display: flex;
+            list-style: none;
+            padding-block: 0;
+            color: inherit;
+
+            &:first-child { padding-block-start: 0; }
+            &:last-child { padding-block-end: 0; }
+        }
+    }
+
+    .nds-drawer-list .nds-btn.nds-menu-btn::after { display: none; }
+}
+
+// Loading shows the skeleton above, not the spinner.
+.nds-toc.nds-loading {
+    @include loading-skeleton-host;
+}

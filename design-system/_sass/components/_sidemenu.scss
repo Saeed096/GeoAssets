@@ -1,0 +1,472 @@
+/* ========================================
+   SIDE MENU COMPONENT
+   Uses nds-drawer for list functionality
+   ======================================== */
+
+@use '../mixins' as *;
+
+/* ========================================
+   SIDE MENU BASE STYLES
+   ======================================== */
+
+.nds-sidemenu {
+    // --_sidemenu-top-offset: the part of the top bar still on screen, which pushes the menu down (JS).
+    --drawer-max-height: calc(100svh - var(--nds-nav-height) - var(--spacing-3xl) - var(--_sidemenu-top-offset, 0px));
+    --btn-width: 40px;
+    // Shorthand, so the knob takes a gradient too. Colors retune the -base, so the knob wins.
+    --_sidemenu-bg-base: var(--background-menu);
+    --_sidemenu-bg: var(--sidemenu-bg, var(--_sidemenu-bg-base));
+    width: var(--nds-sidemenu-width);
+    background: var(--_sidemenu-bg);
+    box-shadow: var(--shadow-md);
+    padding: var(--spacing-md);
+    min-height: fit-content;
+    z-index: 1;
+
+    // Area fill (data-theme="dark oncolor primary"), gradient included.
+    &:where(#{$fill-any-host}) {
+        --_sidemenu-bg-base: var(--nds-area-image) var(--nds-area-color);
+    }
+}
+
+.nds-sidemenu-toggle {
+    --_toggle-pos: var(--toggle-pos, 40svh);
+    display: none;
+
+    // Every mode: the icon's lines align to the reading start.
+    > i {
+        scale: -1;
+
+        @include ltr {
+            scale: 1;
+        }
+    }
+}
+
+/* ========================================
+   NAVIGATION CONTAINER (nds-drawer)
+   ======================================== */
+
+.nds-sidemenu>nav.nds-drawer {
+    position: sticky;
+    top: calc(var(--nds-nav-height) + var(--spacing-md));
+}
+
+// A tall list: a longer fade reads better than Scroll More's 16px.
+.nds-sidemenu>nav.nds-drawer>.nds-scroll-more {
+    --_scroll-fade-base: 48px;
+}
+
+@include desktop(min) {
+    .nds-content-layout.nds-card-view .nds-sidemenu {
+        border-radius: var(--radius-md);
+    }
+
+    .nds-content-layout:is(.nds-compact, .nds-card-view) .nds-sidemenu {
+        --drawer-max-height: calc(100svh - var(--nds-nav-height) - var(--spacing-xl) - var(--_sidemenu-top-offset, 0px));
+    }
+}
+
+/* ========================================
+   TABLET AND MOBILE STYLES (959.98px and below)
+   ======================================== */
+
+@include tablet(max) {
+
+    /* Side Menu Toggle Button */
+    .nds-sidemenu-toggle {
+        --_btn-size-base: 40px;
+        --_toggle-transform: translateX(calc(var(--nds-sidemenu-width) * -1));
+        border: unset;
+        border-radius: var(--radius-sm) 0 0 var(--radius-sm);
+        position: fixed;
+        right: 0;
+        display: flex;
+        justify-content: center;
+        // The height sits in top, not in the sliding transform: a change of screen height moves it at once.
+        top: calc(var(--nds-nav-height) + var(--spacing-md) + var(--_toggle-pos));
+        box-shadow: var(--shadow-md);
+        // The closed slide-in aside is hidden; its button stays on screen.
+        visibility: visible;
+    }
+
+    .nds-sidemenu-toggle i {
+        font-size: 1.5rem;
+        color: var(--text-oncolor-primary);
+        font-weight: var(--font-weight-semibold);
+        margin: auto;
+    }
+
+    @include ltr {
+        .nds-sidemenu-toggle {
+            --_toggle-transform: translateX(var(--nds-sidemenu-width));
+            right: unset;
+            left: 0;
+            border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+        }
+    }
+
+    // ========================================
+    // SLIDER MODE - Horizontal sliding (tablet/mobile)
+    // ========================================
+    .nds-sidemenu:not(.nds-top) {
+        // Off the start edge: right in RTL, left in LTR.
+        --_out: 100%;
+        position: fixed;
+        top: 0;
+        bottom: 0;
+        z-index: 899;
+        --btn-height: 72px;
+        transform: translateX(var(--_out));
+        // Out of the tab order while it is off screen.
+        visibility: hidden;
+
+        @include ltr {
+            --_out: -100%;
+        }
+
+        &[data-state~="open"] {
+            transform: none;
+            visibility: visible;
+            transition: transform var(--nds-transition);
+        }
+
+        // Closing coexists with open, so it comes after it.
+        &[data-state~="closing"] {
+            transform: translateX(var(--_out));
+        }
+
+        .nds-sidemenu-toggle {
+            transform: var(--_toggle-transform);
+            transition: transform var(--nds-transition);
+            --btn-bg: var(--button-background-primary-default);
+            --btn-bg-hover: var(--button-background-primary-hovered);
+            --btn-bg-active: var(--button-background-primary-pressed);
+            --btn-bg-selected: var(--button-background-primary-selected);
+            --btn-color: var(--text-oncolor-primary);
+            --_btn-indicator-size-base: 3px;
+            --btn-indicator-color: var(--button-indicator-primary);
+            @include btn-indicator('v');
+
+            &::before {
+                inset-inline-start: auto;
+                inset-inline-end: 0;
+                background-color: var(--_btn-indicator-color);
+            }
+
+            // A 48px tap area from the screen edge; the button draws 40px.
+            &:not(.nds-loading)::after {
+                content: '';
+                position: absolute;
+                inset-block: 0;
+                inset-inline-start: 0;
+                inset-inline-end: calc(100% - 48px);
+            }
+
+            &.nds-peek {
+                // The icon reads --_peek-opacity: an `i` tail after [data-state]
+                // would join the shared invalidation set (PERF-06).
+                i {
+                    opacity: var(--_peek-opacity, 1);
+                }
+
+                &:not([data-state="open"]) {
+                    --_toggle-transform: translateX(calc((var(--nds-sidemenu-width) - var(--btn-width)/1.5) * -1));
+                    --_btn-indicator-size-base: 5px;
+                    --_peek-opacity: 0;
+
+                    @include ltr {
+                        --_toggle-transform: translateX(calc(var(--nds-sidemenu-width) - var(--btn-width)/1.5));
+                    }
+                }
+            }
+        }
+    }
+
+    // ========================================
+    // TOP BAR MODE - the menu drops down under the bar (tablet/mobile)
+    // ========================================
+    .nds-sidemenu.nds-top {
+        grid-column: 1 / -1;
+        --_btn-gap-base: var(--spacing-md);
+        position: sticky;
+        top: var(--nds-nav-height);
+        --nds-sidemenu-width: 100%;
+        --drawer-max-height: 60svh;
+        background: none;
+
+        // The bar's fill, a layer over the sliding drawer and under the clear toggle; a gradient fills it too.
+        &::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            z-index: 1;
+            background: var(--_sidemenu-bg);
+        }
+        padding: 0;
+        border-radius: 0;
+        z-index: 900;
+        // The layout drops its row gap below 960px (slide-in leaves row 1 empty).
+        margin-block-end: var(--_layout-gap);
+        // Clips only above the bar, so the menu hides behind it while it slides.
+        clip-path: inset(0 -100vw -100vh);
+
+        .nds-sidemenu-toggle {
+            --btn-width: 100%;
+            --btn-bg: transparent;
+            --btn-bg-hover: var(--button-background-secondary-hovered);
+            --btn-bg-active: var(--button-background-secondary-pressed);
+            --btn-bg-selected: var(--button-background-secondary-selected);
+            --_btn-indicator-size-base: 3px;
+
+            @include oncolor {
+                --btn-bg-hover: var(--button-background-transparent-hovered);
+                --btn-bg-active: var(--button-background-transparent-pressed);
+                --btn-bg-selected: var(--button-background-transparent-selected);
+            }
+            --btn-height: var(--nds-sidemenu-toggle-height);
+            max-width: var(--nds-content-max-width);
+            margin: 0 auto;
+            padding: 0 var(--nds-viewport-padding);
+            border-radius: 0;
+            // The aside is the same box and casts the bar's shadow.
+            box-shadow: none;
+            position: relative;
+            top: unset;
+            z-index: 2;
+            @include btn-indicator;
+
+            &:hover::before {
+                background-color: var(--_btn-indicator-color);
+            }
+
+            &[data-state~="open"]::before {
+                background-color: var(--_btn-indicator-selected);
+            }
+
+            // The menu arrow (.nds-menu-btn's) without the class.
+            &::after {
+                content: "";
+                width: calc(var(--_btn-icon-size) - 4px);
+                height: calc(var(--_btn-icon-size) - 4px);
+                background: currentColor;
+                mask: var(--nds-icon-arrow-left-01) center / contain no-repeat;
+                opacity: var(--nds-icons-opacity);
+                rotate: -90deg;
+                transition: transform 0.1s ease;
+            }
+
+            &[data-state~="open"]::after {
+                transform: rotate(180deg);
+            }
+
+            .nds-label {
+                flex: 1;
+            }
+
+            i {
+                color: var(--icon-primary);
+
+                @include oncolor {
+                    color: var(--icon-oncolor);
+                }
+            }
+        }
+
+        .nds-drawer {
+            position: absolute;
+            top: 100%;
+            inset-inline: 0;
+            background: var(--_sidemenu-bg);
+            box-shadow: var(--shadow-md);
+            padding: var(--spacing-md);
+            border-radius: 0 0 var(--radius-md) var(--radius-md);
+            transform: translateY(-100%);
+            transition: transform var(--nds-transition);
+            visibility: hidden;
+        }
+
+        // Closing coexists with open, so it comes after it.
+        .nds-drawer[data-state~="open"] {
+            transform: none;
+            visibility: visible;
+        }
+
+        .nds-drawer[data-state~="closing"] {
+            transform: translateY(-100%);
+        }
+    }
+}
+
+/* ========================================
+   RAIL MODE - .nds-rail on the layout
+   From 960px the toggle folds the menu to its icons. Below, it is the slide-in menu.
+   ======================================== */
+
+@include desktop(min) {
+    .nds-content-layout.nds-rail > .nds-sidemenu {
+        position: relative;
+        transition: width var(--nds-transition);
+
+        .nds-sidemenu-toggle:not([hidden]) {
+            // At the start, over the icon column, so it stays put as the menu folds; 40px fills the folded rail.
+            --_btn-size-base: 32px;
+            --btn-width: 40px;
+            --btn-height: 40px;
+            --btn-bg: var(--button-background-transparent-default);
+            --btn-bg-hover: var(--button-background-secondary-hovered);
+            --btn-bg-active: var(--button-background-secondary-pressed);
+            --btn-color: var(--text-default);
+            display: flex;
+
+            @include oncolor {
+                --btn-bg-hover: var(--button-background-transparent-hovered);
+                --btn-bg-active: var(--button-background-transparent-pressed);
+            }
+            // The nav is a flex column: a full list would squeeze it.
+            flex-shrink: 0;
+            margin-block-end: var(--spacing-md);
+        }
+
+        // The list keeps the open width while it slides and the narrower nav clips it, so nothing
+        // reflows; once folded, it takes the rail's width, so a row's box and Show more fit.
+        > nav.nds-drawer {
+            overflow-x: clip;
+
+            > :not(.nds-sidemenu-toggle) {
+                width: var(--_rail-list-width, calc(var(--nds-sidemenu-width) - 2 * var(--spacing-md)));
+                max-width: none;
+            }
+        }
+
+        // Sliding: the parts below ease with it. Only then, or main CSS landing at load would animate them.
+        &:is([data-state~="closing"], [data-state~="open"]:not([data-state~="opened"])) {
+            --_rail-slide: var(--nds-transition);
+        }
+
+        // Folded rows read --_rail-folded and --_rail-settled (0 or 1) from the aside, so the layout's
+        // flag restyles the aside alone: a flag rule ending in a bare :not() restyled the whole page.
+        // The icon moves to the rail's center by translate, on the GPU.
+        .nds-drawer-list > li > .nds-btn,
+        .nds-drawer-search .nds-form-control {
+            overflow: clip;
+
+            > i {
+                translate: calc(var(--_rail-folded, 0) * var(--_rail-shift) * -1);
+                transition: translate var(--_rail-slide, 0s);
+
+                @include ltr {
+                    translate: calc(var(--_rail-folded, 0) * var(--_rail-shift));
+                }
+            }
+        }
+
+        .nds-drawer-search .nds-form-control {
+            > i {
+                --_rail-shift: calc((var(--nds-sidemenu-rail-width) - 2 * var(--spacing-md) - var(--_rail-search-icon, 20px)) / 2 - 1px - var(--spacing-md));
+            }
+
+            > :not(.nds-icon) {
+                opacity: calc(1 - var(--_rail-folded, 0));
+                transition: opacity var(--_rail-slide, 0s);
+            }
+        }
+
+        .nds-drawer-list > li > .nds-btn {
+            // A thinner mark fits the narrow rail. Width, not scale: a scale squashes the round ends.
+            --_rail-mark: var(--btn-indicator-size, var(--_btn-indicator-size-base, 3px));
+            --_btn-indicator-size: calc(var(--_rail-mark) + (3px - var(--_rail-mark)) * var(--_rail-folded, 0));
+
+            > i {
+                --_rail-shift: calc((var(--nds-sidemenu-rail-width) - 2 * var(--spacing-md) - var(--_btn-icon-size)) / 2 - 1px - var(--_btn-padding));
+            }
+
+            // The slide's edge cuts the label, tag and arrow off; once folded, the 40px row would pull
+            // them in beside the icon, so they hide then, at once. Transparent, not hidden: the label
+            // stays the icon's name.
+            > :not(i, .nds-tooltip-balloon) {
+                opacity: calc(1 - var(--_rail-settled, 0));
+            }
+
+            &::after {
+                opacity: calc(var(--nds-icons-opacity) * (1 - var(--_rail-settled, 0)));
+            }
+
+            &::before {
+                transition: width var(--_rail-slide, 0s);
+            }
+
+            // Fades out of the folded primary look with the slide only, so a hover stays instant.
+            &[data-state~="active"] {
+                transition: background-color var(--_rail-slide, 0s), color var(--_rail-slide, 0s);
+            }
+
+            // One line, open or folded: a wrapped row would change height as it folds.
+            > .nds-label {
+                min-width: 0;
+                white-space: nowrap;
+                overflow: hidden;
+                text-overflow: ellipsis;
+            }
+        }
+    }
+}
+
+@mixin rail-folded {
+    --_rail-folded: 1;
+    width: var(--nds-sidemenu-rail-width);
+
+    // Groups come back when the menu opens. Search stays, as its icon, so no row moves.
+    .nds-drawer-list ul,
+    .nds-drawer > .nds-empty-placeholder {
+        display: none;
+    }
+}
+
+// Folded and done sliding: the list takes the rail's width.
+@mixin rail-settled {
+    --_rail-settled: 1;
+    --_rail-list-width: calc(var(--nds-sidemenu-rail-width) - 2 * var(--spacing-md));
+
+    // The active icon is the primary button, as Main Nav's current link: a mark alone is faint on a lone icon.
+    .nds-drawer-list > li > .nds-btn[data-state~="active"] {
+        --btn-bg: var(--button-background-primary-default);
+        --btn-bg-hover: var(--button-background-primary-hovered);
+        --btn-bg-active: var(--button-background-primary-pressed);
+        --btn-bg-selected: var(--button-background-primary-default);
+        --btn-color: var(--text-oncolor-primary);
+        --btn-indicator-color: var(--button-indicator-primary);
+        --btn-indicator-active: var(--button-indicator-primary);
+        --btn-indicator-selected: var(--button-indicator-primary);
+        // Fades in once, as the slide ends: an animation, not a transition, so a hover does not replay it.
+        animation: rail-active-fill var(--nds-transition);
+
+        // On color: the primary button's on-color look.
+        @include oncolor {
+            @include btn-oncolor-fill;
+            // Active reads the default fill, as the primary look above does.
+            --btn-bg-selected: var(--button-background-oncolor-default);
+        }
+
+        @include reduced-motion {
+            animation: none;
+        }
+    }
+}
+
+@keyframes rail-active-fill {
+    from {
+        background-color: var(--button-background-transparent-default);
+        color: var(--text-default);
+    }
+}
+
+@include desktop(min) {
+    .nds-rail#{$rail-collapsed} > .nds-sidemenu {
+        @include rail-folded;
+    }
+
+    .nds-rail#{$rail-collapsed} > .nds-sidemenu:not([data-state~="closing"]) {
+        @include rail-settled;
+    }
+}

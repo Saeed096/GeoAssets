@@ -1,0 +1,223 @@
+/**
+ * NDS Switch Component
+ * Toggle switches for binary choices with clear visual feedback and accessibility support
+ */
+
+@use '../mixins' as *;
+
+// ==============================================
+// SWITCH CONTAINER
+// ==============================================
+
+.nds-form-container.nds-switch {
+    // Private ← public aliases for size (switch has unique track/thumb dimensions)
+    --_nds-input-size: var(--nds-input-size, 20px);
+    --_switch-width:   var(--switch-width,   48px);
+    --_switch-height:  var(--switch-height,  24px);
+    --_switch-thumb-size:     var(--switch-thumb-size,     16px);
+    --_switch-thumb-offset:   var(--switch-thumb-offset,   4px);
+
+    gap: var(--spacing-lg);
+
+    // The label first: at a line's end the switch keeps its place when the label changes. Single switch only.
+    &.nds-reverse:not(.nds-switch-group > *) {
+        flex-direction: row;
+    }
+
+    // The label above the switch, for a narrow column. Single switch only: a group keeps its rows.
+    &.nds-stacked:not(.nds-switch-group > *) {
+        flex-direction: column;
+    }
+
+    // Label styling
+    .nds-form-header .nds-label {
+        font-size: var(--typo-text-md-FS);
+        line-height: calc(var(--_nds-input-size) + 4px);
+    }
+
+    // Size variants override PUBLIC tokens; private aliases re-resolve.
+    &.nds-sm {
+        --nds-input-size: 16px;
+        --switch-width:   36px;
+        --switch-height:  18px;
+        --switch-thumb-size:     12px;
+        --switch-thumb-offset:    2px;
+        gap: var(--spacing-md);
+    }
+
+    &.nds-lg {
+        --nds-input-size: 24px;
+        --switch-width:   56px;
+        --switch-height:  28px;
+        --switch-thumb-size:     20px;
+        --switch-thumb-offset:    4px;
+        gap: var(--spacing-xl);
+    }
+
+    // Form control — switch-specific overrides on top of shared reset
+    .nds-form-control {
+        border-radius: var(--radius-sm);
+        background-color: transparent !important;
+
+        &.focused:focus-visible {
+            outline: 2px solid var(--focus-outline);
+            outline-offset: -2px;
+            box-shadow: inset 0 0 0 3px var(--focus-inner);
+        }
+
+        &::before {
+            display: none;
+        }
+    }
+
+    // DISABLED — forms.js syncs data-state on the container.
+    &[data-state~="disabled"] {
+        --switch-track-bg:     var(--background-default);
+        --switch-track-border: var(--controls-disabled);
+        --switch-thumb-bg:     var(--controls-disabled);
+
+        .nds-switch-track { cursor: not-allowed; }
+
+        .nds-switch-input:checked + .nds-switch-track {
+            --switch-track-bg:     var(--controls-disabled);
+            --switch-track-border: var(--switch-track-bg);
+            --switch-thumb-bg:     var(--controls-icon-disabled);
+        }
+    }
+}
+
+// ==============================================
+// SWITCH COMPONENT
+// ==============================================
+
+.nds-switch-toggle {
+    position: relative;
+    display: inline-block;
+    width:  var(--_switch-width);
+    height: var(--_switch-height);
+    user-select: none;
+
+    // On color: the fill shows through the empty track; the checked track is white, with a primary thumb, neutral a black one.
+    @include oncolor {
+        --_switch-surface: transparent;
+        --_switch-mark: var(--background-primary);
+
+        &.nds-neutral {
+            --_switch-mark: var(--colors-base-black);
+        }
+    }
+
+    // Ripple — a halo that grows on hover, as a shadow so it never counts as overflow (a Modal would scroll).
+    &::before {
+        content: '';
+        position: absolute;
+        inset: 0;
+        border-radius: var(--radius-full);
+        box-shadow: 0 0 0 0 var(--controls-ripple-effect);
+        transition: var(--nds-transition);
+        z-index: 1;
+        pointer-events: none;
+    }
+
+    // Filled on hover only: on color the empty track is see-through and would show it.
+    &:hover::before {
+        background-color: var(--controls-ripple-effect);
+        box-shadow: 0 0 0 calc(var(--spacing-lg) / 2) var(--controls-ripple-effect);
+    }
+
+    // ==============================================
+    // INPUT / TRACK / THUMB
+    // ==============================================
+
+    .nds-switch-input {
+        position: absolute;
+        opacity: 0;
+        width: 0;
+        height: 0;
+        margin: 0;
+        cursor: pointer;
+
+        &:focus + .nds-switch-track {
+            outline: 2px solid var(--focus-outline);
+            outline-offset: 2px;
+        }
+    }
+
+    .nds-switch-track {
+        --_switch-track-bg:     var(--switch-track-bg,     var(--_switch-surface, var(--background-default)));
+        --_switch-track-border: var(--switch-track-border, var(--switch-neutral-default));
+
+        position: absolute;
+        inset: 0;
+        cursor: pointer;
+        background-color: var(--_switch-track-bg);
+        border: 1px solid var(--_switch-track-border);
+        border-radius: var(--radius-full);
+        z-index: 2;
+    }
+
+    .nds-switch-thumb {
+        --_switch-thumb-bg: var(--switch-thumb-bg, var(--switch-neutral-default));
+
+        position: absolute;
+        inset-block-start: 50%;
+        inset-inline-start: var(--_switch-thumb-offset);
+        width:  var(--_switch-thumb-size);
+        height: var(--_switch-thumb-size);
+        background-color: var(--_switch-thumb-bg);
+        border-radius: var(--radius-full);
+        transform: translateY(-50%);
+        box-shadow: var(--shadow-sm);
+        transition: all 0.1s ease;
+    }
+
+    // ==============================================
+    // STATE TINTS
+    // ==============================================
+
+    // Unchecked hover / pressed
+    .nds-switch-input:not(:disabled, :checked) + .nds-switch-track:hover {
+        --switch-track-border: var(--controls-neutral-hovered);
+        --switch-thumb-bg:     var(--controls-neutral-hovered);
+    }
+    .nds-switch-input:not(:disabled, :checked) + .nds-switch-track:active {
+        --switch-track-border: var(--controls-neutral-pressed);
+        --switch-thumb-bg:     var(--controls-neutral-pressed);
+    }
+
+    // Checked
+    .nds-switch-input:checked + .nds-switch-track {
+        --switch-track-bg:     var(--switch-primary-checked);
+        --switch-track-border: var(--switch-track-bg);
+        --switch-thumb-bg:     var(--_switch-mark, var(--background-surface-oncolor));
+
+        .nds-switch-thumb {
+            inset-inline-start: unset;
+            inset-inline-end: var(--_switch-thumb-offset);
+        }
+    }
+    .nds-switch-input:not(:disabled):checked + .nds-switch-track:hover  { --switch-track-bg: var(--switch-primary-hovered); }
+
+    .nds-switch-input:not(:disabled):checked + .nds-switch-track:active { --switch-track-bg: var(--switch-primary-pressed); }
+
+    // Neutral variant
+    &.nds-neutral {
+        .nds-switch-input:checked + .nds-switch-track                          { --switch-track-bg: var(--switch-neutral-checked); }
+        .nds-switch-input:not(:disabled):checked + .nds-switch-track:hover     { --switch-track-bg: var(--switch-neutral-hovered); }
+        .nds-switch-input:not(:disabled):checked + .nds-switch-track:active    { --switch-track-bg: var(--switch-neutral-pressed); }
+    }
+
+    // Thumb widens slightly while pressed.
+    .nds-switch-track:active .nds-switch-thumb {
+        width: calc(var(--_switch-thumb-size) + 6px);
+    }
+
+    // Contrast themes drop background colors, which would erase the thumb: system colors instead.
+    @media (forced-colors: active) {
+        .nds-switch-thumb { forced-color-adjust: none; background-color: CanvasText; }
+        .nds-switch-input:checked + .nds-switch-track { forced-color-adjust: none; background-color: Highlight; border-color: Highlight; }
+        .nds-switch-input:checked + .nds-switch-track .nds-switch-thumb { background-color: HighlightText; }
+        .nds-switch-input:disabled + .nds-switch-track { forced-color-adjust: none; background-color: Canvas; border-color: GrayText; }
+        .nds-switch-input:disabled + .nds-switch-track .nds-switch-thumb { background-color: GrayText; }
+    }
+}

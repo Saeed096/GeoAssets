@@ -1,0 +1,227 @@
+@use './mixins' as *;
+
+@mixin autofill-reset($bg: var(--_form-control-bg, var(--form-field-background-default)),
+  $text: var(--form-field-text-focused),
+  $border: var(--form-field-border-default)) {
+
+  // Chrome/Edge/Safari
+  &:is( :-webkit-autofill,
+    :-webkit-autofill:hover,
+    :-webkit-autofill:focus,
+    :autofill,
+    :autofill:hover,
+    :autofill:focus) {
+
+    -webkit-box-shadow: 0 0 0 1000px #{$bg} inset !important;
+    box-shadow: 0 0 0 1000px #{$bg} inset !important;
+    -webkit-text-fill-color: #{$text} !important;
+    caret-color: #{$text};
+    background-clip: padding-box;
+
+    /* avoid "flash" on load in some WebKit builds */
+    transition: background-color 9999s ease-out, color 9999s ease-out;
+  }
+
+  // Firefox
+  &:-moz-autofill {
+    box-shadow: 0 0 0 1000px #{$bg} inset !important;
+    color: #{$text} !important;
+    background-clip: padding-box;
+  }
+
+}
+
+// Layout knobs style only the element that sets them, so a nested flex or grid
+// never picks up its parent's. In crit: a horizontal section reads --gap at first paint.
+@property --gap { syntax: '*'; inherits: false; }
+@property --row-gap { syntax: '*'; inherits: false; }
+@property --col-gap { syntax: '*'; inherits: false; }
+@property --justify { syntax: '*'; inherits: false; }
+@property --align { syntax: '*'; inherits: false; }
+
+/* ========================================
+   CSS RESET & NORMALIZATION
+   ======================================== */
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+    outline: none;
+    -webkit-tap-highlight-color: transparent;
+    padding: 0;
+    margin: 0;
+}
+
+html {
+    line-height: 1.15;
+    -webkit-text-size-adjust: 100%;
+}
+
+body {
+    font-family: var(--nds-font-family);
+    font-weight: var(--font-weight-regular);
+    background-color: var(--background-body);
+    color: var(--text-default);
+    font-size: var(--typo-text-md-FS);
+    line-height: var(--typo-text-md-LH);
+    min-height: 100dvh;
+    display: flex;
+    flex-direction: column;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+}
+
+// The header and footer follow the layout through :has(). :is() is forgiving, so a
+// browser without :has() drops only that branch; the content still goes full width.
+:is(.nds-content-layout.nds-full-width, body:has(.nds-content-layout.nds-full-width)) {
+    --nds-content-max-width: 100%;
+}
+
+img {
+    display: block;
+    max-width: 100%;
+    height: auto;
+}
+
+// One <h1> per page, always the page/hero title at the top — so it hits
+// the :first-child rule below (margin-top: 0) regardless. No margin-top here.
+h1 {
+    font-size: var(--typo-display-clamp-md-FS);
+    line-height: var(--typo-display-clamp-md-LH);
+    margin-bottom: calc(var(--typo-display-clamp-md-MB) * 2);
+}
+
+h2 {
+    font-size: var(--typo-display-clamp-sm-FS);
+    line-height: var(--typo-display-clamp-sm-LH);
+    margin-bottom: calc(var(--typo-display-clamp-sm-MB) * 2);
+    margin-top: calc(var(--typo-display-clamp-sm-MB) * 4);
+}
+
+h3 {
+    font-size: var(--typo-display-clamp-xs-FS);
+    line-height: var(--typo-display-clamp-xs-LH);
+    margin-bottom: calc(var(--typo-display-clamp-xs-MB) * 2);
+    margin-top: calc(var(--typo-display-clamp-xs-MB) * 4);
+}
+
+:is(h4, h5, h6) {
+    font-size: var(--typo-text-clamp-xl-FS);
+    line-height: var(--typo-text-clamp-xl-LH);
+    margin-bottom: calc(var(--typo-display-clamp-xs-MB) * 1.5);
+    margin-top: calc(var(--typo-display-clamp-xs-MB) * 2);
+}
+
+:is(h1, h2, h3, h4, h5, h6) {
+    font-weight: var(--font-weight-semibold);
+    color: var(--text-display);
+
+    &:first-child {
+        margin-top: 0;
+    }
+    &:last-child {
+        margin-bottom: 0;
+    }
+}
+
+p {
+    text-wrap: pretty;
+}
+
+// One indent for every list, nested or not — wide enough for two-digit <ol> markers.
+:is(ul, ol) {
+    padding-inline-start: var(--spacing-3xl);
+    line-height: 1.5;
+}
+
+// Override for nav (must come after to take precedence)
+nav :is(ul, ol) {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+a {
+    color: inherit;
+    text-decoration: inherit;
+}
+
+:is(button, input, optgroup, select, textarea) {
+    font-family: inherit;
+    font-size: 100%;
+    line-height: 1.15;
+    border: none;
+    background: none;
+    color: inherit;
+
+}
+
+input:-internal-autofill-selected {
+    appearance: menulist-button;
+    background-image: none !important;
+    background-color: rgba(0, 0, 0, 0) !important;
+    color: fieldtext !important;
+}
+
+// Neutralise the browser's yellow autofill fill on text-ish inputs. The
+// mixin's box-shadow reads --_form-control-bg, so styled form fields
+// (which set that var) automatically autofill to their own background.
+input:is([type="text"], [type="email"], [type="password"], [type="search"], [type="tel"], [type="url"]),
+textarea {
+    @include autofill-reset();
+}
+
+button {
+    cursor: pointer;
+    background-color: transparent;
+}
+
+:is(input, textarea, select) {
+    outline: none;
+    background: transparent;
+}
+
+table {
+    border-collapse: collapse;
+    border-spacing: 0;
+}
+
+i{
+    vertical-align: text-bottom;
+}
+
+address,
+.nds-icon {
+    font-style: normal;
+}
+
+:focus {
+    outline: 2px solid var(--focus-outline);
+    outline-offset: -2px;
+    box-shadow: inset 0 0 0 3px var(--focus-inner);
+}
+
+// :where() keeps this at 0,1,0 so any component box-shadow overrides
+// naturally, without needing selector complexity to beat the reset.
+:focus:where(:not(:focus-visible)) {
+    outline: none;
+    box-shadow: none;
+}
+
+
+// display: contents — header creates no box, its children join the parent
+// flow. Browsers without support fall back to <header>'s UA `display: block`,
+// so no @supports guard / explicit fallback is needed.
+header {
+    display: contents;
+}
+
+/* ========================================
+   UTILITIES (Critical)
+   ======================================== */
+
+.nds-sr-only {
+    @include label-hidden;
+}

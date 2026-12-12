@@ -1,0 +1,133 @@
+/**
+ * NDS Toolbar Component
+ * Layout only — a controls row above any content region (table, list, grid).
+ * It owns no state and no behavior. Two clusters bracket it: .nds-toolbar-start
+ * leads, .nds-toolbar-end trails, and the search / filter / sort surfaces sit
+ * between them. The names are positional, not semantic — a cluster holds
+ * whatever a bar needs at that edge, reporting or acting.
+ *
+ * Every element inside a cluster is a self-contained widget that wires itself
+ * to its own component — the bar never mediates. A typical table bar reports
+ * from the start edge (a [data-filter-count] slot, a [data-filter-query]
+ * keyword, a record count, a selected-rows summary) and acts from the end edge
+ * (an export group, a column-visibility menu, bulk actions), but an editor bar
+ * is formatting controls at the start and a source toggle at the end.
+ *
+ * A bar wraps its items by default. Wrap them in .nds-toolbar-row instead to pin an
+ * explicit line — a row lays out exactly like the bar, so clusters and search
+ * surfaces behave the same inside one. Stack rows for a multi-row bar.
+ *
+ * Filter, export and pagination all self-wire by target, so they'd work anywhere
+ * on the page — a consumer can hand-roll a bar with nds-grid/nds-flex. This is
+ * the canonical arrangement, not a requirement. The content + pagination stay
+ * independent siblings below the bar.
+ *
+ */
+
+@use '../mixins' as *;
+
+// Shared layout — a .nds-toolbar-row IS a bar, so it lays its children out the same
+// way. Stack rows to build a multi-row bar; each one takes a line of its own.
+:is(.nds-toolbar, .nds-toolbar-row) {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;   // start sits at the leading edge, end at the trailing one
+    gap: var(--spacing-lg);
+
+    // The standard .nds-search-box (its inner .nds-search-content holds the field +
+    // button row and the responsive label-hide). As a bar item it just grows to fill
+    // the row instead of being the centered, full-width panel it is by default.
+    > .nds-search-box {
+        flex: 1 1 220px;
+        min-width: 0;
+        width: auto;
+        margin: 0;
+    }
+
+    // Applied chips + auto-fill claim their own line via their own flex: 1 1 100%
+    // in _filter.scss (the JS swaps which one shows) — an implicit .nds-toolbar-row.
+
+    // Control labels collapse to icon-only on mobile via data-hidden="sm sr"
+    // stamped in the markup (_utilities.scss).
+    @include mobile {
+        column-gap: var(--spacing-md);
+    }
+
+    // Clusters — widget slots that lay their children out as one bar item.
+    :is(.nds-toolbar-start, .nds-toolbar-end) {
+        display: flex;
+        height: stretch;   // fill the bar's cross-axis despite its align-items:center
+        align-items: center;
+        gap: var(--spacing-md);
+        flex-wrap: wrap;
+    }
+
+    // space-between places the clusters while they share a line; the auto margin
+    // holds end at the trailing edge once it wraps onto a line of its own, where
+    // space-between would leave a lone item at the leading edge instead.
+    // flex-end aligns the cluster's OWN children inside its box.
+    .nds-toolbar-end {
+        margin-inline-start: auto;
+        justify-content: flex-end;
+    }
+}
+
+// Bar-only — a row inherits the layout above but never the outer spacing.
+.nds-toolbar {
+    // Knob: the bar's block margins, "<start> <end>". A toolbar hugs its content
+    // and clears nothing above it; set --toolbar-margin-block on the bar (or an
+    // ancestor) to change either edge.
+    --_toolbar-margin-block: var(--toolbar-margin-block, 0 var(--spacing-2xl));
+
+    margin-block: var(--_toolbar-margin-block);
+    width: 100%;
+}
+
+// A row spans the bar, so whatever follows it starts a new line.
+.nds-toolbar-row {
+    flex: 1 1 100%;
+    min-width: 0;
+}
+
+// The bar's reporting voice — a record count, a selected-rows summary, a
+// "showing 1-6 of 48" window. Deliberately self-rooted, NOT nested under the
+// bar: pagination, selection and the search template use it standalone with no
+// toolbar around it. <b> slots read as medium emphasis, not full bold.
+// .nds-results-count is the original name and stays a permanent alias.
+:is(.nds-toolbar-text, .nds-results-count) {
+    display: block;   // span-rooted; block so standalone counters sit on their own line
+    color: var(--text-primary-paragraph);
+    align-self: end;
+
+    b {
+        font-weight: var(--font-weight-medium);
+    }
+}
+
+// ==============================================
+// EMPTY-SLOT COLLAPSE
+// ==============================================
+// Widgets ship `hidden` until their component has something to say (the
+// applied-filters row until a filter lands). Their wrappers don't, so a row
+// holding only hidden widgets is 0px tall yet still claims a flex line and the
+// bar's row-gap. These two rules let the structure stay canonical — the bar
+// absorbs the empty case instead of asking authors to un-nest the widget.
+//
+// :has() is the only native way to see through a wrapper to a hidden child; the
+// selectors name the bar's own classes plus [hidden], never a widget's, so the
+// toolbar stays uncoupled from filter/export/pagination.
+
+// A cluster of nothing but hidden widgets would still eat a column gap.
+:is(.nds-toolbar-start, .nds-toolbar-end):not(:has(> :not([hidden]))) {
+    display: none;
+}
+
+// A row is empty when it holds no visible child of its own AND no cluster
+// holding a visible child. Then it takes no line at all.
+.nds-toolbar-row:not(:has(
+    > :not([hidden], .nds-toolbar-start, .nds-toolbar-end),
+    > :is(.nds-toolbar-start, .nds-toolbar-end) > :not([hidden])
+)) {
+    display: none;
+}

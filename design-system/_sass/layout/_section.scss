@@ -1,0 +1,129 @@
+@use '../mixins' as *;
+
+@mixin reset-section-style($important: null) {
+  --_section-bg-base: transparent #{$important};
+  --_section-shadow-base: none #{$important};
+  --_section-border-base: none #{$important};
+  --_section-border-radius-base: 0 #{$important};
+}
+
+/* ── Section visual tokens ── */
+
+:is(.nds-hero-section, .nds-content-section) {
+    // Variants below retune the -base value, never the private — see the note in
+    // _section-layout.scss. Keeps the public knob winning on the same element.
+    --_section-bg-base: var(--background-default);
+    --_section-bg: var(--section-bg, var(--_section-bg-base));
+    --_section-shadow-base: none;
+    --_section-shadow: var(--section-shadow, var(--_section-shadow-base));
+    --_section-border-base: none;
+    --_section-border: var(--section-border, var(--_section-border-base));
+    --_section-border-radius-base: 0;
+    --_section-border-radius: var(--section-border-radius, var(--_section-border-radius-base));
+
+    --_section-title-color-base: var(--text-display);
+    --_section-title-color: var(--section-title-color, var(--_section-title-color-base));
+    --_section-subtitle-color-base: var(--text-secondary-paragraph);
+    --_section-subtitle-color: var(--section-subtitle-color, var(--_section-subtitle-color-base));
+    --_section-description-color-base: var(--text-primary-paragraph);
+    --_section-description-color: var(--section-description-color, var(--_section-description-color-base));
+    --_section-text-color-base: inherit;
+    --_section-text-color: var(--section-text-color, var(--_section-text-color-base));
+
+    background-color: var(--_section-bg);
+    box-shadow: var(--_section-shadow);
+    border: var(--_section-border);
+    border-radius: var(--_section-border-radius);
+    color: var(--_section-text-color);
+
+    &:is(.nds-primary, .nds-gradient-primary, .nds-neutral) {
+        --_section-title-color-base: var(--text-oncolor-primary);
+        --_section-subtitle-color-base: var(--text-oncolor-secondary);
+        --_section-description-color-base: var(--text-oncolor-secondary);
+        --_section-text-color-base: var(--text-oncolor-secondary);
+    }
+
+    &.nds-primary {
+        // re-tints under runtime themes (was pinned to status green-900)
+        --_section-bg-base: var(--background-primary-strong);
+    }
+
+    &.nds-gradient-primary {
+        --_gradient-angle: var(--gradient-angle, -45deg);
+        --_section-bg-base: var(--background-primary-strong);
+        background: linear-gradient(var(--_gradient-angle), var(--background-primary-strong), var(--background-primary));
+
+        @include ltr {
+            --gradient-angle: 45deg;
+        }
+    }
+
+    &.nds-neutral {
+        --_section-bg-base: var(--colors-neutral-900);
+    }
+
+    // Area fill (data-theme="dark oncolor primary"): the --section-bg knob still wins on a solid fill.
+    &:where(#{$fill-host}) {
+        --_section-bg-base: var(--nds-area-color);
+        --_section-title-color-base: var(--text-oncolor-primary);
+        --_section-subtitle-color-base: var(--text-oncolor-secondary);
+        --_section-description-color-base: var(--text-oncolor-secondary);
+        --_section-text-color-base: var(--text-oncolor-secondary);
+        background-image: var(--nds-area-image);
+    }
+
+    &.nds-brand {
+        --_section-shadow-base: var(--shadow-inset);
+        // --background-primary-light carries both modes (light: primary-25/50; dark:
+        // alpha-primary-10 — see the dark block in tokens/_semantic.scss), so no dark case here.
+        --_section-bg-base: var(--background-primary-light);
+        --_section-title-color-base: var(--text-display);
+        --_section-subtitle-color-base: var(--text-default);
+        --_section-description-color-base: var(--text-primary-paragraph);
+        --_section-text-color-base: var(--text-default);
+    }
+
+    // Light fill (data-theme="primary", no dark): the brand tint, which follows the page mode.
+    &:where(#{$fill-light-host}) {
+        --_section-shadow-base: var(--shadow-inset);
+        --_section-bg-base: var(--nds-area-color);
+        --_section-subtitle-color-base: var(--text-default);
+        --_section-text-color-base: var(--text-default);
+    }
+
+    &.nds-ghost {
+        @include reset-section-style( !important);
+    }
+}
+
+/* ── Section title polish ── */
+
+.nds-section-title {
+    color: var(--_section-title-color);
+}
+
+/* ── Section subtitle + description polish ── */
+
+.nds-section-subtitle {
+    color: var(--_section-subtitle-color);
+}
+
+.nds-section-description {
+    color: var(--_section-description-color);
+}
+
+
+/* ── Sections nobody has scrolled to: skipped until first drawn ── */
+
+// Keeps them out of the load's frames (longest frame -10 to -37%, 2026-10-26). nds-core.js stamps
+// data-nds-drawn the first time a section draws, then draws the rest one per idle frame (all at once
+// for a scroll restore or a same-page link, so the jump lands on real heights), and from then
+// on it is a normal section: a component that resizes a section from a ResizeObserver raises the
+// "ResizeObserver loop" error under either property. data-nds-cv: the browser reports the draw;
+// without it cv drops at the reveal. Never skipped (the same list is EXEMPT in nds-core.js): the
+// near-fold pair, so the reveal can't shift, and Side Info, which draws over the hero.
+// 680px ≈ the median section height.
+html:is(:not([data-nds-loaded]), [data-nds-cv]) .nds-content-section:not([data-nds-drawn], :first-of-type, :first-of-type + .nds-content-section, .nds-sideinfo-section) {
+    content-visibility: auto;
+    contain-intrinsic-block-size: 680px;
+}

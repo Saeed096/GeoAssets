@@ -1,0 +1,431 @@
+/**
+ * NDS Table Component
+ * Responsive data tables with consistent styling and interactive features
+ * RTL-first design (Arabic layout by default)
+ */
+
+@use '../mixins' as *;
+
+// ==============================================
+// RESPONSIVE TABLE WRAPPER
+// ==============================================
+
+.nds-table-wrapper {
+    --_max-width: var(--max-width, 100%);
+
+    position: relative;
+    width: 100%;
+    max-width: var(--_max-width);
+    // A flex or grid item defaults to min-width:auto and refuses to shrink below
+    // its content, so the wrapper would size to its table and never overflow —
+    // the scroll would simply never engage. Only fixes the wrapper's own item
+    // box: an intermediate element between it and the flex container needs the
+    // same treatment from the consumer.
+    min-width: 0;
+    overflow-x: auto;
+    overflow-y: visible;
+    -webkit-overflow-scrolling: touch;
+    display: block;
+    padding-inline-end: 1px;
+
+    .nds-table {
+        // No default floor: a table can't lay out below its own min-content
+        // width, so the wrapper still scrolls when the columns demand it.
+        // --min-width sets an explicit floor when a wider table is wanted.
+        min-width: var(--min-width, auto);
+        display: table;
+    }
+}
+
+// ==============================================
+// BASE TABLE STYLES
+// ==============================================
+
+// Bare <table> rides the visual root at zero specificity (:where) — classless
+// CMS/editor output looks like the system table everywhere. The init-skeleton
+// rule below stays class-keyed on .nds-table, so bare tables (which tables JS
+// never wires) can never stick in the pre-init loading state.
+.nds-table,
+:where(table) {
+    --_cell-padding-block: var(--table-cell-padding-block, var(--spacing-md));
+    --_cell-padding-inline: var(--table-cell-padding-inline, var(--spacing-xl));
+    --_sub-padding: var(--table-sub-padding, var(--spacing-xl));
+    --_sub-background: var(--table-sub-background, var(--background-surface-sunken));
+    --_table-row-height: var(--table-row-height, 64px);
+    width: 100%;
+    background-color: var(--table-cell-border);
+    border: 1px solid var(--table-cell-border);
+    border-radius: var(--radius-md);
+    overflow: clip;
+    max-width: unset !important;
+
+    &.nds-center * {
+        text-align: center;
+    }
+
+    // ── Rows ──
+
+    tr {
+        border-bottom: 1px solid var(--table-cell-border);
+
+        &:last-child {
+            border-bottom: none;
+        }
+    }
+
+    // ── Header cells ──
+
+    :is(th, thead td) {
+        background-color: var(--table-background-header);
+        color: var(--table-text-head);
+        font-weight: var(--font-weight-semibold);
+        font-size: var(--typo-text-sm-FS);
+        padding: var(--_cell-padding-block) var(--_cell-padding-inline);
+        border-left: 1px solid var(--table-cell-border);
+        border-bottom: 1px solid var(--table-cell-border);
+        text-align: start;
+        vertical-align: middle;
+        white-space: nowrap;
+        height: 48px;
+
+        &:last-child {
+            border-right: none;
+        }
+
+        @include ltr {
+            border-right: 1px solid var(--table-cell-border);
+
+            &:last-child {
+                border-left: none;
+            }
+        }
+    }
+
+    // ── Data cells ──
+
+    td {
+        padding: var(--_cell-padding-block) var(--_cell-padding-inline);
+        vertical-align: middle;
+        // Row states set --_row-bg on the <tr>; cells read it. A `tr[data-state] td`
+        // tail would join the shared data-state invalidation set (PERF-06).
+        background-color: var(--_row-bg, var(--table-background-cell));
+        color: var(--table-text-body);
+        border-left: 1px solid var(--table-cell-border);
+        height: var(--_table-row-height);
+
+        &:last-child {
+            border-right: none;
+        }
+
+        @include ltr {
+            border-right: 1px solid var(--table-cell-border);
+
+            &:last-child {
+                border-left: none;
+            }
+        }
+    }
+
+    // ── Footer: a total row ──
+    // The header's background frames the data rows; body text in semibold. A row label <th> keeps the body size.
+    > tfoot > tr > :is(th, td) {
+        background-color: var(--table-background-header);
+        color: var(--table-text-body);
+        font-size: inherit;
+        font-weight: var(--font-weight-semibold);
+        height: var(--_table-row-height);
+        // The last body row drops its line, and a striped row is close to this background.
+        border-top: 1px solid var(--table-cell-border);
+    }
+
+    // ── Row states ──
+
+    // Count VISIBLE parent rows only — a sub or hidden row still holds a DOM slot
+    // and flips the phase below it. `of` list mirrors _fold.scss's hide set; the
+    // hidden token arrives as .nds-hidden (core mirrors it), which keeps
+    // [data-state] out of this rule's sibling invalidation set (PERF-06).
+    > tbody > tr:nth-child(even of :not(.nds-sub, .nds-hidden, [hidden], [data-filtered])) > td {
+        background-color: var(--_row-bg, var(--table-background-row));
+    }
+
+    // One selector, not two: the old :nth-child(even):hover twin existed only to
+    // out-specify the stripe rule, which now carries its own `of` argument.
+    // :not(.nds-sub) keeps the row highlight off a sub — it's a panel, not a row,
+    // and this would otherwise out-rank the sub's own background.
+    &.nds-interactive {
+        tbody tr:not(.nds-sub):hover {
+            --_row-bg: var(--table-background-header);
+        }
+    }
+
+    // Selected out-ranks the stripe by value, not specificity: both cell rules
+    // read --_row-bg first.
+    tbody tr[data-state~="selected"] {
+        --_row-bg: var(--table-background-row-selected);
+    }
+
+    &.nds-interactive tbody tr[data-state~="selected"]:hover {
+        --_row-bg: var(--table-background-hover-selected);
+    }
+
+    // ── Reorder ──
+
+    // Lifted over the rows it slides across.
+    tbody tr[data-state~="dragging"] {
+        --_row-bg: var(--table-background-hover-selected);
+        position: relative;
+        z-index: 1;
+        box-shadow: var(--shadow-lg);
+    }
+
+    tbody tr[data-state~="dragging"] + .nds-sub {
+        position: relative;
+        z-index: 1;
+        box-shadow: var(--shadow-lg);
+    }
+
+    // The gap two sliding rows open for a moment shows the cell color, not the table's.
+    &[data-reorder] > tbody {
+        background: var(--table-background-cell);
+    }
+
+    // CSS, not [hidden] on each cell: an off table paints right before the script, and a row added later needs nothing.
+    &[data-reorder="off"] > :is(thead, tbody, tfoot) > tr > .nds-reorder-column {
+        display: none;
+    }
+
+    .nds-reorder-handle {
+        cursor: grab;
+        touch-action: none;   // a touch drag moves the row, not the page
+    }
+
+    tr[data-state~="dragging"] .nds-reorder-handle {
+        cursor: grabbing;
+    }
+
+    // ── Sub-rows ──
+
+    // Set on the cell, not the row: td paints --table-background-cell, which
+    // would cover a row-level background.
+    //
+    // Even inset via its own knob, not the cell's block/inline split — that
+    // split buys row density for a line of text, and a sub holds a panel.
+    // Deliberately not --_cell-padding-inline: same value today, different
+    // meaning, so column padding and panel inset don't move together.
+    tbody tr.nds-sub > td {
+        background-color: var(--_sub-background);
+        padding: var(--_sub-padding);
+    }
+
+    // A sub follows its parent, so when filter or the pager removes the parent
+    // the sub goes with it whatever its own open state — pure cascade, no JS.
+    // Adjacency is the pairing contract (one sub per row); nds-table.js restores
+    // it after a sort reorder.
+    tr[data-filtered] + tr.nds-sub,
+    tr[hidden] + tr.nds-sub {
+        display: none;
+    }
+
+    // A sub-request in flight parks the toggle in loading, which _loading.scss
+    // makes pointer-events:none. Keep it clickable so a second click cancels
+    // instead of hitting a dead button — same reason, same fix as
+    // .nds-dropmenu-trigger.nds-loading in _dropmenu.scss.
+    [data-sub-toggle].nds-loading {
+        pointer-events: auto;
+    }
+
+    // ── Column header (label + actions) ──
+
+    .nds-col-header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: var(--spacing-xs);
+    }
+
+    // Column alignment, declared once on the header: data-align="center|start|end".
+    // The header aligns here (it paints before JS); nds-table.js emits the matching
+    // nth-child rule for the body cells, which sit under the skeleton until it runs.
+    th[data-align="center"] {
+        text-align: center;
+
+        .nds-col-header { justify-content: center; }
+    }
+
+    th[data-align="end"] {
+        text-align: end;
+
+        .nds-col-header { justify-content: flex-end; }
+    }
+
+    th[data-align="start"] {
+        text-align: start;
+
+        .nds-col-header { justify-content: flex-start; }
+    }
+
+    .nds-col-actions {
+        display: flex;
+        align-items: center;
+        gap: var(--spacing-sm);
+
+        .nds-btn {
+            --_btn-size-base: 32px;
+        }
+    }
+
+    // ── Accessibility ──
+
+    :is(th, td) {
+        outline: none;
+
+        &:focus {
+            outline: none;
+        }
+    }
+
+    caption {
+        padding: var(--spacing-xl);
+        font-weight: var(--font-weight-semibold);
+        text-align: start;
+        background-color: var(--table-background-header);
+        border-bottom: 1px solid var(--table-cell-border);
+    }
+
+    // ── Actions & checkbox columns ──
+
+    .nds-table-actions {
+        display: flex;
+        gap: var(--spacing-xs);
+        align-items: center;
+
+        .nds-btn {
+            min-width: auto;
+        }
+    }
+
+    // Centered like the checkbox column; data-align on the header still wins.
+    .nds-actions-column,
+    .nds-reorder-column {
+        width: 1%;
+        text-align: center;
+
+        :is(.nds-col-header, .nds-table-actions) {
+            justify-content: center;
+        }
+    }
+
+    :is(th, td):has(.nds-checkbox),
+    .nds-checkbox-column {
+        width: 40px;
+        text-align: center;
+
+        .nds-form-container.nds-checkbox {
+            margin: 0;
+
+            .nds-form-control {
+                display: flex;
+                justify-content: center;
+                align-items: center;
+                margin: 0;
+
+                .nds-checkbox-input {
+                    margin: 0;
+                }
+            }
+        }
+    }
+}
+
+// On color the cells are washes: the border-colored table background would show through them,
+// and that background drew the frame, so an outline draws it over the cells.
+.nds-table:where(.nds-oncolor, #{$oncolor-area}),
+:where(table):where(.nds-oncolor, #{$oncolor-area}) {
+    --_sub-background: var(--table-sub-background, var(--colors-alpha-black-10));
+    background-color: transparent;
+    outline: 1px solid var(--table-cell-border);
+    outline-offset: -1px;
+}
+
+// ==============================================
+// COMPACT TABLE VARIANT
+// ==============================================
+
+.nds-table.nds-compact {
+    --_table-row-height: var(--table-row-height, 48px);
+}
+
+// ==============================================
+// BASELINE VARIANT
+// ==============================================
+// Cells line up on their first text line, so a field's message grows the row
+// downward and leaves the other cells where they are.
+
+.nds-table.nds-baseline td {
+    vertical-align: baseline;
+
+    // No text, no baseline: center them on the cell's text line instead.
+    > :is(.nds-checkbox, .nds-radio, .nds-switch, .nds-table-actions, .nds-icon-only, .nds-avatar) {
+        display: inline-flex;
+        vertical-align: middle;
+    }
+}
+
+// ==============================================
+// TABLE LOADING STATE
+// ==============================================
+// Processing skeleton — both loading entry points (filter's
+// tbody.nds-loading, consumer's .nds-loading on the table) render cells as
+// gradient bars; cell children hide so only the bar paints (hidden boxes
+// keep their size, so column sizing and lockTableColumns are unaffected).
+// Spinner + dim are off at the end of this file. The same look serves the
+// pre-init hold: not-yet-initialized filter/paged table bodies show
+// shimmer rows (crit exempts tbody from its visibility hold and hides
+// rows past the first page). Pulses via the shared `processing`
+// keyframes; the a11y reduce-motion kill leaves the bars static.
+// Skeleton is also the DEFAULT pre-init state: any table bars its cells
+// until its init stamp lands. The filter/paged tbody arms stay — those
+// must hold until their own stamps land, even after table init.
+// Editor content (.nds-editor-editable) is exempt: tables pasted into the
+// editor are editor-owned display copies tables JS never wires.
+.nds-table.nds-loading tbody,
+.nds-table:not([data-nds-table-initialized], [data-nds-table-initialized] .nds-table, .nds-editor-editable *) tbody,
+:is(tbody.nds-loading,
+    tbody[data-filter-items]:not([data-nds-filter-initialized]),
+    tbody.nds-paged-content:not([data-paged-initialized])) {
+    @include skeleton-pulse;
+}
+
+.nds-table.nds-loading tbody tr td,
+.nds-table:not([data-nds-table-initialized], [data-nds-table-initialized] .nds-table, .nds-editor-editable *) tbody tr td,
+:is(tbody.nds-loading,
+    tbody[data-filter-items]:not([data-nds-filter-initialized]),
+    tbody.nds-paged-content:not([data-paged-initialized])) tr td {
+    position: relative;
+    background-color: var(--table-background-row);
+    color: transparent !important;
+
+    // The bar is a real box so border-radius rounds it — a background layer
+    // can't be rounded, and masking the cell would clip the row background
+    // and borders too. Explicit height (md line-height) centered, inset to
+    // the cell's horizontal padding.
+    &::before {
+        content: "";
+        position: absolute;
+        inset-inline: var(--_cell-padding-inline);
+        top: 50%;
+        translate: 0 -50%;
+        height: var(--typo-text-md-LH);
+        background: var(--nds-skeleton-fill);
+        border-radius: var(--nds-skeleton-radius);
+    }
+
+    >* {
+        visibility: hidden;
+    }
+}
+
+// Loading shows the skeleton above, not the spinner.
+:is(.nds-table, tbody).nds-loading {
+    @include loading-skeleton-host;
+}

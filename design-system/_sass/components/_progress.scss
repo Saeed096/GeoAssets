@@ -1,0 +1,351 @@
+/**
+ * NDS Progress Components - SCSS Version
+ * Standalone progress indicators including circular and linear progress bars
+ * Supports multiple variants, sizes, and states
+ */
+
+@use '../mixins' as *;
+
+@mixin progress-circle-base($size: 24px, $rotate: -90deg) {
+  --_progress-track-color: var(--progress-track-color, var(--background-neutral-light));
+  --_progress-color: var(--progress-color, var(--progress-background-primary));
+
+  position: relative;
+  width: var(--progress-size, #{$size}) !important;
+  height: var(--progress-size, #{$size}) !important;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  svg {
+    width: var(--progress-size, #{$size}) !important;
+    height: var(--progress-size, #{$size}) !important;
+    transform: rotate($rotate) !important;
+
+    @include ltr {
+      transform: rotate($rotate) scaleY(-1) !important;
+    }
+
+    circle {
+      fill: none;
+      stroke-width: 2;
+      stroke-linecap: round;
+      transform: scale(1.08);
+      transform-origin: center center;
+
+      &.nds-progress-bg {
+        stroke: var(--_progress-track-color);
+      }
+
+      &.nds-progress-track {
+        stroke: var(--_progress-color);
+      }
+    }
+  }
+
+  .nds-progress-info {
+    position: absolute;
+    color: var(--text-primary-paragraph);
+    line-height: 1;
+    align-items: center;
+    text-align: center;
+  }
+}
+
+@mixin progress-circle-text($size: 24px) {
+  .nds-progress-info {
+    padding: 0 clamp(8px, calc(var(--_progress-size, #{$size}) * 0.2), 40px) !important;
+
+    :is(.nds-progress-percentage, .nds-progress-out-of) {
+      display: flex;
+      flex-wrap: nowrap;
+      flex-direction: row;
+      align-items: center;
+      justify-content: center;
+      gap: var(--spacing-xxs);
+      direction: ltr;
+      letter-spacing: clamp(0rem, calc(var(--_progress-size, #{$size}) * -0.0006), -0.12rem) !important;
+    }
+
+    :is(.nds-progress-number, .nds-progress-symbol) {
+      font-size: clamp(10px, calc(var(--_progress-size, #{$size}) * 0.15 + 6px), 36px) !important;
+      font-weight: var(--font-weight-bold) !important;
+      line-height: normal;
+    }
+    .nds-progress-of {
+      font-size: clamp(12px, calc(var(--_progress-size, #{$size}) * 0.1 + 4px), 30px);
+      line-height: normal;
+    }
+    .nds-progress-text {
+      font-size: clamp(10px, calc(var(--_progress-size, #{$size}) * 0.1), 20px);
+      line-height: clamp(20px, calc(var(--_progress-size, #{$size}) * 0.125 + 5px), 30px);
+      max-height: max(0px, calc(var(--_progress-size, #{$size}) - 80px));
+      overflow: hidden;
+      display: block;
+    }
+  }
+}
+
+// ==============================================
+// PROGRESS CIRCLE COMPONENT
+// ==============================================
+
+.nds-progress-circle {
+  --_progress-size: var(--progress-size, var(--_progress-size-base, var(--_progress-size-default, 64px)));
+  --_progress-value: var(--progress-value, 0);
+  --_progress-circumference: var(--progress-circumference, 62.83); // 2πr where r=10
+
+  @include progress-circle-base(var(--_progress-size), -90deg);
+  @include progress-circle-text(var(--_progress-size));
+
+  // On color the primary fill is lost: a white ring on a white-wash track, as the radial stepper's.
+  &#{$oncolor-area} {
+    --_progress-track-color: var(--progress-track-color, var(--colors-alpha-white-20));
+    --_progress-color: var(--progress-color, var(--background-surface-oncolor));
+
+    .nds-progress-info { color: var(--text-oncolor-primary); }
+  }
+
+  // CSS counter for automatic number display (clamped to 100)
+  counter-reset: progress-counter min(var(--_progress-value), 100);
+
+  // Dynamic progress using CSS custom property
+  svg circle.nds-progress-track {
+    stroke-dasharray: calc(var(--_progress-circumference) * 1px) !important;
+    stroke-dashoffset: calc((var(--_progress-circumference) - (var(--_progress-circumference) * min(var(--_progress-value), 100) / 100)) * 1px);
+    transition: stroke-dashoffset 0.3s ease !important;
+  }
+
+  // Auto-update progress number from CSS counter
+  .nds-progress-percentage .nds-progress-number {
+
+    &::before {
+      content: counter(progress-counter);
+      line-height: normal;
+      letter-spacing: clamp(0rem, calc(var(--_progress-size) * -0.0006), -0.12rem);
+    }
+  }
+
+  // "Out of" display (e.g. 3.75/5)
+  .nds-progress-out-of {
+    align-items: baseline !important;
+
+    .nds-progress-of {
+      font-weight: var(--font-weight-regular);
+      color: var(--text-secondary-paragraph);
+    }
+  }
+
+  // Steps display (e.g. 2 / 4) — the stepper's radial ring uses it too
+  .nds-progress-steps {
+    direction: ltr; // "1 / 3": RTL would lay the two numbers out as "3 / 1"
+    display: flex !important;
+    align-items: center;
+    flex-wrap: nowrap;
+    justify-content: center;
+    font-size: calc(var(--_progress-size) / 5);
+    font-weight: var(--font-weight-bold);
+    white-space: nowrap;
+    gap: var(--spacing-xs);
+    line-height: 1;
+  }
+
+  // Size variants (default 64px via fallback)
+  &.nds-md {
+    @include progress-circle-md;
+  }
+
+  &.nds-lg {
+    @include progress-circle-lg;
+  }
+
+  &.nds-xl {
+    --_progress-size-base: 160px;
+  }
+
+  &.nds-2xl {
+    --_progress-size-base: 200px;
+  }
+
+  // Style variants
+  &.nds-neutral {
+    --progress-color: var(--progress-background-neutral);
+  }
+
+  &[data-status="success"] {
+    --progress-color: var(--background-success);
+    --progress-value: 100 !important;
+  }
+
+  &[data-status="error"] {
+    --progress-color: var(--background-error);
+  }
+
+  // The status icon matches the ring: on color the feedback disc is a pale tint.
+  &:is([data-status="success"], [data-status="error"]) {
+    --feedback-icon-color: var(--_progress-color);
+    --feedback-symbol-color: var(--text-oncolor-primary);
+  }
+
+
+  // Status swaps the percentage for the feedback icon. Everything reads the
+  // --_progress-status-* hooks the [data-status] rule sets (PERF-06: no tails).
+  // Same specificity as the mixin's :is() rule, later in the cascade.
+  .nds-progress-info .nds-progress-percentage {
+    display: var(--_progress-pct-display, flex);
+  }
+
+  .nds-feedback {
+    display: var(--_progress-feedback-display, none);
+    justify-content: center;
+  }
+
+  // The status icon is MD by default; :where() lets a size class on it win.
+  :where(.nds-feedback) {
+    --_feedback-size-base: 24px;
+  }
+
+  .nds-feedback-icon {
+    display: var(--_progress-icon-display, none);
+    justify-content: center;
+    width: var(--_progress-icon-size, var(--_feedback-size));
+    height: var(--_progress-icon-size, var(--_feedback-size));
+    font-size: var(--_progress-icon-size, var(--_feedback-size));
+  }
+
+  &[data-status] {
+    --_progress-pct-display: none;
+    --_progress-feedback-display: flex;
+    --_progress-icon-display: inline-flex;
+    --_progress-icon-size: clamp(16px, calc(var(--_progress-size) * 0.3), 72px);
+  }
+
+}
+
+// ==============================================
+// PROGRESS BAR COMPONENT
+// ==============================================
+
+// Wrapper: label + bar + feedback (like form fields)
+.nds-progress-bar {
+  --_progress-height: var(--progress-height, 8px);
+  --_progress-value: var(--progress-value, 0);
+  --_progress-color: var(--progress-color, var(--progress-background-primary));
+
+  &#{$oncolor-area} {
+    --_progress-color: var(--progress-color, var(--background-surface-oncolor));
+  }
+
+  counter-reset: progress-counter min(var(--_progress-value), 100);
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-sm);
+  width: 100%;
+
+  // ─── Label ───
+  .nds-progress-label {
+    font-size: var(--typo-text-sm-FS);
+    line-height: var(--typo-text-sm-LH);
+    font-weight: var(--font-weight-medium);
+    color: var(--text-default);
+  }
+
+  // ─── Bar track ───
+  .nds-progress-track {
+    width: 100%;
+    height: var(--_progress-height);
+    background-color: var(--progress-track-color, var(--background-neutral-light));
+    border-radius: var(--radius-full);
+    position: relative;
+    display: flex;
+    align-items: center;
+    overflow: hidden;
+  }
+
+  // ─── Fill ───
+  .nds-progress-fill {
+    height: 100%;
+    background-color: var(--_progress-color);
+    border-radius: var(--radius-full);
+    transition: width 0.3s ease;
+    width: calc(min(var(--_progress-value), 100) * 1%);
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    padding-inline-end: var(--spacing-xs);
+    color: var(--_progress-label, var(--progress-text-primary));
+    font-size: var(--typo-text-xs-FS);
+    font-weight: var(--font-weight-semibold);
+    white-space: nowrap;
+
+    &::after {
+      content: counter(progress-counter) '%';
+      padding-inline: var(--spacing-xs);
+    }
+  }
+
+  // ─── Feedback (uses .nds-feedback component) ───
+  // Always visible inside the bar; with no status it renders the feedback
+  // component's own neutral icon — no per-progress shape/color override.
+  .nds-feedback {
+    display: flex;
+  }
+
+  // ─── Size variants ───
+  &.nds-sm {
+    --progress-height: 4px;
+
+    .nds-progress-fill::after {
+      content: none;
+    }
+  }
+
+  &.nds-md,
+  & {
+    --progress-height: 8px;
+
+    .nds-progress-fill::after {
+      content: none;
+    }
+  }
+
+  &.nds-lg {
+    --progress-height: 16px;
+
+    .nds-progress-fill::after {
+      content: counter(progress-counter) '%';
+    }
+  }
+
+  // ─── Color variants (classes) ───
+  &.nds-neutral {
+    --progress-color: var(--progress-background-neutral);
+
+    @include dark {
+      .nds-progress-fill {
+        color: var(--colors-neutral-700);
+      }
+    }
+  }
+
+  // ─── Status variants (data-status overrides color) ───
+  // Status fills stay 600 in every mode: the % stays white.
+  &[data-status="success"] {
+    --progress-color: var(--background-success);
+    --progress-value: 100 !important;
+    --_progress-label: var(--text-oncolor-primary);
+  }
+
+  &[data-status="error"] {
+    --progress-color: var(--background-error);
+    --_progress-label: var(--text-oncolor-primary);
+  }
+
+  // The status icon matches the bar, as the circle's.
+  &:is([data-status="success"], [data-status="error"]) {
+    --feedback-icon-color: var(--_progress-color);
+    --feedback-symbol-color: var(--text-oncolor-primary);
+  }
+
+
+}

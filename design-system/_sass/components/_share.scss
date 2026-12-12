@@ -1,0 +1,19 @@
+/* ========================================
+   SHARE UTILITY
+   Styling for any `.nds-share` dropmenu driven by NDS.Share
+   ======================================== */
+
+@use '../mixins' as *;
+
+.nds-share {
+    display: inline-flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--spacing-sm);
+    min-width: 40px;
+}
+
+// On the menu, not under .nds-share: a portaled menu leaves the wrapper
+.nds-share-menu .nds-label {
+    white-space: nowrap;
+}

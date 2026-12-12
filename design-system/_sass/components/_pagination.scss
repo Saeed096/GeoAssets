@@ -1,0 +1,217 @@
+/**
+* NDS Pagination - SCSS Version
+* Navigation component for paginated content using button indicators
+*/
+
+@use '../mixins' as *;
+
+// ==============================================
+// PAGINATION CONTAINER
+// ==============================================
+
+.nds-pagination {
+  --_pagination-margin-top: var(--pagination-margin-top, var(--spacing-2xl));
+  --_pagination-reserve: 40px; // one button row; size variants override below
+  width: 100%;
+  margin-top: var(--_pagination-margin-top);
+
+  &:not(:has(>.nds-pagination-list)) {
+    display: none;
+  }
+
+  // Built-in skeleton: pagination is delegated, so its list lands after the
+  // reveal — a data-driven nav ([data-total-pages]) reserves its one-row
+  // height until its init stamp, so the insertion doesn't shift content
+  // below. Init owns the outcome: it generates the list (any total-pages
+  // > 1), and a nav init leaves empty falls back to the empty-collapse
+  // above. Auto mode holds the same reserve until pagination stamps
+  // data-paged-initialized on the adjacent content.
+  // The placeholder is a centered row of six button blocks: one pseudo, a
+  // repeating gradient at button + gap steps.
+  // The list stays hidden until the stamp, so an authored list (a manual
+  // nav after paged content) or one left by destroy() never stacks under
+  // the placeholder. The flat skeleton color keeps the stops crisp.
+  // display stays block: flipping flex→block at release re-creates the box,
+  // and Chrome logs the reserve as a 0.04 layout shift even below the fold.
+  &[data-total-pages]:not([data-nds-pagination-initialized]),
+  .nds-paged-content:not([data-paged-initialized])+& {
+    display: block;
+    min-height: var(--_pagination-reserve);
+    @include skeleton-pulse;
+
+    >.nds-pagination-list {
+      display: none;
+    }
+
+    &::before {
+      --_step: calc(var(--_pagination-reserve) + var(--spacing-md));
+      content: '';
+      display: block;
+      margin-inline: auto;
+      width: calc(var(--_step) * 6 - var(--spacing-md));
+      height: var(--_pagination-reserve);
+      background: repeating-linear-gradient(90deg,
+        var(--nds-skeleton-solid) 0 var(--_pagination-reserve),
+        transparent var(--_pagination-reserve) var(--_step));
+    }
+  }
+}
+
+.nds-pagination-list {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--spacing-md);
+  list-style: none;
+  margin: 0;
+  padding: 0;
+
+}
+
+// ==============================================
+// PAGINATION ITEMS
+// ==============================================
+
+.nds-pagination-item {
+  display: inline-flex;
+  padding: 0; // an <li> inside .nds-prose would take the list-item padding
+
+  // Pagination button styling
+  .nds-btn {
+    --_btn-FS-base: var(--typo-text-md-FS);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+
+    .nds-label {
+      text-align: center;
+      width: 100%;
+      position: relative;
+    }
+
+
+
+    // Active state
+    &:is([aria-current="page"], [data-state~="active"]) {
+      font-weight: var(--font-weight-semibold);
+
+      &:not(.nds-dropmenu-trigger:hover) {
+        background-color: unset;
+      }
+
+      &.nds-indicator:before {
+        background-color: var(--button-background-primary-hovered);
+        color: var(--button-background-primary-hovered);
+
+        // Light keeps its 700; dark and on color take the shared mark.
+        @include dark {
+          background-color: var(--button-indicator-mark);
+          color: var(--button-indicator-mark);
+        }
+      }
+
+
+    }
+  }
+}
+
+// ==============================================
+// ELLIPSIS WITH DROPDOWN
+// ==============================================
+
+// The trigger never leaves `.nds-pagination-ellipsis`, so it stays descendant-scoped.
+.nds-pagination-ellipsis .nds-dropmenu-trigger>.nds-label {
+  display: var(--_ellipsis-label-display, none);
+}
+
+// The menu portals to <body> when the pagination sits in a modal or a scrolling
+// wrapper, so it is styled by its own class — a descendant selector dies there.
+.nds-pagination-menu {
+  min-width: 60px;
+
+  .nds-dropmenu-item {
+    --btn-indicator-selected: var(--button-background-primary-default);
+    justify-content: center;
+    min-width: 40px;
+    min-height: 40px;
+
+    @include dark { --btn-indicator-selected: var(--button-indicator-mark); }
+
+    &:is([aria-current="page"], [data-state~="active"]):not(.nds-dropmenu-trigger:hover) {
+      background-color: unset;
+    }
+  }
+}
+
+// Jump-to-page input (JS-injected for large pickers) — centered to match the
+// page rows; anchored on the menu-content class, so it holds in every render mode.
+.nds-pagination-jump input {
+  text-align: center;
+}
+
+// ==============================================
+// PAGINATION SIZES
+// ==============================================
+
+.nds-pagination.nds-md {
+  --_pagination-reserve: 32px;
+
+  .nds-btn {
+    --_btn-size-base: 32px;
+  }
+}
+
+.nds-pagination.nds-sm {
+  --_pagination-reserve: 24px;
+
+  .nds-btn {
+    --_btn-size-base: 24px;
+    --_btn-FS-base: var(--typo-text-sm-FS);
+  }
+}
+
+// A collapsed nav is [Prev] 1 2 3 … N [Next]: seven controls that need ~352px
+// at the default 40px size. The list is nowrap and its items can't shrink below
+// a button, so under ~352px of viewport it bleeds past the page gutters and the
+// document grows a horizontal scrollbar. Adopt the nds-md size there — 296px of
+// content fits the narrowest phones. Mainstream widths (375px and up) keep the
+// 40px touch target.
+@media (max-width: 360px) {
+  .nds-pagination {
+    --_pagination-reserve: 32px;
+
+    .nds-btn {
+      --_btn-size-base: 32px;
+    }
+  }
+}
+
+
+// ==============================================
+// AUTO-PAGINATION CONTENT
+// ==============================================
+
+.nds-paged-content {
+  width: 100%;
+}
+
+.nds-pagination-ellipsis .nds-dropmenu-trigger[data-state~="active"] {
+  // Release the ellipsis' compact fixed width while it shows the current page
+  // number — wide numbers (e.g. 2000) size naturally instead of clipping.
+  // `initial` un-sets the generic .nds-ellipsis zero-padding override, so the
+  // btn-base default padding comes back without duplicating its value.
+  width: auto;
+  min-width: var(--_btn-size);
+  --btn-padding: initial;
+  --_ellipsis-label-display: block;
+
+  &::before {
+    display: none;
+  }
+
+  &:not(.nds-loading)::after {
+    position: absolute;
+    transform: translateY(calc((var(--_btn-size) / 2) - 2px));
+  }
+}
