@@ -28,7 +28,13 @@ Do not start a phase before the previous one is agreed with the user. Do not wri
 - Use the `process-traceability` skill when creating or checking F/T/BUG/R items.
 
 ## Tech stack
-**TBD** (decided in Design phase, see D-001). Do not assume or suggest a stack before D-001 is accepted.
+Accepted in [D-001](docs/decisions/D-001-tech-stack.md) (2026-12-13). Summary: [docs/03-design/tech-stack.md](docs/03-design/tech-stack.md).
+- Backend: ASP.NET Core 10 + EF Core + Npgsql NetTopologySuite ([D-008](docs/decisions/D-008-backend.md))
+- Frontend: server-rendered Razor Pages with NDS-vanilla CSS/JS as is, plus one map module ([D-009](docs/decisions/D-009-frontend.md))
+- Database: PostgreSQL 18 + PostGIS, locations as `geography(Point, 4326)` ([D-010](docs/decisions/D-010-database.md))
+- Maps: MapLibre GL JS 6 + self-hosted Protomaps basemap ([D-011](docs/decisions/D-011-maps.md))
+- Compute spatial distances in the database, never in .NET (NetTopologySuite works in degrees).
+- Open points 1–6 in D-001 are still undecided; do not treat their defaults as decisions.
 
 ## Decisions
 Every decision (stack, architecture, scope, tooling, process changes) is recorded in `docs/decisions/` with **the alternatives considered and the reason why** the choice was made. Use the `decision-record` skill. Accepted decisions are never edited; supersede them with a new record.
