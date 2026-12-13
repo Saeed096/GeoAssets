@@ -1,5 +1,5 @@
 # Question Log — GeoAssets
-Last updated: 2026-12-11 · Round 1 sent and answered 2026-12-11 · Round 2 (Q-28 to Q-34) answered 2026-12-11 · Round 3 (Q-35, Q-36) answered 2026-12-11 · No open questions
+Last updated: 2026-12-11 · Round 1 sent and answered 2026-12-11 · Round 2 (Q-28 to Q-34) answered 2026-12-11 · Round 3 (Q-35, Q-36) answered 2026-12-11 · Round 4 (Q-37 to Q-39, Kingdom boundary) answered 2026-12-13 · No open questions
 
 > **Master copy.** This log is the internal working record. Client-facing versions per round: `client-questions-r<N>-en/ar` (.md and .html), e.g. [round 1 EN](client-questions-r1-en.md), [round 2 EN](client-questions-r2-en.md). They use the same Q-xx numbers, leave out withdrawn questions and internal references (G-xx, A-xx, S-n). When a question changes here, update both before sending.
 
@@ -314,3 +314,14 @@ Each question gives the reason we ask it, what depends on the answer, and the as
 - **Default if unanswered:** Reasonable accessibility practice, no formal conformance check in this assignment (A-26).
 - **Type:** Unasked · **Status:** Answered (round 3)
 - **Answer:** Option 1 (our recommendation) approved: apply basic accessibility practice and verify it during testing; no formal WCAG conformance report, certificate or audit in this assignment. Practices required: clear, readable text; adequate colour contrast; colour never the only way to tell asset statuses apart; keyboard navigation; clearly visible focus; clear field labels and understandable validation and error messages; usable when the display is zoomed. These must be reflected in design, implementation and tests, not only listed in the specification. Formal conformance is kept among the go-live considerations. (source: [sources/answers-round-3-2026-12-11.md](sources/answers-round-3-2026-12-11.md))
+
+## Round 4 — Kingdom boundary (answered 2026-12-13)
+Raised in phase 03/04 by D-001 open point 2 and T-04. Client files: [AR](client-questions-r4-ar.html) · [EN](client-questions-r4-en.html).
+
+| ID | Question | Options (our proposal first) | Default if no answer | Affects | Status |
+|---|---|---|---|---|---|
+| Q-37 | Which source of the Kingdom's boundary do we use? | 1. An approved file from the client (format, limits of use) · 2. GEOSA open data · 3. International open source (not recommended) | 2. GEOSA open data, source recorded for later replacement | BR-3, F-04, F-05, T-04, D-001 open point 2 | Answered (round 4): no client file; choosing the source is an engineering decision, with recommendation, reasons and limits in the technical specification → D-018 |
+| Q-38 | What does "inside the Kingdom" include? | 1. Land and islands only · 2. Plus territorial waters | 1. Land and islands only | BR-3, boundary shape, T-04 | Answered (round 4): requirement unchanged (inside the Kingdom); no extra rule for marine assets or for excluding territorial waters; follows the chosen source → D-018 |
+| Q-39 | How do borders appear on the map? | 1. Hide basemap borders, draw the approved line · 2. No border lines · 3. Keep basemap borders (not recommended) | 1. Draw the approved line | F-08, D-011, T-05, D-001 open point 3 | Answered (round 4): no requirement either way; engineering recommendation allowed, without new requirements or needless complexity → D-018 |
+
+Round 4 also carried a note on D-013 (not a Q-xx): the client keeps "no self password change" in scope (FP-21 stays a future proposal), agrees the first-administrator case is a real operational need, and asks for a secure technical mechanism to set up the first administrator, manage its credentials and recover access, without new business functions → D-017. Source: [answers-round-4-2026-12-13.md](sources/answers-round-4-2026-12-13.md).

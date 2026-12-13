@@ -28,7 +28,7 @@ The client asked us to keep improvement ideas **separate from the approved scope
 | FP-18 | Citizen fault reports linked to assets (a citizen reports a broken light; the asset's status updates after review) | Keeps condition current without inspection rounds; improves service to citizens | Medium | L | New public channel and review step | Unasked (new) | Proposed |
 | FP-19 | Photo history (keep previous photos, e.g. before and after repair) | Evidence of condition and of completed work | Low | S | Asset details view | Q-19 | Proposed |
 | FP-20 | Type coordinates (latitude and longitude) when registering an asset | Lets staff register assets from survey sheets or other lists with exact positions | Low | S | Registration form; same inside-the-Kingdom check | Q-34 | Proposed |
-| FP-21 | Self-service passwords: users change their own password and recover a forgotten one | Less work for administrators; common security practice | Medium | S | Sign-in and account screens | Q-31 | Proposed |
+| FP-21 | Self-service passwords: users change their own password and recover a forgotten one | Less work for administrators; common security practice | Medium | S | Sign-in and account screens | Q-31 | Proposed (client reconfirmed in round 4, 2026-12-13: out of current scope, keep as future proposal) |
 | FP-22 | Search for a place by name (district, street, landmark) to move the map before picking an asset's location | Faster location picking, especially on a phone | Medium | S | Registration and edit map; needs a place-search (geocoding) service | Q-34, D-005 | Proposed |
 
 ## Suggested order if the client wants a next phase
