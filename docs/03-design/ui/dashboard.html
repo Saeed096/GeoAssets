@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<!--
+  Screen: Dashboard / لوحة المؤشرات
+  Features: F-10 (dashboard counts), F-01 (signed-in shell, role menu), F-11 (bilingual), F-12 (accessibility)
+  Roles: Administrator (Viewer sees the same content with the viewer menu)
+  States shown: counts loaded (active assets only, a category with zero shown)
+  Source: design-system/ (NDS-vanilla 779e1b2), see design-system/README.md
+  Decisions: D-003, D-004
+-->
+<html lang="ar" dir="rtl" data-nds-loaded data-nds-i18n>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="geoassets:features" content="F-10, F-01, F-11, F-12">
+  <title data-en="Dashboard — GeoAssets">لوحة المؤشرات — جيو أصول</title>
+  <link rel="stylesheet" href="../../../design-system/assets/css/nds.css">
+  <script src="assets/lang-toggle.js" defer></script>
+</head>
+<body>
+  <a class="nds-skip-link" href="#main-content" data-en="Skip to main content">انتقل إلى المحتوى الرئيسي</a>
+  <!-- partial:site-header-admin -->
+  <header>
+    <nav class="nds-main-nav nds-content-wrapper" id="nds-main-nav" aria-label="التنقل الرئيسي" data-en-aria-label="Primary navigation">
+      <div class="nds-nav-container">
+        <a href="dashboard.html" class="nds-brand">
+          <img class="nds-brand-logo" src="../../../design-system/assets/img/palm_swords.svg" width="40" height="40" alt="شعار المملكة العربية السعودية" data-en-alt="Emblem of Saudi Arabia">
+          <span class="nds-brand-name"><span data-en="GeoAssets">جيو أصول</span>
+            <span class="nds-brand-slogan" data-en="Geographic asset management">إدارة الأصول الجغرافية</span>
+          </span>
+        </a>
+        <div class="nds-nav-collapse" id="nds-nav-collapse">
+          <div class="nds-nav-collapse-content">
+            <ul class="nds-nav-actions">
+              <li class="nds-nav-item nds-icon-only" id="nav-language">
+                <a href="#" class="nds-nav-link nds-btn nds-subtle nds-indicator" data-lang-toggle title="English" data-en-title="العربية" lang="en"><i class="nds-icon nds-hgi-translation" aria-hidden="true"></i><span class="nds-label" data-hidden="sm md sr" data-en="العربية">English</span></a>
+              </li>
+              <li class="nds-nav-item nds-has-menu nds-icon-only" id="nav-user">
+                <button type="button" class="nds-nav-link nds-btn nds-subtle nds-lg nds-indicator" title="حساب سارة العتيبي" data-en-title="Sara Alotaibi account" aria-expanded="false"><i class="nds-icon nds-hgi-user-circle" aria-hidden="true"></i><span class="nds-label" data-hidden="sm md sr" data-en="Sara Alotaibi">سارة العتيبي</span></button>
+                <div class="nds-nav-menu nds-fit" hidden>
+                  <div class="nds-nav-menu-content">
+                    <div class="nds-nav-column">
+                      <div class="nds-persona nds-sm">
+                        <div class="nds-persona-info">
+                          <span class="nds-persona-name" data-en="Sara Alotaibi">سارة العتيبي</span>
+                          <span class="nds-persona-role nds-truncate" data-en="Administrator">مدير النظام</span>
+                        </div>
+                        <hr class="nds-divider">
+                        <div class="nds-persona-action">
+                          <a href="sign-in.html" class="nds-btn nds-subtle nds-destructive nds-nav-menu-item">
+                            <i class="nds-icon nds-hgi-logout-01" aria-hidden="true"></i>
+                            <span class="nds-label" data-en="Sign out">تسجيل الخروج</span>
+                          </a>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </nav>
+  </header>
+  <!-- /partial:site-header-admin -->
+  <main>
+    <div class="nds-content-layout nds-has-sidemenu nds-full-width">
+      <!-- partial:side-menu-admin -->
+      <aside class="nds-sidemenu" aria-label="القائمة الجانبية" data-en-aria-label="Side menu">
+        <button type="button" class="nds-sidemenu-toggle nds-btn nds-peek" aria-label="أقسام النظام" data-en-aria-label="System sections" aria-expanded="false">
+          <i class="nds-icon nds-hgi-menu-02" aria-hidden="true"></i>
+          <span class="nds-label nds-truncate" data-en="Sections">الأقسام</span>
+        </button>
+        <nav class="nds-drawer nds-divided nds-lined" aria-label="أقسام النظام" data-en-aria-label="System sections">
+          <ul class="nds-drawer-list">
+            <li>
+              <a class="nds-btn nds-subtle nds-indicator" href="dashboard.html">
+                <i class="nds-icon nds-hgi-dashboard-square-01" aria-hidden="true"></i>
+                <span class="nds-label" data-en="Dashboard">لوحة المؤشرات</span>
+              </a>
+            </li>
+            <li>
+              <a class="nds-btn nds-subtle nds-indicator" href="assets.html">
+                <i class="nds-icon nds-hgi-location-01" aria-hidden="true"></i>
+                <span class="nds-label" data-en="Assets">الأصول</span>
+              </a>
+            </li>
+            <li>
+              <a class="nds-btn nds-subtle nds-indicator" href="asset-register.html">
+                <i class="nds-icon nds-hgi-plus-sign" aria-hidden="true"></i>
+                <span class="nds-label" data-en="Register asset">تسجيل أصل</span>
+              </a>
+            </li>
+            <li>
+              <a class="nds-btn nds-subtle nds-indicator" href="categories.html">
+                <i class="nds-icon nds-hgi-bookmark-01" aria-hidden="true"></i>
+                <span class="nds-label" data-en="Categories">التصنيفات</span>
+              </a>
+            </li>
+            <li>
+              <a class="nds-btn nds-subtle nds-indicator" href="users.html">
+                <i class="nds-icon nds-hgi-user-circle" aria-hidden="true"></i>
+                <span class="nds-label" data-en="Users">المستخدمون</span>
+              </a>
+            </li>
+          </ul>
+        </nav>
+      </aside>
+      <!-- /partial:side-menu-admin -->
+      <div class="nds-content" id="main-content">
+        <section class="nds-hero-section nds-sub">
+          <div class="nds-section-wrapper">
+            <div class="nds-section-head">
+              <h1 class="nds-section-title" data-en="Dashboard">لوحة المؤشرات</h1>
+              <p class="nds-section-description" data-en="Counts of active assets. Deleted assets are not counted. The counts update each time the page is opened.">أعداد الأصول النشطة. الأصول المحذوفة لا تُحتسب. تتحدّث الأعداد في كل مرة تُفتح فيها الصفحة.</p>
+            </div>
+          </div>
+        </section>
+
+        <section class="nds-content-section" aria-labelledby="status-counts-title">
+          <div class="nds-section-wrapper">
+            <div class="nds-section-head">
+              <h2 class="nds-section-title" id="status-counts-title" data-en="Total and status">الإجمالي والحالة</h2>
+            </div>
+            <div class="nds-section-body">
+              <div class="nds-grid" style="--max-col: 4; --mid-col: 2; --min-col: 1;">
+                <div class="nds-card nds-stroke nds-center">
+                  <div class="nds-card-header">
+                    <div class="nds-card-featured-icon">
+                      <span class="nds-featured-icon nds-circle"><i class="nds-icon nds-hgi-location-01" aria-hidden="true"></i></span>
+                    </div>
+                  </div>
+                  <div class="nds-card-content">
+                    <div class="nds-card-text">
+                      <span class="nds-card-number">9,842</span>
+                      <p class="nds-card-description" data-en="Active assets">إجمالي الأصول النشطة</p>
+                    </div>
+                  </div>
+                </div>
+                <div class="nds-card nds-stroke nds-center">
+                  <div class="nds-card-header">
+                    <div class="nds-card-featured-icon">
+                      <span class="nds-featured-icon nds-circle"><i class="nds-icon nds-hgi-checkmark-circle-02" aria-hidden="true"></i></span>
+                    </div>
+                  </div>
+                  <div class="nds-card-content">
+                    <div class="nds-card-text">
+                      <span class="nds-card-number">7,310</span>
+                      <p class="nds-card-description" data-en="Good">بحالة جيدة</p>
+                    </div>
+                  </div>
+                </div>
+                <div class="nds-card nds-stroke nds-center">
+                  <div class="nds-card-header">
+                    <div class="nds-card-featured-icon">
+                      <span class="nds-featured-icon nds-circle"><i class="nds-icon nds-hgi-alert-circle" aria-hidden="true"></i></span>
+                    </div>
+                  </div>
+                  <div class="nds-card-content">
+                    <div class="nds-card-text">
+                      <span class="nds-card-number">1,904</span>
+                      <p class="nds-card-description" data-en="Needs maintenance">يحتاج إلى صيانة</p>
+                    </div>
+                  </div>
+                </div>
+                <div class="nds-card nds-stroke nds-center">
+                  <div class="nds-card-header">
+                    <div class="nds-card-featured-icon">
+                      <span class="nds-featured-icon nds-circle"><i class="nds-icon nds-hgi-cancel-circle" aria-hidden="true"></i></span>
+                    </div>
+                  </div>
+                  <div class="nds-card-content">
+                    <div class="nds-card-text">
+                      <span class="nds-card-number">628</span>
+                      <p class="nds-card-description" data-en="Out of service">خارج الخدمة</p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="nds-content-section" aria-labelledby="category-counts-title">
+          <div class="nds-section-wrapper">
+            <div class="nds-section-head">
+              <h2 class="nds-section-title" id="category-counts-title" data-en="Assets by category">الأصول حسب التصنيف</h2>
+              <p class="nds-section-description" data-en="Every category is listed, including those with no assets.">تظهر كل التصنيفات، ومنها التصنيفات التي ليس لها أصول.</p>
+            </div>
+            <div class="nds-section-body">
+              <div class="nds-table-wrapper">
+                <table class="nds-table" data-nds-table-initialized="true">
+                  <caption data-en="Active assets in each category">عدد الأصول النشطة في كل تصنيف</caption>
+                  <thead>
+                    <tr>
+                      <th scope="col" data-en="Category">التصنيف</th>
+                      <th scope="col" data-align="end" data-en="Active assets">الأصول النشطة</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr><td data-en="Street-light poles">أعمدة إنارة</td><td data-align="end">3,215</td></tr>
+                    <tr><td data-en="Waste containers">حاويات نفايات</td><td data-align="end">2,446</td></tr>
+                    <tr><td data-en="Traffic signals">إشارات مرور</td><td data-align="end">1,870</td></tr>
+                    <tr><td data-en="Guide signs">لوحات إرشادية</td><td data-align="end">1,388</td></tr>
+                    <tr><td data-en="Public benches">مقاعد عامة</td><td data-align="end">923</td></tr>
+                    <tr><td data-en="Fountains">نوافير</td><td data-align="end">0</td></tr>
+                  </tbody>
+                  <tfoot>
+                    <tr>
+                      <th scope="row" data-en="Total">الإجمالي</th>
+                      <td data-align="end">9,842</td>
+                    </tr>
+                  </tfoot>
+                </table>
+              </div>
+            </div>
+          </div>
+        </section>
+      </div>
+    </div>
+  </main>
+</body>
+</html>

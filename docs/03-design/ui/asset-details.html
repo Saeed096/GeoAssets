@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<!--
+  Screen: Asset details / تفاصيل الأصل
+  Features: F-08 (details, show on map, back to list), F-05 (edit entry), F-06 (delete entry), F-01 (admin actions),
+            F-11 (bilingual), F-12 (accessibility)
+  Roles: Administrator. The viewer version is asset-details-viewer.html.
+  States shown: active asset with photo and notes
+  Layout: plan choice 2-A (its own page, not a side panel or drawer)
+  Source: design-system/ (NDS-vanilla 779e1b2): dl-details, image-photo, tag, btn-standard
+  MISSING COMPONENT: interactive map (location preview), see D-005
+-->
+<html lang="ar" dir="rtl" data-nds-loaded data-nds-i18n>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="geoassets:features" content="F-08, F-05, F-06, F-01, F-11, F-12">
+  <title data-en="Asset 100248 — GeoAssets">الأصل 100248 — جيو أصول</title>
+  <link rel="stylesheet" href="../../../design-system/assets/css/nds.css">
+  <script src="assets/lang-toggle.js" defer></script>
+</head>
+<body>
+  <a class="nds-skip-link" href="#main-content" data-en="Skip to main content">انتقل إلى المحتوى الرئيسي</a>
+  <!-- partial:site-header-admin -->
+  <header>
+    <nav class="nds-main-nav nds-content-wrapper" id="nds-main-nav" aria-label="التنقل الرئيسي" data-en-aria-label="Primary navigation">
+      <div class="nds-nav-container">
+        <a href="dashboard.html" class="nds-brand">
+          <img class="nds-brand-logo" src="../../../design-system/assets/img/palm_swords.svg" width="40" height="40" alt="شعار المملكة العربية السعودية" data-en-alt="Emblem of Saudi Arabia">
+          <span class="nds-brand-name"><span data-en="GeoAssets">جيو أصول</span>
+            <span class="nds-brand-slogan" data-en="Geographic asset management">إدارة الأصول الجغرافية</span>
+          </span>
+        </a>
+        <div class="nds-nav-collapse" id="nds-nav-collapse">
+          <div class="nds-nav-collapse-content">
+            <ul class="nds-nav-actions">
+              <li class="nds-nav-item nds-icon-only" id="nav-language">
+                <a href="#" class="nds-nav-link nds-btn nds-subtle nds-indicator" data-lang-toggle title="English" data-en-title="العربية" lang="en"><i class="nds-icon nds-hgi-translation" aria-hidden="true"></i><span class="nds-label" data-hidden="sm md sr" data-en="العربية">English</span></a>
+              </li>
+              <li class="nds-nav-item nds-has-menu nds-icon-only" id="nav-user">
+                <button type="button" class="nds-nav-link nds-btn nds-subtle nds-lg nds-indicator" title="حساب سارة العتيبي" data-en-title="Sara Alotaibi account" aria-expanded="false"><i class="nds-icon nds-hgi-user-circle" aria-hidden="true"></i><span class="nds-label" data-hidden="sm md sr" data-en="Sara Alotaibi">سارة العتيبي</span></button>
+                <div class="nds-nav-menu nds-fit" hidden>
+                  <div class="nds-nav-menu-content">
+                    <div class="nds-nav-column">
+                      <div class="nds-persona nds-sm">
+                        <div class="nds-persona-info">
+                          <span class="nds-persona-name" data-en="Sara Alotaibi">سارة العتيبي</span>
+                          <span class="nds-persona-role nds-truncate" data-en="Administrator">مدير النظام</span>
+                        </div>
+                        <hr class="nds-divider">
+                        <div class="nds-persona-action">
+                          <a href="sign-in.html" class="nds-btn nds-subtle nds-destructive nds-nav-menu-item">
+                            <i class="nds-icon nds-hgi-logout-01" aria-hidden="true"></i>
+                            <span class="nds-label" data-en="Sign out">تسجيل الخروج</span>
+                          </a>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </nav>
+  </header>
+  <!-- /partial:site-header-admin -->
+  <main>
+    <div class="nds-content-layout nds-has-sidemenu nds-full-width">
+      <!-- partial:side-menu-admin -->
+      <aside class="nds-sidemenu" aria-label="القائمة الجانبية" data-en-aria-label="Side menu">
+        <button type="button" class="nds-sidemenu-toggle nds-btn nds-peek" aria-label="أقسام النظام" data-en-aria-label="System sections" aria-expanded="false">
+          <i class="nds-icon nds-hgi-menu-02" aria-hidden="true"></i>
+          <span class="nds-label nds-truncate" data-en="Sections">الأقسام</span>
+        </button>
+        <nav class="nds-drawer nds-divided nds-lined" aria-label="أقسام النظام" data-en-aria-label="System sections">
+          <ul class="nds-drawer-list">
+            <li>
+              <a class="nds-btn nds-subtle nds-indicator" href="dashboard.html">
+                <i class="nds-icon nds-hgi-dashboard-square-01" aria-hidden="true"></i>
+                <span class="nds-label" data-en="Dashboard">لوحة المؤشرات</span>
+              </a>
+            </li>
+            <li>
+              <a class="nds-btn nds-subtle nds-indicator" href="assets.html">
+                <i class="nds-icon nds-hgi-location-01" aria-hidden="true"></i>
+                <span class="nds-label" data-en="Assets">الأصول</span>
+              </a>
+            </li>
+            <li>
+              <a class="nds-btn nds-subtle nds-indicator" href="asset-register.html">
+                <i class="nds-icon nds-hgi-plus-sign" aria-hidden="true"></i>
+                <span class="nds-label" data-en="Register asset">تسجيل أصل</span>
+              </a>
+            </li>
+            <li>
+              <a class="nds-btn nds-subtle nds-indicator" href="categories.html">
+                <i class="nds-icon nds-hgi-bookmark-01" aria-hidden="true"></i>
+                <span class="nds-label" data-en="Categories">التصنيفات</span>
+              </a>
+            </li>
+            <li>
+              <a class="nds-btn nds-subtle nds-indicator" href="users.html">
+                <i class="nds-icon nds-hgi-user-circle" aria-hidden="true"></i>
+                <span class="nds-label" data-en="Users">المستخدمون</span>
+              </a>
+            </li>
+          </ul>
+        </nav>
+      </aside>
+      <!-- /partial:side-menu-admin -->
+      <div class="nds-content" id="main-content">
+        <section class="nds-hero-section nds-sub">
+          <nav class="nds-breadcrumb-nav" data-nds-breadcrumb-initialized="true" aria-label="مسار التنقل" data-en-aria-label="Breadcrumb">
+            <ol class="nds-breadcrumb">
+              <li><a href="assets.html" data-en="Assets">الأصول</a></li>
+              <li class="nds-truncate" aria-current="page" data-en="Asset 100248">الأصل 100248</li>
+            </ol>
+          </nav>
+          <div class="nds-section-wrapper">
+            <div class="nds-section-head">
+              <h1 class="nds-section-title" lang="ar">عمود إنارة – طريق الملك فهد 14</h1>
+              <p class="nds-section-description" data-en="Asset number 100248">رقم الأصل 100248</p>
+            </div>
+            <div class="nds-section-action">
+              <a href="asset-edit.html" class="nds-btn nds-primary">
+                <i class="nds-icon nds-hgi-edit-02" aria-hidden="true"></i>
+                <span class="nds-label" data-en="Edit">تعديل</span>
+              </a>
+              <a href="asset-delete.html" class="nds-btn nds-secondary-outline nds-destructive">
+                <i class="nds-icon nds-hgi-delete-02" aria-hidden="true"></i>
+                <span class="nds-label" data-en="Delete">حذف</span>
+              </a>
+            </div>
+          </div>
+        </section>
+
+        <section class="nds-content-section" aria-labelledby="details-title">
+          <div class="nds-section-wrapper">
+            <div class="nds-section-head">
+              <h2 class="nds-section-title" id="details-title" data-en="Asset data">بيانات الأصل</h2>
+            </div>
+            <div class="nds-section-body">
+              <div class="nds-grid" style="--max-track: 1fr 1fr; --mid-track: 1fr;">
+                <dl class="nds-definition-list nds-card nds-stroke">
+                  <div class="nds-definition-item">
+                    <dt><span class="nds-label" data-en="Asset number">رقم الأصل</span></dt>
+                    <dd>100248</dd>
+                  </div>
+                  <div class="nds-definition-item">
+                    <dt><span class="nds-label" data-en="Name">الاسم</span></dt>
+                    <dd lang="ar">عمود إنارة – طريق الملك فهد 14</dd>
+                  </div>
+                  <div class="nds-definition-item">
+                    <dt><span class="nds-label" data-en="Category">التصنيف</span></dt>
+                    <dd data-en="Street-light poles">أعمدة إنارة</dd>
+                  </div>
+                  <div class="nds-definition-item">
+                    <dt><span class="nds-label" data-en="Status">الحالة</span></dt>
+                    <dd><span class="nds-tag nds-green nds-sm"><i class="nds-icon nds-hgi-checkmark-circle-02" aria-hidden="true"></i><span class="nds-label" data-en="Good">بحالة جيدة</span></span></dd>
+                  </div>
+                  <div class="nds-definition-item">
+                    <dt><span class="nds-label" data-en="Registration date">تاريخ التسجيل</span></dt>
+                    <dd>12/11/2026</dd>
+                  </div>
+                  <div class="nds-definition-item">
+                    <dt><span class="nds-label" data-en="Location">الموقع</span></dt>
+                    <dd><a href="assets.html" data-en="Show on the map">إظهار على الخريطة</a></dd>
+                  </div>
+                  <div class="nds-definition-item">
+                    <dt><span class="nds-label" data-en="Notes">الملاحظات</span></dt>
+                    <dd lang="ar">استُبدل المصباح في أكتوبر 2026. عمود بذراع واحدة، ارتفاعه نحو 9 أمتار.</dd>
+                  </div>
+                </dl>
+                <figure class="nds-image">
+                  <img src="assets/sample-asset-photo.png" width="640" height="400" alt="صورة الأصل 100248" data-en-alt="Photo of asset 100248">
+                </figure>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="nds-content-section" aria-labelledby="location-title">
+          <div class="nds-section-wrapper">
+            <div class="nds-section-head">
+              <h2 class="nds-section-title" id="location-title" data-en="Location">الموقع</h2>
+            </div>
+            <div class="nds-section-body">
+              <!-- MISSING COMPONENT: see D-005 -->
+              <div class="nds-card nds-stroke" role="region" aria-label="موقع الأصل 100248 على الخريطة" data-en-aria-label="Location of asset 100248 on the map">
+                <div class="nds-card-content">
+                  <figure>
+                    <div class="nds-image" style="--image-ratio: 2 / 1;">
+                      <img src="assets/map-asset.svg" width="1200" height="600" alt="خريطة توضيحية متمركزة على الأصل، وعليها علامته الخضراء بعلامة صح لأنه بحالة جيدة." data-en-alt="Illustrative map centred on the asset, with its green marker and tick because it is in good condition.">
+                    </div>
+                    <figcaption data-en="Illustration, not a real map (D-007).">صورة توضيحية، وليست خريطة حقيقية (D-007).</figcaption>
+                  </figure>
+                </div>
+              </div>
+            </div>
+            <div class="nds-section-action">
+              <a href="assets.html" class="nds-btn nds-secondary-outline nds-prev">
+                <span class="nds-label" data-en="Back to the asset list">العودة إلى قائمة الأصول</span>
+              </a>
+            </div>
+          </div>
+        </section>
+      </div>
+    </div>
+  </main>
+</body>
+</html>

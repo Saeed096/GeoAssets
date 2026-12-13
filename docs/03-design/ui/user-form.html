@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<!--
+  Screen: Create or edit a user / إنشاء مستخدم أو تعديله
+  Features: F-02 (create with username, password and role; edit; active state), F-01 (roles), F-13 (password never shown
+            after saving), F-11 (bilingual), F-12 (accessibility)
+  Roles: Administrator only (BR-1)
+  States shown: "Create user", empty. Edit uses the same form without the password field (passwords change through
+                "Reset password", BR-19) and with the "Active account" switch; on the administrator's own account the
+                role and the switch are disabled (BR-16).
+  Open point: the password rule (minimum length) is not set by the business analysis; 8 characters is the NDS
+              example value. Confirm it in the security design (F-13).
+  Source: design-system/ (NDS-vanilla 779e1b2): field-text, password-new, field-select, switch-single, forms-submit
+-->
+<html lang="ar" dir="rtl" data-nds-loaded data-nds-i18n>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="geoassets:features" content="F-02, F-01, F-13, F-11, F-12">
+  <title data-en="Create user — GeoAssets">إنشاء مستخدم — جيو أصول</title>
+  <link rel="stylesheet" href="../../../design-system/assets/css/nds.css">
+  <script src="assets/lang-toggle.js" defer></script>
+</head>
+<body>
+  <a class="nds-skip-link" href="#main-content" data-en="Skip to main content">انتقل إلى المحتوى الرئيسي</a>
+  <!-- partial:site-header-admin -->
+  <header>
+    <nav class="nds-main-nav nds-content-wrapper" id="nds-main-nav" aria-label="التنقل الرئيسي" data-en-aria-label="Primary navigation">
+      <div class="nds-nav-container">
+        <a href="dashboard.html" class="nds-brand">
+          <img class="nds-brand-logo" src="../../../design-system/assets/img/palm_swords.svg" width="40" height="40" alt="شعار المملكة العربية السعودية" data-en-alt="Emblem of Saudi Arabia">
+          <span class="nds-brand-name"><span data-en="GeoAssets">جيو أصول</span>
+            <span class="nds-brand-slogan" data-en="Geographic asset management">إدارة الأصول الجغرافية</span>
+          </span>
+        </a>
+        <div class="nds-nav-collapse" id="nds-nav-collapse">
+          <div class="nds-nav-collapse-content">
+            <ul class="nds-nav-actions">
+              <li class="nds-nav-item nds-icon-only" id="nav-language">
+                <a href="#" class="nds-nav-link nds-btn nds-subtle nds-indicator" data-lang-toggle title="English" data-en-title="العربية" lang="en"><i class="nds-icon nds-hgi-translation" aria-hidden="true"></i><span class="nds-label" data-hidden="sm md sr" data-en="العربية">English</span></a>
+              </li>
+              <li class="nds-nav-item nds-has-menu nds-icon-only" id="nav-user">
+                <button type="button" class="nds-nav-link nds-btn nds-subtle nds-lg nds-indicator" title="حساب سارة العتيبي" data-en-title="Sara Alotaibi account" aria-expanded="false"><i class="nds-icon nds-hgi-user-circle" aria-hidden="true"></i><span class="nds-label" data-hidden="sm md sr" data-en="Sara Alotaibi">سارة العتيبي</span></button>
+                <div class="nds-nav-menu nds-fit" hidden>
+                  <div class="nds-nav-menu-content">
+                    <div class="nds-nav-column">
+                      <div class="nds-persona nds-sm">
+                        <div class="nds-persona-info">
+                          <span class="nds-persona-name" data-en="Sara Alotaibi">سارة العتيبي</span>
+                          <span class="nds-persona-role nds-truncate" data-en="Administrator">مدير النظام</span>
+                        </div>
+                        <hr class="nds-divider">
+                        <div class="nds-persona-action">
+                          <a href="sign-in.html" class="nds-btn nds-subtle nds-destructive nds-nav-menu-item">
+                            <i class="nds-icon nds-hgi-logout-01" aria-hidden="true"></i>
+                            <span class="nds-label" data-en="Sign out">تسجيل الخروج</span>
+                          </a>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </nav>
+  </header>
+  <!-- /partial:site-header-admin -->
+  <main>
+    <div class="nds-content-layout nds-has-sidemenu nds-full-width">
+      <!-- partial:side-menu-admin -->
+      <aside class="nds-sidemenu" aria-label="القائمة الجانبية" data-en-aria-label="Side menu">
+        <button type="button" class="nds-sidemenu-toggle nds-btn nds-peek" aria-label="أقسام النظام" data-en-aria-label="System sections" aria-expanded="false">
+          <i class="nds-icon nds-hgi-menu-02" aria-hidden="true"></i>
+          <span class="nds-label nds-truncate" data-en="Sections">الأقسام</span>
+        </button>
+        <nav class="nds-drawer nds-divided nds-lined" aria-label="أقسام النظام" data-en-aria-label="System sections">
+          <ul class="nds-drawer-list">
+            <li>
+              <a class="nds-btn nds-subtle nds-indicator" href="dashboard.html">
+                <i class="nds-icon nds-hgi-dashboard-square-01" aria-hidden="true"></i>
+                <span class="nds-label" data-en="Dashboard">لوحة المؤشرات</span>
+              </a>
+            </li>
+            <li>
+              <a class="nds-btn nds-subtle nds-indicator" href="assets.html">
+                <i class="nds-icon nds-hgi-location-01" aria-hidden="true"></i>
+                <span class="nds-label" data-en="Assets">الأصول</span>
+              </a>
+            </li>
+            <li>
+              <a class="nds-btn nds-subtle nds-indicator" href="asset-register.html">
+                <i class="nds-icon nds-hgi-plus-sign" aria-hidden="true"></i>
+                <span class="nds-label" data-en="Register asset">تسجيل أصل</span>
+              </a>
+            </li>
+            <li>
+              <a class="nds-btn nds-subtle nds-indicator" href="categories.html">
+                <i class="nds-icon nds-hgi-bookmark-01" aria-hidden="true"></i>
+                <span class="nds-label" data-en="Categories">التصنيفات</span>
+              </a>
+            </li>
+            <li>
+              <a class="nds-btn nds-subtle nds-indicator" href="users.html">
+                <i class="nds-icon nds-hgi-user-circle" aria-hidden="true"></i>
+                <span class="nds-label" data-en="Users">المستخدمون</span>
+              </a>
+            </li>
+          </ul>
+        </nav>
+      </aside>
+      <!-- /partial:side-menu-admin -->
+      <div class="nds-content" id="main-content">
+        <section class="nds-hero-section nds-sub">
+          <nav class="nds-breadcrumb-nav" data-nds-breadcrumb-initialized="true" aria-label="مسار التنقل" data-en-aria-label="Breadcrumb">
+            <ol class="nds-breadcrumb">
+              <li><a href="users.html" data-en="Users">المستخدمون</a></li>
+              <li class="nds-truncate" aria-current="page" data-en="Create user">إنشاء مستخدم</li>
+            </ol>
+          </nav>
+          <div class="nds-section-wrapper">
+            <div class="nds-section-head">
+              <h1 class="nds-section-title" data-en="Create user">إنشاء مستخدم</h1>
+              <p class="nds-section-description" data-en="The new account is active. Give the user their username and password yourself; the system sends nothing.">يكون الحساب الجديد نشطاً. سلّم المستخدم اسم المستخدم وكلمة المرور بنفسك، فالنظام لا يرسل شيئاً.</p>
+            </div>
+          </div>
+        </section>
+
+        <section class="nds-content-section">
+          <div class="nds-section-wrapper">
+            <div class="nds-section-body">
+              <form class="nds-form" action="users.html" method="get" novalidate>
+                <div class="nds-flex nds-col">
+                  <div class="nds-form-container" data-required>
+                    <div class="nds-form-header">
+                      <label for="user-username">
+                        <span class="nds-label" data-en="Username">اسم المستخدم</span>
+                        <span class="nds-info" data-en="Must be unique. Upper and lower case count as the same letter.">يجب ألا يتكرر. الأحرف الكبيرة والصغيرة تُعدّ حرفاً واحداً.</span>
+                      </label>
+                    </div>
+                    <div class="nds-form-control">
+                      <input type="text" id="user-username" name="username" class="nds-input" dir="ltr" autocomplete="off" required aria-required="true">
+                    </div>
+                  </div>
+
+                  <div class="nds-form-container nds-password" data-required>
+                    <div class="nds-form-header">
+                      <label for="user-password">
+                        <span class="nds-label" data-en="Password">كلمة المرور</span>
+                        <span class="nds-info" data-en="Upper and lower case letters are different. The password is not shown again after you save.">الأحرف الكبيرة والصغيرة مختلفة. لا تظهر كلمة المرور مرة أخرى بعد الحفظ.</span>
+                      </label>
+                    </div>
+                    <div class="nds-form-control">
+                      <i class="nds-icon nds-hgi-lock-password" aria-hidden="true"></i>
+                      <input type="password" id="user-password" name="password" class="nds-input" autocomplete="new-password" minlength="8" required aria-required="true" aria-describedby="user-password-rules">
+                      <div class="nds-form-action">
+                        <button class="nds-btn nds-subtle nds-toggle-password nds-icon-only" type="button" aria-label="إظهار كلمة المرور" data-en-aria-label="Show password">
+                          <i class="nds-icon nds-hgi-view-off" aria-hidden="true"></i>
+                        </button>
+                      </div>
+                    </div>
+                    <div class="nds-form-footer" data-feedback-target>
+                      <div class="nds-password-rules" id="user-password-rules">
+                        <span class="nds-feedback nds-outline" data-permanent data-status="neutral" data-rule="length">
+                          <span class="nds-feedback-icon"><i class="nds-icon" aria-hidden="true"></i></span>
+                          <span class="nds-feedback-message" data-en="At least 8 characters">8 أحرف على الأقل</span>
+                        </span>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="nds-form-container nds-select" data-required>
+                    <div class="nds-form-header">
+                      <label for="user-role">
+                        <span class="nds-label" data-en="Role">الدور</span>
+                      </label>
+                    </div>
+                    <div class="nds-form-control">
+                      <select id="user-role" name="role" class="nds-input" required aria-required="true" aria-describedby="user-role-hint">
+                        <option value="" disabled selected data-en="Choose a role">اختر الدور</option>
+                        <option value="admin" data-en="Administrator">مدير النظام</option>
+                        <option value="viewer" data-en="Viewer">مشاهد</option>
+                      </select>
+                    </div>
+                    <div class="nds-form-footer" data-feedback-target>
+                      <span class="nds-feedback nds-outline" data-status="neutral" data-permanent id="user-role-hint">
+                        <span class="nds-feedback-icon"><i class="nds-icon" aria-hidden="true"></i></span>
+                        <span class="nds-feedback-message" data-en="Administrator: manages assets, categories and users. Viewer: views the map, list, details and dashboard only.">المدير: يدير الأصول والتصنيفات والمستخدمين. المشاهد: يطّلع على الخريطة والقائمة والتفاصيل ولوحة المؤشرات فقط.</span>
+                      </span>
+                    </div>
+                  </div>
+                </div>
+                <div class="nds-form-actions">
+                  <a href="users.html" class="nds-btn nds-secondary-outline">
+                    <span class="nds-label" data-en="Cancel">إلغاء</span>
+                  </a>
+                  <button type="submit" class="nds-btn nds-primary">
+                    <span class="nds-label" data-en="Create user">إنشاء المستخدم</span>
+                  </button>
+                </div>
+              </form>
+            </div>
+          </div>
+        </section>
+      </div>
+    </div>
+  </main>
+</body>
+</html>

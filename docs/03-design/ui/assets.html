@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<!--
+  Screen: Assets — map, search, filters and list / الأصول
+  Features: F-08 (map), F-09 (list, search, filters), F-01 (admin actions), F-11 (bilingual), F-12 (accessibility)
+  Roles: Administrator (a viewer sees no "Register asset" or "Edit" controls, see asset-details-viewer.html)
+  States shown: no filter applied, page 1 of the list. The filter menu open is on components.html;
+                no results is assets-empty.html.
+  Layout: plan choice 1-A. Filters on top; the map and the list below show the same result (BR-11).
+  Source: design-system/ (NDS-vanilla 779e1b2): filter-bar, tbl-standard, pg-buttons, tag, btn-icon
+  MISSING COMPONENT: interactive map, see docs/decisions/D-005-map-component-gap.md
+-->
+<html lang="ar" dir="rtl" data-nds-loaded data-nds-i18n>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="geoassets:features" content="F-08, F-09, F-01, F-11, F-12">
+  <title data-en="Assets — GeoAssets">الأصول — جيو أصول</title>
+  <link rel="stylesheet" href="../../../design-system/assets/css/nds.css">
+  <script src="assets/lang-toggle.js" defer></script>
+</head>
+<body>
+  <a class="nds-skip-link" href="#main-content" data-en="Skip to main content">انتقل إلى المحتوى الرئيسي</a>
+  <!-- partial:site-header-admin -->
+  <header>
+    <nav class="nds-main-nav nds-content-wrapper" id="nds-main-nav" aria-label="التنقل الرئيسي" data-en-aria-label="Primary navigation">
+      <div class="nds-nav-container">
+        <a href="dashboard.html" class="nds-brand">
+          <img class="nds-brand-logo" src="../../../design-system/assets/img/palm_swords.svg" width="40" height="40" alt="شعار المملكة العربية السعودية" data-en-alt="Emblem of Saudi Arabia">
+          <span class="nds-brand-name"><span data-en="GeoAssets">جيو أصول</span>
+            <span class="nds-brand-slogan" data-en="Geographic asset management">إدارة الأصول الجغرافية</span>
+          </span>
+        </a>
+        <div class="nds-nav-collapse" id="nds-nav-collapse">
+          <div class="nds-nav-collapse-content">
+            <ul class="nds-nav-actions">
+              <li class="nds-nav-item nds-icon-only" id="nav-language">
+                <a href="#" class="nds-nav-link nds-btn nds-subtle nds-indicator" data-lang-toggle title="English" data-en-title="العربية" lang="en"><i class="nds-icon nds-hgi-translation" aria-hidden="true"></i><span class="nds-label" data-hidden="sm md sr" data-en="العربية">English</span></a>
+              </li>
+              <li class="nds-nav-item nds-has-menu nds-icon-only" id="nav-user">
+                <button type="button" class="nds-nav-link nds-btn nds-subtle nds-lg nds-indicator" title="حساب سارة العتيبي" data-en-title="Sara Alotaibi account" aria-expanded="false"><i class="nds-icon nds-hgi-user-circle" aria-hidden="true"></i><span class="nds-label" data-hidden="sm md sr" data-en="Sara Alotaibi">سارة العتيبي</span></button>
+                <div class="nds-nav-menu nds-fit" hidden>
+                  <div class="nds-nav-menu-content">
+                    <div class="nds-nav-column">
+                      <div class="nds-persona nds-sm">
+                        <div class="nds-persona-info">
+                          <span class="nds-persona-name" data-en="Sara Alotaibi">سارة العتيبي</span>
+                          <span class="nds-persona-role nds-truncate" data-en="Administrator">مدير النظام</span>
+                        </div>
+                        <hr class="nds-divider">
+                        <div class="nds-persona-action">
+                          <a href="sign-in.html" class="nds-btn nds-subtle nds-destructive nds-nav-menu-item">
+                            <i class="nds-icon nds-hgi-logout-01" aria-hidden="true"></i>
+                            <span class="nds-label" data-en="Sign out">تسجيل الخروج</span>
+                          </a>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </nav>
+  </header>
+  <!-- /partial:site-header-admin -->
+  <main>
+    <div class="nds-content-layout nds-has-sidemenu nds-full-width">
+      <!-- partial:side-menu-admin -->
+      <aside class="nds-sidemenu" aria-label="القائمة الجانبية" data-en-aria-label="Side menu">
+        <button type="button" class="nds-sidemenu-toggle nds-btn nds-peek" aria-label="أقسام النظام" data-en-aria-label="System sections" aria-expanded="false">
+          <i class="nds-icon nds-hgi-menu-02" aria-hidden="true"></i>
+          <span class="nds-label nds-truncate" data-en="Sections">الأقسام</span>
+        </button>
+        <nav class="nds-drawer nds-divided nds-lined" aria-label="أقسام النظام" data-en-aria-label="System sections">
+          <ul class="nds-drawer-list">
+            <li>
+              <a class="nds-btn nds-subtle nds-indicator" href="dashboard.html">
+                <i class="nds-icon nds-hgi-dashboard-square-01" aria-hidden="true"></i>
+                <span class="nds-label" data-en="Dashboard">لوحة المؤشرات</span>
+              </a>
+            </li>
+            <li>
+              <a class="nds-btn nds-subtle nds-indicator" href="assets.html">
+                <i class="nds-icon nds-hgi-location-01" aria-hidden="true"></i>
+                <span class="nds-label" data-en="Assets">الأصول</span>
+              </a>
+            </li>
+            <li>
+              <a class="nds-btn nds-subtle nds-indicator" href="asset-register.html">
+                <i class="nds-icon nds-hgi-plus-sign" aria-hidden="true"></i>
+                <span class="nds-label" data-en="Register asset">تسجيل أصل</span>
+              </a>
+            </li>
+            <li>
+              <a class="nds-btn nds-subtle nds-indicator" href="categories.html">
+                <i class="nds-icon nds-hgi-bookmark-01" aria-hidden="true"></i>
+                <span class="nds-label" data-en="Categories">التصنيفات</span>
+              </a>
+            </li>
+            <li>
+              <a class="nds-btn nds-subtle nds-indicator" href="users.html">
+                <i class="nds-icon nds-hgi-user-circle" aria-hidden="true"></i>
+                <span class="nds-label" data-en="Users">المستخدمون</span>
+              </a>
+            </li>
+          </ul>
+        </nav>
+      </aside>
+      <!-- /partial:side-menu-admin -->
+      <div class="nds-content" id="main-content">
+        <section class="nds-hero-section nds-sub">
+          <div class="nds-section-wrapper">
+            <div class="nds-section-head">
+              <h1 class="nds-section-title" data-en="Assets">الأصول</h1>
+              <p class="nds-section-description" data-en="Search and filter the active assets. The map and the list always show the same result.">ابحث في الأصول النشطة وصفِّها. تعرض الخريطة والقائمة دائماً النتيجة نفسها.</p>
+            </div>
+            <div class="nds-section-action">
+              <a href="asset-register.html" class="nds-btn nds-primary">
+                <i class="nds-icon nds-hgi-plus-sign" aria-hidden="true"></i>
+                <span class="nds-label" data-en="Register asset">تسجيل أصل</span>
+              </a>
+            </div>
+          </div>
+        </section>
+
+        <section class="nds-content-section" aria-labelledby="search-title">
+          <div class="nds-section-wrapper">
+            <div class="nds-section-head">
+              <h2 class="nds-section-title" id="search-title" data-en="Search and filters">البحث والتصفية</h2>
+            </div>
+            <div class="nds-section-body">
+              <form class="nds-form" role="search" action="assets.html" method="get">
+                <div class="nds-toolbar">
+                  <div class="nds-toolbar-row">
+                    <div class="nds-form-container nds-search-box">
+                      <div class="nds-search-content">
+                        <div class="nds-form-control">
+                          <i class="nds-icon nds-hgi-search-01" aria-hidden="true"></i>
+                          <input type="text" id="asset-search" name="q" class="nds-search-input" placeholder="رقم الأصل أو جزء من اسمه" data-en-placeholder="Asset number or part of its name" aria-label="ابحث برقم الأصل أو الاسم" data-en-aria-label="Search by asset number or name">
+                        </div>
+                        <button class="nds-btn nds-primary nds-search-btn" type="submit">
+                          <i class="nds-icon nds-hgi-search-01" aria-hidden="true"></i>
+                          <span class="nds-label" data-hidden="sm sr" data-en="Search">بحث</span>
+                        </button>
+                      </div>
+                    </div>
+                    <div class="nds-dropmenu nds-filter">
+                      <button class="nds-btn nds-neutral nds-menu-btn nds-filter-btn nds-dropmenu-trigger" type="button" aria-expanded="false" aria-controls="asset-filter-menu">
+                        <i class="nds-icon nds-hgi-filter" aria-hidden="true"></i>
+                        <span class="nds-label" data-en="Filter">تصفية</span>
+                      </button>
+                      <div class="nds-dropmenu-menu" id="asset-filter-menu" hidden>
+                        <div class="nds-dropmenu-scroll">
+                          <p class="nds-note" data-en="The filter menu is shown open on components.html.">قائمة التصفية مفتوحةً معروضة في صفحة المكوّنات.</p>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="nds-toolbar-row">
+                    <div class="nds-toolbar-start">
+                      <span class="nds-toolbar-text" role="status" data-en="9,842 assets match">9,842 أصلاً مطابقاً</span>
+                    </div>
+                  </div>
+                </div>
+              </form>
+            </div>
+          </div>
+        </section>
+
+        <section class="nds-content-section" aria-labelledby="map-title">
+          <div class="nds-section-wrapper">
+            <div class="nds-section-head">
+              <h2 class="nds-section-title" id="map-title" data-en="Map">الخريطة</h2>
+            </div>
+            <div class="nds-section-body">
+              <!-- MISSING COMPONENT: see D-005 -->
+              <div class="nds-card nds-stroke" role="region" aria-label="خريطة الأصول" data-en-aria-label="Asset map">
+                <div class="nds-card-header nds-horizontal">
+                  <div class="nds-card-text">
+                    <span class="nds-card-title" data-en="All active assets">كل الأصول النشطة</span>
+                    <span class="nds-card-subtitle" data-en="Close assets are grouped; activate a group to zoom in.">الأصول المتقاربة مجمّعة، فعّل المجموعة للتقريب.</span>
+                  </div>
+                  <div class="nds-btn-group">
+                    <button type="button" class="nds-btn nds-secondary-outline nds-icon-only">
+                      <i class="nds-icon nds-hgi-zoom-in-area" aria-hidden="true"></i>
+                      <span class="nds-label" data-en="Zoom in">تكبير</span>
+                    </button>
+                    <button type="button" class="nds-btn nds-secondary-outline nds-icon-only">
+                      <i class="nds-icon nds-hgi-zoom-out-area" aria-hidden="true"></i>
+                      <span class="nds-label" data-en="Zoom out">تصغير</span>
+                    </button>
+                    <button type="button" class="nds-btn nds-secondary-outline nds-icon-only">
+                      <i class="nds-icon nds-hgi-home-01" aria-hidden="true"></i>
+                      <span class="nds-label" data-en="Show the whole Kingdom">عرض المملكة كاملة</span>
+                    </button>
+                  </div>
+                </div>
+                <div class="nds-card-content">
+                  <figure>
+                    <div class="nds-image" style="--image-ratio: 2 / 1;">
+                      <img src="assets/map-assets.svg" width="1200" height="600" alt="خريطة توضيحية للأصول: علامات خضراء بعلامة صح للأصول بحالة جيدة، وبرتقالية بعلامة تعجب للتي تحتاج إلى صيانة، وحمراء بعلامة × للتي خارج الخدمة، ودوائر خضراء عليها أعداد 25 و140 و12 لمجموعات الأصول المتقاربة." data-en-alt="Illustrative asset map: green markers with a tick for assets in good condition, orange markers with an exclamation mark for assets that need maintenance, red markers with a cross for assets out of service, and green circles showing 25, 140 and 12 for groups of close assets.">
+                    </div>
+                    <figcaption data-en="Illustration, not a real map (D-007). The real map moves with the arrow keys and zooms with + and −; the list below is the keyboard path.">صورة توضيحية، وليست خريطة حقيقية (D-007). تتحرك الخريطة الحقيقية بالأسهم وتُكبَّر بـ + و −، والقائمة أدناه هي طريق لوحة المفاتيح.</figcaption>
+                  </figure>
+                </div>
+                <div class="nds-card-actions">
+                  <!-- partial:map-legend -->
+                  <div class="nds-flex nds-wrap" role="group" aria-label="مفتاح الخريطة: حالات الأصول" data-en-aria-label="Map legend: asset statuses">
+                    <span class="nds-label" data-en="Legend:">مفتاح الخريطة:</span>
+                    <div class="nds-tags">
+                      <span class="nds-tag nds-green nds-sm"><i class="nds-icon nds-hgi-checkmark-circle-02" aria-hidden="true"></i><span class="nds-label" data-en="Good">بحالة جيدة</span></span>
+                      <span class="nds-tag nds-yellow nds-sm"><i class="nds-icon nds-hgi-alert-circle" aria-hidden="true"></i><span class="nds-label" data-en="Needs maintenance">يحتاج إلى صيانة</span></span>
+                      <span class="nds-tag nds-red nds-sm"><i class="nds-icon nds-hgi-cancel-circle" aria-hidden="true"></i><span class="nds-label" data-en="Out of service">خارج الخدمة</span></span>
+                      <span class="nds-tag nds-sm"><span class="nds-label" data-en="25 = a group of close assets">25 = مجموعة أصول متقاربة</span></span>
+                    </div>
+                  </div>
+                  <!-- /partial:map-legend -->
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="nds-content-section" aria-labelledby="list-title">
+          <div class="nds-section-wrapper">
+            <div class="nds-section-head">
+              <h2 class="nds-section-title" id="list-title" data-en="Asset list">قائمة الأصول</h2>
+              <p class="nds-section-description" data-en="Open an asset to see its details, or show it on the map.">افتح الأصل لعرض تفاصيله، أو أظهره على الخريطة.</p>
+            </div>
+            <div class="nds-section-body">
+              <div class="nds-toolbar">
+                <div class="nds-toolbar-row">
+                  <div class="nds-toolbar-start">
+                    <span class="nds-toolbar-text" data-en="Showing 1–8 of 9,842 assets">عرض 1–8 من 9,842 أصلاً</span>
+                  </div>
+                </div>
+              </div>
+              <div class="nds-table-wrapper">
+                <table class="nds-table" data-nds-table-initialized="true">
+                  <caption data-en="Active assets, newest first">الأصول النشطة، الأحدث أولاً</caption>
+                  <thead>
+                    <tr>
+                      <th scope="col" data-en="Asset number">رقم الأصل</th>
+                      <th scope="col" data-en="Name">الاسم</th>
+                      <th scope="col" data-en="Category">التصنيف</th>
+                      <th scope="col" data-en="Status">الحالة</th>
+                      <th scope="col" data-en="Registration date">تاريخ التسجيل</th>
+                      <th scope="col" class="nds-actions-column" data-en="Actions">الإجراءات</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td>100248</td>
+                      <td><a href="asset-details.html" lang="ar">عمود إنارة – طريق الملك فهد 14</a></td>
+                      <td data-en="Street-light poles">أعمدة إنارة</td>
+                      <td><span class="nds-tag nds-green nds-sm"><i class="nds-icon nds-hgi-checkmark-circle-02" aria-hidden="true"></i><span class="nds-label" data-en="Good">بحالة جيدة</span></span></td>
+                      <td>12/11/2026</td>
+                      <td class="nds-actions-column">
+                        <div class="nds-table-actions">
+                          <button type="button" class="nds-btn nds-subtle nds-md nds-icon-only" aria-label="إظهار الأصل 100248 على الخريطة" data-en-aria-label="Show asset 100248 on the map"><i class="nds-icon nds-hgi-location-01" aria-hidden="true"></i></button>
+                          <a href="asset-edit.html" class="nds-btn nds-subtle nds-md nds-icon-only" aria-label="تعديل الأصل 100248" data-en-aria-label="Edit asset 100248"><i class="nds-icon nds-hgi-edit-02" aria-hidden="true"></i></a>
+                        </div>
+                      </td>
+                    </tr>
+                    <tr>
+                      <td>100247</td>
+                      <td><a href="asset-details.html" lang="ar">حاوية نفايات – شارع العليا</a></td>
+                      <td data-en="Waste containers">حاويات نفايات</td>
+                      <td><span class="nds-tag nds-yellow nds-sm"><i class="nds-icon nds-hgi-alert-circle" aria-hidden="true"></i><span class="nds-label" data-en="Needs maintenance">يحتاج إلى صيانة</span></span></td>
+                      <td>11/11/2026</td>
+                      <td class="nds-actions-column">
+                        <div class="nds-table-actions">
+                          <button type="button" class="nds-btn nds-subtle nds-md nds-icon-only" aria-label="إظهار الأصل 100247 على الخريطة" data-en-aria-label="Show asset 100247 on the map"><i class="nds-icon nds-hgi-location-01" aria-hidden="true"></i></button>
+                          <a href="asset-edit.html" class="nds-btn nds-subtle nds-md nds-icon-only" aria-label="تعديل الأصل 100247" data-en-aria-label="Edit asset 100247"><i class="nds-icon nds-hgi-edit-02" aria-hidden="true"></i></a>
+                        </div>
+                      </td>
+                    </tr>
+                    <tr>
+                      <td>100246</td>
+                      <td><a href="asset-details.html" lang="ar">إشارة مرور – تقاطع التحلية</a></td>
+                      <td data-en="Traffic signals">إشارات مرور</td>
+                      <td><span class="nds-tag nds-red nds-sm"><i class="nds-icon nds-hgi-cancel-circle" aria-hidden="true"></i><span class="nds-label" data-en="Out of service">خارج الخدمة</span></span></td>
+                      <td>09/11/2026</td>
+                      <td class="nds-actions-column">
+                        <div class="nds-table-actions">
+                          <button type="button" class="nds-btn nds-subtle nds-md nds-icon-only" aria-label="إظهار الأصل 100246 على الخريطة" data-en-aria-label="Show asset 100246 on the map"><i class="nds-icon nds-hgi-location-01" aria-hidden="true"></i></button>
+                          <a href="asset-edit.html" class="nds-btn nds-subtle nds-md nds-icon-only" aria-label="تعديل الأصل 100246" data-en-aria-label="Edit asset 100246"><i class="nds-icon nds-hgi-edit-02" aria-hidden="true"></i></a>
+                        </div>
+                      </td>
+                    </tr>
+                    <tr>
+                      <td>100245</td>
+                      <td><a href="asset-details.html" lang="ar">لوحة إرشادية – مخرج 9</a></td>
+                      <td data-en="Guide signs">لوحات إرشادية</td>
+                      <td><span class="nds-tag nds-green nds-sm"><i class="nds-icon nds-hgi-checkmark-circle-02" aria-hidden="true"></i><span class="nds-label" data-en="Good">بحالة جيدة</span></span></td>
+                      <td>08/11/2026</td>
+                      <td class="nds-actions-column">
+                        <div class="nds-table-actions">
+                          <button type="button" class="nds-btn nds-subtle nds-md nds-icon-only" aria-label="إظهار الأصل 100245 على الخريطة" data-en-aria-label="Show asset 100245 on the map"><i class="nds-icon nds-hgi-location-01" aria-hidden="true"></i></button>
+                          <a href="asset-edit.html" class="nds-btn nds-subtle nds-md nds-icon-only" aria-label="تعديل الأصل 100245" data-en-aria-label="Edit asset 100245"><i class="nds-icon nds-hgi-edit-02" aria-hidden="true"></i></a>
+                        </div>
+                      </td>
+                    </tr>
+                    <tr>
+                      <td>100244</td>
+                      <td><a href="asset-details.html" lang="ar">مقعد – حديقة السلام</a></td>
+                      <td data-en="Public benches">مقاعد عامة</td>
+                      <td><span class="nds-tag nds-yellow nds-sm"><i class="nds-icon nds-hgi-alert-circle" aria-hidden="true"></i><span class="nds-label" data-en="Needs maintenance">يحتاج إلى صيانة</span></span></td>
+                      <td>05/11/2026</td>
+                      <td class="nds-actions-column">
+                        <div class="nds-table-actions">
+                          <button type="button" class="nds-btn nds-subtle nds-md nds-icon-only" aria-label="إظهار الأصل 100244 على الخريطة" data-en-aria-label="Show asset 100244 on the map"><i class="nds-icon nds-hgi-location-01" aria-hidden="true"></i></button>
+                          <a href="asset-edit.html" class="nds-btn nds-subtle nds-md nds-icon-only" aria-label="تعديل الأصل 100244" data-en-aria-label="Edit asset 100244"><i class="nds-icon nds-hgi-edit-02" aria-hidden="true"></i></a>
+                        </div>
+                      </td>
+                    </tr>
+                    <tr>
+                      <td>100243</td>
+                      <td><a href="asset-details.html" lang="ar">عمود إنارة – شارع الأمير سلطان 3</a></td>
+                      <td data-en="Street-light poles">أعمدة إنارة</td>
+                      <td><span class="nds-tag nds-green nds-sm"><i class="nds-icon nds-hgi-checkmark-circle-02" aria-hidden="true"></i><span class="nds-label" data-en="Good">بحالة جيدة</span></span></td>
+                      <td>03/11/2026</td>
+                      <td class="nds-actions-column">
+                        <div class="nds-table-actions">
+                          <button type="button" class="nds-btn nds-subtle nds-md nds-icon-only" aria-label="إظهار الأصل 100243 على الخريطة" data-en-aria-label="Show asset 100243 on the map"><i class="nds-icon nds-hgi-location-01" aria-hidden="true"></i></button>
+                          <a href="asset-edit.html" class="nds-btn nds-subtle nds-md nds-icon-only" aria-label="تعديل الأصل 100243" data-en-aria-label="Edit asset 100243"><i class="nds-icon nds-hgi-edit-02" aria-hidden="true"></i></a>
+                        </div>
+                      </td>
+                    </tr>
+                    <tr>
+                      <td>100242</td>
+                      <td><a href="asset-details.html" lang="en">Bus shelter sign – Route 7</a></td>
+                      <td data-en="Guide signs">لوحات إرشادية</td>
+                      <td><span class="nds-tag nds-red nds-sm"><i class="nds-icon nds-hgi-cancel-circle" aria-hidden="true"></i><span class="nds-label" data-en="Out of service">خارج الخدمة</span></span></td>
+                      <td>01/11/2026</td>
+                      <td class="nds-actions-column">
+                        <div class="nds-table-actions">
+                          <button type="button" class="nds-btn nds-subtle nds-md nds-icon-only" aria-label="إظهار الأصل 100242 على الخريطة" data-en-aria-label="Show asset 100242 on the map"><i class="nds-icon nds-hgi-location-01" aria-hidden="true"></i></button>
+                          <a href="asset-edit.html" class="nds-btn nds-subtle nds-md nds-icon-only" aria-label="تعديل الأصل 100242" data-en-aria-label="Edit asset 100242"><i class="nds-icon nds-hgi-edit-02" aria-hidden="true"></i></a>
+                        </div>
+                      </td>
+                    </tr>
+                    <tr>
+                      <td>100241</td>
+                      <td><a href="asset-details.html" lang="ar">حاوية نفايات – الملقا 2</a></td>
+                      <td data-en="Waste containers">حاويات نفايات</td>
+                      <td><span class="nds-tag nds-green nds-sm"><i class="nds-icon nds-hgi-checkmark-circle-02" aria-hidden="true"></i><span class="nds-label" data-en="Good">بحالة جيدة</span></span></td>
+                      <td>29/10/2026</td>
+                      <td class="nds-actions-column">
+                        <div class="nds-table-actions">
+                          <button type="button" class="nds-btn nds-subtle nds-md nds-icon-only" aria-label="إظهار الأصل 100241 على الخريطة" data-en-aria-label="Show asset 100241 on the map"><i class="nds-icon nds-hgi-location-01" aria-hidden="true"></i></button>
+                          <a href="asset-edit.html" class="nds-btn nds-subtle nds-md nds-icon-only" aria-label="تعديل الأصل 100241" data-en-aria-label="Edit asset 100241"><i class="nds-icon nds-hgi-edit-02" aria-hidden="true"></i></a>
+                        </div>
+                      </td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+              <nav class="nds-pagination" aria-label="صفحات قائمة الأصول" data-en-aria-label="Asset list pages">
+                <ul class="nds-pagination-list">
+                  <li class="nds-pagination-item nds-pagination-prev">
+                    <button type="button" class="nds-btn nds-subtle nds-icon-only" aria-label="الصفحة السابقة" data-en-aria-label="Previous page" disabled>
+                      <i class="nds-icon nds-hgi-arrow-prev-01" aria-hidden="true"></i>
+                    </button>
+                  </li>
+                  <li class="nds-pagination-item">
+                    <button type="button" class="nds-btn nds-subtle nds-indicator" aria-current="page" aria-label="الصفحة 1" data-en-aria-label="Page 1"><span class="nds-label">1</span></button>
+                  </li>
+                  <li class="nds-pagination-item">
+                    <button type="button" class="nds-btn nds-subtle nds-indicator" aria-label="الصفحة 2" data-en-aria-label="Page 2"><span class="nds-label">2</span></button>
+                  </li>
+                  <li class="nds-pagination-item">
+                    <button type="button" class="nds-btn nds-subtle nds-indicator" aria-label="الصفحة 3" data-en-aria-label="Page 3"><span class="nds-label">3</span></button>
+                  </li>
+                  <li class="nds-pagination-item">
+                    <button type="button" class="nds-btn nds-subtle nds-indicator" aria-label="الصفحة 1231، الأخيرة" data-en-aria-label="Page 1231, last"><span class="nds-label">1231</span></button>
+                  </li>
+                  <li class="nds-pagination-item nds-pagination-next">
+                    <button type="button" class="nds-btn nds-subtle nds-icon-only" aria-label="الصفحة التالية" data-en-aria-label="Next page">
+                      <i class="nds-icon nds-hgi-arrow-next-01" aria-hidden="true"></i>
+                    </button>
+                  </li>
+                </ul>
+              </nav>
+            </div>
+          </div>
+        </section>
+      </div>
+    </div>
+  </main>
+</body>
+</html>

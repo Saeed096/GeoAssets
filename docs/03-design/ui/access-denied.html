@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<!--
+  Screen: Access refused / لا تملك صلاحية
+  Features: F-01 (viewer refused on a forbidden address; nothing changes), F-13 (security message says what to do next,
+            reveals no internal details), F-11 (bilingual), F-12 (accessibility)
+  Roles: Viewer who typed an administrator address (for example users.html)
+  States shown: refusal page
+  Source: design-system/ (NDS-vanilla 779e1b2): layout/status-section.md, status-icon (error)
+-->
+<html lang="ar" dir="rtl" data-nds-loaded data-nds-i18n>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="geoassets:features" content="F-01, F-13, F-11, F-12">
+  <title data-en="Access refused — GeoAssets">لا تملك صلاحية — جيو أصول</title>
+  <link rel="stylesheet" href="../../../design-system/assets/css/nds.css">
+  <script src="assets/lang-toggle.js" defer></script>
+</head>
+<body>
+  <a class="nds-skip-link" href="#main-content" data-en="Skip to main content">انتقل إلى المحتوى الرئيسي</a>
+  <!-- partial:site-header-viewer -->
+  <header>
+    <nav class="nds-main-nav nds-content-wrapper" id="nds-main-nav" aria-label="التنقل الرئيسي" data-en-aria-label="Primary navigation">
+      <div class="nds-nav-container">
+        <a href="dashboard.html" class="nds-brand">
+          <img class="nds-brand-logo" src="../../../design-system/assets/img/palm_swords.svg" width="40" height="40" alt="شعار المملكة العربية السعودية" data-en-alt="Emblem of Saudi Arabia">
+          <span class="nds-brand-name"><span data-en="GeoAssets">جيو أصول</span>
+            <span class="nds-brand-slogan" data-en="Geographic asset management">إدارة الأصول الجغرافية</span>
+          </span>
+        </a>
+        <div class="nds-nav-collapse" id="nds-nav-collapse">
+          <div class="nds-nav-collapse-content">
+            <ul class="nds-nav-actions">
+              <li class="nds-nav-item nds-icon-only" id="nav-language">
+                <a href="#" class="nds-nav-link nds-btn nds-subtle nds-indicator" data-lang-toggle title="English" data-en-title="العربية" lang="en"><i class="nds-icon nds-hgi-translation" aria-hidden="true"></i><span class="nds-label" data-hidden="sm md sr" data-en="العربية">English</span></a>
+              </li>
+              <li class="nds-nav-item nds-has-menu nds-icon-only" id="nav-user">
+                <button type="button" class="nds-nav-link nds-btn nds-subtle nds-lg nds-indicator" title="حساب خالد الشهري" data-en-title="Khalid Alshehri account" aria-expanded="false"><i class="nds-icon nds-hgi-user-circle" aria-hidden="true"></i><span class="nds-label" data-hidden="sm md sr" data-en="Khalid Alshehri">خالد الشهري</span></button>
+                <div class="nds-nav-menu nds-fit" hidden>
+                  <div class="nds-nav-menu-content">
+                    <div class="nds-nav-column">
+                      <div class="nds-persona nds-sm">
+                        <div class="nds-persona-info">
+                          <span class="nds-persona-name" data-en="Khalid Alshehri">خالد الشهري</span>
+                          <span class="nds-persona-role nds-truncate" data-en="Viewer">مشاهد</span>
+                        </div>
+                        <hr class="nds-divider">
+                        <div class="nds-persona-action">
+                          <a href="sign-in.html" class="nds-btn nds-subtle nds-destructive nds-nav-menu-item">
+                            <i class="nds-icon nds-hgi-logout-01" aria-hidden="true"></i>
+                            <span class="nds-label" data-en="Sign out">تسجيل الخروج</span>
+                          </a>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </nav>
+  </header>
+  <!-- /partial:site-header-viewer -->
+  <main>
+    <div class="nds-content-layout nds-has-sidemenu nds-full-width">
+      <!-- partial:side-menu-viewer -->
+      <aside class="nds-sidemenu" aria-label="القائمة الجانبية" data-en-aria-label="Side menu">
+        <button type="button" class="nds-sidemenu-toggle nds-btn nds-peek" aria-label="أقسام النظام" data-en-aria-label="System sections" aria-expanded="false">
+          <i class="nds-icon nds-hgi-menu-02" aria-hidden="true"></i>
+          <span class="nds-label nds-truncate" data-en="Sections">الأقسام</span>
+        </button>
+        <nav class="nds-drawer nds-divided nds-lined" aria-label="أقسام النظام" data-en-aria-label="System sections">
+          <ul class="nds-drawer-list">
+            <li>
+              <a class="nds-btn nds-subtle nds-indicator" href="dashboard.html">
+                <i class="nds-icon nds-hgi-dashboard-square-01" aria-hidden="true"></i>
+                <span class="nds-label" data-en="Dashboard">لوحة المؤشرات</span>
+              </a>
+            </li>
+            <li>
+              <a class="nds-btn nds-subtle nds-indicator" href="assets.html">
+                <i class="nds-icon nds-hgi-location-01" aria-hidden="true"></i>
+                <span class="nds-label" data-en="Assets">الأصول</span>
+              </a>
+            </li>
+          </ul>
+        </nav>
+      </aside>
+      <!-- /partial:side-menu-viewer -->
+      <div class="nds-content" id="main-content">
+        <section class="nds-content-section nds-status-section" data-status="error">
+          <div class="nds-section-wrapper">
+            <div class="nds-section-icon">
+              <span class="nds-feedback nds-ring">
+                <span class="nds-feedback-icon">
+                  <i class="nds-icon" aria-hidden="true"></i>
+                </span>
+              </span>
+            </div>
+            <div class="nds-section-head">
+              <h1 class="nds-section-title" data-en="You do not have permission to open this page">لا تملك صلاحية فتح هذه الصفحة</h1>
+              <p class="nds-section-description" data-en="This page is for administrators only. Nothing was changed. If you need this access, ask your system administrator.">هذه الصفحة لمديري النظام فقط، ولم يتغير أي شيء. إذا كنت تحتاج هذه الصلاحية فاطلبها من مدير النظام.</p>
+            </div>
+            <div class="nds-section-action">
+              <a href="dashboard.html" class="nds-btn nds-primary">
+                <span class="nds-label" data-en="Go to the dashboard">الذهاب إلى لوحة المؤشرات</span>
+              </a>
+            </div>
+          </div>
+        </section>
+      </div>
+    </div>
+  </main>
+</body>
+</html>

@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<!--
+  Screen: Categories / التصنيفات
+  Features: F-03 (list, add, rename, delete; delete refused while in use), F-11 (bilingual), F-12 (accessibility)
+  Roles: Administrator only (BR-1)
+  States shown: list after a refused delete (BR-8 message). The add / rename dialog is category-form.html.
+  Source: design-system/ (NDS-vanilla 779e1b2): tbl-standard, alert-inline, btn-standard
+  Note: category names are data. Each column shows the name in its own language, whatever the interface language.
+-->
+<html lang="ar" dir="rtl" data-nds-loaded data-nds-i18n>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="geoassets:features" content="F-03, F-11, F-12">
+  <title data-en="Categories — GeoAssets">التصنيفات — جيو أصول</title>
+  <link rel="stylesheet" href="../../../design-system/assets/css/nds.css">
+  <script src="assets/lang-toggle.js" defer></script>
+</head>
+<body>
+  <a class="nds-skip-link" href="#main-content" data-en="Skip to main content">انتقل إلى المحتوى الرئيسي</a>
+  <!-- partial:site-header-admin -->
+  <header>
+    <nav class="nds-main-nav nds-content-wrapper" id="nds-main-nav" aria-label="التنقل الرئيسي" data-en-aria-label="Primary navigation">
+      <div class="nds-nav-container">
+        <a href="dashboard.html" class="nds-brand">
+          <img class="nds-brand-logo" src="../../../design-system/assets/img/palm_swords.svg" width="40" height="40" alt="شعار المملكة العربية السعودية" data-en-alt="Emblem of Saudi Arabia">
+          <span class="nds-brand-name"><span data-en="GeoAssets">جيو أصول</span>
+            <span class="nds-brand-slogan" data-en="Geographic asset management">إدارة الأصول الجغرافية</span>
+          </span>
+        </a>
+        <div class="nds-nav-collapse" id="nds-nav-collapse">
+          <div class="nds-nav-collapse-content">
+            <ul class="nds-nav-actions">
+              <li class="nds-nav-item nds-icon-only" id="nav-language">
+                <a href="#" class="nds-nav-link nds-btn nds-subtle nds-indicator" data-lang-toggle title="English" data-en-title="العربية" lang="en"><i class="nds-icon nds-hgi-translation" aria-hidden="true"></i><span class="nds-label" data-hidden="sm md sr" data-en="العربية">English</span></a>
+              </li>
+              <li class="nds-nav-item nds-has-menu nds-icon-only" id="nav-user">
+                <button type="button" class="nds-nav-link nds-btn nds-subtle nds-lg nds-indicator" title="حساب سارة العتيبي" data-en-title="Sara Alotaibi account" aria-expanded="false"><i class="nds-icon nds-hgi-user-circle" aria-hidden="true"></i><span class="nds-label" data-hidden="sm md sr" data-en="Sara Alotaibi">سارة العتيبي</span></button>
+                <div class="nds-nav-menu nds-fit" hidden>
+                  <div class="nds-nav-menu-content">
+                    <div class="nds-nav-column">
+                      <div class="nds-persona nds-sm">
+                        <div class="nds-persona-info">
+                          <span class="nds-persona-name" data-en="Sara Alotaibi">سارة العتيبي</span>
+                          <span class="nds-persona-role nds-truncate" data-en="Administrator">مدير النظام</span>
+                        </div>
+                        <hr class="nds-divider">
+                        <div class="nds-persona-action">
+                          <a href="sign-in.html" class="nds-btn nds-subtle nds-destructive nds-nav-menu-item">
+                            <i class="nds-icon nds-hgi-logout-01" aria-hidden="true"></i>
+                            <span class="nds-label" data-en="Sign out">تسجيل الخروج</span>
+                          </a>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </nav>
+  </header>
+  <!-- /partial:site-header-admin -->
+  <main>
+    <div class="nds-content-layout nds-has-sidemenu nds-full-width">
+      <!-- partial:side-menu-admin -->
+      <aside class="nds-sidemenu" aria-label="القائمة الجانبية" data-en-aria-label="Side menu">
+        <button type="button" class="nds-sidemenu-toggle nds-btn nds-peek" aria-label="أقسام النظام" data-en-aria-label="System sections" aria-expanded="false">
+          <i class="nds-icon nds-hgi-menu-02" aria-hidden="true"></i>
+          <span class="nds-label nds-truncate" data-en="Sections">الأقسام</span>
+        </button>
+        <nav class="nds-drawer nds-divided nds-lined" aria-label="أقسام النظام" data-en-aria-label="System sections">
+          <ul class="nds-drawer-list">
+            <li>
+              <a class="nds-btn nds-subtle nds-indicator" href="dashboard.html">
+                <i class="nds-icon nds-hgi-dashboard-square-01" aria-hidden="true"></i>
+                <span class="nds-label" data-en="Dashboard">لوحة المؤشرات</span>
+              </a>
+            </li>
+            <li>
+              <a class="nds-btn nds-subtle nds-indicator" href="assets.html">
+                <i class="nds-icon nds-hgi-location-01" aria-hidden="true"></i>
+                <span class="nds-label" data-en="Assets">الأصول</span>
+              </a>
+            </li>
+            <li>
+              <a class="nds-btn nds-subtle nds-indicator" href="asset-register.html">
+                <i class="nds-icon nds-hgi-plus-sign" aria-hidden="true"></i>
+                <span class="nds-label" data-en="Register asset">تسجيل أصل</span>
+              </a>
+            </li>
+            <li>
+              <a class="nds-btn nds-subtle nds-indicator" href="categories.html">
+                <i class="nds-icon nds-hgi-bookmark-01" aria-hidden="true"></i>
+                <span class="nds-label" data-en="Categories">التصنيفات</span>
+              </a>
+            </li>
+            <li>
+              <a class="nds-btn nds-subtle nds-indicator" href="users.html">
+                <i class="nds-icon nds-hgi-user-circle" aria-hidden="true"></i>
+                <span class="nds-label" data-en="Users">المستخدمون</span>
+              </a>
+            </li>
+          </ul>
+        </nav>
+      </aside>
+      <!-- /partial:side-menu-admin -->
+      <div class="nds-content" id="main-content">
+        <section class="nds-hero-section nds-sub">
+          <div class="nds-section-wrapper">
+            <div class="nds-section-head">
+              <h1 class="nds-section-title" data-en="Categories">التصنيفات</h1>
+              <p class="nds-section-description" data-en="Each category has an Arabic name and an English name. A category used by any asset cannot be deleted.">لكل تصنيف اسم بالعربية واسم بالإنجليزية. لا يمكن حذف تصنيف يستخدمه أي أصل.</p>
+            </div>
+            <div class="nds-section-action">
+              <a href="category-form.html" class="nds-btn nds-primary">
+                <i class="nds-icon nds-hgi-plus-sign" aria-hidden="true"></i>
+                <span class="nds-label" data-en="Add category">إضافة تصنيف</span>
+              </a>
+            </div>
+          </div>
+        </section>
+
+        <section class="nds-content-section" aria-labelledby="categories-title">
+          <div class="nds-section-wrapper">
+            <div class="nds-section-head">
+              <h2 class="nds-section-title" id="categories-title" data-en="Category list">قائمة التصنيفات</h2>
+            </div>
+            <div class="nds-section-body">
+              <div class="nds-flex nds-col">
+                <div class="nds-alert nds-card nds-inline" data-status="error" role="alert">
+                  <span class="nds-feedback nds-alert-icon">
+                    <span class="nds-feedback-icon"><i class="nds-icon" aria-hidden="true"></i></span>
+                  </span>
+                  <div class="nds-alert-content">
+                    <div class="nds-alert-text">
+                      <span class="nds-alert-title" data-en="Category not deleted:">لم يُحذف التصنيف:</span>
+                      <p class="nds-alert-description" data-en="“Street-light poles” is used by assets (active or deleted). You can rename it instead.">«أعمدة إنارة» مستخدم في أصول (نشطة أو محذوفة). يمكنك تغيير اسمه بدلاً من حذفه.</p>
+                    </div>
+                  </div>
+                  <button type="button" class="nds-btn nds-subtle nds-icon-only nds-alert-close" aria-label="إغلاق التنبيه" data-en-aria-label="Close alert">
+                    <i class="nds-icon nds-hgi-cancel-01" aria-hidden="true"></i>
+                  </button>
+                </div>
+
+                <div class="nds-table-wrapper">
+                  <table class="nds-table" data-nds-table-initialized="true">
+                    <caption data-en="6 categories">6 تصنيفات</caption>
+                    <thead>
+                      <tr>
+                        <th scope="col" data-en="Arabic name">الاسم بالعربية</th>
+                        <th scope="col" data-en="English name">الاسم بالإنجليزية</th>
+                        <th scope="col" class="nds-actions-column" data-en="Actions">الإجراءات</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr>
+                        <td lang="ar">أعمدة إنارة</td>
+                        <td lang="en">Street-light poles</td>
+                        <td class="nds-actions-column">
+                          <div class="nds-table-actions">
+                            <a href="category-form.html" class="nds-btn nds-subtle nds-md nds-icon-only" aria-label="تعديل اسم التصنيف أعمدة إنارة" data-en-aria-label="Rename category Street-light poles"><i class="nds-icon nds-hgi-edit-02" aria-hidden="true"></i></a>
+                            <button type="button" class="nds-btn nds-subtle nds-md nds-icon-only nds-destructive" aria-label="حذف التصنيف أعمدة إنارة" data-en-aria-label="Delete category Street-light poles"><i class="nds-icon nds-hgi-delete-02" aria-hidden="true"></i></button>
+                          </div>
+                        </td>
+                      </tr>
+                      <tr>
+                        <td lang="ar">حاويات نفايات</td>
+                        <td lang="en">Waste containers</td>
+                        <td class="nds-actions-column">
+                          <div class="nds-table-actions">
+                            <a href="category-form.html" class="nds-btn nds-subtle nds-md nds-icon-only" aria-label="تعديل اسم التصنيف حاويات نفايات" data-en-aria-label="Rename category Waste containers"><i class="nds-icon nds-hgi-edit-02" aria-hidden="true"></i></a>
+                            <button type="button" class="nds-btn nds-subtle nds-md nds-icon-only nds-destructive" aria-label="حذف التصنيف حاويات نفايات" data-en-aria-label="Delete category Waste containers"><i class="nds-icon nds-hgi-delete-02" aria-hidden="true"></i></button>
+                          </div>
+                        </td>
+                      </tr>
+                      <tr>
+                        <td lang="ar">إشارات مرور</td>
+                        <td lang="en">Traffic signals</td>
+                        <td class="nds-actions-column">
+                          <div class="nds-table-actions">
+                            <a href="category-form.html" class="nds-btn nds-subtle nds-md nds-icon-only" aria-label="تعديل اسم التصنيف إشارات مرور" data-en-aria-label="Rename category Traffic signals"><i class="nds-icon nds-hgi-edit-02" aria-hidden="true"></i></a>
+                            <button type="button" class="nds-btn nds-subtle nds-md nds-icon-only nds-destructive" aria-label="حذف التصنيف إشارات مرور" data-en-aria-label="Delete category Traffic signals"><i class="nds-icon nds-hgi-delete-02" aria-hidden="true"></i></button>
+                          </div>
+                        </td>
+                      </tr>
+                      <tr>
+                        <td lang="ar">لوحات إرشادية</td>
+                        <td lang="en">Guide signs</td>
+                        <td class="nds-actions-column">
+                          <div class="nds-table-actions">
+                            <a href="category-form.html" class="nds-btn nds-subtle nds-md nds-icon-only" aria-label="تعديل اسم التصنيف لوحات إرشادية" data-en-aria-label="Rename category Guide signs"><i class="nds-icon nds-hgi-edit-02" aria-hidden="true"></i></a>
+                            <button type="button" class="nds-btn nds-subtle nds-md nds-icon-only nds-destructive" aria-label="حذف التصنيف لوحات إرشادية" data-en-aria-label="Delete category Guide signs"><i class="nds-icon nds-hgi-delete-02" aria-hidden="true"></i></button>
+                          </div>
+                        </td>
+                      </tr>
+                      <tr>
+                        <td lang="ar">مقاعد عامة</td>
+                        <td lang="en">Public benches</td>
+                        <td class="nds-actions-column">
+                          <div class="nds-table-actions">
+                            <a href="category-form.html" class="nds-btn nds-subtle nds-md nds-icon-only" aria-label="تعديل اسم التصنيف مقاعد عامة" data-en-aria-label="Rename category Public benches"><i class="nds-icon nds-hgi-edit-02" aria-hidden="true"></i></a>
+                            <button type="button" class="nds-btn nds-subtle nds-md nds-icon-only nds-destructive" aria-label="حذف التصنيف مقاعد عامة" data-en-aria-label="Delete category Public benches"><i class="nds-icon nds-hgi-delete-02" aria-hidden="true"></i></button>
+                          </div>
+                        </td>
+                      </tr>
+                      <tr>
+                        <td lang="ar">نوافير</td>
+                        <td lang="en">Fountains</td>
+                        <td class="nds-actions-column">
+                          <div class="nds-table-actions">
+                            <a href="category-form.html" class="nds-btn nds-subtle nds-md nds-icon-only" aria-label="تعديل اسم التصنيف نوافير" data-en-aria-label="Rename category Fountains"><i class="nds-icon nds-hgi-edit-02" aria-hidden="true"></i></a>
+                            <button type="button" class="nds-btn nds-subtle nds-md nds-icon-only nds-destructive" aria-label="حذف التصنيف نوافير" data-en-aria-label="Delete category Fountains"><i class="nds-icon nds-hgi-delete-02" aria-hidden="true"></i></button>
+                          </div>
+                        </td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+      </div>
+    </div>
+  </main>
+</body>
+</html>

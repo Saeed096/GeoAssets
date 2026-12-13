@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<!--
+  Screen: User accounts / المستخدمون
+  Features: F-02 (list, create, edit, deactivate / reactivate, reset password; no delete), F-11 (bilingual), F-12 (accessibility)
+  Roles: Administrator only (BR-1)
+  States shown: list of accounts, signed in as Sara (her own row cannot be deactivated or change role, BR-16).
+                The reset-password dialog is on components.html ("Modal").
+  Source: design-system/ (NDS-vanilla 779e1b2): tbl-standard, tag-status, btn-standard, pg-buttons
+-->
+<html lang="ar" dir="rtl" data-nds-loaded data-nds-i18n>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="geoassets:features" content="F-02, F-11, F-12">
+  <title data-en="Users — GeoAssets">المستخدمون — جيو أصول</title>
+  <link rel="stylesheet" href="../../../design-system/assets/css/nds.css">
+  <script src="assets/lang-toggle.js" defer></script>
+</head>
+<body>
+  <a class="nds-skip-link" href="#main-content" data-en="Skip to main content">انتقل إلى المحتوى الرئيسي</a>
+  <!-- partial:site-header-admin -->
+  <header>
+    <nav class="nds-main-nav nds-content-wrapper" id="nds-main-nav" aria-label="التنقل الرئيسي" data-en-aria-label="Primary navigation">
+      <div class="nds-nav-container">
+        <a href="dashboard.html" class="nds-brand">
+          <img class="nds-brand-logo" src="../../../design-system/assets/img/palm_swords.svg" width="40" height="40" alt="شعار المملكة العربية السعودية" data-en-alt="Emblem of Saudi Arabia">
+          <span class="nds-brand-name"><span data-en="GeoAssets">جيو أصول</span>
+            <span class="nds-brand-slogan" data-en="Geographic asset management">إدارة الأصول الجغرافية</span>
+          </span>
+        </a>
+        <div class="nds-nav-collapse" id="nds-nav-collapse">
+          <div class="nds-nav-collapse-content">
+            <ul class="nds-nav-actions">
+              <li class="nds-nav-item nds-icon-only" id="nav-language">
+                <a href="#" class="nds-nav-link nds-btn nds-subtle nds-indicator" data-lang-toggle title="English" data-en-title="العربية" lang="en"><i class="nds-icon nds-hgi-translation" aria-hidden="true"></i><span class="nds-label" data-hidden="sm md sr" data-en="العربية">English</span></a>
+              </li>
+              <li class="nds-nav-item nds-has-menu nds-icon-only" id="nav-user">
+                <button type="button" class="nds-nav-link nds-btn nds-subtle nds-lg nds-indicator" title="حساب سارة العتيبي" data-en-title="Sara Alotaibi account" aria-expanded="false"><i class="nds-icon nds-hgi-user-circle" aria-hidden="true"></i><span class="nds-label" data-hidden="sm md sr" data-en="Sara Alotaibi">سارة العتيبي</span></button>
+                <div class="nds-nav-menu nds-fit" hidden>
+                  <div class="nds-nav-menu-content">
+                    <div class="nds-nav-column">
+                      <div class="nds-persona nds-sm">
+                        <div class="nds-persona-info">
+                          <span class="nds-persona-name" data-en="Sara Alotaibi">سارة العتيبي</span>
+                          <span class="nds-persona-role nds-truncate" data-en="Administrator">مدير النظام</span>
+                        </div>
+                        <hr class="nds-divider">
+                        <div class="nds-persona-action">
+                          <a href="sign-in.html" class="nds-btn nds-subtle nds-destructive nds-nav-menu-item">
+                            <i class="nds-icon nds-hgi-logout-01" aria-hidden="true"></i>
+                            <span class="nds-label" data-en="Sign out">تسجيل الخروج</span>
+                          </a>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </nav>
+  </header>
+  <!-- /partial:site-header-admin -->
+  <main>
+    <div class="nds-content-layout nds-has-sidemenu nds-full-width">
+      <!-- partial:side-menu-admin -->
+      <aside class="nds-sidemenu" aria-label="القائمة الجانبية" data-en-aria-label="Side menu">
+        <button type="button" class="nds-sidemenu-toggle nds-btn nds-peek" aria-label="أقسام النظام" data-en-aria-label="System sections" aria-expanded="false">
+          <i class="nds-icon nds-hgi-menu-02" aria-hidden="true"></i>
+          <span class="nds-label nds-truncate" data-en="Sections">الأقسام</span>
+        </button>
+        <nav class="nds-drawer nds-divided nds-lined" aria-label="أقسام النظام" data-en-aria-label="System sections">
+          <ul class="nds-drawer-list">
+            <li>
+              <a class="nds-btn nds-subtle nds-indicator" href="dashboard.html">
+                <i class="nds-icon nds-hgi-dashboard-square-01" aria-hidden="true"></i>
+                <span class="nds-label" data-en="Dashboard">لوحة المؤشرات</span>
+              </a>
+            </li>
+            <li>
+              <a class="nds-btn nds-subtle nds-indicator" href="assets.html">
+                <i class="nds-icon nds-hgi-location-01" aria-hidden="true"></i>
+                <span class="nds-label" data-en="Assets">الأصول</span>
+              </a>
+            </li>
+            <li>
+              <a class="nds-btn nds-subtle nds-indicator" href="asset-register.html">
+                <i class="nds-icon nds-hgi-plus-sign" aria-hidden="true"></i>
+                <span class="nds-label" data-en="Register asset">تسجيل أصل</span>
+              </a>
+            </li>
+            <li>
+              <a class="nds-btn nds-subtle nds-indicator" href="categories.html">
+                <i class="nds-icon nds-hgi-bookmark-01" aria-hidden="true"></i>
+                <span class="nds-label" data-en="Categories">التصنيفات</span>
+              </a>
+            </li>
+            <li>
+              <a class="nds-btn nds-subtle nds-indicator" href="users.html">
+                <i class="nds-icon nds-hgi-user-circle" aria-hidden="true"></i>
+                <span class="nds-label" data-en="Users">المستخدمون</span>
+              </a>
+            </li>
+          </ul>
+        </nav>
+      </aside>
+      <!-- /partial:side-menu-admin -->
+      <div class="nds-content" id="main-content">
+        <section class="nds-hero-section nds-sub">
+          <div class="nds-section-wrapper">
+            <div class="nds-section-head">
+              <h1 class="nds-section-title" data-en="Users">المستخدمون</h1>
+              <p class="nds-section-description" data-en="Accounts are never deleted: deactivate them instead. At least one active administrator must remain.">لا تُحذف الحسابات، بل تُوقَف. يجب أن يبقى مدير نشط واحد على الأقل.</p>
+            </div>
+            <div class="nds-section-action">
+              <a href="user-form.html" class="nds-btn nds-primary">
+                <i class="nds-icon nds-hgi-plus-sign" aria-hidden="true"></i>
+                <span class="nds-label" data-en="Create user">إنشاء مستخدم</span>
+              </a>
+            </div>
+          </div>
+        </section>
+
+        <section class="nds-content-section" aria-labelledby="users-title">
+          <div class="nds-section-wrapper">
+            <div class="nds-section-head">
+              <h2 class="nds-section-title" id="users-title" data-en="User accounts">حسابات المستخدمين</h2>
+            </div>
+            <div class="nds-section-body">
+              <div class="nds-toolbar">
+                <div class="nds-toolbar-row">
+                  <div class="nds-toolbar-start">
+                    <span class="nds-toolbar-text" data-en="Showing 1–5 of 24 accounts">عرض 1–5 من 24 حساباً</span>
+                  </div>
+                </div>
+              </div>
+              <div class="nds-table-wrapper">
+                <table class="nds-table" data-nds-table-initialized="true">
+                  <caption data-en="User accounts">حسابات المستخدمين</caption>
+                  <thead>
+                    <tr>
+                      <th scope="col" data-en="Username">اسم المستخدم</th>
+                      <th scope="col" data-en="Role">الدور</th>
+                      <th scope="col" data-en="State">الحالة</th>
+                      <th scope="col" class="nds-actions-column" data-en="Actions">الإجراءات</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td><span lang="en">s.alotaibi</span> <span class="nds-tag nds-sm"><span class="nds-label" data-en="You">أنت</span></span></td>
+                      <td data-en="Administrator">مدير النظام</td>
+                      <td><span class="nds-tag nds-sm" data-status="success"><span class="nds-label" data-en="Active">نشط</span></span></td>
+                      <td class="nds-actions-column">
+                        <div class="nds-table-actions">
+                          <a href="user-form.html" class="nds-btn nds-subtle nds-md" aria-label="تعديل s.alotaibi" data-en-aria-label="Edit s.alotaibi"><i class="nds-icon nds-hgi-edit-02" aria-hidden="true"></i><span class="nds-label" data-en="Edit">تعديل</span></a>
+                          <button type="button" class="nds-btn nds-subtle nds-md" disabled aria-describedby="self-note"><span class="nds-label" data-en="Deactivate">إيقاف</span></button>
+                        </div>
+                      </td>
+                    </tr>
+                    <tr>
+                      <td><span lang="en">k.alshehri</span></td>
+                      <td data-en="Viewer">مشاهد</td>
+                      <td><span class="nds-tag nds-sm" data-status="success"><span class="nds-label" data-en="Active">نشط</span></span></td>
+                      <td class="nds-actions-column">
+                        <div class="nds-table-actions">
+                          <a href="user-form.html" class="nds-btn nds-subtle nds-md" aria-label="تعديل k.alshehri" data-en-aria-label="Edit k.alshehri"><i class="nds-icon nds-hgi-edit-02" aria-hidden="true"></i><span class="nds-label" data-en="Edit">تعديل</span></a>
+                          <button type="button" class="nds-btn nds-subtle nds-md" aria-label="إعادة تعيين كلمة مرور k.alshehri" data-en-aria-label="Reset password for k.alshehri"><i class="nds-icon nds-hgi-lock-password" aria-hidden="true"></i><span class="nds-label" data-en="Reset password">إعادة تعيين</span></button>
+                          <button type="button" class="nds-btn nds-subtle nds-md nds-destructive" aria-label="إيقاف k.alshehri" data-en-aria-label="Deactivate k.alshehri"><span class="nds-label" data-en="Deactivate">إيقاف</span></button>
+                        </div>
+                      </td>
+                    </tr>
+                    <tr>
+                      <td><span lang="en">m.alqahtani</span></td>
+                      <td data-en="Administrator">مدير النظام</td>
+                      <td><span class="nds-tag nds-sm" data-status="success"><span class="nds-label" data-en="Active">نشط</span></span></td>
+                      <td class="nds-actions-column">
+                        <div class="nds-table-actions">
+                          <a href="user-form.html" class="nds-btn nds-subtle nds-md" aria-label="تعديل m.alqahtani" data-en-aria-label="Edit m.alqahtani"><i class="nds-icon nds-hgi-edit-02" aria-hidden="true"></i><span class="nds-label" data-en="Edit">تعديل</span></a>
+                          <button type="button" class="nds-btn nds-subtle nds-md" aria-label="إعادة تعيين كلمة مرور m.alqahtani" data-en-aria-label="Reset password for m.alqahtani"><i class="nds-icon nds-hgi-lock-password" aria-hidden="true"></i><span class="nds-label" data-en="Reset password">إعادة تعيين</span></button>
+                          <button type="button" class="nds-btn nds-subtle nds-md nds-destructive" aria-label="إيقاف m.alqahtani" data-en-aria-label="Deactivate m.alqahtani"><span class="nds-label" data-en="Deactivate">إيقاف</span></button>
+                        </div>
+                      </td>
+                    </tr>
+                    <tr>
+                      <td><span lang="en">n.alharbi</span></td>
+                      <td data-en="Viewer">مشاهد</td>
+                      <td><span class="nds-tag nds-sm" data-status="neutral"><span class="nds-label" data-en="Deactivated">موقوف</span></span></td>
+                      <td class="nds-actions-column">
+                        <div class="nds-table-actions">
+                          <a href="user-form.html" class="nds-btn nds-subtle nds-md" aria-label="تعديل n.alharbi" data-en-aria-label="Edit n.alharbi"><i class="nds-icon nds-hgi-edit-02" aria-hidden="true"></i><span class="nds-label" data-en="Edit">تعديل</span></a>
+                          <button type="button" class="nds-btn nds-subtle nds-md" aria-label="إعادة تعيين كلمة مرور n.alharbi" data-en-aria-label="Reset password for n.alharbi"><i class="nds-icon nds-hgi-lock-password" aria-hidden="true"></i><span class="nds-label" data-en="Reset password">إعادة تعيين</span></button>
+                          <button type="button" class="nds-btn nds-subtle nds-md" aria-label="إعادة تفعيل n.alharbi" data-en-aria-label="Reactivate n.alharbi"><span class="nds-label" data-en="Reactivate">إعادة تفعيل</span></button>
+                        </div>
+                      </td>
+                    </tr>
+                    <tr>
+                      <td><span lang="en">a.alzahrani</span></td>
+                      <td data-en="Viewer">مشاهد</td>
+                      <td><span class="nds-tag nds-sm" data-status="success"><span class="nds-label" data-en="Active">نشط</span></span></td>
+                      <td class="nds-actions-column">
+                        <div class="nds-table-actions">
+                          <a href="user-form.html" class="nds-btn nds-subtle nds-md" aria-label="تعديل a.alzahrani" data-en-aria-label="Edit a.alzahrani"><i class="nds-icon nds-hgi-edit-02" aria-hidden="true"></i><span class="nds-label" data-en="Edit">تعديل</span></a>
+                          <button type="button" class="nds-btn nds-subtle nds-md" aria-label="إعادة تعيين كلمة مرور a.alzahrani" data-en-aria-label="Reset password for a.alzahrani"><i class="nds-icon nds-hgi-lock-password" aria-hidden="true"></i><span class="nds-label" data-en="Reset password">إعادة تعيين</span></button>
+                          <button type="button" class="nds-btn nds-subtle nds-md nds-destructive" aria-label="إيقاف a.alzahrani" data-en-aria-label="Deactivate a.alzahrani"><span class="nds-label" data-en="Deactivate">إيقاف</span></button>
+                        </div>
+                      </td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+              <p class="nds-note" id="self-note" data-en="You cannot deactivate your own account or change your own role.">لا يمكنك إيقاف حسابك أو تغيير دورك بنفسك.</p>
+              <nav class="nds-pagination" aria-label="صفحات قائمة المستخدمين" data-en-aria-label="User list pages">
+                <ul class="nds-pagination-list">
+                  <li class="nds-pagination-item nds-pagination-prev">
+                    <button type="button" class="nds-btn nds-subtle nds-icon-only" aria-label="الصفحة السابقة" data-en-aria-label="Previous page" disabled>
+                      <i class="nds-icon nds-hgi-arrow-prev-01" aria-hidden="true"></i>
+                    </button>
+                  </li>
+                  <li class="nds-pagination-item">
+                    <button type="button" class="nds-btn nds-subtle nds-indicator" aria-current="page" aria-label="الصفحة 1" data-en-aria-label="Page 1"><span class="nds-label">1</span></button>
+                  </li>
+                  <li class="nds-pagination-item">
+                    <button type="button" class="nds-btn nds-subtle nds-indicator" aria-label="الصفحة 2" data-en-aria-label="Page 2"><span class="nds-label">2</span></button>
+                  </li>
+                  <li class="nds-pagination-item">
+                    <button type="button" class="nds-btn nds-subtle nds-indicator" aria-label="الصفحة 3" data-en-aria-label="Page 3"><span class="nds-label">3</span></button>
+                  </li>
+                  <li class="nds-pagination-item">
+                    <button type="button" class="nds-btn nds-subtle nds-indicator" aria-label="الصفحة 4" data-en-aria-label="Page 4"><span class="nds-label">4</span></button>
+                  </li>
+                  <li class="nds-pagination-item">
+                    <button type="button" class="nds-btn nds-subtle nds-indicator" aria-label="الصفحة 5، الأخيرة" data-en-aria-label="Page 5, last"><span class="nds-label">5</span></button>
+                  </li>
+                  <li class="nds-pagination-item nds-pagination-next">
+                    <button type="button" class="nds-btn nds-subtle nds-icon-only" aria-label="الصفحة التالية" data-en-aria-label="Next page">
+                      <i class="nds-icon nds-hgi-arrow-next-01" aria-hidden="true"></i>
+                    </button>
+                  </li>
+                </ul>
+              </nav>
+            </div>
+          </div>
+        </section>
+      </div>
+    </div>
+  </main>
+</body>
+</html>

@@ -1,0 +1,790 @@
+<!DOCTYPE html>
+<!--
+  Page: GeoAssets UI components and states / مكوّنات واجهة جيو أصول وحالاتها
+  Features: every feature with a screen. F-01..F-13 (F-14 has no screen)
+  Purpose: the full inventory of the NDS components the GeoAssets screens use, with each state those features need.
+           Screens are composed only from what is on this page. Update it when a screen starts using a new component
+           or state.
+  Static: the NDS JavaScript is not loaded (D-003). States are written in markup: open menus and dialogs are drawn
+          as cards, and the stamps the NDS scripts would add (data-nds-table-initialized, data-nds-breadcrumb-initialized)
+          are written by hand.
+  Source: design-system/ (NDS-vanilla 779e1b2), see design-system/README.md
+  Decisions: D-003 (tooling), D-004 (DGA identity), D-005 (map gap)
+-->
+<html lang="ar" dir="rtl" data-nds-loaded data-nds-i18n>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="geoassets:features" content="F-01, F-02, F-03, F-04, F-05, F-06, F-07, F-08, F-09, F-10, F-11, F-12, F-13">
+  <title data-en="UI components — GeoAssets">مكوّنات الواجهة — جيو أصول</title>
+  <link rel="stylesheet" href="../../../design-system/assets/css/nds.css">
+  <script src="assets/lang-toggle.js" defer></script>
+</head>
+<body>
+  <a class="nds-skip-link" href="#main-content" data-en="Skip to main content">انتقل إلى المحتوى الرئيسي</a>
+  <!-- partial:header-guest -->
+  <header>
+    <nav class="nds-main-nav nds-content-wrapper" id="nds-main-nav" aria-label="التنقل الرئيسي" data-en-aria-label="Primary navigation">
+      <div class="nds-nav-container">
+        <a href="sign-in.html" class="nds-brand">
+          <img class="nds-brand-logo" src="../../../design-system/assets/img/palm_swords.svg" width="40" height="40" alt="شعار المملكة العربية السعودية" data-en-alt="Emblem of Saudi Arabia">
+          <span class="nds-brand-name"><span data-en="GeoAssets">جيو أصول</span>
+            <span class="nds-brand-slogan" data-en="Geographic asset management">إدارة الأصول الجغرافية</span>
+          </span>
+        </a>
+        <div class="nds-nav-collapse" id="nds-nav-collapse">
+          <div class="nds-nav-collapse-content">
+            <ul class="nds-nav-actions">
+              <li class="nds-nav-item nds-icon-only" id="nav-language">
+                <a href="#" class="nds-nav-link nds-btn nds-subtle nds-indicator" data-lang-toggle title="English" data-en-title="العربية" lang="en"><i class="nds-icon nds-hgi-translation" aria-hidden="true"></i><span class="nds-label" data-hidden="sm md sr" data-en="العربية">English</span></a>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </nav>
+  </header>
+  <!-- /partial:header-guest -->
+  <main>
+    <div class="nds-content-layout">
+      <div class="nds-content" id="main-content">
+        <section class="nds-hero-section nds-sub">
+          <div class="nds-section-wrapper">
+            <div class="nds-section-head">
+              <h1 class="nds-section-title" data-en="GeoAssets UI components and states">مكوّنات واجهة جيو أصول وحالاتها</h1>
+              <p class="nds-section-description" data-en="Every component the GeoAssets screens use, taken from the DGA design system copy in design-system/ (NDS-vanilla 779e1b2), with the states the features need.">كل مكوّن تستخدمه شاشات جيو أصول، مأخوذ من نسخة نظام التصميم الوطني في مجلد design-system (NDS-vanilla 779e1b2)، مع الحالات التي تحتاجها الميزات.</p>
+            </div>
+          </div>
+        </section>
+
+        <!-- ============ Notes ============ -->
+        <section class="nds-content-section" aria-labelledby="notes-title">
+          <div class="nds-section-wrapper">
+            <div class="nds-section-head">
+              <h2 class="nds-section-title" id="notes-title" data-en="Read first">اقرأ أولاً</h2>
+            </div>
+            <div class="nds-section-body">
+              <div class="nds-flex nds-col">
+                <div class="nds-alert nds-card" data-status="info" role="note">
+                  <span class="nds-feedback nds-alert-icon"><span class="nds-feedback-icon"><i class="nds-icon" aria-hidden="true"></i></span></span>
+                  <div class="nds-alert-content">
+                    <div class="nds-alert-text">
+                      <span class="nds-alert-title" data-en="Visual identity (D-004)">الهوية البصرية (D-004)</span>
+                      <p class="nds-alert-description" data-en="These designs use the full DGA identity: theme, IBM Plex Sans Arabic and the national emblem. D-004 was accepted on 12/12/2026 because the client is a Saudi government entity. design-system/ is an unofficial copy: check it against design.dga.gov.sa before implementation.">تستخدم هذه التصاميم هوية هيئة الحكومة الرقمية كاملة: الألوان وخط IBM Plex Sans Arabic والشعار الوطني. اعتُمد القرار D-004 في 12/12/2026 لأن العميل جهة حكومية سعودية. مجلد design-system نسخة غير رسمية: تُراجَع مقابل design.dga.gov.sa قبل التنفيذ.</p>
+                    </div>
+                  </div>
+                </div>
+                <div class="nds-alert nds-card" data-status="warning" role="note">
+                  <span class="nds-feedback nds-alert-icon"><span class="nds-feedback-icon"><i class="nds-icon" aria-hidden="true"></i></span></span>
+                  <div class="nds-alert-content">
+                    <div class="nds-alert-text">
+                      <span class="nds-alert-title" data-en="Missing component: the map (D-005)">مكوّن ناقص: الخريطة (D-005)</span>
+                      <p class="nds-alert-description" data-en="NDS has no map component. Map areas are labelled placeholders surrounded by real NDS controls; the map library is chosen in D-001.">لا يوجد في NDS مكوّن خريطة. مناطق الخريطة أماكن مؤقتة معلَّمة، حولها أزرار وعناصر NDS حقيقية، وتُختار مكتبة الخرائط في D-001.</p>
+                    </div>
+                  </div>
+                </div>
+                <p class="nds-note" data-en="Keyboard focus uses the NDS focus ring on every control; it is never removed (AX-5). Hover colours come from NDS and cannot be shown in a static page.">التركيز بلوحة المفاتيح يظهر بإطار NDS على كل عنصر، ولا يُزال أبداً (AX-5). ألوان التمرير بالماوس من NDS ولا تظهر في صفحة ثابتة.</p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ============ Status tags ============ -->
+        <section class="nds-content-section" aria-labelledby="tags-title">
+          <div class="nds-section-wrapper">
+            <div class="nds-section-head">
+              <h2 class="nds-section-title" id="tags-title" data-en="Tag — asset status and account state">الوسم (Tag) — حالة الأصل وحالة الحساب</h2>
+              <p class="nds-section-description" data-en="components/tag.md · tag-single + tag-icon · F-02, F-04, F-05, F-07, F-08, F-09">components/tag.md · tag-single + tag-icon · F-02، F-04، F-05، F-07، F-08، F-09</p>
+            </div>
+            <div class="nds-section-body">
+              <div class="nds-flex nds-col">
+                <h3 data-en="Asset status: colour, icon and text (plan choice 3-A, AX-3)">حالة الأصل: لون وأيقونة ونص (اختيار الخطة 3-أ، AX-3)</h3>
+                <div class="nds-table-wrapper">
+                  <table class="nds-table" data-nds-table-initialized="true">
+                    <caption data-en="The three fixed statuses and how they are drawn">الحالات الثلاث الثابتة وطريقة عرضها</caption>
+                    <thead>
+                      <tr>
+                        <th scope="col" data-en="Status">الحالة</th>
+                        <th scope="col" data-en="Meaning">المعنى</th>
+                        <th scope="col" data-en="Tag (size SM in tables)">الوسم (حجم SM في الجداول)</th>
+                        <th scope="col" data-en="Colour and icon class">اللون وفئة الأيقونة</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr>
+                        <td data-en="Good">بحالة جيدة</td>
+                        <td data-en="Suitable for use; no maintenance needed">صالح للاستخدام ولا يحتاج إلى صيانة</td>
+                        <td><span class="nds-tag nds-green nds-sm"><i class="nds-icon nds-hgi-checkmark-circle-02" aria-hidden="true"></i><span class="nds-label" data-en="Good">بحالة جيدة</span></span></td>
+                        <td><code lang="en">nds-green · nds-hgi-checkmark-circle-02</code></td>
+                      </tr>
+                      <tr>
+                        <td data-en="Needs maintenance">يحتاج إلى صيانة</td>
+                        <td data-en="Needs maintenance or repair">يحتاج إلى صيانة أو إصلاح</td>
+                        <td><span class="nds-tag nds-yellow nds-sm"><i class="nds-icon nds-hgi-alert-circle" aria-hidden="true"></i><span class="nds-label" data-en="Needs maintenance">يحتاج إلى صيانة</span></span></td>
+                        <td><code lang="en">nds-yellow · nds-hgi-alert-circle</code></td>
+                      </tr>
+                      <tr>
+                        <td data-en="Out of service">خارج الخدمة</td>
+                        <td data-en="Not available for use or operation; still active and counted (BR-6)">غير متاح للاستخدام أو التشغيل، ويبقى نشطاً ومحسوباً (BR-6)</td>
+                        <td><span class="nds-tag nds-red nds-sm"><i class="nds-icon nds-hgi-cancel-circle" aria-hidden="true"></i><span class="nds-label" data-en="Out of service">خارج الخدمة</span></span></td>
+                        <td><code lang="en">nds-red · nds-hgi-cancel-circle</code></td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+                <h3 data-en="Default size (MD), for details pages">الحجم الافتراضي (MD) لصفحات التفاصيل</h3>
+                <div class="nds-tags">
+                  <span class="nds-tag nds-green"><i class="nds-icon nds-hgi-checkmark-circle-02" aria-hidden="true"></i><span class="nds-label" data-en="Good">بحالة جيدة</span></span>
+                  <span class="nds-tag nds-yellow"><i class="nds-icon nds-hgi-alert-circle" aria-hidden="true"></i><span class="nds-label" data-en="Needs maintenance">يحتاج إلى صيانة</span></span>
+                  <span class="nds-tag nds-red"><i class="nds-icon nds-hgi-cancel-circle" aria-hidden="true"></i><span class="nds-label" data-en="Out of service">خارج الخدمة</span></span>
+                </div>
+                <h3 data-en="Account state (tag-status, F-02)">حالة الحساب (tag-status، F-02)</h3>
+                <div class="nds-tags">
+                  <span class="nds-tag nds-sm" data-status="success"><span class="nds-label" data-en="Active">نشط</span></span>
+                  <span class="nds-tag nds-sm" data-status="neutral"><span class="nds-label" data-en="Deactivated">موقوف</span></span>
+                  <span class="nds-tag nds-sm"><span class="nds-label" data-en="You">أنت</span></span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ============ Buttons ============ -->
+        <section class="nds-content-section" aria-labelledby="buttons-title">
+          <div class="nds-section-wrapper">
+            <div class="nds-section-head">
+              <h2 class="nds-section-title" id="buttons-title" data-en="Button">الزر (Button)</h2>
+              <p class="nds-section-description" data-en="components/button.md · btn-standard, btn-icon, btn-group · every feature">components/button.md · btn-standard، btn-icon، btn-group · كل الميزات</p>
+            </div>
+            <div class="nds-section-body">
+              <div class="nds-flex nds-col">
+                <h3 data-en="Variants">الأنواع</h3>
+                <div class="nds-flex nds-wrap">
+                  <button type="button" class="nds-btn nds-primary"><span class="nds-label" data-en="Save asset">حفظ الأصل</span></button>
+                  <button type="button" class="nds-btn nds-secondary-outline"><span class="nds-label" data-en="Cancel">إلغاء</span></button>
+                  <button type="button" class="nds-btn nds-secondary"><i class="nds-icon nds-hgi-location-01" aria-hidden="true"></i><span class="nds-label" data-en="Place location at map centre">ضع الموقع في مركز الخريطة</span></button>
+                  <button type="button" class="nds-btn nds-neutral"><i class="nds-icon nds-hgi-filter" aria-hidden="true"></i><span class="nds-label" data-en="Filter">تصفية</span></button>
+                  <button type="button" class="nds-btn nds-subtle"><i class="nds-icon nds-hgi-edit-02" aria-hidden="true"></i><span class="nds-label" data-en="Edit">تعديل</span></button>
+                  <button type="button" class="nds-btn nds-primary nds-destructive"><span class="nds-label" data-en="Delete asset">حذف الأصل</span></button>
+                  <button type="button" class="nds-btn nds-secondary-outline nds-destructive"><i class="nds-icon nds-hgi-delete-02" aria-hidden="true"></i><span class="nds-label" data-en="Delete">حذف</span></button>
+                  <a href="#" class="nds-btn nds-secondary-outline nds-prev"><span class="nds-label" data-en="Back to the asset list">العودة إلى قائمة الأصول</span></a>
+                </div>
+                <h3 data-en="States">الحالات</h3>
+                <div class="nds-flex nds-wrap">
+                  <button type="button" class="nds-btn nds-primary" disabled><span class="nds-label" data-en="Disabled">غير متاح</span></button>
+                  <button type="button" class="nds-btn nds-primary nds-loading" disabled aria-busy="true"><span class="nds-label" data-en="Saving">جارٍ الحفظ</span></button>
+                  <button type="button" class="nds-btn nds-subtle nds-md" disabled><span class="nds-label" data-en="Deactivate (own account)">إيقاف (حسابك)</span></button>
+                </div>
+                <h3 data-en="Icon-only buttons (label kept for screen readers)">أزرار بأيقونة فقط (يبقى النص لقارئ الشاشة)</h3>
+                <div class="nds-flex nds-wrap">
+                  <div class="nds-btn-group">
+                    <button type="button" class="nds-btn nds-secondary-outline nds-icon-only"><i class="nds-icon nds-hgi-zoom-in-area" aria-hidden="true"></i><span class="nds-label" data-en="Zoom in">تكبير</span></button>
+                    <button type="button" class="nds-btn nds-secondary-outline nds-icon-only"><i class="nds-icon nds-hgi-zoom-out-area" aria-hidden="true"></i><span class="nds-label" data-en="Zoom out">تصغير</span></button>
+                    <button type="button" class="nds-btn nds-secondary-outline nds-icon-only"><i class="nds-icon nds-hgi-home-01" aria-hidden="true"></i><span class="nds-label" data-en="Show the whole Kingdom">عرض المملكة كاملة</span></button>
+                  </div>
+                  <button type="button" class="nds-btn nds-subtle nds-md nds-icon-only" aria-label="إظهار الأصل 100248 على الخريطة" data-en-aria-label="Show asset 100248 on the map"><i class="nds-icon nds-hgi-location-01" aria-hidden="true"></i></button>
+                  <button type="button" class="nds-btn nds-subtle nds-md nds-icon-only" aria-label="تعديل الأصل 100248" data-en-aria-label="Edit asset 100248"><i class="nds-icon nds-hgi-edit-02" aria-hidden="true"></i></button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ============ Form fields ============ -->
+        <section class="nds-content-section" aria-labelledby="fields-title">
+          <div class="nds-section-wrapper">
+            <div class="nds-section-head">
+              <h2 class="nds-section-title" id="fields-title" data-en="Form fields">حقول النماذج</h2>
+              <p class="nds-section-description" data-en="components/form.md, password.md, custom-select.md, radio.md, checkbox.md, switch.md, date-picker.md · F-01..F-05, F-09">components/form.md، password.md، custom-select.md، radio.md، checkbox.md، switch.md، date-picker.md · F-01 إلى F-05، F-09</p>
+            </div>
+            <div class="nds-section-body">
+              <div class="nds-flex nds-col">
+                <h3 data-en="Text field: default, required with hint, error, disabled, read-only">حقل نصي: عادي، إلزامي مع تلميح، خطأ، غير متاح، للقراءة فقط</h3>
+                <div class="nds-form-container">
+                  <div class="nds-form-header"><label for="c-text"><span class="nds-label" data-en="Username">اسم المستخدم</span></label></div>
+                  <div class="nds-form-control"><input type="text" id="c-text" class="nds-input" dir="ltr"></div>
+                </div>
+                <div class="nds-form-container" data-required>
+                  <div class="nds-form-header"><label for="c-required"><span class="nds-label" data-en="Asset name">اسم الأصل</span></label></div>
+                  <div class="nds-form-control"><input type="text" id="c-required" class="nds-input" maxlength="100" required aria-required="true" aria-describedby="c-required-hint"></div>
+                  <div class="nds-form-footer" data-feedback-target>
+                    <span class="nds-feedback nds-outline" data-status="neutral" data-permanent id="c-required-hint">
+                      <span class="nds-feedback-icon"><i class="nds-icon" aria-hidden="true"></i></span>
+                      <span class="nds-feedback-message" data-en="Up to 100 characters, in Arabic or English. Names may repeat.">حتى 100 حرف، بالعربية أو الإنجليزية. يمكن تكرار الاسم.</span>
+                    </span>
+                  </div>
+                </div>
+                <div class="nds-form-container" data-required data-status="error">
+                  <div class="nds-form-header"><label for="c-error"><span class="nds-label" data-en="Asset name">اسم الأصل</span></label></div>
+                  <div class="nds-form-control"><input type="text" id="c-error" class="nds-input" required aria-required="true" aria-invalid="true" aria-describedby="c-error-msg"></div>
+                  <span class="nds-feedback nds-outline" data-status="error" id="c-error-msg">
+                    <span class="nds-feedback-icon"><i class="nds-icon" aria-hidden="true"></i></span>
+                    <span class="nds-feedback-message" data-en="Enter the asset name. It is required.">أدخل اسم الأصل، فهو إلزامي.</span>
+                  </span>
+                </div>
+                <div class="nds-form-container" data-state="disabled">
+                  <div class="nds-form-header"><label for="c-disabled"><span class="nds-label" data-en="Role (cannot change your own role)">الدور (لا يمكنك تغيير دورك)</span></label></div>
+                  <div class="nds-form-control"><input type="text" id="c-disabled" class="nds-input" value="مدير النظام" data-en-value="Administrator" disabled></div>
+                </div>
+                <div class="nds-form-container" data-state="readonly">
+                  <div class="nds-form-header"><label for="c-readonly"><span class="nds-label" data-en="Asset number">رقم الأصل</span><span class="nds-info" data-en="Set by the system; cannot be changed.">يحدده النظام ولا يمكن تغييره.</span></label></div>
+                  <div class="nds-form-control"><input type="text" id="c-readonly" class="nds-input" value="100248" readonly></div>
+                </div>
+
+                <h3 data-en="Text area">حقل نص متعدد الأسطر</h3>
+                <div class="nds-form-container nds-textarea">
+                  <div class="nds-form-header"><label for="c-notes"><span class="nds-label" data-en="Notes (optional)">الملاحظات (اختيارية)</span><span class="nds-info" data-en="Up to 1,000 characters, in Arabic or English.">حتى 1,000 حرف، بالعربية أو الإنجليزية.</span></label></div>
+                  <div class="nds-form-control"><textarea id="c-notes" class="nds-textarea" rows="3" maxlength="1000"></textarea></div>
+                </div>
+
+                <h3 data-en="Password: sign-in and new password with its rule">كلمة المرور: الدخول، وكلمة مرور جديدة مع قاعدتها</h3>
+                <div class="nds-form-container" data-required>
+                  <div class="nds-form-header"><label for="c-pass"><span class="nds-label" data-en="Password">كلمة المرور</span></label></div>
+                  <div class="nds-form-control">
+                    <i class="nds-icon nds-hgi-lock-password" aria-hidden="true"></i>
+                    <input type="password" id="c-pass" class="nds-input" autocomplete="current-password">
+                    <div class="nds-form-action">
+                      <button class="nds-btn nds-subtle nds-toggle-password nds-icon-only" type="button" aria-label="إظهار كلمة المرور" data-en-aria-label="Show password"><i class="nds-icon nds-hgi-view-off" aria-hidden="true"></i></button>
+                    </div>
+                  </div>
+                </div>
+                <div class="nds-form-container nds-password" data-required>
+                  <div class="nds-form-header"><label for="c-newpass"><span class="nds-label" data-en="New password">كلمة المرور الجديدة</span></label></div>
+                  <div class="nds-form-control">
+                    <i class="nds-icon nds-hgi-lock-password" aria-hidden="true"></i>
+                    <input type="password" id="c-newpass" class="nds-input" autocomplete="new-password" minlength="8" aria-describedby="c-newpass-rules">
+                  </div>
+                  <div class="nds-form-footer" data-feedback-target>
+                    <div class="nds-password-rules" id="c-newpass-rules">
+                      <span class="nds-feedback nds-outline" data-permanent data-status="neutral" data-rule="length">
+                        <span class="nds-feedback-icon"><i class="nds-icon" aria-hidden="true"></i></span>
+                        <span class="nds-feedback-message" data-en="At least 8 characters">8 أحرف على الأقل</span>
+                      </span>
+                    </div>
+                  </div>
+                </div>
+
+                <h3 data-en="Select: native (role) and custom (category, a value chosen; the NDS script builds the open list)">القائمة المنسدلة: الأصلية (الدور) والمخصصة (التصنيف، بقيمة مختارة، وسكربت NDS يبني القائمة المفتوحة)</h3>
+                <div class="nds-form-container nds-select">
+                  <div class="nds-form-header"><label for="c-role"><span class="nds-label" data-en="Role">الدور</span></label></div>
+                  <div class="nds-form-control">
+                    <select id="c-role" class="nds-input">
+                      <option value="admin" data-en="Administrator">مدير النظام</option>
+                      <option value="viewer" data-en="Viewer">مشاهد</option>
+                    </select>
+                  </div>
+                </div>
+                <div class="nds-form-container nds-select" data-required>
+                  <div class="nds-form-header"><label for="c-category"><span class="nds-label" data-en="Category">التصنيف</span></label></div>
+                  <div class="nds-form-control">
+                    <input type="text" id="c-category" class="nds-input nds-select-input" placeholder="اختر التصنيف" data-en-placeholder="Choose a category" value="أعمدة إنارة" data-en-value="Street-light poles" readonly>
+                    <input type="hidden" class="nds-select-value" value="poles">
+                  </div>
+                </div>
+
+                <h3 data-en="Radio group: asset status (chosen by text label, AX-3)">مجموعة اختيار واحد: حالة الأصل (تُختار بالنص، AX-3)</h3>
+                <fieldset class="nds-form-group nds-radio-group" data-required>
+                  <legend class="nds-label" data-en="Status">الحالة</legend>
+                  <div class="nds-form-container nds-radio">
+                    <div class="nds-form-header"><label for="c-st-1"><span class="nds-label" data-en="Good">بحالة جيدة</span></label></div>
+                    <div class="nds-form-control"><input type="radio" id="c-st-1" name="c-status" class="nds-radio-input" checked></div>
+                  </div>
+                  <div class="nds-form-container nds-radio">
+                    <div class="nds-form-header"><label for="c-st-2"><span class="nds-label" data-en="Needs maintenance">يحتاج إلى صيانة</span></label></div>
+                    <div class="nds-form-control"><input type="radio" id="c-st-2" name="c-status" class="nds-radio-input"></div>
+                  </div>
+                  <div class="nds-form-container nds-radio" data-state="disabled">
+                    <div class="nds-form-header"><label for="c-st-3"><span class="nds-label" data-en="Out of service (disabled example)">خارج الخدمة (مثال غير متاح)</span></label></div>
+                    <div class="nds-form-control"><input type="radio" id="c-st-3" name="c-status" class="nds-radio-input" disabled></div>
+                  </div>
+                </fieldset>
+
+                <h3 data-en="Switch: account active (F-02)">مفتاح التبديل: الحساب نشط (F-02)</h3>
+                <div class="nds-form-container nds-switch">
+                  <div class="nds-form-header" data-feedback-target>
+                    <label for="c-switch-on"><span class="nds-label" data-en="Active account">الحساب نشط</span><span class="nds-info" data-en="A deactivated user cannot sign in.">المستخدم الموقوف لا يستطيع الدخول.</span></label>
+                  </div>
+                  <div class="nds-form-control">
+                    <div class="nds-switch-toggle">
+                      <input type="checkbox" id="c-switch-on" class="nds-switch-input" checked>
+                      <div class="nds-switch-track"><div class="nds-switch-thumb"></div></div>
+                    </div>
+                  </div>
+                </div>
+                <div class="nds-form-container nds-switch" data-state="disabled">
+                  <div class="nds-form-header" data-feedback-target>
+                    <label for="c-switch-off"><span class="nds-label" data-en="Active account (your own account: cannot change)">الحساب نشط (حسابك: لا يمكن تغييره)</span></label>
+                  </div>
+                  <div class="nds-form-control">
+                    <div class="nds-switch-toggle">
+                      <input type="checkbox" id="c-switch-off" class="nds-switch-input" checked disabled>
+                      <div class="nds-switch-track"><div class="nds-switch-thumb"></div></div>
+                    </div>
+                  </div>
+                </div>
+
+                <h3 data-en="Date picker: registration date from / to (Gregorian DD/MM/YYYY, BR-13)">منتقي التاريخ: تاريخ التسجيل من / إلى (ميلادي DD/MM/YYYY، BR-13)</h3>
+                <div class="nds-flex nds-col-sm">
+                  <div class="nds-form-container nds-date-picker">
+                    <div class="nds-form-header"><label for="c-date-from"><span class="nds-label" data-en="Registered from">التسجيل من</span></label></div>
+                    <div class="nds-form-control">
+                      <div class="nds-form-action">
+                        <button type="button" class="nds-btn nds-subtle nds-md nds-date-picker-toggle nds-icon-only" aria-label="فتح التقويم لتاريخ البداية" data-en-aria-label="Open calendar for the start date"><i class="nds-icon nds-hgi-calendar-03" aria-hidden="true"></i></button>
+                      </div>
+                      <input type="text" id="c-date-from" class="nds-input nds-date-input" placeholder="DD/MM/YYYY" value="01/01/2026" inputmode="numeric">
+                    </div>
+                  </div>
+                  <div class="nds-form-container nds-date-picker">
+                    <div class="nds-form-header"><label for="c-date-to"><span class="nds-label" data-en="Registered to">التسجيل إلى</span></label></div>
+                    <div class="nds-form-control">
+                      <div class="nds-form-action">
+                        <button type="button" class="nds-btn nds-subtle nds-md nds-date-picker-toggle nds-icon-only" aria-label="فتح التقويم لتاريخ النهاية" data-en-aria-label="Open calendar for the end date"><i class="nds-icon nds-hgi-calendar-03" aria-hidden="true"></i></button>
+                      </div>
+                      <input type="text" id="c-date-to" class="nds-input nds-date-input" placeholder="DD/MM/YYYY" inputmode="numeric">
+                    </div>
+                  </div>
+                </div>
+
+                <h3 data-en="Photo upload: empty, file chosen, file refused (BR-9)">رفع الصورة: فارغ، صورة مختارة، ملف مرفوض (BR-9)</h3>
+                <div class="nds-form-container nds-upload" data-state="single" data-max-file-size="5242880" data-allowed-types="jpg,jpeg,png">
+                  <div class="nds-form-header"><label for="c-upload"><span class="nds-label" data-en="Photo (optional)">الصورة (اختيارية)</span><span class="nds-info" data-en="One photo, JPG or PNG, up to 5 MB.">صورة واحدة، JPG أو PNG، حتى 5 ميجابايت.</span></label></div>
+                  <div class="nds-form-control">
+                    <input type="file" id="c-upload" accept=".jpg,.jpeg,.png" class="nds-upload-input">
+                    <div class="nds-form-action">
+                      <button type="button" class="nds-btn nds-neutral nds-md nds-upload-browse"><i class="nds-icon nds-hgi-upload-04" aria-hidden="true"></i><span class="nds-label" data-en="Choose photo">اختر صورة</span></button>
+                    </div>
+                  </div>
+                  <div class="nds-file-list" aria-live="polite">
+                    <div class="nds-file-item">
+                      <span class="nds-feedback" data-status="success"><span class="nds-feedback-icon"><i class="nds-icon" aria-hidden="true"></i></span></span>
+                      <div class="nds-file-info">
+                        <div class="nds-file-name nds-truncate">pole-king-fahd-14.jpg</div>
+                        <div class="nds-file-size">1.8 MB</div>
+                      </div>
+                      <div class="nds-file-actions">
+                        <button type="button" class="nds-btn nds-subtle nds-sm nds-icon-only nds-upload-remove" aria-label="حذف الصورة" data-en-aria-label="Remove photo"><i class="nds-icon nds-hgi-cancel-01" aria-hidden="true"></i></button>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                <div class="nds-form-container nds-upload" data-state="single" data-status="error" data-max-file-size="5242880" data-allowed-types="jpg,jpeg,png">
+                  <div class="nds-form-header"><label for="c-upload-err"><span class="nds-label" data-en="Photo (optional)">الصورة (اختيارية)</span><span class="nds-info" data-en="One photo, JPG or PNG, up to 5 MB.">صورة واحدة، JPG أو PNG، حتى 5 ميجابايت.</span></label></div>
+                  <div class="nds-form-control">
+                    <input type="file" id="c-upload-err" accept=".jpg,.jpeg,.png" class="nds-upload-input">
+                    <div class="nds-form-action">
+                      <button type="button" class="nds-btn nds-neutral nds-md nds-upload-browse"><i class="nds-icon nds-hgi-upload-04" aria-hidden="true"></i><span class="nds-label" data-en="Choose photo">اختر صورة</span></button>
+                    </div>
+                  </div>
+                  <div class="nds-file-list" aria-live="polite">
+                    <div class="nds-file-item" data-status="error">
+                      <span class="nds-feedback" data-status="error"><span class="nds-feedback-icon"><i class="nds-icon" aria-hidden="true"></i></span></span>
+                      <div class="nds-file-info">
+                        <div class="nds-file-name nds-truncate">site-survey.pdf</div>
+                        <div class="nds-file-size">7.2 MB</div>
+                        <div class="nds-file-error"><span class="nds-upload-error" data-en="Not accepted: choose one JPG or PNG photo of 5 MB or less.">غير مقبول: اختر صورة واحدة بصيغة JPG أو PNG لا يزيد حجمها على 5 ميجابايت.</span></div>
+                      </div>
+                      <div class="nds-file-actions">
+                        <button type="button" class="nds-btn nds-subtle nds-sm nds-icon-only nds-upload-remove" aria-label="إزالة الملف المرفوض" data-en-aria-label="Remove the refused file"><i class="nds-icon nds-hgi-cancel-01" aria-hidden="true"></i></button>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ============ Search and filters ============ -->
+        <section class="nds-content-section" aria-labelledby="filter-title">
+          <div class="nds-section-wrapper">
+            <div class="nds-section-head">
+              <h2 class="nds-section-title" id="filter-title" data-en="Search and filters">البحث والتصفية</h2>
+              <p class="nds-section-description" data-en="components/filter.md (filter-bar, filter-part-applied, filter-part-count), chips.md (chip-remove), checkbox.md (check-group) · F-09, F-08">components/filter.md (filter-bar، filter-part-applied، filter-part-count)، chips.md (chip-remove)، checkbox.md (check-group) · F-09، F-08</p>
+            </div>
+            <div class="nds-section-body">
+              <div class="nds-flex nds-col">
+                <h3 data-en="Search bar, applied filters, result count and Clear all">شريط البحث، عوامل التصفية المطبّقة، عدد النتائج، ومسح الكل</h3>
+                <div class="nds-toolbar">
+                  <div class="nds-toolbar-row">
+                    <div class="nds-form-container nds-search-box">
+                      <div class="nds-search-content">
+                        <div class="nds-form-control">
+                          <i class="nds-icon nds-hgi-search-01" aria-hidden="true"></i>
+                          <input type="text" id="c-search" class="nds-search-input" placeholder="رقم الأصل أو جزء من اسمه" data-en-placeholder="Asset number or part of its name" aria-label="ابحث برقم الأصل أو الاسم" data-en-aria-label="Search by asset number or name">
+                        </div>
+                        <button class="nds-btn nds-primary nds-search-btn" type="button"><i class="nds-icon nds-hgi-search-01" aria-hidden="true"></i><span class="nds-label" data-hidden="sm sr" data-en="Search">بحث</span></button>
+                      </div>
+                    </div>
+                    <div class="nds-dropmenu nds-filter">
+                      <button class="nds-btn nds-neutral nds-menu-btn nds-filter-btn nds-dropmenu-trigger" type="button" aria-expanded="true" aria-controls="c-filter-panel"><i class="nds-icon nds-hgi-filter" aria-hidden="true"></i><span class="nds-label" data-en="Filter">تصفية</span></button>
+                    </div>
+                  </div>
+                  <div class="nds-toolbar-row">
+                    <div class="nds-toolbar-start">
+                      <div class="nds-filter-applied">
+                        <span class="nds-label" data-en="Applied filters:">عوامل التصفية المطبّقة:</span>
+                        <div class="nds-chips">
+                          <button type="button" class="nds-chip nds-primary nds-trail-icon" aria-label="إزالة عامل التصفية: الحالة يحتاج إلى صيانة" data-en-aria-label="Remove filter: status Needs maintenance"><span class="nds-label" data-en="Status: Needs maintenance">الحالة: يحتاج إلى صيانة</span><i class="nds-icon nds-hgi-cancel-01" aria-hidden="true"></i></button>
+                        </div>
+                      </div>
+                    </div>
+                    <div class="nds-toolbar-end">
+                      <span class="nds-toolbar-text" role="status" data-en="1,904 assets match">1,904 أصلاً مطابقاً</span>
+                      <button type="button" class="nds-btn nds-secondary-outline nds-md"><i class="nds-icon nds-hgi-cancel-circle" aria-hidden="true"></i><span class="nds-label" data-en="Clear all filters">مسح كل عوامل التصفية</span></button>
+                    </div>
+                  </div>
+                </div>
+
+                <h3 data-en="Filter menu, open (drawn as a card; NDS opens it as a drop menu under the Filter button)">قائمة التصفية مفتوحة (مرسومة كبطاقة، وتفتحها NDS تحت زر التصفية)</h3>
+                <div class="nds-card nds-stroke" id="c-filter-panel">
+                  <div class="nds-card-content">
+                    <div class="nds-flex nds-col">
+                      <fieldset class="nds-form-group nds-checkbox-group">
+                        <legend class="nds-label" data-en="Category">التصنيف</legend>
+                        <div class="nds-form-container nds-checkbox">
+                          <div class="nds-form-header"><label for="c-f-cat-1"><span class="nds-label" data-en="Street-light poles">أعمدة إنارة</span></label></div>
+                          <div class="nds-form-control"><input type="checkbox" id="c-f-cat-1" class="nds-checkbox-input"></div>
+                        </div>
+                        <div class="nds-form-container nds-checkbox">
+                          <div class="nds-form-header"><label for="c-f-cat-2"><span class="nds-label" data-en="Waste containers">حاويات نفايات</span></label></div>
+                          <div class="nds-form-control"><input type="checkbox" id="c-f-cat-2" class="nds-checkbox-input"></div>
+                        </div>
+                        <div class="nds-form-container nds-checkbox">
+                          <div class="nds-form-header"><label for="c-f-cat-3"><span class="nds-label" data-en="Traffic signals">إشارات مرور</span></label></div>
+                          <div class="nds-form-control"><input type="checkbox" id="c-f-cat-3" class="nds-checkbox-input"></div>
+                        </div>
+                      </fieldset>
+                      <hr class="nds-divider">
+                      <fieldset class="nds-form-group nds-checkbox-group">
+                        <legend class="nds-label" data-en="Status">الحالة</legend>
+                        <div class="nds-form-container nds-checkbox">
+                          <div class="nds-form-header"><label for="c-f-st-1"><span class="nds-label" data-en="Good">بحالة جيدة</span></label></div>
+                          <div class="nds-form-control"><input type="checkbox" id="c-f-st-1" class="nds-checkbox-input"></div>
+                        </div>
+                        <div class="nds-form-container nds-checkbox">
+                          <div class="nds-form-header"><label for="c-f-st-2"><span class="nds-label" data-en="Needs maintenance">يحتاج إلى صيانة</span></label></div>
+                          <div class="nds-form-control"><input type="checkbox" id="c-f-st-2" class="nds-checkbox-input" checked></div>
+                        </div>
+                        <div class="nds-form-container nds-checkbox">
+                          <div class="nds-form-header"><label for="c-f-st-3"><span class="nds-label" data-en="Out of service">خارج الخدمة</span></label></div>
+                          <div class="nds-form-control"><input type="checkbox" id="c-f-st-3" class="nds-checkbox-input"></div>
+                        </div>
+                      </fieldset>
+                      <hr class="nds-divider">
+                      <fieldset class="nds-form-group">
+                        <legend class="nds-label" data-en="Registration date (from and to are included)">تاريخ التسجيل (يشمل تاريخَي البداية والنهاية)</legend>
+                        <div class="nds-flex nds-col-sm">
+                          <div class="nds-form-container nds-date-picker nds-md">
+                            <div class="nds-form-header"><label for="c-f-from"><span class="nds-label" data-en="From">من</span></label></div>
+                            <div class="nds-form-control"><input type="text" id="c-f-from" class="nds-input nds-date-input" placeholder="DD/MM/YYYY" inputmode="numeric"></div>
+                          </div>
+                          <div class="nds-form-container nds-date-picker nds-md">
+                            <div class="nds-form-header"><label for="c-f-to"><span class="nds-label" data-en="To">إلى</span></label></div>
+                            <div class="nds-form-control"><input type="text" id="c-f-to" class="nds-input nds-date-input" placeholder="DD/MM/YYYY" inputmode="numeric"></div>
+                          </div>
+                        </div>
+                      </fieldset>
+                    </div>
+                  </div>
+                  <div class="nds-card-actions">
+                    <button class="nds-btn nds-secondary" type="button"><span class="nds-label" data-en="Reset">إعادة الضبط</span></button>
+                    <button class="nds-btn nds-primary" type="button"><span class="nds-label" data-en="Apply">تطبيق</span></button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ============ Tables ============ -->
+        <section class="nds-content-section" aria-labelledby="tables-title">
+          <div class="nds-section-wrapper">
+            <div class="nds-section-head">
+              <h2 class="nds-section-title" id="tables-title" data-en="Table, pagination, empty and loading">الجدول، الصفحات، الحالة الفارغة، والتحميل</h2>
+              <p class="nds-section-description" data-en="components/table.md (tbl-standard, tbl-total), pagination.md (pg-buttons), empty.md (empty-table), loading.md · F-02, F-03, F-07, F-09, F-10">components/table.md (tbl-standard، tbl-total)، pagination.md (pg-buttons)، empty.md (empty-table)، loading.md · F-02، F-03، F-07، F-09، F-10</p>
+            </div>
+            <div class="nds-section-body">
+              <div class="nds-flex nds-col">
+                <h3 data-en="Data table with a total row">جدول بيانات مع صف إجمالي</h3>
+                <div class="nds-table-wrapper">
+                  <table class="nds-table" data-nds-table-initialized="true">
+                    <caption data-en="Active assets in each status">الأصول النشطة في كل حالة</caption>
+                    <thead>
+                      <tr><th scope="col" data-en="Status">الحالة</th><th scope="col" data-align="end" data-en="Active assets">الأصول النشطة</th></tr>
+                    </thead>
+                    <tbody>
+                      <tr><td><span class="nds-tag nds-green nds-sm"><i class="nds-icon nds-hgi-checkmark-circle-02" aria-hidden="true"></i><span class="nds-label" data-en="Good">بحالة جيدة</span></span></td><td data-align="end">7,310</td></tr>
+                      <tr><td><span class="nds-tag nds-yellow nds-sm"><i class="nds-icon nds-hgi-alert-circle" aria-hidden="true"></i><span class="nds-label" data-en="Needs maintenance">يحتاج إلى صيانة</span></span></td><td data-align="end">1,904</td></tr>
+                      <tr><td><span class="nds-tag nds-red nds-sm"><i class="nds-icon nds-hgi-cancel-circle" aria-hidden="true"></i><span class="nds-label" data-en="Out of service">خارج الخدمة</span></span></td><td data-align="end">628</td></tr>
+                    </tbody>
+                    <tfoot>
+                      <tr><th scope="row" data-en="Total">الإجمالي</th><td data-align="end">9,842</td></tr>
+                    </tfoot>
+                  </table>
+                </div>
+                <nav class="nds-pagination" aria-label="مثال على الصفحات" data-en-aria-label="Pagination example">
+                  <ul class="nds-pagination-list">
+                    <li class="nds-pagination-item nds-pagination-prev"><button type="button" class="nds-btn nds-subtle nds-icon-only" aria-label="الصفحة السابقة" data-en-aria-label="Previous page" disabled><i class="nds-icon nds-hgi-arrow-prev-01" aria-hidden="true"></i></button></li>
+                    <li class="nds-pagination-item"><button type="button" class="nds-btn nds-subtle nds-indicator" aria-current="page" aria-label="الصفحة 1" data-en-aria-label="Page 1"><span class="nds-label">1</span></button></li>
+                    <li class="nds-pagination-item"><button type="button" class="nds-btn nds-subtle nds-indicator" aria-label="الصفحة 2" data-en-aria-label="Page 2"><span class="nds-label">2</span></button></li>
+                    <li class="nds-pagination-item nds-pagination-next"><button type="button" class="nds-btn nds-subtle nds-icon-only" aria-label="الصفحة التالية" data-en-aria-label="Next page"><i class="nds-icon nds-hgi-arrow-next-01" aria-hidden="true"></i></button></li>
+                  </ul>
+                </nav>
+
+                <h3 data-en="Empty result (F-09)">نتيجة فارغة (F-09)</h3>
+                <div class="nds-table-wrapper">
+                  <table class="nds-table nds-empty" data-nds-table-initialized="true">
+                    <caption data-en="Search result">نتيجة البحث</caption>
+                    <thead>
+                      <tr><th scope="col" data-en="Asset number">رقم الأصل</th><th scope="col" data-en="Name">الاسم</th><th scope="col" data-en="Status">الحالة</th></tr>
+                    </thead>
+                    <tbody data-nds-empty-placeholder>
+                      <tr data-nds-empty-placeholder>
+                        <td colspan="3">
+                          <i class="nds-icon nds-hgi-search-01" aria-hidden="true"></i>
+                          <span class="nds-empty-message" data-en="No assets found. Check the asset number or name, or remove a filter.">لا توجد أصول مطابقة. تأكد من رقم الأصل أو الاسم، أو أزل أحد عوامل التصفية.</span>
+                        </td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+
+                <h3 data-en="Loading (the table before its data arrives)">التحميل (الجدول قبل وصول بياناته)</h3>
+                <div class="nds-table-wrapper" aria-busy="true">
+                  <table class="nds-table">
+                    <caption data-en="Loading assets">جارٍ تحميل الأصول</caption>
+                    <thead>
+                      <tr><th scope="col" data-en="Asset number">رقم الأصل</th><th scope="col" data-en="Name">الاسم</th><th scope="col" data-en="Status">الحالة</th></tr>
+                    </thead>
+                    <tbody>
+                      <tr><td>—</td><td>—</td><td>—</td></tr>
+                      <tr><td>—</td><td>—</td><td>—</td></tr>
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ============ Cards, details, image ============ -->
+        <section class="nds-content-section" aria-labelledby="cards-title">
+          <div class="nds-section-wrapper">
+            <div class="nds-section-head">
+              <h2 class="nds-section-title" id="cards-title" data-en="Statistic card, definition list and photo">بطاقة الرقم، قائمة البيانات، والصورة</h2>
+              <p class="nds-section-description" data-en="components/card.md (card-statistic), definition-list.md (dl-details), image.md (image-photo) · F-08, F-10">components/card.md (card-statistic)، definition-list.md (dl-details)، image.md (image-photo) · F-08، F-10</p>
+            </div>
+            <div class="nds-section-body">
+              <div class="nds-flex nds-col-sm">
+                <div class="nds-card nds-stroke nds-center">
+                  <div class="nds-card-header"><div class="nds-card-featured-icon"><span class="nds-featured-icon nds-circle"><i class="nds-icon nds-hgi-alert-circle" aria-hidden="true"></i></span></div></div>
+                  <div class="nds-card-content"><div class="nds-card-text"><span class="nds-card-number">1,904</span><p class="nds-card-description" data-en="Needs maintenance">يحتاج إلى صيانة</p></div></div>
+                </div>
+                <dl class="nds-definition-list nds-card nds-stroke">
+                  <div class="nds-definition-item"><dt><span class="nds-label" data-en="Asset number">رقم الأصل</span></dt><dd>100248</dd></div>
+                  <div class="nds-definition-item"><dt><span class="nds-label" data-en="Registration date">تاريخ التسجيل</span></dt><dd>12/11/2026</dd></div>
+                  <div class="nds-definition-item"><dt><span class="nds-label" data-en="Photo">الصورة</span></dt><dd data-en="No photo attached">لم تُرفق صورة</dd></div>
+                </dl>
+                <figure class="nds-image">
+                  <img src="assets/sample-asset-photo.png" width="640" height="400" alt="مثال على صورة أصل: عمود إنارة" data-en-alt="Example asset photo: a light pole">
+                </figure>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ============ Alerts ============ -->
+        <section class="nds-content-section" aria-labelledby="alerts-title">
+          <div class="nds-section-wrapper">
+            <div class="nds-section-head">
+              <h2 class="nds-section-title" id="alerts-title" data-en="Alerts and messages">التنبيهات والرسائل</h2>
+              <p class="nds-section-description" data-en="components/alert.md (alert-inline, alert-standard) · F-01, F-03, F-04, F-05, F-13">components/alert.md (alert-inline، alert-standard) · F-01، F-03، F-04، F-05، F-13</p>
+            </div>
+            <div class="nds-section-body">
+              <div class="nds-flex nds-col">
+                <h3 data-en="Sign-in (F-01, F-13)">تسجيل الدخول (F-01، F-13)</h3>
+                <div class="nds-alert nds-card nds-inline" data-status="error" role="alert">
+                  <span class="nds-feedback nds-alert-icon"><span class="nds-feedback-icon"><i class="nds-icon" aria-hidden="true"></i></span></span>
+                  <div class="nds-alert-content"><div class="nds-alert-text"><p class="nds-alert-description" data-en="The username or password is incorrect. Check them and try again.">اسم المستخدم أو كلمة المرور غير صحيحة. تحقق منهما وحاول مرة أخرى.</p></div></div>
+                </div>
+                <div class="nds-alert nds-card nds-inline" data-status="error" role="alert">
+                  <span class="nds-feedback nds-alert-icon"><span class="nds-feedback-icon"><i class="nds-icon" aria-hidden="true"></i></span></span>
+                  <div class="nds-alert-content"><div class="nds-alert-text"><p class="nds-alert-description" data-en="This account is deactivated. Contact your system administrator.">هذا الحساب موقوف. تواصل مع مدير النظام.</p></div></div>
+                </div>
+                <div class="nds-alert nds-card nds-inline" data-status="warning" role="alert">
+                  <span class="nds-feedback nds-alert-icon"><span class="nds-feedback-icon"><i class="nds-icon" aria-hidden="true"></i></span></span>
+                  <div class="nds-alert-content"><div class="nds-alert-text"><p class="nds-alert-description" data-en="Too many failed attempts. Wait a few minutes, then try again.">محاولات خاطئة كثيرة. انتظر بضع دقائق ثم حاول مرة أخرى.</p></div></div>
+                </div>
+
+                <h3 data-en="Asset form (F-04, F-05)">نموذج الأصل (F-04، F-05)</h3>
+                <div class="nds-alert nds-card" data-status="error" role="alert">
+                  <span class="nds-feedback nds-alert-icon"><span class="nds-feedback-icon"><i class="nds-icon" aria-hidden="true"></i></span></span>
+                  <div class="nds-alert-content">
+                    <div class="nds-alert-text">
+                      <span class="nds-alert-title" data-en="The asset was not saved. Complete these fields:">لم يُحفظ الأصل. أكمل الحقول التالية:</span>
+                      <ul>
+                        <li><a href="#c-error" data-en="Asset name">اسم الأصل</a></li>
+                        <li><a href="#c-category" data-en="Category">التصنيف</a></li>
+                        <li><a href="#c-st-1" data-en="Location: pick it on the map">الموقع: حدده على الخريطة</a></li>
+                      </ul>
+                    </div>
+                  </div>
+                </div>
+                <div class="nds-alert nds-card nds-inline" data-status="error" role="alert">
+                  <span class="nds-feedback nds-alert-icon"><span class="nds-feedback-icon"><i class="nds-icon" aria-hidden="true"></i></span></span>
+                  <div class="nds-alert-content"><div class="nds-alert-text"><p class="nds-alert-description" data-en="This location is outside the Kingdom of Saudi Arabia. Pick a location inside the Kingdom to save.">هذا الموقع خارج المملكة العربية السعودية. اختر موقعاً داخل المملكة لتتمكن من الحفظ.</p></div></div>
+                </div>
+                <div class="nds-alert nds-card nds-inline" data-status="success" role="status">
+                  <span class="nds-feedback nds-alert-icon"><span class="nds-feedback-icon"><i class="nds-icon" aria-hidden="true"></i></span></span>
+                  <div class="nds-alert-content"><div class="nds-alert-text"><p class="nds-alert-description" data-en="Asset saved. Asset number 100249, registered on 13/12/2026.">حُفظ الأصل. رقم الأصل 100249، وتاريخ تسجيله 13/12/2026.</p></div></div>
+                  <button type="button" class="nds-btn nds-subtle nds-icon-only nds-alert-close" aria-label="إغلاق التنبيه" data-en-aria-label="Close alert"><i class="nds-icon nds-hgi-cancel-01" aria-hidden="true"></i></button>
+                </div>
+
+                <h3 data-en="Users and categories (F-02, F-03)">المستخدمون والتصنيفات (F-02، F-03)</h3>
+                <div class="nds-alert nds-card nds-inline" data-status="error" role="alert">
+                  <span class="nds-feedback nds-alert-icon"><span class="nds-feedback-icon"><i class="nds-icon" aria-hidden="true"></i></span></span>
+                  <div class="nds-alert-content"><div class="nds-alert-text"><p class="nds-alert-description" data-en="Not saved: at least one active administrator must remain.">لم يُحفظ التغيير: يجب أن يبقى مدير نشط واحد على الأقل.</p></div></div>
+                </div>
+                <div class="nds-alert nds-card nds-inline" data-status="error" role="alert">
+                  <span class="nds-feedback nds-alert-icon"><span class="nds-feedback-icon"><i class="nds-icon" aria-hidden="true"></i></span></span>
+                  <div class="nds-alert-content"><div class="nds-alert-text"><p class="nds-alert-description" data-en="This username is already used (letter case does not matter). Choose another username.">اسم المستخدم مستخدم من قبل (حالة الأحرف لا تهم). اختر اسماً آخر.</p></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ============ Dialogs ============ -->
+        <section class="nds-content-section" aria-labelledby="modals-title">
+          <div class="nds-section-wrapper">
+            <div class="nds-section-head">
+              <h2 class="nds-section-title" id="modals-title" data-en="Dialogs (modal)">النوافذ الحوارية (Modal)</h2>
+              <p class="nds-section-description" data-en="components/modal.md (modal-dialog) · F-02, F-03, F-06, F-07. Open in context: nearby-warning.html, asset-delete.html, category-form.html. Below, the dialog bodies are drawn as cards so several fit on one page.">components/modal.md (modal-dialog) · F-02، F-03، F-06، F-07. تظهر مفتوحة في سياقها في: nearby-warning.html، asset-delete.html، category-form.html. وهنا تُرسم محتوياتها كبطاقات لتتسع الصفحة لأكثر من نافذة.</p>
+            </div>
+            <div class="nds-section-body">
+              <div class="nds-flex nds-col">
+                <h3 data-en="Reset password (F-02, BR-19)">إعادة تعيين كلمة المرور (F-02، BR-19)</h3>
+                <div class="nds-card nds-stroke" role="group" aria-labelledby="c-reset-title">
+                  <div class="nds-card-header">
+                    <div class="nds-card-featured-icon"><span class="nds-featured-icon nds-circle"><i class="nds-icon nds-hgi-lock-password" aria-hidden="true"></i></span></div>
+                  </div>
+                  <div class="nds-card-content">
+                    <div class="nds-card-text">
+                      <span class="nds-card-title" id="c-reset-title" data-en="Set a new password for k.alshehri">تعيين كلمة مرور جديدة للمستخدم k.alshehri</span>
+                      <p class="nds-card-description" data-en="The old password stops working. Give the new one to the user yourself; it is not shown again after you save.">تتوقف كلمة المرور القديمة عن العمل. سلّم الجديدة للمستخدم بنفسك، فهي لا تظهر مرة أخرى بعد الحفظ.</p>
+                    </div>
+                    <div class="nds-form-container nds-password" data-required>
+                      <div class="nds-form-header"><label for="c-reset-pass"><span class="nds-label" data-en="New password">كلمة المرور الجديدة</span></label></div>
+                      <div class="nds-form-control">
+                        <i class="nds-icon nds-hgi-lock-password" aria-hidden="true"></i>
+                        <input type="password" id="c-reset-pass" class="nds-input" autocomplete="new-password" minlength="8">
+                      </div>
+                    </div>
+                  </div>
+                  <div class="nds-card-actions nds-col-sm">
+                    <button type="button" class="nds-btn nds-primary nds-lg"><span class="nds-label" data-en="Save new password">حفظ كلمة المرور</span></button>
+                    <button type="button" class="nds-btn nds-secondary-outline nds-lg"><span class="nds-label" data-en="Cancel">إلغاء</span></button>
+                  </div>
+                </div>
+
+                <h3 data-en="Delete confirmation (F-06)">تأكيد الحذف (F-06)</h3>
+                <div class="nds-card nds-stroke" role="group" aria-labelledby="c-delete-title">
+                  <div class="nds-card-header">
+                    <div class="nds-card-featured-icon"><span class="nds-featured-icon nds-circle"><i class="nds-icon nds-hgi-delete-02" aria-hidden="true"></i></span></div>
+                  </div>
+                  <div class="nds-card-content">
+                    <div class="nds-card-text">
+                      <span class="nds-card-title" id="c-delete-title" data-en="Delete asset 100248?">حذف الأصل 100248؟</span>
+                      <p class="nds-card-description" data-en="It will be removed from the list, the map, search and the dashboard. It cannot be restored, and its number is never reused.">سيُحذف من القائمة والخريطة والبحث ولوحة المؤشرات. لا يمكن استرجاعه، ولن يُعاد استخدام رقمه.</p>
+                    </div>
+                  </div>
+                  <div class="nds-card-actions nds-col-sm">
+                    <button type="button" class="nds-btn nds-primary nds-destructive nds-lg"><span class="nds-label" data-en="Delete asset">حذف الأصل</span></button>
+                    <button type="button" class="nds-btn nds-secondary-outline nds-lg"><span class="nds-label" data-en="Cancel">إلغاء</span></button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ============ Map gap ============ -->
+        <section class="nds-content-section" aria-labelledby="map-title">
+          <div class="nds-section-wrapper">
+            <div class="nds-section-head">
+              <h2 class="nds-section-title" id="map-title" data-en="Map area (missing component, D-005)">منطقة الخريطة (مكوّن ناقص، D-005)</h2>
+              <p class="nds-section-description" data-en="Placeholder built from card + empty placeholder, with real NDS controls · F-04, F-05, F-07, F-08">مكان مؤقت مبني من بطاقة وعنصر الحالة الفارغة، مع أزرار NDS حقيقية · F-04، F-05، F-07، F-08</p>
+            </div>
+            <div class="nds-section-body">
+              <div class="nds-flex nds-col">
+                <!-- MISSING COMPONENT: see D-005 -->
+                <div class="nds-card nds-stroke" role="region" aria-label="مثال منطقة الخريطة" data-en-aria-label="Map area example">
+                  <div class="nds-card-header nds-horizontal">
+                    <div class="nds-card-text">
+                      <span class="nds-card-title" data-en="Pick the location on the map">حدد الموقع على الخريطة</span>
+                    </div>
+                    <div class="nds-btn-group">
+                      <button type="button" class="nds-btn nds-secondary-outline nds-icon-only"><i class="nds-icon nds-hgi-zoom-in-area" aria-hidden="true"></i><span class="nds-label" data-en="Zoom in">تكبير</span></button>
+                      <button type="button" class="nds-btn nds-secondary-outline nds-icon-only"><i class="nds-icon nds-hgi-zoom-out-area" aria-hidden="true"></i><span class="nds-label" data-en="Zoom out">تصغير</span></button>
+                    </div>
+                  </div>
+                  <div class="nds-card-content">
+                    <figure>
+                      <div class="nds-image" style="--image-ratio: 2 / 1;">
+                        <img src="assets/map-pick-set.svg" width="1200" height="600" alt="خريطة توضيحية متمركزة على موقع، وعليه علامة أصل خضراء تحت علامة «+» الثابتة في الوسط." data-en-alt="Illustrative map centred on a location, with a green asset marker under the fixed crosshair in the centre.">
+                      </div>
+                      <figcaption data-en="Illustration, not a real map (D-007).">صورة توضيحية، وليست خريطة حقيقية (D-007).</figcaption>
+                    </figure>
+                  </div>
+                  <div class="nds-card-actions">
+                    <!-- partial:map-legend -->
+                    <div class="nds-flex nds-wrap" role="group" aria-label="مفتاح الخريطة: حالات الأصول" data-en-aria-label="Map legend: asset statuses">
+                      <span class="nds-label" data-en="Legend:">مفتاح الخريطة:</span>
+                      <div class="nds-tags">
+                        <span class="nds-tag nds-green nds-sm"><i class="nds-icon nds-hgi-checkmark-circle-02" aria-hidden="true"></i><span class="nds-label" data-en="Good">بحالة جيدة</span></span>
+                        <span class="nds-tag nds-yellow nds-sm"><i class="nds-icon nds-hgi-alert-circle" aria-hidden="true"></i><span class="nds-label" data-en="Needs maintenance">يحتاج إلى صيانة</span></span>
+                        <span class="nds-tag nds-red nds-sm"><i class="nds-icon nds-hgi-cancel-circle" aria-hidden="true"></i><span class="nds-label" data-en="Out of service">خارج الخدمة</span></span>
+                        <span class="nds-tag nds-sm"><span class="nds-label" data-en="25 = a group of close assets">25 = مجموعة أصول متقاربة</span></span>
+                      </div>
+                    </div>
+                    <!-- /partial:map-legend -->
+                  </div>
+                </div>
+                <p class="nds-note" data-en="Markers reuse the three status icons and colours; a group of close assets shows its count as text (D-005 Q3, Q4).">تستخدم العلامات أيقونات الحالات الثلاث وألوانها نفسها، وتعرض مجموعة الأصول المتقاربة عددها نصاً (D-005، السؤالان 3 و4).</p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ============ Navigation ============ -->
+        <section class="nds-content-section" aria-labelledby="nav-title">
+          <div class="nds-section-wrapper">
+            <div class="nds-section-head">
+              <h2 class="nds-section-title" id="nav-title" data-en="Navigation and status pages">التنقل وصفحات الحالة</h2>
+              <p class="nds-section-description" data-en="ui-shell/main-nav.md (mainnav-canon, mainnav-language, mainnav-user), layout/page-layout.md (layout-console, layout-sidemenu), layout/status-section.md (status-icon) · F-01, F-11, F-13">ui-shell/main-nav.md (mainnav-canon، mainnav-language، mainnav-user)، layout/page-layout.md (layout-console، layout-sidemenu)، layout/status-section.md (status-icon) · F-01، F-11، F-13</p>
+            </div>
+            <div class="nds-section-body">
+              <div class="nds-flex nds-col">
+                <p data-en="The header with the language switch is at the top of this page. Each language is named in its own script (F-11). The side menus are in partials/side-menu-admin.html and side-menu-viewer.html. The status pages are access-denied.html and session-ended.html.">الترويسة مع زر تبديل اللغة في أعلى هذه الصفحة، وكل لغة مكتوبة بحروفها (F-11). القوائم الجانبية في partials/side-menu-admin.html وside-menu-viewer.html. وصفحات الحالة هي access-denied.html وsession-ended.html.</p>
+                <h3 data-en="User menu, open">قائمة المستخدم مفتوحة</h3>
+                <div class="nds-card nds-stroke">
+                  <div class="nds-persona nds-sm">
+                    <div class="nds-persona-info">
+                      <span class="nds-persona-name" data-en="Sara Alotaibi">سارة العتيبي</span>
+                      <span class="nds-persona-role nds-truncate" data-en="Administrator">مدير النظام</span>
+                    </div>
+                    <hr class="nds-divider">
+                    <div class="nds-persona-action">
+                      <a href="sign-in.html" class="nds-btn nds-subtle nds-destructive nds-nav-menu-item"><i class="nds-icon nds-hgi-logout-01" aria-hidden="true"></i><span class="nds-label" data-en="Sign out">تسجيل الخروج</span></a>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+      </div>
+    </div>
+  </main>
+</body>
+</html>

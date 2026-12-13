@@ -22,10 +22,10 @@ Do not use the `frontend-design` skill here, even for "make it look nicer". That
 
 ## The rules, and why
 
-**Tokens only. No hard-coded colours, sizes or fonts, and no inline styles.**
+**Tokens only. No hard-coded colours, sizes or fonts, and no inline styles beyond the NDS layout properties D-006 allows.**
 NDS styling runs on CSS custom properties in four tiers (palette, primitives, semantic, component). A hex value or a `16px` copied into a screen breaks dark mode, theming, accessibility modes and future re-branding without anyone noticing.
 - Look and spacing come from NDS classes and variants.
-- No `style=""` attributes and no `<style>` blocks.
+-  No `<style>` blocks. A `style` attribute may only set NDS layout custom properties from the allow-list in D-006 (`--max-col`, `--mid-col`, `--min-col`, `--min-width`, `--max-track`, `--mid-track`, `--gap`, `--row-gap`, `--col-gap`, `--card-width`, `--card-width-max`, `--image-ratio`). Values are numbers, `fr` tracks or NDS tokens. Lengths are allowed only for the sizing properties.
 - No colour literals anywhere: no hex, `rgb()`, `hsl()` or `oklch()`.
 - If a screen truly needs a layout rule that no NDS class gives, stop and treat it like a missing component (below). Do not add a stylesheet.
 
@@ -138,7 +138,7 @@ node .claude/skills/ui-design-dga/scripts/check-ui.mjs docs/03-design/ui
 ```
 
 The script checks:
-- no colour literals and no inline styles,
+- no colour literals, and no inline styles except the NDS layout properties D-006 allows,
 - `lang="ar" dir="rtl"`,
 - every class exists in `nds.css`,
 - each screen lists real F-xx ids,

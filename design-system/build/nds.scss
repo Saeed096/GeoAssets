@@ -96,3 +96,19 @@
 @use 'components/password';
 @use 'utilities';
 @use 'icons';
+
+// Reveal gate, copied verbatim from upstream assets/css/nds-main.min.scss (commit 779e1b2).
+// It was missing from this entry, so .nds-content-layout, .nds-main-nav and the
+// footer stayed visibility:hidden forever. Pairs with the hide gate in _fold.scss.
+html[data-nds-loaded] :where(
+    .nds-topbar > *,
+    .nds-main-nav > *,
+    .nds-user-feedback-section,
+    .nds-hero-section .nds-breadcrumb-nav
+) {
+    visibility: var(--nds-crit-reveal, hidden);
+}
+
+html :where(.nds-hero-section .nds-section-action, .nds-hero-section .nds-hero-controls, .nds-footer, .nds-content-layout, .nds-swiper.nds-hero){
+    visibility: var(--nds-crit-reveal, hidden);
+}

@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<!--
+  Screen: Session ended / انتهت الجلسة
+  Features: F-13 (session ends after inactivity or sign-out; message says what to do next), F-01 (protected screens need
+            a new sign-in), F-11 (bilingual), F-12 (accessibility)
+  Roles: any user whose session ended
+  States shown: session ended after inactivity
+  Note: NDS Session Timeout (ui-shell/session-timeout.md) builds its warning and "ended" dialogs in JavaScript and has
+        no static markup, so this prototype shows the ended state as a status page (plan, section 3). The real
+        warning-before-timeout dialog comes with the NDS script in implementation.
+  Source: design-system/ (NDS-vanilla 779e1b2): layout/status-section.md, status-icon (info)
+-->
+<html lang="ar" dir="rtl" data-nds-loaded data-nds-i18n>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="geoassets:features" content="F-13, F-01, F-11, F-12">
+  <title data-en="Session ended — GeoAssets">انتهت الجلسة — جيو أصول</title>
+  <link rel="stylesheet" href="../../../design-system/assets/css/nds.css">
+  <script src="assets/lang-toggle.js" defer></script>
+</head>
+<body>
+  <a class="nds-skip-link" href="#main-content" data-en="Skip to main content">انتقل إلى المحتوى الرئيسي</a>
+  <!-- partial:header-guest -->
+  <header>
+    <nav class="nds-main-nav nds-content-wrapper" id="nds-main-nav" aria-label="التنقل الرئيسي" data-en-aria-label="Primary navigation">
+      <div class="nds-nav-container">
+        <a href="sign-in.html" class="nds-brand">
+          <img class="nds-brand-logo" src="../../../design-system/assets/img/palm_swords.svg" width="40" height="40" alt="شعار المملكة العربية السعودية" data-en-alt="Emblem of Saudi Arabia">
+          <span class="nds-brand-name"><span data-en="GeoAssets">جيو أصول</span>
+            <span class="nds-brand-slogan" data-en="Geographic asset management">إدارة الأصول الجغرافية</span>
+          </span>
+        </a>
+        <div class="nds-nav-collapse" id="nds-nav-collapse">
+          <div class="nds-nav-collapse-content">
+            <ul class="nds-nav-actions">
+              <li class="nds-nav-item nds-icon-only" id="nav-language">
+                <a href="#" class="nds-nav-link nds-btn nds-subtle nds-indicator" data-lang-toggle title="English" data-en-title="العربية" lang="en"><i class="nds-icon nds-hgi-translation" aria-hidden="true"></i><span class="nds-label" data-hidden="sm md sr" data-en="العربية">English</span></a>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </nav>
+  </header>
+  <!-- /partial:header-guest -->
+  <main>
+    <div class="nds-content-layout">
+      <div class="nds-content" id="main-content">
+        <section class="nds-content-section nds-status-section" data-status="info">
+          <div class="nds-section-wrapper">
+            <div class="nds-section-icon">
+              <span class="nds-feedback nds-ring">
+                <span class="nds-feedback-icon">
+                  <i class="nds-icon" aria-hidden="true"></i>
+                </span>
+              </span>
+            </div>
+            <div class="nds-section-head">
+              <h1 class="nds-section-title" data-en="Your session has ended">انتهت جلستك</h1>
+              <p class="nds-section-description" data-en="You were signed out because there was no activity for a while. Sign in again to continue. Changes you did not save were not kept.">سُجّل خروجك لعدم وجود نشاط لفترة. سجّل الدخول مرة أخرى للمتابعة. التغييرات التي لم تحفظها لم تُحفظ.</p>
+            </div>
+            <div class="nds-section-action">
+              <a href="sign-in.html" class="nds-btn nds-primary">
+                <i class="nds-icon nds-hgi-login-01" aria-hidden="true"></i>
+                <span class="nds-label" data-en="Sign in again">تسجيل الدخول مرة أخرى</span>
+              </a>
+            </div>
+          </div>
+        </section>
+      </div>
+    </div>
+  </main>
+</body>
+</html>

@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<!--
+  Screen: Sign in / تسجيل الدخول
+  Features: F-01 (sign-in), F-13 (security messages), F-11 (bilingual, switch on this screen), F-12 (accessibility)
+  Roles: everyone (not signed in)
+  States shown: empty form. The error messages (wrong username or password, deactivated account,
+                too many attempts) are on components.html, section "Alerts".
+  Source: design-system/ (NDS-vanilla 779e1b2), layout-minimal + examples/sign-in.md
+  Notes: layout-minimal's background image and the example's inline --gap / --card-width-max were
+         dropped (no inline styles, D-003). No "forgot password" link: BR-19, FP-21.
+-->
+<html lang="ar" dir="rtl" data-nds-loaded data-nds-i18n>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="geoassets:features" content="F-01, F-13, F-11, F-12">
+  <title data-en="Sign in — GeoAssets">تسجيل الدخول — جيو أصول</title>
+  <link rel="stylesheet" href="../../../design-system/assets/css/nds.css">
+  <script src="assets/lang-toggle.js" defer></script>
+</head>
+<body class="nds-page-bg">
+  <a class="nds-skip-link" href="#main-content" data-en="Skip to main content">انتقل إلى المحتوى الرئيسي</a>
+  <main>
+    <div class="nds-content-layout nds-content-wrapper nds-middle">
+      <div class="nds-content" id="main-content">
+        <section class="nds-content-section nds-ghost nds-flush">
+          <div class="nds-section-wrapper">
+            <div class="nds-section-body">
+              <div class="nds-block nds-flex nds-col nds-center">
+                <div class="nds-card nds-shadow nds-stroke" style="--card-width-max: 30rem;">
+                  <div class="nds-card-header nds-horizontal">
+                    <span class="nds-brand">
+                      <img class="nds-brand-logo" src="../../../design-system/assets/img/palm_swords.svg" width="40" height="40" alt="شعار المملكة العربية السعودية" data-en-alt="Emblem of Saudi Arabia">
+                      <span class="nds-brand-name"><span data-en="GeoAssets">جيو أصول</span>
+                        <span class="nds-brand-slogan" data-en="Geographic asset management">إدارة الأصول الجغرافية</span>
+                      </span>
+                    </span>
+                    <a href="#" class="nds-btn nds-subtle" data-lang-toggle lang="en">
+                      <i class="nds-icon nds-hgi-translation" aria-hidden="true"></i>
+                      <span class="nds-label" data-en="العربية">English</span>
+                    </a>
+                  </div>
+                  <form class="nds-form" action="dashboard.html" method="get">
+                    <div class="nds-card-content">
+                      <div class="nds-card-text nds-center">
+                        <h1 class="nds-card-title" data-en="Sign in">تسجيل الدخول</h1>
+                        <p class="nds-card-description" data-en="Enter the username and password your administrator gave you.">أدخل اسم المستخدم وكلمة المرور التي أعطاك إياها مدير النظام.</p>
+                      </div>
+
+                      <div class="nds-form-container" data-required>
+                        <div class="nds-form-header">
+                          <label for="signin-username">
+                            <span class="nds-label" data-en="Username">اسم المستخدم</span>
+                          </label>
+                        </div>
+                        <div class="nds-form-control">
+                          <i class="nds-icon nds-hgi-user-circle" aria-hidden="true"></i>
+                          <input type="text" id="signin-username" name="username" class="nds-input" autocomplete="username" required aria-required="true">
+                        </div>
+                      </div>
+
+                      <div class="nds-form-container" data-required>
+                        <div class="nds-form-header">
+                          <label for="signin-password">
+                            <span class="nds-label" data-en="Password">كلمة المرور</span>
+                            <span class="nds-info" data-en="Upper and lower case letters are different.">الأحرف الكبيرة والصغيرة مختلفة.</span>
+                          </label>
+                        </div>
+                        <div class="nds-form-control">
+                          <i class="nds-icon nds-hgi-lock-password" aria-hidden="true"></i>
+                          <input type="password" id="signin-password" name="password" class="nds-input" autocomplete="current-password" required aria-required="true">
+                          <div class="nds-form-action">
+                            <button class="nds-btn nds-subtle nds-toggle-password nds-icon-only" type="button" aria-label="إظهار كلمة المرور" data-en-aria-label="Show password">
+                              <i class="nds-icon nds-hgi-view-off" aria-hidden="true"></i>
+                            </button>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                    <div class="nds-card-actions nds-col">
+                      <button type="submit" class="nds-btn nds-primary nds-full">
+                        <i class="nds-icon nds-hgi-login-01" aria-hidden="true"></i>
+                        <span class="nds-label" data-en="Sign in">دخول</span>
+                      </button>
+                    </div>
+                  </form>
+                  <p class="nds-note nds-center" data-en="Forgot your password? Ask your system administrator to reset it.">نسيت كلمة المرور؟ اطلب من مدير النظام إعادة تعيينها.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+      </div>
+    </div>
+  </main>
+</body>
+</html>

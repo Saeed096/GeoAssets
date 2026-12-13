@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<!--
+  Screen: Delete an asset (confirmation dialog open over the asset details) / تأكيد حذف أصل
+  Features: F-06 (soft delete with confirmation naming the number and name), F-11 (bilingual), F-12 (accessibility)
+  Roles: Administrator
+  States shown: confirmation dialog open. The details behind are the ones in asset-details.html (shortened here).
+  Layout: plan choice 4-A. Static: the dialog carries open and data-state="open" (no NDS modal script, D-003).
+          Focus moves into the dialog and returns to the Delete button when it closes (AX-4).
+  Source: design-system/ (NDS-vanilla 779e1b2): modal-dialog, size SM, destructive button variant
+-->
+<html lang="ar" dir="rtl" data-nds-loaded data-nds-i18n>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="geoassets:features" content="F-06, F-11, F-12">
+  <title data-en="Delete asset 100248? — GeoAssets">حذف الأصل 100248؟ — جيو أصول</title>
+  <link rel="stylesheet" href="../../../design-system/assets/css/nds.css">
+  <script src="assets/lang-toggle.js" defer></script>
+</head>
+<body>
+  <a class="nds-skip-link" href="#main-content" data-en="Skip to main content">انتقل إلى المحتوى الرئيسي</a>
+  <!-- partial:site-header-admin -->
+  <header>
+    <nav class="nds-main-nav nds-content-wrapper" id="nds-main-nav" aria-label="التنقل الرئيسي" data-en-aria-label="Primary navigation">
+      <div class="nds-nav-container">
+        <a href="dashboard.html" class="nds-brand">
+          <img class="nds-brand-logo" src="../../../design-system/assets/img/palm_swords.svg" width="40" height="40" alt="شعار المملكة العربية السعودية" data-en-alt="Emblem of Saudi Arabia">
+          <span class="nds-brand-name"><span data-en="GeoAssets">جيو أصول</span>
+            <span class="nds-brand-slogan" data-en="Geographic asset management">إدارة الأصول الجغرافية</span>
+          </span>
+        </a>
+        <div class="nds-nav-collapse" id="nds-nav-collapse">
+          <div class="nds-nav-collapse-content">
+            <ul class="nds-nav-actions">
+              <li class="nds-nav-item nds-icon-only" id="nav-language">
+                <a href="#" class="nds-nav-link nds-btn nds-subtle nds-indicator" data-lang-toggle title="English" data-en-title="العربية" lang="en"><i class="nds-icon nds-hgi-translation" aria-hidden="true"></i><span class="nds-label" data-hidden="sm md sr" data-en="العربية">English</span></a>
+              </li>
+              <li class="nds-nav-item nds-has-menu nds-icon-only" id="nav-user">
+                <button type="button" class="nds-nav-link nds-btn nds-subtle nds-lg nds-indicator" title="حساب سارة العتيبي" data-en-title="Sara Alotaibi account" aria-expanded="false"><i class="nds-icon nds-hgi-user-circle" aria-hidden="true"></i><span class="nds-label" data-hidden="sm md sr" data-en="Sara Alotaibi">سارة العتيبي</span></button>
+                <div class="nds-nav-menu nds-fit" hidden>
+                  <div class="nds-nav-menu-content">
+                    <div class="nds-nav-column">
+                      <div class="nds-persona nds-sm">
+                        <div class="nds-persona-info">
+                          <span class="nds-persona-name" data-en="Sara Alotaibi">سارة العتيبي</span>
+                          <span class="nds-persona-role nds-truncate" data-en="Administrator">مدير النظام</span>
+                        </div>
+                        <hr class="nds-divider">
+                        <div class="nds-persona-action">
+                          <a href="sign-in.html" class="nds-btn nds-subtle nds-destructive nds-nav-menu-item">
+                            <i class="nds-icon nds-hgi-logout-01" aria-hidden="true"></i>
+                            <span class="nds-label" data-en="Sign out">تسجيل الخروج</span>
+                          </a>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </nav>
+  </header>
+  <!-- /partial:site-header-admin -->
+  <main>
+    <div class="nds-content-layout nds-has-sidemenu nds-full-width">
+      <!-- partial:side-menu-admin -->
+      <aside class="nds-sidemenu" aria-label="القائمة الجانبية" data-en-aria-label="Side menu">
+        <button type="button" class="nds-sidemenu-toggle nds-btn nds-peek" aria-label="أقسام النظام" data-en-aria-label="System sections" aria-expanded="false">
+          <i class="nds-icon nds-hgi-menu-02" aria-hidden="true"></i>
+          <span class="nds-label nds-truncate" data-en="Sections">الأقسام</span>
+        </button>
+        <nav class="nds-drawer nds-divided nds-lined" aria-label="أقسام النظام" data-en-aria-label="System sections">
+          <ul class="nds-drawer-list">
+            <li>
+              <a class="nds-btn nds-subtle nds-indicator" href="dashboard.html">
+                <i class="nds-icon nds-hgi-dashboard-square-01" aria-hidden="true"></i>
+                <span class="nds-label" data-en="Dashboard">لوحة المؤشرات</span>
+              </a>
+            </li>
+            <li>
+              <a class="nds-btn nds-subtle nds-indicator" href="assets.html">
+                <i class="nds-icon nds-hgi-location-01" aria-hidden="true"></i>
+                <span class="nds-label" data-en="Assets">الأصول</span>
+              </a>
+            </li>
+            <li>
+              <a class="nds-btn nds-subtle nds-indicator" href="asset-register.html">
+                <i class="nds-icon nds-hgi-plus-sign" aria-hidden="true"></i>
+                <span class="nds-label" data-en="Register asset">تسجيل أصل</span>
+              </a>
+            </li>
+            <li>
+              <a class="nds-btn nds-subtle nds-indicator" href="categories.html">
+                <i class="nds-icon nds-hgi-bookmark-01" aria-hidden="true"></i>
+                <span class="nds-label" data-en="Categories">التصنيفات</span>
+              </a>
+            </li>
+            <li>
+              <a class="nds-btn nds-subtle nds-indicator" href="users.html">
+                <i class="nds-icon nds-hgi-user-circle" aria-hidden="true"></i>
+                <span class="nds-label" data-en="Users">المستخدمون</span>
+              </a>
+            </li>
+          </ul>
+        </nav>
+      </aside>
+      <!-- /partial:side-menu-admin -->
+      <div class="nds-content" id="main-content">
+        <section class="nds-hero-section nds-sub">
+          <div class="nds-section-wrapper">
+            <div class="nds-section-head">
+              <h1 class="nds-section-title" lang="ar">عمود إنارة – طريق الملك فهد 14</h1>
+              <p class="nds-section-description" data-en="Asset number 100248">رقم الأصل 100248</p>
+            </div>
+          </div>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <dialog id="delete-modal" class="nds-modal nds-card nds-stroke nds-sm" open data-state="open" aria-labelledby="delete-modal-title" aria-describedby="delete-modal-desc">
+    <div class="nds-card-header">
+      <div class="nds-card-featured-icon">
+        <span class="nds-featured-icon nds-circle">
+          <i class="nds-icon nds-hgi-delete-02" aria-hidden="true"></i>
+        </span>
+      </div>
+      <a href="asset-details.html" class="nds-close nds-modal-close nds-btn nds-subtle nds-icon-only" aria-label="إغلاق" data-en-aria-label="Close">
+        <i class="nds-icon nds-hgi-cancel-01" aria-hidden="true"></i>
+      </a>
+    </div>
+    <div class="nds-card-content">
+      <div class="nds-card-text">
+        <span class="nds-card-title" id="delete-modal-title" data-en="Delete asset 100248?">حذف الأصل 100248؟</span>
+        <p class="nds-card-description" id="delete-modal-desc" data-en="The asset “Light pole – King Fahd Road 14” (number 100248) will be removed from the list, the map, search and the dashboard. It cannot be restored from the system, and its number is never reused.">سيُحذف الأصل «عمود إنارة – طريق الملك فهد 14» (رقم 100248) من القائمة والخريطة والبحث ولوحة المؤشرات. لا يمكن استرجاعه من النظام، ولن يُعاد استخدام رقمه.</p>
+      </div>
+    </div>
+    <div class="nds-card-actions nds-col-sm">
+      <a href="assets.html" class="nds-btn nds-primary nds-destructive nds-lg">
+        <span class="nds-label" data-en="Delete asset">حذف الأصل</span>
+      </a>
+      <a href="asset-details.html" class="nds-btn nds-secondary-outline nds-lg">
+        <span class="nds-label" data-en="Cancel">إلغاء</span>
+      </a>
+    </div>
+  </dialog>
+</body>
+</html>

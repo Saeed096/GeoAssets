@@ -82,6 +82,21 @@ const files = (targets.length ? targets : [UI_DIR]).flatMap(t => collect(t, []))
 // ---- helpers ----------------------------------------------------------------
 const ARABIC = /[؀-ۿ]/;
 const COLOR_LITERAL = /#[0-9a-fA-F]{3,8}\b|\b(?:rgba?|hsla?|oklch|lab|lch)\s*\(/;
+// D-006: a style attribute may only set NDS layout custom properties, with numbers, fr tracks or NDS tokens.
+const STYLE_ALLOWED = new Set(['--max-col', '--mid-col', '--min-col', '--min-width', '--max-track', '--mid-track',
+  '--gap', '--row-gap', '--col-gap', '--card-width', '--card-width-max', '--image-ratio']);
+const STYLE_LENGTHS = new Set(['--min-width', '--max-track', '--mid-track', '--card-width', '--card-width-max']);
+function badStyle(style) {
+  for (const decl of style.split(';').map(d => d.trim()).filter(Boolean)) {
+    const m = decl.match(/^(--[a-z-]+)\s*:\s*(.+)$/i);
+    if (!m || !STYLE_ALLOWED.has(m[1])) return decl;
+    const value = m[2].replace(/var\(--[a-z0-9-]+\)/gi, ' ');
+    if (COLOR_LITERAL.test(m[2])) return decl;
+    const unit = STYLE_LENGTHS.has(m[1]) ? '(?:fr|px|rem|%)?' : '(?:fr)?';
+    if (!new RegExp(`^(?:\\s|/|auto|\\d+(?:\\.\\d+)?${unit})*$`, 'i').test(value)) return decl;
+  }
+  return null;
+}
 const stripComments = s => s.replace(/<!--[\s\S]*?-->/g, '');
 const attrsOf = s => {
   const out = {};
@@ -108,7 +123,10 @@ function checkHtml(file, src) {
   for (const m of src.matchAll(/<style[^>]*>([\s\S]*?)<\/style>/gi)) if (COLOR_LITERAL.test(m[1])) add('no-hex-color', false, '<style> contains a colour literal');
 
   add('no-inline-style');
-  for (const t of tags) if ('style' in t.attrs) add('no-inline-style', false, `<${t.name} style="…">`);
+  for (const t of tags) if ('style' in t.attrs) {
+    const bad = badStyle(t.attrs.style);
+    if (bad) add('no-inline-style', false, `<${t.name} style="…${bad}…"> (D-006 allows only NDS layout properties)`);
+  }
   if (/<style[\s>]/i.test(html)) add('no-inline-style', false, '<style> element');
 
   add('known-classes');

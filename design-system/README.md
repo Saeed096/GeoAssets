@@ -62,6 +62,7 @@ These files support D-003 (prototype tooling) and D-004 (DGA identity). Both wer
 Compiled-CSS caveats:
 - It refers to Cairo, Readex Pro and SaudiWeb fonts that were not copied. Only non-default themes and the "Saudi" face use them.
 - The Hugeicons font bundle was left out. The only icons available are the 99 data-URI `nds-hgi-*` classes defined in `nds.css`.
+- Fixed 2026-12-13: `build/nds.scss` had left out upstream's "reveal gate" rules (from `assets/css/nds-main.min.scss` at 779e1b2). Without them, the page layout, main nav and hero actions stayed `visibility: hidden`. The two rules were copied verbatim to the end of `nds.scss` and `nds.css` was rebuilt. Nothing else changed.
 
 ### Not copied
 
