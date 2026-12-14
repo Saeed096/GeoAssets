@@ -21,6 +21,7 @@ Do not start a phase before the previous one is agreed with the user. Do not wri
 | Decision | `D-001` | affected `F-xx` / `T-xx` |
 | Gap / Question / Assumption (phase 01) | `G-01` / `Q-01` / `A-01` | each other (G → Q and/or A) |
 | Future proposal (phase 01+) | `FP-01` | its source Q-xx / G-xx; becomes an `F-xx` only after the client approves it |
+| Change (any phase after approval) | `CHG-01` | the approved items it changes (BR / F / D / T) and the client's source text; see D-019, process in `docs/changes/README.md` |
 
 - IDs are sequential, never reused, never renumbered. Removed items are marked `Status: Dropped`, not deleted.
 - One file per item: `<ID>-short-name.md`.
