@@ -2,7 +2,7 @@
 Status: Agreed
 Source: Business goal — know asset counts and distribution by type ([analysis §2](../01-business-analysis/analysis.md#2-problem-and-goals), [§5 Category](../01-business-analysis/analysis.md#5-core-entities-and-lifecycle))
 Priority: Must
-Rules: [BR-1, BR-7, BR-8](../01-business-analysis/analysis.md#7-business-rules)
+Rules: [BR-1, BR-7, BR-8](../01-business-analysis/analysis.md#7-business-rules), BR-23 (rule 10)
 Questions: Q-14 ([question-log](../01-business-analysis/question-log.md))
 Roles: Administrator (manage); all users see category names
 
@@ -18,6 +18,7 @@ Administrators keep one flat list of asset categories (for example light poles, 
 - [ ] An administrator can delete a category that no asset has ever used.
 - [ ] Deleting a category used by any asset, active or deleted, is refused with a clear message (BR-8).
 - [ ] Wherever a category is shown (form, list, map details, filters, dashboard), its name appears in the current interface language.
+- [ ] Wherever categories are listed (this screen, the asset form choice list, filters), they are sorted alphabetically in the interface language (BR-23, rule 10).
 - [ ] Viewers cannot reach this screen or its functions (BR-1).
 
 ### Language (BR-21, BR-22)
@@ -30,3 +31,6 @@ Administrators keep one flat list of asset categories (for example light poles, 
 
 ## Out of scope
 Sub-categories and category-specific fields (FP-09). Nearby distance per category (FP-16).
+
+## History
+- 2026-12-14 — Changed by [CHG-01](../changes/CHG-01-arabic-search-rules.md) (client answer Q-40, option 1): categories sorted alphabetically in the interface language (BR-23, rule 10).

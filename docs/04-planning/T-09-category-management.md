@@ -15,6 +15,7 @@ Build the category list, add, rename and delete, from the `categories.html` and 
 - **Rejected alternative.** Allow delete and move the assets to "uncategorized". It is convenient, but it contradicts BR-8, which the client chose.
 
 ## Done when
+- [ ] Categories are sorted alphabetically in the interface language on this screen and in every category list (BR-23 rule 10, CHG-01).
 - [ ] All F-03 acceptance criteria pass, including the language and AX criteria.
 - [ ] Tests:
   - duplicate names per language, including English names that differ only by case;

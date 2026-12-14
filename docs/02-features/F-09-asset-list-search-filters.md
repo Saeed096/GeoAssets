@@ -2,8 +2,8 @@
 Status: Agreed
 Source: Business goal — officials reach asset data easily ([analysis §2](../01-business-analysis/analysis.md#2-problem-and-goals), [§6 process 8](../01-business-analysis/analysis.md#6-main-processes))
 Priority: Must
-Rules: [BR-5, BR-6, BR-11, BR-13](../01-business-analysis/analysis.md#7-business-rules)
-Questions: Q-17, Q-21, Q-29, Q-32 ([question-log](../01-business-analysis/question-log.md))
+Rules: [BR-5, BR-6, BR-11, BR-13](../01-business-analysis/analysis.md#7-business-rules), BR-23
+Questions: Q-17, Q-21, Q-29, Q-32, Q-40 ([question-log](../01-business-analysis/question-log.md))
 Roles: Administrator, Viewer
 
 ## Description
@@ -14,16 +14,19 @@ All users see a list of active assets. They can search by asset number or name, 
 - [ ] The list shows active assets only, with number, name, category, status and registration date (DD/MM/YYYY) (BR-5, BR-13).
 - [ ] "Out of service" assets are included (BR-6).
 - [ ] The list shows how many assets match, and handles 10,000 assets without becoming unusable (for example by pages).
+- [ ] The list shows the most recently registered assets first (BR-23, rule 9).
 - [ ] Selecting an asset opens its details (F-08).
 
 ### Search and filters
-- [ ] Search by asset number finds the asset with that number.
+- [ ] Search by asset number finds the asset with that number, whether typed with digits 0–9 or Arabic-Indic digits ٠–٩ (BR-23, rule 6).
 - [ ] Search by name finds assets whose name contains the search text, in Arabic or English.
-- [ ] Filter by category (one or more), status (one or more) and registration-date range (from / to, inclusive).
+- [ ] Name search ignores these differences between the search text and the stored name (BR-23, rules 1–5, 7, 8): alef forms أ إ آ ا; final ة / ه; final ى / ي; diacritics; tatweel; extra spaces at the start, end and between words; English letter case. Examples: «احمد» finds «أحمد», «مدرسه» finds «مَدْرَسَة», "park" finds "King Park".
+- [ ] Stored names are shown exactly as typed; the rules apply to matching only (BR-23).
+- [ ] Filter by category (one or more), status (one or more) and registration-date range (from / to, inclusive). Categories in the filter are sorted alphabetically in the interface language (BR-23, rule 10).
 - [ ] Search and all filters combine (an asset must match all of them).
 - [ ] The same result applies to the list and the map (BR-11).
 - [ ] Filters can be cleared in one action, returning to all active assets.
-- [ ] A search with no result shows a clear "no assets found" message.
+- [ ] A search with no result shows a clear "no assets found" message, written as a whole sentence in each language (not built by joining translated words).
 - [ ] Search and filtering complete within 2 seconds with 10,000 assets (verified in F-14).
 
 ### Language (BR-21, BR-22)
@@ -37,3 +40,6 @@ All users see a list of active assets. They can search by asset number or name, 
 
 ## Out of scope
 Export (FP-11). Filter by administrative area (FP-10).
+
+## History
+- 2026-12-14 — Changed by [CHG-01](../changes/CHG-01-arabic-search-rules.md) (client answer Q-40, option 1): search matching rules, Arabic-Indic digits, list order and category order (BR-23); "no results" message as a whole sentence.

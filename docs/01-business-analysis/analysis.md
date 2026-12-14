@@ -169,6 +169,7 @@ GeoAssets is a simple web system for organizations in Saudi Arabia that manage p
 | BR-20 | The first administrator account is provided when the system is set up. The method is an engineering decision. | r2 Q-31 |
 | BR-21 | Arabic is the default language the first time the system is used. Users can switch between Arabic and English at any time. The chosen language is remembered on the device for the next visit. | r3 Q-35 |
 | BR-22 | Arabic is displayed right-to-left and English left-to-right. Both languages cover every interface element, message and alert. | r3 Q-35 |
+| BR-23 | Search matching and list order. Search ignores these writing differences: (1) alef forms أ إ آ ا; (2) final ta marbuta / ha; (3) final alef maqsura / ya; (4) diacritics; (5) tatweel; (7) extra spaces; (8) English letter case. (6) Arabic-Indic digits ٠–٩ count as 0–9 in asset-number search. Names are stored and shown exactly as typed. (9) The asset list shows the most recently registered first. (10) Category lists are sorted alphabetically in the interface language. | r5 Q-40 (CHG-01) |
 
 ## 8. Volumes, performance, coverage
 - **Initial size:** 50 user accounts (not concurrent) and 10,000 assets [r1 Q-16, Q-25; r2 Q-32].

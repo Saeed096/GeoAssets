@@ -6,7 +6,7 @@ Size: M · Week 3 · Depends on: T-04, T-06, T-07, T-09
 
 ## What
 - Build `/assets` with the filter form from the `assets.html` and `assets-empty.html` prototypes:
-  - search by number or name, with Arabic normalization (design answer 1);
+  - search by number (digits 0–9 or ٠–٩) or by name, with the BR-23 normalization applied to both `name_search` and the search text (CHG-01); list ordered newest first; category filter sorted per interface language;
   - category and status filters, multi-select;
   - registration-date range, inclusive whole Saudi days;
   - clear all.
@@ -22,6 +22,7 @@ Size: M · Week 3 · Depends on: T-04, T-06, T-07, T-09
 - **Rejected alternative.** A JavaScript-only filter panel calling a JSON API. It feels smoother, but it duplicates the filter logic and is harder to make accessible.
 
 ## Done when
+- [ ] One automated test per BR-23 rule (1–10) passes, using the Q-40 examples (CHG-01).
 - [ ] All F-09 acceptance criteria pass, including the language and AX criteria.
 - [ ] Tests:
   - each filter, and the combination of all filters;

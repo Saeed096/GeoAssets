@@ -40,6 +40,7 @@ Deleting a category: the foreign key from `assets` is `ON DELETE RESTRICT`, and 
 | `id` | `bigint` identity, PK | Internal key, not shown |
 | `asset_number` | `bigint` not null, **unique**, default `nextval('asset_number_seq')` | Assigned by the database on insert. A sequence never gives a number twice, and deleted assets keep theirs, so numbers are never reused (BR-2). Not editable |
 | `name` | `varchar(100)` not null | Arabic or English, may repeat (BR-12) |
+| `name_search` | `varchar(100)` not null | Search copy of `name`, normalized by BR-23 rules 1–5, 7, 8 (alef forms, final ة→ه, final ى→ي, no diacritics, no tatweel, single spaces, lower-case). Filled by the app on save from one shared normalization function, never shown (CHG-01) |
 | `category_id` | `int` not null, FK → `categories` `ON DELETE RESTRICT` | BR-8 |
 | `status` | `smallint` not null, check `in (1, 2, 3)` | 1 = Good, 2 = Needs maintenance, 3 = Out of service. Labels come from the language resources |
 | `location` | `geography(Point, 4326)` not null | One point (A-12). Must be inside the Kingdom (BR-3, checked before save) |
@@ -66,7 +67,7 @@ Loaded once at setup from the approved source. The inside-Kingdom test is `ST_Co
 | GiST on `assets.location` | `ST_DWithin` for the 10 m check (F-07) |
 | GiST on `kingdom_boundary.area` | `ST_Covers` (BR-3) |
 | B-tree on `assets (category_id, status, registered_at)` **where `is_deleted = false`** | Filters (F-09) and dashboard counts (F-10) on active assets only |
-| GIN trigram (`pg_trgm`) on `assets.name` **where `is_deleted = false`** | "Name contains the text", in Arabic or English (F-09) |
+| GIN trigram (`pg_trgm`) on `assets.name_search` **where `is_deleted = false`** | "Name contains the text", in Arabic or English, after the same normalization is applied to the search text (F-09, BR-23) |
 | Unique on `assets.asset_number` | Search by number (F-09) and BR-2 |
 
 At 10,000 rows PostgreSQL could scan the table quickly anyway. The indexes keep the targets safe when the data grows (Q-25: no ceiling).
@@ -91,7 +92,7 @@ The distance shown in the warning comes from `ST_Distance` in SQL, never from .N
 
 ## 5. Answers (user, 2026-12-13)
 All four recommendations accepted:
-1. Arabic name search normalizes hamza forms, ta marbuta / ha and alef maqsura / ya on both sides. It is shown to the client as an interpretation of F-09.
+1. Arabic name search normalizes hamza forms, ta marbuta / ha and alef maqsura / ya on both sides. **Confirmed and extended by the client on 2026-12-14 (Q-40, BR-23, CHG-01):** also diacritics, tatweel, extra spaces, English case, Arabic-Indic digits for asset number, list order and category order.
 2. English category names are unique regardless of letter case.
 3. Idle timeout is 30 minutes, with a warning 5 minutes before.
 4. A second concurrent save of the same asset is refused with a clear "changed by someone else, reload" message.

@@ -1,5 +1,5 @@
 # Question Log — GeoAssets
-Last updated: 2026-12-11 · Round 1 sent and answered 2026-12-11 · Round 2 (Q-28 to Q-34) answered 2026-12-11 · Round 3 (Q-35, Q-36) answered 2026-12-11 · Round 4 (Q-37 to Q-39, Kingdom boundary) answered 2026-12-13 · No open questions
+Last updated: 2026-12-11 · Round 1 sent and answered 2026-12-11 · Round 2 (Q-28 to Q-34) answered 2026-12-11 · Round 3 (Q-35, Q-36) answered 2026-12-11 · Round 4 (Q-37 to Q-39, Kingdom boundary) answered 2026-12-13 · Round 5 (Q-40, Arabic search rules) answered 2026-12-14 · No open questions
 
 > **Master copy.** This log is the internal working record. Client-facing versions per round: `client-questions-r<N>-en/ar` (.md and .html), e.g. [round 1 EN](client-questions-r1-en.md), [round 2 EN](client-questions-r2-en.md). They use the same Q-xx numbers, leave out withdrawn questions and internal references (G-xx, A-xx, S-n). When a question changes here, update both before sending.
 
@@ -325,3 +325,10 @@ Raised in phase 03/04 by D-001 open point 2 and T-04. Client files: [AR](client-
 | Q-39 | How do borders appear on the map? | 1. Hide basemap borders, draw the approved line · 2. No border lines · 3. Keep basemap borders (not recommended) | 1. Draw the approved line | F-08, D-011, T-05, D-001 open point 3 | Answered (round 4): no requirement either way; engineering recommendation allowed, without new requirements or needless complexity → D-018 |
 
 Round 4 also carried a note on D-013 (not a Q-xx): the client keeps "no self password change" in scope (FP-21 stays a future proposal), agrees the first-administrator case is a real operational need, and asks for a secure technical mechanism to set up the first administrator, manage its credentials and recover access, without new business functions → D-017. Source: [answers-round-4-2026-12-13.md](sources/answers-round-4-2026-12-13.md).
+
+## Round 5 — Arabic search rules (answered 2026-12-14)
+Raised in the manager review (2026-12-13, §1.3): F-09 does not define Arabic matching, digits or sort order, and design answer 1 (letter normalization) is our interpretation, not a client decision. Client files: [AR](client-questions-r5-ar.html) · [EN](client-questions-r5-en.html). Change record: [CHG-01](../changes/CHG-01-arabic-search-rules.md).
+
+| ID | Question | Options (our proposal first) | Default if no answer | Affects | Status |
+|---|---|---|---|---|---|
+| Q-40 | Do you agree with the proposed search rules? (1 alef forms · 2 ta marbuta/ha · 3 alef maqsura/ya · 4 ignore diacritics · 5 ignore tatweel · 6 Arabic-Indic digits for asset number · 7 ignore extra spaces · 8 English case-insensitive · 9 list newest first · 10 categories alphabetical per language) | 1. All ten rules · 2. With exceptions · 3. Exact text only (not recommended) | 1. All ten rules | F-09, F-08 (BR-11), F-03 lists, data-model design answer 1, T-10 | Answered (round 5): option 1, all ten rules ([source](sources/answers-round-5-2026-12-14.md)) → BR-23, applied by CHG-01 |

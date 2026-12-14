@@ -81,4 +81,4 @@ The client's choice, quoted, with its date.
 ## Index
 | ID | Title | Status | Requested | Closed |
 |---|---|---|---|---|
-| — | No changes yet | | | |
+| [CHG-01](CHG-01-arabic-search-rules.md) | Arabic search and list-order rules for F-09 (Q-40) | Approved (tests pending with T-09, T-10) | 2026-12-14 | — |

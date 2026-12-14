@@ -29,6 +29,7 @@ Result: **every in-scope requirement maps to at least one feature. No gaps found
 | BR-20 | First administrator provided at setup | F-01 | — |
 | BR-21 | Arabic default; switch any time; remembered on the device | F-11 | F-01 to F-10, F-13 |
 | BR-22 | RTL Arabic / LTR English; every element in both languages | F-11 | F-01 to F-10, F-13 |
+| BR-23 | Search ignores Arabic writing variants, diacritics, tatweel, extra spaces, English case; Arabic-Indic digits for asset number; list newest first; categories sorted per language | F-09 | F-03 (category order), F-08 (shared filter, BR-11) |
 
 ## Accessibility (analysis §8)
 | Item | Primary | Also (feature criteria) |
