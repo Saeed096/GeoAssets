@@ -1,5 +1,5 @@
 # Gap Register
-Last updated: 2026-12-11 (after round-3 answers). Evidence "brief" refers to [sources/brief-2026-12-11.md](sources/brief-2026-12-11.md).
+Last updated: 2026-12-16 (G-36 added after phase 01 closed; earlier rows as of round 3). Evidence "brief" refers to [sources/brief-2026-12-11.md](sources/brief-2026-12-11.md).
 
 | ID | Type | Area | Description | Evidence | Impact | Leads to | Status |
 |---|---|---|---|---|---|---|---|
@@ -38,3 +38,4 @@ Last updated: 2026-12-11 (after round-3 answers). Evidence "brief" refers to [so
 | G-33 | Ambiguity | Terminology | The answers use both "deleted" (Q-09) and "archived" (Q-11, Q-14) assets; whether they are the same state is unclear. | answers round 1: Q-09, Q-11, Q-14 | Low | Q-33, A-33 | Resolved by Q-33 (round 2) |
 | G-34 | Missing | Location | How a location is entered (map only, typed coordinates, current position) and what happens for a location outside the Kingdom are not stated. | brief: Interactive Map; answers round 1: Q-04, Q-15 | Low | Q-34, A-34 | Resolved by Q-34 (round 2) |
 | G-35 | Missing | Terminology | Which interface language is shown first, and how users switch, is not stated. | answers round 1: Q-22 | Low | Q-35, A-35 | Resolved by Q-35 (round 3) |
+| G-36 | Missing | Location | Administrators place each asset by picking a point on a public street map, using streets and landmarks as their guide: no typed coordinates and no phone position (Q-34, Q-19). How accurately a stored location must match the real asset is not stated. Only the Kingdom border is checked against the official GEOSA map (D-018); the street geometry is not checked. If streets are drawn out of place, or a new district is missing, stored locations shift by the same amount. That also affects the 10 m nearby warning (BR-4). | r2 Q-34; r1 Q-13, Q-18 (A-18); F-04 location criteria; D-018 | Medium | Q-41, A-36 | Open (raised 2026-12-16, from the tech-stack defense review) |

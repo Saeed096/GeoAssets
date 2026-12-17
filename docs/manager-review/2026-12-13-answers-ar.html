@@ -1,0 +1,748 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>الرد على أسئلة المراجعة</title>
+<meta name="claude:search" content="صفحة عربية من اليمين لليسار تعرض الرد على أسئلة مراجعة مشروع GeoAssets: تحليل الأعمال، ونظام التصميم، والقرارات الهندسية، والتوسع، وخطة التنفيذ، والتتبع، ومنهجية العمل مع الذكاء الاصطناعي. فيها ملخص، وأشرطة مقارنة للتقديرات والنتائج، وسلسلة التتبع كخطوات، وروابط أقسام. تشبه تقرير مراجعة أو مذكرة إدارية.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#0d1713);--ink:light-dark(#101418,#e8efeb);--mute:light-dark(#4b5560,#a5b3ab);
+--line:light-dark(#dfe5e1,#26352d);--soft:light-dark(#f3fcf6,#13231b);--g:light-dark(#1b8354,#4cc48a);
+--gd:light-dark(#14573a,#0f2c1f);--gink:#ffffff;--warn:light-dark(#9a5b00,#ffc861);--warnbg:light-dark(#fff4d6,#2b2210);
+--bad:light-dark(#b42318,#ff8a80);--badbg:light-dark(#fdecea,#2e1614);--key:#ffd84a}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.75 "IBM Plex Sans Arabic","Segoe UI",Tahoma,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(28px,4vw,56px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1180px;margin-inline:auto}
+h1{font-size:clamp(32px,5vw,50px);line-height:1.15;margin:0 0 12px;font-weight:700}
+h2{font-size:clamp(26px,3.2vw,36px);line-height:1.25;margin:0 0 6px}
+h3{font-size:21px;line-height:1.4;margin:32px 0 10px}
+h4{font-size:17px;margin:20px 0 6px}
+p{margin:0 0 12px;max-width:72ch}
+ul,ol{margin:0 0 14px;padding-inline-start:1.3em;max-width:76ch}
+li{margin-block:4px}
+li::marker{color:var(--g)}
+a{color:var(--g)}
+code{font:15px/1.4 ui-monospace,Consolas,monospace;background:var(--soft);border:1px solid var(--line);border-radius:4px;padding:0 5px;overflow-wrap:anywhere;direction:ltr;unicode-bidi:isolate}
+.scroll,pre{overflow-x:auto}
+table{border-collapse:collapse;width:100%;margin:8px 0 18px;font-size:16px}
+th,td{text-align:start;vertical-align:top;padding:10px 12px;border-bottom:1px solid var(--line)}
+th{font-weight:600;color:var(--mute);border-bottom:2px solid var(--g)}
+tr.total td{font-weight:700;border-top:2px solid var(--ink)}
+.hero{background:var(--gd);color:var(--gink)}
+.hero .meta{opacity:.85;margin-bottom:18px}
+.draft{background:var(--warnbg);color:var(--ink);border-inline-start:5px solid var(--warn);padding:12px 16px;border-radius:6px;margin-bottom:22px;max-width:none}
+.hgrid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(20px,4vw,48px);align-items:start}
+.keys{list-style:none;padding:0;margin:0;counter-reset:k}
+.keys li{counter-increment:k;display:grid;grid-template-columns:44px minmax(0,1fr);gap:12px;padding:14px 0;border-top:1px solid rgba(255,255,255,.22)}
+.keys li::before{content:counter(k);width:40px;height:40px;border-radius:50%;background:var(--key);color:#101418;display:grid;place-items:center;font-weight:700}
+.keys b{display:block;font-size:19px}
+.chart{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.2);border-radius:10px;padding:20px}
+.chart h3{margin:0 0 4px;font-size:19px}
+.chart .sub{opacity:.85;font-size:15px;margin-bottom:16px}
+.bars{display:grid;gap:12px}
+.bar{display:grid;grid-template-columns:7.5em minmax(0,1fr);gap:10px;align-items:center;font-size:15px}
+.track{height:34px;border-radius:4px;position:relative}
+.fill{height:100%;border-radius:4px;display:flex;align-items:center;padding-inline:10px;font-weight:700;font-size:15px;white-space:nowrap}
+.hero .fill{background:rgba(255,255,255,.35);color:#fff}
+.hero .fill.k{background:var(--key);color:#101418}
+.hero .fill.p{background:#7fd6a6;color:#0b2a1b}
+nav.sec{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+nav.sec .scroll{display:flex;gap:4px;max-width:1180px;margin-inline:auto;padding:8px max(5vw,16px)}
+nav.sec a{flex:none;text-decoration:none;color:var(--ink);padding:10px 14px;border-radius:999px;font-size:15px;min-height:44px;display:flex;align-items:center}
+nav.sec a:hover,nav.sec a:focus-visible{background:var(--soft);color:var(--g)}
+a:focus-visible{outline:3px solid var(--g);outline-offset:2px}
+section.band:nth-of-type(even){background:var(--soft)}
+section.band:nth-of-type(even) code{background:var(--bg)}
+.sh{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;border-bottom:3px solid var(--g);padding-bottom:10px;margin-bottom:8px}
+.sh .n{font-size:15px;color:var(--g);font-weight:700}
+.tag{display:inline-block;font-size:14px;font-weight:600;padding:2px 10px;border-radius:999px;vertical-align:middle;margin-inline-start:8px}
+.t-me{background:var(--warnbg);color:var(--warn)}
+.t-ok{background:light-dark(#dff6e7,#163a28);color:var(--g)}
+.t-gap{background:var(--badbg);color:var(--bad)}
+.box{border:1px solid var(--line);border-radius:8px;padding:16px 18px;margin:12px 0;background:var(--bg)}
+.box.gap{border-inline-start:5px solid var(--bad)}
+.box.prop{border-inline-start:5px solid var(--g)}
+.box.done{border-inline-start:5px solid var(--g);background:light-dark(#f3fcf6,#13231b)}
+.box > :last-child{margin-bottom:0}
+.lab{font-weight:700;display:block;margin-bottom:4px}
+.gap .lab{color:var(--bad)}.prop .lab,.done .lab{color:var(--g)}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px}
+.st{font-weight:600}.st.u{color:var(--bad)}.st.w{color:var(--warn)}.st.y{color:var(--g)}
+.chain{list-style:none;padding:0;margin:14px 0;display:flex;flex-wrap:wrap;gap:8px 4px;align-items:center;max-width:none}
+.chain li{display:flex;align-items:center;gap:4px;margin:0}
+.chain li span{background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:6px 10px;font-size:15px}
+.chain li span.new{border-color:var(--g);border-width:2px;font-weight:600}
+.chain li:not(:last-child)::after{content:"←";color:var(--g);font-weight:700;padding-inline:4px}
+.steps{list-style:none;padding:0;counter-reset:s;display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;max-width:none}
+.steps li{counter-increment:s;border-top:4px solid var(--g);padding:10px 4px 0;margin:0}
+.steps li::before{content:counter(s);font-weight:700;color:var(--g);display:block;font-size:20px}
+.lbars .fill{background:var(--g);color:#fff}
+.lbars .fill.alt{background:light-dark(#b7c4bd,#3a4b42);color:var(--ink)}
+.lbars .fill.warn{background:var(--key);color:#101418}
+.lbars .track{background:light-dark(#eef2ef,#1a2a22)}
+.cap{font-size:15px;color:var(--mute)}
+.big{font-size:clamp(34px,5vw,48px);font-weight:700;line-height:1;color:var(--g)}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin:12px 0 18px}
+.kpi{border:1px solid var(--line);border-radius:8px;padding:14px;background:var(--bg)}
+.kpi .big.k{background:var(--key);color:#101418;display:inline-block;padding:4px 8px;border-radius:4px}
+.ltr{direction:ltr;unicode-bidi:isolate;display:inline-block}
+.need{background:var(--gd);color:#fff}
+.need ol li::marker{color:var(--key);font-weight:700}
+.need a{color:var(--key)}
+footer{font-size:15px;color:var(--mute)}
+.src{font-size:14.5px;color:var(--mute);border-inline-start:3px solid var(--line);padding:4px 10px;margin:6px 0 14px;max-width:none;line-height:1.7}
+.src b{color:var(--ink);font-weight:600}
+.src code{font-size:13.5px}
+.box .src{margin-bottom:0}
+.note{font-size:14.5px;color:var(--warn)}
+@media(max-width:820px){.hgrid{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){table{font-size:14px}th,td{padding:8px 6px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mute);font-weight:600}.stack td:empty{display:none}.bar{grid-template-columns:6em minmax(0,1fr)}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+@media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+
+<header class="band hero">
+ <div class="wrap">
+  <p class="draft"><b>مسودة للمراجعة قبل الإرسال.</b> الأقسام المعلَّمة بـ <span class="tag t-me">رأيي الشخصي</span> يطلب المدير فيها رأيي، فهي مكتوبة بصيغة المتكلم. أراجعها وأعدّلها بكلماتي، وأحذف أي جملة لا أقتنع بها.</p>
+  <h1>الرد على أسئلة المراجعة: GeoAssets</h1>
+  <p class="meta">التاريخ: 2026-12-13 · آخر تحديث: 2026-12-17 (ردود المدير) · سبعة محاور، وفي آخرها ردود المدير والخطوات التالية</p>
+  <div class="hgrid">
+   <div>
+    <h2 style="font-size:22px;margin-bottom:6px">أهم ثلاث نقاط</h2>
+    <ol class="keys">
+     <li><div><b>خطة الـ 7 أسابيع غير واقعية بالأرقام نفسها.</b>المدة جاءت من افتراض أدخلته في بداية اختيار التقنيات (6–8 أسابيع)، ولم تُحسب من المهام. مجموع أحجام المهام يعطي حوالي 13 أسبوعًا بالجهد اليدوي، وحوالي 10 أسابيع بتقدير مبدئي مع الذكاء الاصطناعي. <a href="#plan" style="color:var(--key)">القسم الخامس</a>.</div></li>
+     <li><div><b>سلسلة التتبع ناقصة حلقتين: الـ Test Cases وإدارة التغيير.</b>عندنا معرّفات للمتطلبات والميزات والمهام والأخطاء، لكن مفيش معرّف لحالات الاختبار ولا لطلبات التغيير، ومعايير القبول نفسها غير مرقّمة. <a href="#trace" style="color:var(--key)">القسم السادس</a>.</div></li>
+     <li><div><b>قواعد البحث العربي ناقصة.</b>التشكيل، والتطويل، والأرقام العربية الهندية، والترتيب، والمسافات: كل دي غير محددة. والتطبيع اللي قررناه (الهمزات، والتاء المربوطة، والألف المقصورة) تفسير مننا لم يعتمده العميل بعد.</div></li>
+    </ol>
+   </div>
+   <div class="chart" role="img" aria-label="مقارنة المدة: الخطة الحالية 7 أسابيع، المتفائل 8، المرجّح 10 إلى 11، المتحفظ 13 أسبوعًا">
+    <h3>المدة المعتمدة مقابل المحسوبة</h3>
+    <div class="sub">أسابيع، لمطوّر واحد</div>
+    <div class="bars">
+     <div class="bar"><span>الخطة الحالية</span><div class="track"><div class="fill" style="width:53.8%">7</div></div></div>
+     <div class="bar"><span>متفائل</span><div class="track"><div class="fill p" style="width:61.5%">8</div></div></div>
+     <div class="bar"><span>مرجّح</span><div class="track"><div class="fill p" style="width:84.6%">10–11</div></div></div>
+     <div class="bar"><span>متحفظ (محسوب)</span><div class="track"><div class="fill k" style="width:100%">13</div></div></div>
+    </div>
+    <p class="sub" style="margin:16px 0 0">نلتزم برقم مع العميل بعد قياس السرعة الفعلية في أول أسبوعين (T-01 وT-02).</p>
+   </div>
+  </div>
+ </div>
+</header>
+
+<nav class="sec" aria-label="أقسام الصفحة">
+ <div class="scroll">
+  <a href="#ba">تحليل الأعمال</a><a href="#ds">التصميم</a><a href="#eng">القرارات الهندسية</a><a href="#scale">التوسع</a><a href="#plan">الوقت والخطة</a><a href="#trace">التتبع</a><a href="#ai">الـ Skills والذكاء الاصطناعي</a><a href="#need">ردود المدير</a>
+ </div>
+</nav>
+
+<main>
+<!-- ============ 1 ============ -->
+<section class="band" id="ba"><div class="wrap">
+ <div class="sh"><span class="n">أولًا</span><h2>Business Analysis</h2></div>
+
+ <h3>1. الربط بين المتطلبات وقواعد العمل والـ Features ومعايير القبول</h3>
+ <div class="scroll"><table class="stack">
+  <thead><tr><th>الحلقة</th><th>أين</th><th>كيف تُربط</th></tr></thead>
+  <tbody>
+   <tr><td>إجابات العميل</td><td><code>question-log.md</code> (Q-01..Q-39)، ونص الإجابات حرفيًا في <code>sources/</code></td><td>كل معلومة في التحليل موسومة بمصدرها، مثل [r2 Q-32]</td></tr>
+   <tr><td>قواعد العمل</td><td><code>analysis.md</code> §7 (BR-1..BR-22)، وسهولة الوصول §8 (AX-1..AX-7)</td><td>كل قاعدة مذكور مصدرها من الأسئلة</td></tr>
+   <tr><td>الميزات</td><td><code>docs/02-features/F-01..F-14</code></td><td>كل ميزة فيها حقول Source وRules وQuestions</td></tr>
+   <tr><td>تغطية القواعد</td><td><code>docs/02-features/coverage.md</code></td><td>جدول: كل قاعدة ← الميزة المالكة لها والميزات التي تكررها. النتيجة: لا قاعدة بدون ميزة</td></tr>
+   <tr><td>معايير القبول</td><td>داخل كل ميزة</td><td>كل معيار يذكر القاعدة بين قوسين، مثل (BR-11)</td></tr>
+   <tr><td>المهام</td><td><code>docs/04-planning/T-01..T-21</code></td><td>كل مهمة فيها حقل Features وحقل Decisions، و"Done when"</td></tr>
+  </tbody>
+ </table></div>
+ <div class="cols">
+  <div class="box gap"><span class="lab">الناقص</span><ul><li>معايير القبول <b>غير مرقّمة</b>، فلا يمكن ربط اختبار بمعيار محدد.</li><li><b>لا يوجد حتى الآن ملف Test Cases.</b></li></ul></div>
+  <div class="box prop"><span class="lab">المقترح</span><ul><li>نرقّم المعايير داخل كل ميزة، مثل <code>F-09.AC-07</code>.</li><li>كل حالة اختبار <code>TC-xx</code> تذكر المعيار الذي تختبره.</li><li>التفاصيل في <a href="#trace">القسم السادس</a>.</li></ul></div>
+ </div>
+
+ <h3>2. التعامل مع تغيير متطلب أو قاعدة بعد اعتماد البيزنس <span class="tag t-ok">معتمد: D-019</span></h3>
+ <p>القرار D-019 (2026-12-14): سجل تغيير لكل طلب، بمعرّف <code>CHG-xx</code> (اختصار Change)، في فولدر <code>docs/changes/</code> مع قالب ثابت. اخترنا <code>CHG</code> لأن <code>CR</code> مستخدم لتقارير المراجعة النقدية (Critique Report). كل سجل يمر بأربع خطوات:</p>
+ <ol class="steps">
+  <li><b>التغيير ومصدره</b><br>نص العميل حرفيًا في <code>sources/</code>.</li>
+  <li><b>تحليل الأثر بتتبع الروابط</b><br>القاعدة ← الميزات (من <code>coverage.md</code>) ← معايير القبول ← القرارات ← المهام ← حالات الاختبار ← الشريحة في الكود. مع التقسيم الرأسي، كل مهمة تقابل مجلدًا واحدًا، فالأثر يظهر بسرعة.</li>
+  <li><b>التصنيف</b><br>يُقبل الآن، أو يؤجَّل كمقترح مستقبلي FP-xx، أو يُرفض. القرار للعميل، مع البدائل وأثر كل بديل وتوصية.</li>
+  <li><b>التنفيذ</b><br>حسب الجدول التالي.</li>
+ </ol>
+ <div class="scroll"><table>
+  <thead><tr><th>العنصر المتأثر</th><th>ما يحدث له</th></tr></thead>
+  <tbody>
+   <tr><td>الميزة</td><td>تُعدَّل، ويُضاف لها سطر "Changed by CHG-xx"</td></tr>
+   <tr><td>القرار المعتمد</td><td>لا يُعدَّل أبدًا: يُكتب قرار جديد يحل محله</td></tr>
+   <tr><td>المهمة غير المنفّذة</td><td>تُعدَّل</td></tr>
+   <tr><td>المهمة المنفّذة</td><td>تُفتح لها مهمة جديدة</td></tr>
+   <tr><td>حالات الاختبار المتأثرة</td><td>تعود "تحتاج إعادة اختبار"</td></tr>
+  </tbody>
+ </table></div>
+ <div class="box done"><span class="lab">مثال حدث فعلًا</span>ردود العميل في الجولة الرابعة على حدود المملكة وأول مدير: قرار D-013 حلّ محله D-017، وأُضيف قرار جديد D-018. عُدّلت المهام T-04 وT-05 وT-07 وT-19 وT-21، وسُجّل كل ذلك في سجل الأسئلة. كانت هذه العملية تتم بدون اسم ولا سجل موحد، والآن أصبحت رسمية بقرار D-019 وقالب في <code>docs/changes/README.md</code>.</div>
+
+ <h3>3. اكتمال قواعد البحث العربي <span class="tag t-ok">العميل وافق 2026-12-14</span></h3>
+ <p>مراجعة F-09 والتصميم كما كانت وقت كتابة الرد:</p>
+ <p class="src"><b>المصدر:</b> <code>docs/02-features/F-09-asset-list-search-filters.md</code> · <code>docs/changes/CHG-01-arabic-search-rules.md</code> · Q-40 في <code>docs/01-business-analysis/question-log.md</code>.</p>
+ <div class="scroll"><table>
+  <thead><tr><th>القاعدة</th><th>الحالة</th></tr></thead>
+  <tbody>
+   <tr><td>«احمد» تجد «أحمد»، و«مكتبه» تجد «مكتبة»، و«مبنى» تجد «مبني» (الهمزات، والتاء المربوطة، والألف المقصورة)</td><td class="st w">قررناه في التصميم، ولم يعتمده العميل بعد</td></tr>
+   <tr><td>تجاهل التشكيل («مَدرسة» = «مدرسة»)</td><td class="st u">غير محدد</td></tr>
+   <tr><td>تجاهل التطويل («مـدرسة»)</td><td class="st u">غير محدد</td></tr>
+   <tr><td>البحث برقم الأصل بالأرقام العربية الهندية («١٢٣»)، وهي ما تكتبه لوحة المفاتيح العربية</td><td class="st u">غير محدد، وقد يفشل البحث</td></tr>
+   <tr><td>حذف المسافات الزائدة في أول النص وآخره وبين الكلمات</td><td class="st u">غير محدد</td></tr>
+   <tr><td>حالة الأحرف في الإنجليزية</td><td class="st u">غير مكتوب كمعيار قبول للبحث (مكتوب فقط لأسماء المستخدمين والتصنيفات)</td></tr>
+   <tr><td>ترتيب القائمة، وترتيب التصنيفات حسب لغة الواجهة</td><td class="st u">غير محدد</td></tr>
+   <tr><td>رسالة "لا توجد نتائج" بجمل كاملة بكل لغة، لا بتركيب كلمات مترجمة</td><td class="st w">مذكورة في F-09 كرسالة واضحة فقط</td></tr>
+  </tbody>
+ </table></div>
+ <div class="cols">
+  <div class="box prop"><span class="lab">المقترح</span><ul><li>نجمع البنود غير المحددة في سؤال واحد للعميل، مع افتراض افتراضي لكل بند: تطبيع الكل، وقبول الأرقام العربية الهندية، والترتيب حسب رقم الأصل تنازليًا.</li><li>ثم نضيف معايير قبول مرقّمة إلى F-09.</li></ul></div>
+  <div class="box done"><span class="lab">تم (2026-12-14)</span>أُعدّ السؤال Q-40 للعميل (الجولة الخامسة) بعشر قواعد مع أمثلة، وفُتح طلب التغيير CHG-01 على F-09. <b>العميل وافق على القواعد العشر</b>، وأُضيفت القاعدة BR-23 ومعايير القبول في F-09 وF-03، وتبقى الاختبارات مع T-09 وT-10.</div>
+ </div>
+
+ <h3>4. المتطلبات غير الوظيفية</h3>
+ <p><b>الموجود:</b> الأداء (الصفحة 3 ثوانٍ، والبحث ثانيتان، مع 10,000 أصل) · سهولة الوصول AX-1..AX-7 · اللغتان BR-21 وBR-22 · ممارسات الأمان والسجلات التقنية F-13 · التغطية: المملكة كلها · الاتصال: يحتاج إنترنت، ولا عمل بدون اتصال.</p>
+ <p><b>الناقص</b>، وأغلبه يخص التشغيل الفعلي أكثر من النموذج الأولي:</p>
+ <div class="scroll"><table class="stack">
+  <thead><tr><th>المتطلب</th><th>الوضع</th><th>المقترح</th></tr></thead>
+  <tbody>
+   <tr><td>المتصفحات والأجهزة المدعومة</td><td class="st u">غير محدد</td><td>آخر إصدارين من Chrome وEdge وSafari، وiOS/Android حديث. افتراض يُعرض على العميل</td></tr>
+   <tr><td>سياسة كلمة المرور (الطول، التعقيد)</td><td class="st u">غير محددة</td><td>حد أدنى 10 أحرف، من غير قواعد تعقيد معقدة، حسب إرشادات NIST الحديثة. قرار هندسي يُعرض</td></tr>
+   <tr><td>انتهاء الجلسة</td><td class="st w">قررناه: 30 دقيقة مع تنبيه</td><td>تفسير مننا، يُعرض</td></tr>
+   <tr><td>النسخ الاحتياطي والاستعادة</td><td class="st u">غير محدد</td><td>للنموذج الأولي: نسخة يومية من قاعدة البيانات والصور، واختبار استعادة مرة واحدة في T-21</td></tr>
+   <tr><td>الإتاحة (Availability)</td><td class="st u">غير محددة</td><td>لا التزام في النموذج الأولي. تُذكر في اعتبارات التشغيل</td></tr>
+   <tr><td>مدة حفظ السجلات التقنية</td><td class="st u">غير محددة</td><td>90 يومًا افتراضيًا</td></tr>
+   <tr><td>التزامن</td><td class="st u">العميل لم يحدد رقمًا</td><td>اقترحنا 3 سيناريوهات بأسبابها (C-1..C-3 في خطة التنفيذ)</td></tr>
+  </tbody>
+ </table></div>
+
+ <h3>5. الفصل بين قرارات العميل والافتراضات وقرارات الإدارة بالذكاء الاصطناعي</h3>
+ <p>ثلاثة سجلات منفصلة بالفعل:</p>
+ <div class="cols">
+  <div class="box"><span class="lab">قرارات العميل</span>إجاباته في <code>question-log.md</code>، ونصّها حرفيًا في <code>sources/</code>.</div>
+  <div class="box"><span class="lab">الافتراضات A-xx: 35 افتراضًا</span>
+   <div class="bars lbars" style="margin-top:8px">
+    <div class="bar"><span>مؤكَّد من العميل</span><div class="track"><div class="fill" style="width:54.3%">19</div></div></div>
+    <div class="bar"><span>مرفوض كليًا أو جزئيًا</span><div class="track"><div class="fill alt" style="width:40%">14</div></div></div>
+    <div class="bar"><span>مقبول مني لا من العميل</span><div class="track"><div class="fill warn" style="width:5.7%">2</div></div></div>
+   </div></div>
+  <div class="box"><span class="lab">القرارات الهندسية D-xxx</span>لكل قرار بدائل وأسباب، وحالته Proposed أو Accepted.</div>
+ </div>
+ <div class="cols">
+  <div class="box gap"><span class="lab">الناقص</span>لا يظهر بوضوح من اقترح القرار ومن اعتمده. أغلب القرارات الهندسية اقترحها Claude واعتمدتُها أنا، وبعضها أنا اخترته من بين البدائل.</div>
+  <div class="box prop"><span class="lab">المقترح</span><ul><li><b>حقل جديد في كل قرار:</b> <code>Decided by: Client | Team lead | Proposed by Claude, approved by team lead</code></li><li><b>حقل ثانٍ:</b> <code>Needs client confirmation: yes/no</code></li><li><b>عرض مجمّع على العميل:</b> البنود التي هي "تفسير هندسي لمتطلب عميل" في قائمة واحدة، مثل التطبيع العربي، ومهلة الجلسة، ورفض الحفظ المتزامن الثاني.</li></ul></div>
+ </div>
+</div></section>
+
+<!-- ============ 2 ============ -->
+<section class="band" id="ds"><div class="wrap">
+ <div class="sh"><span class="n">ثانيًا</span><h2>Product Design &amp; Design System</h2></div>
+
+ <h3>1. أسباب اختيار الـ Design System الحالي</h3>
+ <p><b>النظام المستخدم:</b> NDS-vanilla. وهو تطبيق <b>غير رسمي</b> لنظام التصميم الوطني (كود المنصات)، بُني من ملفات Figma العامة لهيئة الحكومة الرقمية. رخصته MIT، ونسخناه عند commit <code>779e1b2</code>.</p>
+ <div class="cols">
+  <div class="box prop"><span class="lab">أسباب الاختيار</span><ul><li><b>العميل جهة حكومية سعودية:</b> والهوية المطلوبة هي هوية هيئة الحكومة الرقمية (D-004).</li><li><b>HTML وCSS وJS عادي، غير مربوط بأي framework:</b> فيشتغل مع أي backend من غير إعادة بناء المكونات. ده كان سبب أساسي في اختيار Razor Pages (D-009).</li><li><b>يغطي ما نحتاجه:</b> المكونات، والـ tokens، والاتجاه من اليمين لليسار، ومن غير تكلفة.</li></ul></div>
+  <div class="box gap"><span class="lab">الخطر المعروف</span>لأنه غير رسمي، قد يختلف في تفاصيل عن المرجع الرسمي design.dga.gov.sa. هذا مكتوب في <code>design-system/README.md</code>.</div>
+ </div>
+
+ <h3>2. التحقق من مطابقة المكونات للمرجع</h3>
+ <p class="src"><b>المصدر:</b> <code>.claude/skills/ui-design-dga/scripts/check-ui.mjs</code> على <code>docs/03-design/ui/</code> (17 شاشة + 6 partials). أُعيد تشغيله 2026-12-15 وكل الملفات PASS.</p>
+ <div class="kpis">
+  <div class="kpi"><div class="big k">23/23</div><div>ملف تنجح في سكربت <code>check-ui.mjs</code> حاليًا</div></div>
+  <div class="kpi"><div class="big">6</div><div>فحوص موضوعية لكل شاشة</div></div>
+ </div>
+ <div class="scroll"><table>
+  <thead><tr><th>الفحص</th><th>ماذا يتأكد منه</th></tr></thead>
+  <tbody>
+   <tr><td>المكونات</td><td>كل class مستخدم موجود فعلًا في CSS نظام التصميم أو في توثيقه</td></tr>
+   <tr><td>التنسيق</td><td>لا ألوان مكتوبة يدويًا ولا <code>style</code> حر</td></tr>
+   <tr><td>الاتجاه</td><td>العربية أولًا، والصفحة من اليمين لليسار</td></tr>
+   <tr><td>اللغتين</td><td>كل نص عربي له نظير إنجليزي</td></tr>
+   <tr><td>أساسيات سهولة الوصول</td><td>الصور لها وصف، والحقول لها عناوين، والأزرار لها أسماء، وعنوان رئيسي واحد في الصفحة</td></tr>
+   <tr><td>الأجزاء المشتركة</td><td>الأجزاء المشتركة مثل الهيدر مطابقة لنسختها الأصلية</td></tr>
+  </tbody>
+ </table></div>
+ <div class="cols">
+  <div class="box gap"><span class="lab">الناقص</span><ul><li>السكربت يقارن بالنسخة غير الرسمية، <b>لا بالمرجع الرسمي</b>.</li><li>لم نعمل مقارنة منهجية مع design.dga.gov.sa.</li></ul></div>
+  <div class="box prop"><span class="lab">المقترح (يُضاف لمهمة T-02)</span>مراجعة واحدة يدوية للمكونات المستخدمة فعلًا (حوالي 15 مكونًا) مقابل الموقع الرسمي، بجدول: مطابق / فرق بسيط / فرق يحتاج قرار.</div>
+ </div>
+
+ <h3>3. ضمان استخدام نفس المكونات أثناء التنفيذ</h3>
+ <ol class="steps">
+  <li><b>نفس الـ markup</b><br>صفحات Razor تستخدم نفس الأجزاء (partials) الموجودة في النموذج الأولي. ملفات CSS وJS بتاعة النظام تُنسخ كما هي، من غير تعديل (D-009).</li>
+  <li><b>فحص مستمر</b><br>نفس قواعد <code>check-ui</code> تشتغل على <b>الصفحات الحقيقية بعد عرضها</b> داخل الاختبارات الآلية. أي class غير معروف، أو تنسيق حر، أو نص بدون ترجمة، يُفشل الاختبار. يُضاف لمهمة T-02.</li>
+  <li><b>المقارنة مع النموذج الأولي</b><br>في T-18 نأخذ لقطات شاشة للشاشات الأساسية بالعربي والإنجليزي، على الكمبيوتر والموبايل، ونقارنها بالنموذج المعتمد. أي فرق يُسجَّل كخطأ BUG-xx أو كقرار.</li>
+ </ol>
+
+ <h3>4. المكونات غير الموجودة أو التي تحتاج تطوير</h3>
+ <p><b>الطريقة الحالية:</b> المكون الناقص يُسجَّل كقرار يحتوي على البدائل، وما نبنيه، وكيف يتماشى مع النظام. <b>مثال:</b> الخريطة التفاعلية غير موجودة في نظام التصميم:</p>
+ <ul>
+  <li><b>D-005:</b> المكان المخصص للخريطة وسلوكها المطلوب.</li>
+  <li><b>D-011:</b> مكتبة الخريطة.</li>
+  <li><b>أزرار التحكم في الخريطة:</b> أزرار من نظام التصميم خارج الخريطة.</li>
+  <li><b>علامات الحالة على الخريطة:</b> نفس أيقونات الحالة في النظام.</li>
+ </ul>
+ <div class="box prop"><span class="lab">القاعدة</span>لا نبني مكونًا جديدًا من الصفر لو أمكن تركيبه من مكونات موجودة. وأي CSS إضافي يستخدم tokens النظام فقط، ويفحصه السكربت.</div>
+
+ <h3>5. التحقق من العربية والإنجليزية وسهولة الوصول</h3>
+ <ol class="steps">
+  <li><b>في كل ميزة</b><br>معايير قبول خاصة باللغة (BR-21 وBR-22) وبسهولة الوصول (AX).</li>
+  <li><b>فحص آلي</b><br>يتحقق من نظير كل نص عربي بالإنجليزي، ومن الأساسيات، مثل العناوين والأسماء.</li>
+  <li><b>مهام تحقق مستقلة</b><br><b>T-17:</b> كل شاشة بالعربي والإنجليزي، والتواريخ، والرسائل.<br><b>T-18:</b> لوحة المفاتيح فقط، والتكبير 200%، والتباين، وقارئ الشاشة على الشاشات الأساسية، والموبايل.</li>
+ </ol>
+ <p class="cap">أداة الفحص الآلي لسهولة الوصول (مثل axe-core) تُحدد بقرار في T-18.</p>
+
+ <h3>6. مراجعة الـ Prototype فعليًا واعتماده بصريًا</h3>
+ <div class="cols">
+  <div class="box"><span class="lab">الموجود: 17 شاشة بالعربي والإنجليزي، منها حالات استثنائية</span><ul><li>لا نتائج</li><li>ممنوع الوصول</li><li>انتهت الجلسة</li><li>تنبيه الأصول المتقاربة</li><li>تأكيد الحذف</li><li>عرض المشاهد بدون أزرار تعديل</li></ul></div>
+  <div class="box gap"><span class="lab">حالات استثنائية مطلوبة وليست في النموذج (8)</span><ul><li>الموقع خارج المملكة</li><li>الصورة أكبر من 5 ميجا أو نوعها غير مسموح</li><li>رفض حذف تصنيف مستخدم</li><li>رفض تعطيل آخر مدير</li><li>تعارض حفظ متزامن ("عدّله شخص آخر")</li><li>تنبيه قرب انتهاء الجلسة</li><li>تعذّر تحميل الخريطة</li><li>شاشة تغيير كلمة المرور الإجباري (D-017)</li></ul></div>
+ </div>
+ <p><b>الاعتماد البصري:</b> النماذج اعتمدتُها أنا داخليًا، و<b>عُرضت على العميل</b> <span class="tag t-ok">تأكيد 2026-12-17</span>. نتيجة العرض واعتماده البصري تُسجّل في الخطوة التالية.</p>
+ <div class="box prop"><span class="lab">المقترح</span><ol><li><b>مصفوفة تغطية:</b> كل معيار قبول يظهر على الشاشة يقابله شاشة أو حالة في النموذج.</li><li><b>إضافة الحالات الناقصة.</b></li><li><b>جلسة مراجعة واحدة مع العميل</b> على النموذج، ثم توقيع اعتماد بصري: نسخة مؤرخة من النماذج تصبح المرجع. أي تغيير بعدها يصبح طلب تغيير CHG-xx.</li></ol></div>
+</div></section>
+
+<!-- ============ 3 ============ -->
+<section class="band" id="eng"><div class="wrap">
+ <div class="sh"><span class="n">ثالثًا</span><h2>Engineering Decisions</h2></div>
+
+ <h3>كيف اتخذت القرارات، ومدى اقتناعي، وكيف تحققت <span class="tag t-me">رأيي الشخصي</span></h3>
+ <div class="cols">
+  <div class="box"><span class="lab">المصفوفة أداة، والقرار قرار تفكير</span><ul><li><b>الأوزان:</b> حددت المعايير وأوزانها قبل ما أشوف أي نتيجة، عشان الأرقام ماتتفصّلش على اختيار جاهز.</li><li><b>قراءة النتائج:</b> لما الفرق صغير، قلت ده صراحة. مثلًا في مكتبات الخرائط: MapLibre 4.36 وOpenLayers 4.15 وLeaflet 4.10. والحسم كان بنقاط محددة مكتوبة، مش بالرقم.</li></ul><p class="src"><b>المصدر:</b> جدول الدرجات في <code>docs/decisions/D-011-maps.md</code> (سطر 72)، وطريقة الأوزان في <code>docs/decisions/D-001-tech-stack.md</code>.</p></div>
+  <div class="box"><span class="lab">التحقق من المعلومات</span><ul><li>كل معلومة فنية في القرارات لها مصدر أساسي (الموقع الرسمي أو التوثيق) وتاريخ تحقق.</li><li>اللي ماتحققتش منه مكتوب صراحة في قائمة "معلومات غير متحقق منها" (D-001، النقطة المفتوحة 6).</li><li><b>مثال:</b> كان عندنا افتراض إن هيئة المساحة توفر ملف حدود مفتوح. صفحة الهيئة نفسها أظهرت إن الخريطة الرسمية بمقياس 1:2,000,000، وبتتسلّم كصور GeoPDF وGeoTIFF عند الطلب. فغيّرنا التوصية.</li><li><b>مثال تاني:</b> في أسعار Oracle لقيت مصدرًا تجاريًا يناقض توثيق Oracle الرسمي، فاعتمدت الرسمي، وذكرت التعارض.</li></ul><p class="src"><b>المصدر:</b> النقطة المفتوحة 6 في <code>docs/decisions/D-001-tech-stack.md</code> · الحدود: <code>docs/decisions/D-018-kingdom-boundary-source.md</code> و<a href="https://geosa.gov.sa/en/About/Pages/OfficialSaudiMap.aspx">GEOSA — الخريطة الرسمية</a> · Oracle: <a href="https://www.oracle.com/database/technologies/oaa-osg-licensing-change-faq.html">FAQ أوراكل</a> مقابل <a href="https://redresscompliance.com/oracle-spatial-on-standard-edition-2-what-you-can-do">Redress Compliance</a>.</p></div>
+ </div>
+ <div class="scroll"><table>
+  <thead><tr><th>مدى اقتناعي</th><th>القرار</th></tr></thead>
+  <tbody>
+   <tr><td class="st y">مقتنع تمامًا</td><td>PostgreSQL مع PostGIS، وRazor مع NDS.</td></tr>
+   <tr><td class="st w">مقتنع مع تحفظ</td><td>ASP.NET مقابل Java: الفرق في السرعة عندي، مش في التقنية نفسها.<br>MapLibre مقابل Leaflet: الفرق صغير، والحسم كان بالتجميع المدمج وقراءة PMTiles.</td></tr>
+   <tr><td class="st u">غير مقتنع</td><td>خطة الـ 7 أسابيع (<a href="#plan">القسم الخامس</a>).</td></tr>
+  </tbody>
+ </table></div>
+
+ <h3>Backend: ليه ASP.NET Core (D-008)</h3>
+ <div class="bars lbars" role="img" aria-label="الدرجات الموزونة: ASP.NET Core 4.82، Spring 4.40، Django 4.05">
+  <div class="bar"><span>ASP.NET Core</span><div class="track"><div class="fill" style="width:96.4%">4.82</div></div></div>
+  <div class="bar"><span>Spring</span><div class="track"><div class="fill alt" style="width:88%">4.40</div></div></div>
+  <div class="bar"><span>Django</span><div class="track"><div class="fill alt" style="width:81%">4.05</div></div></div>
+ </div>
+ <p class="src"><b>المصدر:</b> الدرجة الموزونة من 5، جدول المعايير في <code>docs/decisions/D-008-backend.md</code> (سطر 57). <span class="cap">تاريخ التحقق من الروابط الخارجية: 2026-12-13.</span></p>
+ <ol>
+  <li><b>التعامل مع البيانات المكانية:</b> Npgsql مع NetTopologySuite بيدعم <code>geography</code> في PostGIS مباشرة من EF Core. وSpring/Hibernate Spatial يحتاج ضبطًا أكثر.<br><span class="src" style="display:block;margin:4px 0 0"><b>المصدر:</b> <a href="https://www.npgsql.org/efcore/mapping/nts.html">Npgsql — NetTopologySuite</a> (ترجمة <code>IsWithinDistance</code> إلى <code>ST_DWithin</code>) · <a href="https://discourse.hibernate.org/t/hibernate-cant-detect-dwithin-query-on-springboot/9771">منتدى Hibernate</a> (<code>ST_DWithin</code> يحتاج <code>FunctionContributor</code> مخصص).</span></li>
+  <li><b>سرعة التسليم:</b> أنا مطوّر واحد، ومتمكن من .NET وJava بنفس الدرجة. لكن مع Razor Pages الطريق من الصفحة لقاعدة البيانات أقصر وفيه ملفات أقل.<br><span class="src" style="display:block;margin:4px 0 0"><b>المصدر:</b> تقييمي الشخصي، مسجّل كمعيار C2 في <code>D-008</code>. ليس قياسًا.</span></li>
+  <li><b>الدعم طويل المدى:</b> ‎.NET 10 LTS مدعوم حتى نوفمبر 2028.<br><span class="src" style="display:block;margin:4px 0 0"><b>المصدر:</b> <a href="https://dotnet.microsoft.com/platform/support/policy">.NET support policy</a> (حتى 2028-11-14). للمقارنة: <a href="https://docs.spring.io/spring-boot/4.0/system-requirements.html">Spring Boot 4 requirements</a>، و<a href="https://www.djangoproject.com/download/">Django 5.2 LTS</a> حتى 04/2028.</span></li>
+  <li><b>الأمان جاهز:</b> Cookie auth، وحماية من CSRF، وRate limiting، كلها مدمجة.<br><span class="src" style="display:block;margin:4px 0 0"><b>المصدر:</b> <a href="https://learn.microsoft.com/en-us/aspnet/core/performance/rate-limit">ASP.NET Core rate limiting</a>. تفاصيل المصادقة في <code>docs/decisions/D-015-authentication.md</code>.</span></li>
+ </ol>
+
+ <h4>نمط المعمارية: Vertical Slice Architecture داخل مشروع واحد (D-016، والمعمارية §1a)</h4>
+ <ul>
+  <li><b>كل حالة استخدام شريحة واحدة:</b> صفحة، وأمر، وتحقق، وhandler، واستعلام، واختبارات.</li>
+  <li><b>رفضنا Clean Architecture بعدة مشاريع:</b> لنظام بهذا الحجم تضيف طبقات وملفات من غير فائدة تُذكر.</li>
+ </ul>
+ <p class="src"><b>المصدر:</b> <code>docs/decisions/D-016-code-location-and-structure.md</code> (البديل C هو Clean Architecture) و<code>docs/03-design/architecture.md</code> §1a.</p>
+
+ <h4>فصل منطق العمل عن البنية التحتية</h4>
+ <ul>
+  <li><b>القواعد في الـ handler، أو في دوال قواعد صغيرة بدون أي اتصال خارجي:</b> "الموقع داخل المملكة" نتيجة يحسبها PostGIS، والقاعدة تقرر ماذا تفعل بها. "تحذير القرب ليس منعًا" قاعدة. "لا تعطّل آخر مدير" قاعدة.</li>
+  <li><b>الصفحة وJavaScript لا يحتويان أي قاعدة.</b> نفس الـ handler يخدم النموذج ونقطة الاتصال JSON.</li>
+  <li><b>البنية التحتية خلف واجهات صغيرة، فقط حيث يُتوقع تغيير فعلي:</b> تخزين الصور (قرص اليوم، وObject storage لاحقًا)، والساعة (توقيت السعودية)، والاستعلامات المكانية في الشرائح التي تحتاجها.</li>
+  <li><b>لا Repository عام فوق EF Core:</b> EF نفسه طبقة تجريد كافية، وإضافة طبقة فوقه تعقيد بلا فائدة.</li>
+ </ul>
+ <p class="src"><b>المصدر:</b> <code>docs/03-design/architecture.md</code> §1a و§2، وواجهة تخزين الصور في <code>docs/decisions/D-012-photo-storage.md</code>. حساب المسافة في قاعدة البيانات لا في .NET: قسم Consequences في <code>D-008</code> (NetTopologySuite يحسب بالدرجات).</p>
+
+ <h4>سهولة الاختبار والصيانة والتوسع</h4>
+ <div class="scroll"><table>
+  <thead><tr><th>النوع</th><th>ماذا يختبر</th></tr></thead>
+  <tbody>
+   <tr><td>اختبارات وحدة</td><td>دوال القواعد</td></tr>
+   <tr><td>اختبارات تكامل</td><td>على PostgreSQL/PostGIS حقيقي في Docker (Testcontainers)، لأن صحة المسافة 10 م والحدود لا تُختبر بقاعدة وهمية</td></tr>
+   <tr><td>اختبار لكل معيار قبول</td><td>داخل الشريحة نفسها</td></tr>
+  </tbody>
+ </table></div>
+ <p class="src"><b>المصدر:</b> <code>docs/03-design/architecture.md</code> وخطة المهمة <code>docs/04-planning/T-01-project-skeleton-and-deployment.md</code>.</p>
+ <p><b>الصيانة:</b> تعديل ميزة يلمس مجلدها فقط. <b>التوسع:</b> <a href="#scale">القسم الرابع</a>.</p>
+
+ <h3>Frontend: لماذا Razor Pages وليس React (D-009)</h3>
+ <div class="bars lbars" role="img" aria-label="الدرجات الموزونة: Razor مع NDS 4.70، React 3.79، Angular 3.77، Blazor 3.60">
+  <div class="bar"><span>Razor + NDS</span><div class="track"><div class="fill" style="width:94%">4.70</div></div></div>
+  <div class="bar"><span>React</span><div class="track"><div class="fill alt" style="width:75.8%">3.79</div></div></div>
+  <div class="bar"><span>Angular</span><div class="track"><div class="fill alt" style="width:75.4%">3.77</div></div></div>
+  <div class="bar"><span>Blazor</span><div class="track"><div class="fill alt" style="width:72%">3.60</div></div></div>
+ </div>
+ <p class="src"><b>المصدر:</b> جدول المعايير في <code>docs/decisions/D-009-frontend.md</code> (سطر 63). <span class="cap">تاريخ التحقق من الروابط الخارجية: 2026-12-13.</span></p>
+ <div class="scroll"><table class="stack">
+  <thead><tr><th>الجانب</th><th>Razor Pages مع NDS</th><th>React</th></tr></thead>
+  <tbody>
+   <tr><td>سرعة التنفيذ</td><td>لغة واحدة ومشروع واحد. لا API منفصل، ولا build للواجهة</td><td>مشروعان، وAPI لكل شاشة، وحالة في المتصفح</td></tr>
+   <tr><td>إعادة استخدام نظام التصميم</td><td>NDS مكتوب HTML/CSS/JS عادي، <b>فيُستخدم كما هو</b></td><td>يحتاج تغليف كل مكون في component. وNDS JS يعدّل الـ DOM بنفسه، فيتعارض مع React. ولا توجد مكتبة React رسمية للهيئة، فقط حزم مجتمعية: <a href="https://github.com/DevDhaif/dev-dga-hub">dev-dga-hub</a> و<a href="https://www.npmjs.com/package/@maldarabseh/dga-react">@maldarabseh/dga-react</a></td></tr>
+   <tr><td>إدارة التفاعلات</td><td>النماذج تُرسل للخادم، والتحقق على الخادم. والتفاعل الغني في وحدة JS واحدة للخريطة وفحص الموقع الحي</td><td>أقوى للتطبيقات شديدة التفاعل، وهذا لا يحتاجه نظام بهذا الحجم</td></tr>
+   <tr><td>سهولة الوصول</td><td>HTML جاهز من الخادم، والتنقل طبيعي</td><td>يحتاج عناية بالتركيز والتنقل في تطبيق الصفحة الواحدة</td></tr>
+   <tr><td>الصيانة</td><td>أقل أجزاء متحركة</td><td>حزم npm كثيرة تحتاج تحديثًا مستمرًا</td></tr>
+  </tbody>
+ </table></div>
+ <div class="cols">
+  <div class="box gap"><span class="lab">الحد الحقيقي للاختيار</span>لو أصبح النظام لاحقًا شديد التفاعل (مثلًا تحرير جماعي على الخريطة)، فـ Razor أضعف. لكن الشرائح لا تتغير وقتها: نضيف واجهة جديدة تستهلك نفس الـ handlers.</div>
+  <div class="box prop"><span class="lab">هل تسمح المعمارية بتطبيق موبايل أو واجهات أخرى؟ نعم</span><ul><li><b>المنطق في الـ handlers وليس في صفحات Razor:</b> تطبيق موبايل يحتاج نقاط API (JSON) تستدعي نفس الـ handlers.</li><li><b>يتطلب فقط إضافتين:</b> مصادقة بالتوكن (مثل OpenID Connect) بجانب الكوكي، وتوثيق للـ API (OpenAPI).</li><li><b>موجود جزئيًا:</b> نقطتا <code>/api/assets/points</code> و<code>check-location</code> تستخدمان نفس الفلتر والقواعد.</li></ul><p class="src"><b>المصدر:</b> نقاط الاتصال في <code>docs/03-design/interfaces.md</code>، والفلتر المشترك (BR-11) في <code>docs/03-design/architecture.md</code>.</p></div>
+ </div>
+
+ <h3>قاعدة البيانات: مقارنة مضاف إليها Oracle</h3>
+ <ul>
+  <li><b>Spatial مجاني:</b> منذ ديسمبر 2019 أصبح Oracle Spatial مضمّنًا بدون ترخيص إضافي في كل الإصدارات المرخّصة، حسب <a href="https://www.oracle.com/database/technologies/oaa-osg-licensing-change-faq.html">FAQ أوراكل</a>. مصدر تجاري واحد يخالف بخصوص Standard Edition 2، واعتمدنا كلام Oracle.</li>
+  <li><b>الإصدار المجاني</b> (<a href="https://www.oracle.com/database/free/faq/">Oracle Free FAQ</a>): محدود بمعالجين، و2 جيجا ذاكرة، و12 جيجا بيانات. يكفي للنموذج الأولي، لكنه لا يصلح للتشغيل الفعلي.</li>
+  <li><b>الربط مع .NET:</b> دعم EF Core للبيانات المكانية في Oracle (<code>SDO_GEOMETRY</code> مع NetTopologySuite) جاء في <b>EF Core 10</b>، وكان معلَّمًا <b>Preview</b> (<a href="https://docs.oracle.com/en/database/oracle/oracle-database/26/odpnt/EFCore10features.html">توثيق Oracle</a>). أما Npgsql مع PostGIS فمستقر منذ سنوات.</li>
+ </ul>
+ <h4>سعر الترخيص (القائمة الرسمية، يونيو 2024، <a href="https://oracle.com/au/a/ocom/docs/corporate/pricing/technology-price-list-070617.pdf">المصدر</a>)</h4>
+ <div class="scroll"><table>
+  <thead><tr><th>الإصدار</th><th>الترخيص</th><th>الدعم السنوي</th></tr></thead>
+  <tbody>
+   <tr><td>Standard Edition 2</td><td>17,500 دولار لكل معالج</td><td>3,850 دولار</td></tr>
+   <tr><td>Enterprise Edition</td><td>47,500 دولار لكل معالج</td><td>10,450 دولار</td></tr>
+  </tbody>
+ </table></div>
+ <div class="bars lbars" role="img" aria-label="المجموع الموزون: PostgreSQL مع PostGIS 4.69، SQL Server 4.33، Oracle 3.83" style="margin-bottom:12px">
+  <div class="bar"><span>PostgreSQL + PostGIS</span><div class="track"><div class="fill" style="width:93.8%">4.69</div></div></div>
+  <div class="bar"><span>SQL Server</span><div class="track"><div class="fill alt" style="width:86.6%">4.33</div></div></div>
+  <div class="bar"><span>Oracle (Spatial)</span><div class="track"><div class="fill alt" style="width:76.6%">3.83</div></div></div>
+ </div>
+ <div class="scroll"><table>
+  <thead><tr><th>المعيار (الوزن)</th><th>PostgreSQL + PostGIS</th><th>Oracle</th><th>SQL Server</th><th>السبب</th></tr></thead>
+  <tbody>
+   <tr><td>C1 الملاءمة المكانية (20)</td><td>5</td><td>5</td><td>4</td><td>Oracle Spatial قوي جدًا، فيه مسافات بالمتر ومضلعات وفهارس</td></tr>
+   <tr><td>C2 خبرة الفريق والسرعة (15)</td><td>4</td><td>3</td><td>5</td><td>ربط EF Core المكاني في Oracle حديث (Preview)، وصورة Docker أثقل</td></tr>
+   <tr><td>C5 النضج (10)</td><td>5</td><td>5</td><td>5</td><td></td></tr>
+   <tr><td>C7 الترخيص والتكلفة (8)</td><td>5</td><td>2</td><td>3</td><td>Oracle مدفوع للتشغيل الفعلي، والمجاني محدود</td></tr>
+   <tr><td>C8 الأمان (7)</td><td>4</td><td>5</td><td>5</td><td>Oracle وSQL Server أقوى في أدوات الأمان المؤسسية</td></tr>
+   <tr><td>C9 سهولة النشر (6)</td><td>5</td><td>3</td><td>4</td><td>Oracle أثقل في الحاويات وأصعب في الإعداد</td></tr>
+   <tr><td>C10 حجم النموذج الأولي (6)</td><td>5</td><td>2</td><td>4</td><td></td></tr>
+   <tr class="total"><td>المجموع الموزون</td><td>4.69</td><td>3.83</td><td>4.33</td><td></td></tr>
+  </tbody>
+ </table></div>
+ <p class="cap">حساب Oracle: <span class="ltr">5×20 + 3×15 + 5×10 + 2×8 + 5×7 + 3×6 + 2×6 = 276 ÷ 72 = 3.83</span></p>
+ <p class="src"><b>المصدر:</b> عمودا PostGIS وSQL Server من جدول <code>docs/decisions/D-010-database.md</code> (سطر 57)، والبديل الثالث هناك كان SpatiaLite (3.39). <span class="note">عمود Oracle حُسب لهذا الرد فقط، وليس مسجّلًا في D-010 بعد.</span> مصادر Oracle: <a href="https://www.oracle.com/database/technologies/oaa-osg-licensing-change-faq.html">ترخيص Spatial</a> · <a href="https://www.oracle.com/database/free/faq/">حدود الإصدار المجاني</a> · <a href="https://docs.oracle.com/en/database/oracle/oracle-database/26/odpnt/EFCore10features.html">EF Core 10 مع NTS</a>. مصادر الباقي: <a href="https://www.postgresql.org/support/versioning">PostgreSQL versioning</a> · <a href="https://postgis.net/docs/manual-3.7/en/ST_DWithin.html">PostGIS ST_DWithin</a> · <a href="https://learn.microsoft.com/en-us/ef/core/providers/sql-server/spatial">EF Core SQL Server spatial</a>.</p>
+ <div class="box gap"><span class="lab">أثر بيئة الشركة: العامل الوحيد الذي قد يقلب النتيجة</span>لو الشركة عندها بالفعل تراخيص Oracle سارية، ومسؤولو قواعد بيانات (DBA) يديرونها، وسياسة تشغيل موحدة على Oracle، فإن C2 وC7 وC9 تتحسن لـ Oracle، ويصبح خيارًا منطقيًا للتشغيل الفعلي. <p style="margin:8px 0 0"><span class="tag t-ok" style="margin:0">محسوم 2026-12-17</span> لا نكمل في Oracle، ونبقى على PostgreSQL.</p></div>
+ <h4>تكلفة التحويل لاحقًا لو لزم</h4>
+ <p>محدودة، لأن الاستعلامات المكانية في عدد قليل من الشرائح. <b>التقدير:</b> حوالي 1–2 أسبوع، مع إعادة الاختبار (تقديري الشخصي، غير مقاس). ما يُعاد كتابته:</p>
+ <div class="scroll"><table>
+  <thead><tr><th>في PostGIS</th><th>المقابل في Oracle</th></tr></thead>
+  <tbody>
+   <tr><td><code>ST_DWithin</code></td><td><code>SDO_WITHIN_DISTANCE</code></td></tr>
+   <tr><td><code>ST_Covers</code></td><td><code>SDO_RELATE</code> / <code>SDO_INSIDE</code></td></tr>
+   <tr><td>البحث الجزئي (<code>pg_trgm</code>)</td><td>Oracle Text</td></tr>
+  </tbody>
+ </table></div>
+ <div class="box done"><span class="lab">القرار (2026-12-17)</span>نبقى على PostgreSQL مع PostGIS كما اتفقنا (D-010). المقارنة مع Oracle تبقى هنا كتحليل فقط.</div>
+
+ <h3>الخرائط: لماذا MapLibre وProtomaps وليس Leaflet أو ArcGIS</h3>
+ <div class="cols">
+  <div class="box prop"><span class="lab">MapLibre GL JS (المختار)</span><ul><li><b>التجميع (clustering) مدمج:</b> وهو ضروري لـ 10,000 نقطة.</li><li><b>يقرأ ملفات PMTiles مباشرة:</b> فنستضيف الخريطة الأساسية بأنفسنا.</li><li><b>مفتوح المصدر (BSD).</b></li></ul><p class="src"><b>المصدر:</b> <a href="https://maplibre.org/maplibre-gl-js/docs/examples/cluster/">مثال التجميع</a> · <a href="https://maplibre.org/news/2026-08-02-maplibre-newsletter-jul-2026/">نشرة MapLibre يوليو 2026</a> (إصدار 6.0 و6.1).</p></div>
+  <div class="box"><span class="lab">Leaflet (البديل الاحتياطي)</span><ul><li>أسهل.</li><li>لكن التجميع يحتاج إضافة (plugin).</li><li>والرسم بالـ raster يحتاج خادم صور أو خدمة خارجية.</li><li>وإصداره الرئيسي التالي ما زال Beta.</li></ul><p class="src"><b>المصدر:</b> <a href="https://leafletjs.com/blog.html">مدونة Leaflet</a> (2.0 beta 4، 11/2026).</p></div>
+  <div class="box"><span class="lab">ArcGIS SDK</span>منصة حكومية شائعة، لكن: ارتباط بمورد واحد، ومفتاح في المتصفح، وتسعير حسب الاستخدام، وعناصر تحكم بستايل مختلف عن نظام التصميم الحكومي، ولا نحتاج قدراته المتقدمة لعرض نقاط على خريطة شوارع (A-18).<p class="src"><b>المصدر:</b> <a href="https://developers.arcgis.com/javascript/latest/licensing/">Esri licensing</a> · انتشاره في القطاع البلدي: <a href="https://www.arabianbusiness.com/industries/technology/saudi-arabia-uses-gis-technology-to-help-achieve-vision-2030-goals">Arabian Business</a>. الدرجات في <code>D-011</code>: MapLibre 4.36، OpenLayers 4.15، Leaflet 4.10، ArcGIS 3.91.</p></div>
+ </div>
+ <h4>التكلفة الفعلية للاستضافة والتحديث</h4>
+ <ul>
+  <li><b>الترخيص:</b> لا يوجد. بيانات OpenStreetMap بترخيص ODbL، مع ذكر المصدر على الخريطة.</li>
+  <li><b>الاستضافة:</b> ملف واحد لمنطقة المملكة على نفس الخادم. حجمه <b>لم نقِسه بعد</b>، وتقديري المبدئي بين مئات الميجابايت وحوالي 1–2 جيجا. يُقاس في T-05، ويصبح أساس الرقم.</li>
+  <li><b>التحديث:</b> نقتطع نسخة جديدة من البناء العام لـ Protomaps بأمر <code>pmtiles extract</code>، ونستبدل الملف. مقترح كل ربع سنة، وتقديرنا حوالي ساعة عمل. لا رسوم لكل تحميل.</li>
+ </ul>
+ <p class="src"><b>المصدر:</b> <a href="https://protomaps.com/faq">Protomaps FAQ</a> (ODbL وBSD-3 ولا رسوم لكل تحميل) · البدائل: <a href="https://www.maptiler.com/cloud/terms/">شروط MapTiler</a> (الخطة المجانية لغير التجاري فقط)، <a href="https://developers.google.com/maps/billing-and-pricing/march-2025">تسعير Google Maps</a>. <span class="note">حجم الملف ووقت التحديث تقديرات، تُقاس في T-05.</span></p>
+ <h4>الدعم العربي والحدود</h4>
+ <ul>
+  <li><b>الأسماء العربية:</b> تأتي من OpenStreetMap، وتحتاج إضافة RTL في MapLibre. <b>تُتحقق في T-05 كأول مخاطرة.</b> البديل لو فشلت: MapTiler المدفوع.</li>
+  <li><b>الحدود:</b> D-018. خط حدود OpenStreetMap من نفس النسخة، فالخط الظاهر هو نفس خط التحقق، ويُقارن بالخريطة الرسمية لهيئة المساحة.</li>
+ </ul>
+ <p class="src"><b>المصدر:</b> <a href="https://maplibre.org/maplibre-gl-js/docs/examples/add-support-for-right-to-left-scripts/">MapLibre RTL plugin</a> · <code>docs/decisions/D-018-kingdom-boundary-source.md</code> مع <a href="https://wiki.openstreetmap.org/wiki/Saudi_Arabia/Admin_Boundaries_of_Regions_and_Governorates_Import">OSM wiki</a> و<a href="https://geosa.gov.sa/en/About/Pages/OfficialSaudiMap.aspx">GEOSA</a>.</p>
+ <h4>قابلية التوسع</h4>
+ <ul>
+  <li><b>الخريطة الأساسية:</b> ملف ثابت يُخدّم بسهولة، ويمكن وضعه خلف CDN داخل المملكة.</li>
+  <li><b>نقاط الأصول:</b> تمر من نقطة اتصال واحدة. لو زادت عن قدرة GeoJSON، نحولها لـ vector tiles من PostGIS بدون تغيير الصفحات.</li>
+ </ul>
+ <p class="src"><b>المصدر:</b> <code>docs/03-design/architecture.md</code> §6.</p>
+</div></section>
+
+<!-- ============ 4 ============ -->
+<section class="band" id="scale"><div class="wrap">
+ <div class="sh"><span class="n">رابعًا</span><h2>Scalability &amp; Extensibility</h2></div>
+ <p><b>المبدأ:</b> لا نبني للتوسع الآن، لكن نتجنب القرارات التي تجبرنا على إعادة بناء لاحقًا (المعمارية §6).</p>
+ <p class="src"><b>المصدر:</b> جدول مسار النمو في <code>docs/03-design/architecture.md</code> §6 · المقترحات المستقبلية في <code>docs/01-business-analysis/future-proposals.md</code>.</p>
+ <div class="scroll"><table class="stack">
+  <thead><tr><th>سيناريو مستقبلي</th><th>ما يجعله ممكنًا الآن</th><th>التغيير المطلوب وقتها</th><th>الحجم</th></tr></thead>
+  <tbody>
+   <tr><td>زيادة المستخدمين</td><td>التطبيق لا يحتفظ بحالة في الذاكرة (stateless)</td><td>تشغيل أكثر من حاوية، مع مشاركة مفاتيح Data Protection وRate limiter مشترك</td><td class="st y">صغير</td></tr>
+   <tr><td>زيادة الأصول (مئات الآلاف أو الملايين)</td><td>فهارس GiST، والعمليات المكانية في قاعدة البيانات، ونقطة اتصال واحدة للنقاط</td><td>vector tiles أو تجميع على الخادم، ونسخة قراءة للتقارير</td><td class="st w">متوسط، في شريحة واحدة</td></tr>
+   <tr><td>وظائف جديدة (صيانة، تفتيش... FP-xx)</td><td>التقسيم الرأسي: كل وظيفة شرائح جديدة</td><td>شرائح جديدة من غير لمس القديمة</td><td>حسب الوظيفة</td></tr>
+   <tr><td>صلاحيات جديدة (مفتش ميداني FP-01)</td><td>سياسات الصلاحيات مركزية، والرفض افتراضي</td><td>تحويل الدور من رقم (1/2) إلى جدول أدوار وصلاحيات. تعديل في <code>Shared/</code> وفي تعريف السياسات</td><td class="st w">متوسط</td></tr>
+   <tr><td>أنواع هندسية أخرى (خطوط مثل الأنابيب، ومساحات مثل الحدائق)</td><td>PostGIS يدعمها، و<code>geography</code> يقبل أي نوع</td><td>تغيير العمود من <code>Point</code> إلى <code>Geometry</code>، وتعديل التحقق (المضلع داخل المملكة؟)، والتنبيه (مسافة بين خطوط)، وطبقات الخريطة</td><td class="st w">متوسط، والقاعدة لا تتغير</td></tr>
+   <tr><td>التكامل مع أنظمة خارجية</td><td>الـ handlers منفصلة عن الصفحات، والمعرّفات ثابتة (رقم الأصل)</td><td>API موثّق، ولاحقًا إرسال أحداث (مثل "أصل جديد")، واستيراد Excel (FP-07)</td><td class="st w">متوسط</td></tr>
+   <tr><td>عدة جهات في نظام واحد (FP-12)</td><td>لا جهة مكتوبة داخل الكود</td><td>عمود جهة مع فلتر عام (مثل فلتر الحذف المنطقي)</td><td class="st w">متوسط</td></tr>
+   <tr><td>دخول موحد (نفاذ أو AD: FP-14)</td><td>المصادقة في <code>Shared/</code></td><td>مزوّد OpenID Connect بدل كلمة المرور. تُراجع وقتها آلية الاسترجاع (D-017)</td><td class="st w">متوسط</td></tr>
+  </tbody>
+ </table></div>
+ <div class="cols">
+  <div class="box prop"><span class="lab">ما تجنبناه عمدًا لأنه يؤدي لإعادة بناء</span><ul><li>منطق في JavaScript</li><li>حساب المسافات في .NET بالدرجات بدل المتر</li><li>ربط الخريطة بمفتاح مورد خارجي</li><li>مكونات واجهة مكتوبة من الصفر خارج نظام التصميم</li></ul></div>
+  <div class="box gap"><span class="lab">ما لم ندرسه بعد بعمق</span>تحويل الأنواع الهندسية. قاعدة "داخل المملكة" لخط يعبر الحدود تحتاج قرارًا من العميل. نسجّلها كنقطة دراسة عند اعتماد FP خاص بها.</div>
+ </div>
+</div></section>
+
+<!-- ============ 5 ============ -->
+<section class="band" id="plan"><div class="wrap">
+ <div class="sh"><span class="n">خامسًا</span><h2>إدارة الوقت وخطة التنفيذ</h2></div>
+
+ <h3>مصدر تقدير 6–8 أسابيع: إجابة صريحة <span class="tag t-me">رأيي الشخصي</span></h3>
+ <p>كان <b>افتراضًا</b> أدخلته في بداية اختيار التقنيات (STEP 0)، لنقيس به "مدى ملاءمة التقنية لحجم المشروع". <b>لم يكن تقديرًا محسوبًا.</b> ثم بُني الجدول الأسبوعي في خطة التنفيذ ليناسب هذا الافتراض.</p>
+ <h4>عند المراجعة، الأرقام نفسها لا تتسق</h4>
+ <p class="src"><b>المصدر:</b> تعريف الأحجام وحجم كل مهمة في <code>docs/04-planning/README.md</code> وملفات <code>T-01..T-21</code>.</p>
+ <div class="kpis">
+  <div class="kpi"><div class="big">7 × S</div><div>يوم إلى يومين</div></div>
+  <div class="kpi"><div class="big">10 × M</div><div>3 إلى 4 أيام</div></div>
+  <div class="kpi"><div class="big">4 × L</div><div>حوالي 5 أيام</div></div>
+  <div class="kpi"><div class="big k">≈ 65 يوم</div><div>أي حوالي 13 أسبوعًا لمطوّر واحد بالجهد اليدوي</div></div>
+ </div>
+ <div class="box gap"><span class="lab">مثال على التعارض</span>الأسبوع الأول فيه 4 مهام M، أي حوالي 14 يومًا، داخل أسبوع واحد.</div>
+
+ <h3>الخطة الواقعية المقترحة</h3>
+ <p><b>طريقة التقدير:</b> لكل مهمة نقدّر <b>البناء</b> (بمساعدة Claude) + <b>المراجعة</b> (مني) + <b>الاختبار</b>. ثم نضيف احتياطيًا لإصلاح الأخطاء وإعادة الاختبار، ثم التسليم.</p>
+ <div class="bars lbars" role="img" aria-label="توزيع الأيام: الأساس 19، الميزات 22، التحقق 8.5، التسليم 2، إصلاح الأخطاء 10، مراجعة العميل 3">
+  <div class="bar"><span>الأساس والمخاطر</span><div class="track"><div class="fill" style="width:86.4%">19 يومًا</div></div></div>
+  <div class="bar"><span>الميزات</span><div class="track"><div class="fill" style="width:100%">22 يومًا</div></div></div>
+  <div class="bar"><span>التحقق</span><div class="track"><div class="fill" style="width:38.6%">8.5</div></div></div>
+  <div class="bar"><span>التسليم</span><div class="track"><div class="fill" style="width:9.1%">2</div></div></div>
+  <div class="bar"><span>إصلاح الأخطاء</span><div class="track"><div class="fill warn" style="width:45.5%">10</div></div></div>
+  <div class="bar"><span>مراجعة العميل</span><div class="track"><div class="fill warn" style="width:13.6%">3</div></div></div>
+ </div>
+ <div class="scroll"><table class="stack">
+  <thead><tr><th>المرحلة</th><th>المهام</th><th>تقدير مبدئي (أيام)</th></tr></thead>
+  <tbody>
+   <tr><td>الأساس والمخاطر</td><td>T-01 هيكل المشروع، T-02 القالب العام وNDS، T-03 اللغتان، T-04 قاعدة البيانات والحدود، T-05 اختبار الخريطة، T-06 البيانات التجريبية، T-07 الدخول</td><td>19</td></tr>
+   <tr><td>الميزات</td><td>T-08 المستخدمون، T-09 التصنيفات، T-10 القائمة والبحث، T-11 الخريطة، T-12 التسجيل، T-13 تنبيه القرب، T-14 التعديل، T-15 الحذف، T-16 لوحة المؤشرات</td><td>22</td></tr>
+   <tr><td>التحقق</td><td>T-17 اللغتان، T-18 سهولة الوصول والأجهزة، T-19 الأمان، T-20 الأداء</td><td>8.5</td></tr>
+   <tr><td>التسليم</td><td>T-21 بيئة العرض ودليل التشغيل</td><td>2</td></tr>
+   <tr><td>إصلاح الأخطاء وإعادة الاختبار</td><td>حوالي 20% من البناء</td><td>10</td></tr>
+   <tr><td>مراجعة العميل وتعديلاتها</td><td>عرض الشاشات واعتمادها</td><td>3</td></tr>
+   <tr class="total"><td>الإجمالي</td><td>الحالة المتحفظة</td><td>حوالي 65 يومًا ≈ 13 أسبوعًا</td></tr>
+  </tbody>
+ </table></div>
+ <p class="cap">مجموع الصفوف 64.5 يومًا، مقرّب إلى 65.</p>
+
+ <h4>السيناريوهات</h4>
+ <div class="scroll"><table>
+  <thead><tr><th>السيناريو</th><th>المدة</th><th>المعنى</th></tr></thead>
+  <tbody>
+   <tr><td>متفائل</td><td>8 أسابيع</td><td>لو كان Claude يبني الشرائح أسرع بكثير وأغلب وقتي مراجعة</td></tr>
+   <tr><td>مرجّح</td><td>10–11 أسبوعًا</td><td>تقدير مبدئي لسرعة العمل مع Claude</td></tr>
+   <tr><td>متحفظ</td><td>13 أسبوعًا</td><td>التقدير المحسوب أعلاه</td></tr>
+  </tbody>
+ </table></div>
+
+ <div class="box prop"><span class="lab">نلتزم برقم مع العميل بعد أسبوعين</span><ul><li>بعد T-01 وT-02، نقيس السرعة الفعلية: الأيام الفعلية مقابل المقدّرة.</li><li>نعدّل الخطة كلها بهذه النسبة، ثم نلتزم.</li><li><b>السبب:</b> ليس عندي حتى الآن بيانات حقيقية عن سرعة التنفيذ مع الذكاء الاصطناعي في هذا المشروع. أي رقم قبل القياس تخمين.</li></ul></div>
+
+ <h4>الاعتماديات والأولويات</h4>
+ <ul class="chain" aria-label="ترتيب الأساس">
+  <li><span>T-01</span></li><li><span>T-02 وT-03</span></li><li><span>T-04</span></li><li><span>T-07</span></li>
+ </ul>
+ <ul>
+  <li><b>المخاطرة الأكبر مبكرًا:</b> T-05، الخريطة بـ 10,000 نقطة على الموبايل.</li>
+  <li><b>بعد الأساس:</b> الميزات بترتيب الاعتماد. التسجيل T-12 قبل التنبيه T-13 والتعديل T-14.</li>
+ </ul>
+
+ <h4>دورة كل مهمة</h4>
+ <ol class="steps">
+  <li>بناء</li><li>مراجعتي للكود</li><li>اختبارات آلية تغطي معايير القبول</li><li>فحص اللغتين وسهولة الوصول للشريحة</li><li>إغلاق</li>
+ </ol>
+ <p>الأخطاء تُسجّل كـ BUG-xx وتُصلح وتُعاد اختباراتها قبل إغلاق الميزة.</p>
+
+ <h4>تقليل الوقت والتكلفة من غير خسارة الجودة</h4>
+ <ul>
+  <li><b>دمج فحوص التحقق في كل مهمة:</b> فحص اللغتين وسهولة الوصول يصبحان جزءًا من "Done" لكل شريحة، بدل تأجيلهما للأسبوع السادس. هذا يقلل حجم T-17 وT-18 ويكشف المشاكل مبكرًا.</li>
+  <li><b>فحوص آلية بدل المراجعة اليدوية حيث يمكن:</b> سكربت الواجهة، واختبارات القبول، وفحص التتبع.</li>
+  <li><b>لا عمل خارج النطاق:</b> كل فكرة جديدة تصبح FP-xx.</li>
+ </ul>
+ <p class="draft" style="margin:16px 0 0">هذا تعديل على خطة اعتمدتُها أنا اليوم. <b>وافق المدير (2026-12-17)</b>، فتُحدَّث <code>docs/04-planning/README.md</code> والمهام بالتقديرات الجديدة عبر طلب تغيير CHG-xx.</p>
+</div></section>
+
+<!-- ============ 6 ============ -->
+<section class="band" id="trace"><div class="wrap">
+ <div class="sh"><span class="n">سادسًا</span><h2>إدارة دورة العمل والـ Traceability</h2></div>
+ <p><b>الأداة:</b> ملفات Markdown داخل المستودع هي المصدر الوحيد، مع سكربت فحص آلي. <b>السبب:</b> مطوّر واحد، والتاريخ كله في git، وClaude يقرأ ويحدّث نفس الملفات. <b>ما رفضناه:</b> GitHub Issues أو Jira كنسخة موازية، لأنها تعني تسجيل كل شيء مرتين.</p>
+
+ <h3>السلسلة الكاملة <span class="tag t-ok">موافَق عليها 2026-12-17</span></h3>
+ <p class="cap">الحلقات بإطار عريض هي الجديدة.</p>
+ <ul class="chain">
+  <li><span>Q-xx إجابة العميل</span></li>
+  <li><span>BR-xx / AX-x قاعدة</span></li>
+  <li><span>F-xx ميزة</span></li>
+  <li><span class="new">F-xx.AC-nn معيار قبول مرقّم</span></li>
+  <li><span>D-xxx قرار هندسي</span></li>
+  <li><span>T-xx مهمة</span></li>
+  <li><span>الكود: <code>Features/&lt;Area&gt;/&lt;UseCase&gt;</code> + commit يذكر T-xx</span></li>
+  <li><span class="new">TC-xx حالة اختبار تذكر F-xx.AC-nn</span></li>
+  <li><span class="new">نتيجة التشغيل (تاريخ، نجح/فشل)</span></li>
+  <li><span>BUG-xx يذكر T-xx وTC-xx</span></li>
+  <li><span>إصلاح (commit يذكر BUG-xx)</span></li>
+  <li><span>إعادة تشغيل TC-xx</span></li>
+  <li><span>إغلاق</span></li>
+  <li><span>R-x إصدار يذكر الميزات وحالة كل اختبار</span></li>
+ </ul>
+ <div class="box prop"><span class="lab">الجديد في السلسلة</span><ul><li><b>ترقيم معايير القبول:</b> مثل F-09.AC-07.</li><li><b>حالات الاختبار:</b> <code>TC-xx</code> في <code>docs/06-testing/</code>.</li><li><b>طلبات التغيير:</b> <code>CHG-xx</code>.</li><li><b>سكربت فحص:</b> يتأكد إن كل معيار له اختبار، وكل اختبار له نتيجة، وكل خطأ مربوط.</li></ul></div>
+
+ <h3>الإجابات المباشرة</h3>
+ <div class="cols">
+  <div class="box"><span class="lab">متى تكتمل المهمة (Done)؟</span><ul><li>كل بند في "Done when" تحقق.</li><li>الكود راجعته أنا.</li><li>الاختبارات الآلية للشريحة ناجحة.</li><li>فحص اللغتين وسهولة الوصول للشريحة نجح.</li><li>لا يوجد خطأ مفتوح من درجة Blocker أو Major على المهمة.</li></ul></div>
+  <div class="box"><span class="lab">متى تكتمل الميزة؟</span><ul><li>كل مهامها Done.</li><li><b>كل</b> معاييرها لها حالة اختبار ناجحة في آخر تشغيل.</li><li>لا يوجد خطأ مفتوح من درجة Blocker أو Major مربوط بها.</li></ul><p style="margin:8px 0 0">اكتمال المهام وحده <b>لا</b> يعني اكتمال الميزة.</p></div>
+ </div>
+ <div class="cols">
+  <div class="box"><span class="lab">كل المهام انتهت لكن اختبارًا أساسيًا فشل؟</span><p><b>حالة الميزة:</b> "In test"، وليست Done، لأن الحالة تُحسب من نتائج الاختبار، لا من المهام.</p><ol><li>يُفتح BUG-xx مربوط بالمهمة وبالاختبار الفاشل.</li><li>يُصلح.</li><li>يُعاد تشغيل الاختبار الفاشل، ومعه اختبارات الشريحة كلها.</li><li>ثم تُغلق الميزة.</li></ol></div>
+  <div class="box"><span class="lab">اكتشفنا خطأ بعد إغلاق الميزة؟</span><ol><li>يُسجّل BUG-xx، وتعود الميزة إلى "Reopened" بسطر في سجلها.</li><li>نحدد سبب عدم اكتشافه: هل المعيار ناقص، أم الاختبار ناقص، أم الحالة لم تُختبر؟</li><li><b>نضيف اختبار انحدار (regression):</b> حالة اختبار جديدة تعيد إنتاج الخطأ، حتى لا يعود.</li><li>بعد الإصلاح وإعادة تشغيل اختبارات الميزة، تعود Done.</li><li>لو كانت داخل إصدار سابق، يُذكر الخطأ في ملاحظات الإصدار التالي.</li></ol></div>
+ </div>
+
+ <h4>متابعة التقدم الحقيقي</h4>
+ <p><b>المقياس ليس عدد المهام المغلقة،</b> بل <b>نسبة معايير القبول التي لها اختبار ناجح</b>. المهام قد تُغلق والميزة لا تعمل، لكن المعيار الناجح دليل فعلي.</p>
+ <div class="box" role="img" aria-label="مثال: 70 من 192 معيار قبول لها اختبار ناجح، أي 36 بالمئة">
+  <div style="display:flex;gap:16px;align-items:baseline;flex-wrap:wrap;margin-bottom:8px"><span class="big">36%</span><span>مثال: 70 معيارًا ناجحًا من 192 معيار قبول حاليًا في الميزات الـ 14</span></div>
+  <div class="lbars"><div class="track" style="height:22px"><div class="fill" style="width:36.5%"></div></div></div>
+ </div>
+ <p><b>أسبوعيًا:</b> سكربت ينتج جدولًا فيه كل ميزة (معاييرها، والناجح منها، وأخطاؤها المفتوحة)، ومقارنة الأيام الفعلية بالمقدّرة.</p>
+
+ <div class="cols">
+  <div class="box"><span class="lab">جاهزية الإصدار</span><ul><li>كل الميزات المشمولة Done.</li><li>لا خطأ مفتوح من درجة Blocker أو Major.</li><li>الأخطاء الأقل مذكورة في ملاحظات الإصدار.</li><li>اختبارات الأداء (F-14) تحقق 3 ثوانٍ وثانيتين، بالسيناريوهات الثلاثة.</li><li>مراجعة الأمان T-19 بدون بنود حرجة.</li><li>التثبيت من دليل التشغيل نجح على جهاز نظيف (T-21).</li><li>العميل اعتمد الشاشات.</li></ul></div>
+  <div class="box"><span class="lab">أثر تغييرات البيزنس على ما نُفّذ أو اختُبر</span><ul><li>عبر <code>CHG-xx</code> (<a href="#ba">أولًا، بند 2</a>).</li><li><b>أي معيار يتغير:</b> اختباراته تعود "تحتاج إعادة"، والميزة تعود "In progress" أو "In test".</li><li><b>القرارات:</b> لا تُعدّل، بل يحل محلها قرار جديد.</li><li><b>المهام المنفّذة:</b> لا تُفتح من جديد، بل تُضاف لها مهمة جديدة. هكذا يبقى التاريخ صحيحًا.</li></ul></div>
+ </div>
+</div></section>
+
+<!-- ============ 7 ============ -->
+<section class="band" id="ai"><div class="wrap">
+ <div class="sh"><span class="n">سابعًا</span><h2>Skills &amp; AI Working Methodology</h2></div>
+
+ <h3>كيف بُنيت الـ Skills</h3>
+ <div class="scroll"><table>
+  <thead><tr><th>Skill</th><th>الغرض</th></tr></thead>
+  <tbody>
+   <tr><td><code>business-analysis</code></td><td>تحليل الأعمال وجولات أسئلة العميل</td></tr>
+   <tr><td><code>decision-record</code></td><td>تسجيل القرارات ببدائلها</td></tr>
+   <tr><td><code>process-traceability</code></td><td>معرّفات وروابط F وT وBUG وR</td></tr>
+   <tr><td><code>critique</code></td><td>مراجعة نقدية للتحليل والقرارات والخطط وتوصيات Claude نفسه</td></tr>
+   <tr><td><code>ui-design-dga</code></td><td>الشاشات من نظام التصميم الحكومي فقط</td></tr>
+  </tbody>
+ </table></div>
+ <ol class="steps">
+  <li><b>مقابلة</b><br>ماذا أريد بالضبط، وماذا لا أريد.</li>
+  <li><b>التعليمات والمراجع</b><br>مثل قوائم الفحص وقواعد العربية.</li>
+  <li><b>حالات اختبار (evals)</b><br>لكل حالة طلب ونتيجة متوقعة ومعايير تقييم.</li>
+  <li><b>تشغيل بالـ skill وبدونها</b><br>للمقارنة.</li>
+  <li><b>تعديل ثم إعادة التشغيل</b><br>حسب النتائج.</li>
+ </ol>
+
+ <h3>ما اختُبر فعليًا ونتائجه</h3>
+ <div class="cols">
+  <div class="box">
+   <span class="lab">critique: 7 حالات، التكرار الثاني</span>
+   <div class="bars lbars" role="img" aria-label="critique: 100 بالمئة بالـ skill مقابل 73 بالمئة بدونها">
+    <div class="bar"><span>بالـ skill</span><div class="track"><div class="fill" style="width:100%">48/48 (100%)</div></div></div>
+    <div class="bar"><span>بدونها</span><div class="track"><div class="fill alt" style="width:72.9%">35/48 (73%)</div></div></div>
+   </div>
+   <p class="cap" style="margin-top:10px">الحالات تشمل: مواصفة بحث عربي فيها أخطاء مزروعة، وتصميم يحسب المسافة بالدرجات، وبيانات تجريبية غير واقعية، ومراجعة F-07 الحقيقية، ورفض تعديل الملفات عند الضغط.</p>
+  </div>
+  <div class="box">
+   <span class="lab">ui-design-dga: 3 حالات، تكرار واحد</span>
+   <div class="bars lbars" role="img" aria-label="ui-design-dga: 23 من 23 بالـ skill مقابل 16 من 23 بدونها">
+    <div class="bar"><span>بالـ skill</span><div class="track"><div class="fill" style="width:100%">23/23</div></div></div>
+    <div class="bar"><span>بدونها</span><div class="track"><div class="fill alt" style="width:69.6%">16/23</div></div></div>
+   </div>
+   <p class="cap" style="margin-top:10px">ما فشل بدونها: تنسيق حر، وclasses غير موجودة في نظام التصميم، وغياب زر اللغة والنص الإنجليزي، وعدم تسجيل قرار للمكون الناقص (الخريطة). <b>سكربت الفحص:</b> كل الشاشات الـ 23 تنجح حاليًا.</p>
+  </div>
+ </div>
+ <div class="scroll"><table>
+  <thead><tr><th>critique</th><th>بالـ skill</th><th>بدونها</th><th>ملاحظات</th></tr></thead>
+  <tbody>
+   <tr><td>التكرار الأول</td><td>39/39</td><td>33/39</td><td>الرد طويل (حوالي 2,000 كلمة)، فعُدّلت الـ skill</td></tr>
+   <tr><td>التكرار الثاني</td><td><b>48/48 (100%)</b></td><td>35/48 (73%)</td><td>الرد صار حوالي 400 كلمة مقابل 970، والتفاصيل في ملف التقرير. التكلفة: Tokens أكثر بـ 21%، ووقت أكثر بـ 32%</td></tr>
+  </tbody>
+ </table></div>
+ <p class="src"><b>المصدر:</b> حالات الاختبار في <code>.claude/skills/critique/evals/</code> و<code>.claude/skills/ui-design-dga/evals/</code> · سكربت الفحص <code>.claude/skills/ui-design-dga/scripts/check-ui.mjs</code>.</p>
+ <div class="cols">
+  <div class="box gap"><span class="lab">أوضح فرق</span>بدون الـ skill عدّل Claude ميزة معتمدة (F-04) رغم إن المطلوب مراجعة فقط.</div>
+  <div class="box gap"><span class="lab">بدون اختبار رسمي</span>business-analysis وdecision-record وprocess-traceability لم تُكتب لها حالات اختبار. اختُبرت بالاستخدام الفعلي فقط.</div>
+  <div class="box gap"><span class="lab">ملاحظة صريحة</span>الاختبارات شغّلها Claude وقيّمها Claude، باستثناء الفحوص الآلية بالسكربت. أنا راجعت المعايير والنتائج، لكن التقييم ليس مستقلًا بالكامل.</div>
+ </div>
+
+ <h3>كيف أعرف إن الـ Skill تحتاج تعديل، وكيف أمنع تكرار الخطأ</h3>
+ <div class="cols">
+  <div class="box"><span class="lab">علامات الحاجة للتعديل</span><ul><li>معيار يفشل في الاختبار.</li><li>تصحيح مني أثناء العمل.</li><li>رد طويل أو مكلف.</li><li>حالة اختبار لم تعد تفرّق بين وجود الـ skill وعدمها. مثال: حالة "عرض المراجعة عند نهاية المرحلة" نجحت بدون الـ skill في التكرار الثاني، فأصبحت اختبار انحدار فقط.</li></ul></div>
+  <div class="box prop"><span class="lab">أي خطأ يُكتشف يتحول لواحد من ثلاثة</span><ol><li><b>قاعدة</b> في الـ skill أو في <code>CLAUDE.md</code>. مثال: "القرار المعتمد لا يُعدّل".</li><li><b>حالة اختبار جديدة</b> تعيد إنتاج الخطأ.</li><li><b>فحص آلي</b> لو أمكن، مثل <code>check-ui</code> للتنسيق والـ classes.</li></ol><p style="margin:8px 0 0">الفحص الآلي هو الأقوى، لأنه لا يعتمد على التزام النموذج.</p></div>
+ </div>
+
+ <h3>القابل لإعادة الاستخدام في مشروع آخر</h3>
+ <div class="cols">
+  <div class="box prop"><span class="lab">قابل كما هو تقريبًا</span><ul><li>decision-record</li><li>process-traceability</li><li>business-analysis، ومنها قالب الأسئلة: لماذا نسأل، وما يتأثر، والافتراض لو لم يُجب</li><li>critique بقالب تقريرها وقوائمها العامة</li></ul></div>
+  <div class="box"><span class="lab">قابل مع تبديل المرجع</span><ul><li>ui-design-dga لأي جهة حكومية تستخدم نظام التصميم الوطني</li><li>مراجع العربية والـ RTL</li></ul></div>
+  <div class="box"><span class="lab">خاص بالمشروع</span><ul><li>مراجع GIS في critique</li><li>حالات الاختبار المبنية على F-07 وF-04</li></ul></div>
+ </div>
+
+ <h3>ضمان تحسين الجودة بدون زيادة غير ضرورية في الوقت والـ Tokens</h3>
+ <ul>
+  <li><b>الـ skill تُحمَّل عند الحاجة فقط:</b> ليست في كل محادثة.</li>
+  <li><b>المراجعة النقدية تُعرض مرة واحدة عند نهاية كل مرحلة، ولا تشتغل تلقائيًا.</b></li>
+  <li><b>قياس التكلفة:</b> critique تكلف 21% أكثر من حيث الـ Tokens. في المقابل قلّت الرد للنصف، ومنعت تعديل ملف معتمد. هذا يستحق في المراجعات المهمة فقط.</li>
+  <li><b>السكربت بدل الذكاء الاصطناعي حيث يمكن:</b> فحص الواجهة والتتبع بسكربت يأخذ ثوانٍ ولا يستهلك Tokens.</li>
+  <li><b>ملف كامل بدل رسالة طويلة:</b> التقارير الطويلة في ملفات، والرد في المحادثة مختصر.</li>
+ </ul>
+
+ <h3>كيف أتحقق بنفسي من مخرجات الذكاء الاصطناعي، وكيف أتعامل مع التوصية الصحيحة غير المناسبة <span class="tag t-me">رأيي الشخصي</span></h3>
+ <ul>
+  <li><b>لا أقبل قرارًا بدون بدائل وأسباب:</b> كل قرار له سجل مكتوب، وأقرأه قبل الاعتماد. بعضها غيّرته.</li>
+  <li><b>أطلب المصدر لأي معلومة فنية مهمة،</b> وأفتح المصادر الأساسية بنفسي في المهم منها.</li>
+  <li><b>أطلب أن يُكتب "غير متحقق منه" صراحة</b> بدل أن يُقدَّم كحقيقة.</li>
+  <li><b>أستخدم critique على توصيات Claude نفسه،</b> وأتحداها بأسئلة "لماذا". في جلسة "تحدّاني" اكتشفت أن إجاباتي عن بعض الاختيارات لم تكن مقنعة، فكتبنا ملف الدفاع عن الاختيارات.</li>
+ </ul>
+ <div class="scroll"><table>
+  <thead><tr><th>توصية صحيحة تقنيًا لكنها غير مناسبة</th><th>ماذا فعلت</th></tr></thead>
+  <tbody>
+   <tr><td>تغيير كلمة المرور ذاتيًا</td><td>ممارسة صحيحة، لكن العميل استبعدها. فأبقيتها مقترحًا مستقبليًا، واكتفينا بآلية تقنية لأول مدير.</td></tr>
+   <tr><td>رسم طبقة حدود مستقلة وإخفاء حدود الخريطة</td><td>فكرة صحيحة، لكنها تعقيد زائد. اخترنا مصدرًا واحدًا للخريطة والتحقق، فلا حاجة للطبقة.</td></tr>
+   <tr><td>Clean Architecture بعدة مشاريع</td><td>صحيحة لأنظمة كبيرة، لكنها زائدة هنا. رُفضت لصالح Vertical Slices.</td></tr>
+   <tr><td>خطة الـ 7 أسابيع</td><td>بدت منطقية حتى حسبت الأرقام بنفسي، فظهر التعارض.</td></tr>
+  </tbody>
+ </table></div>
+ <div class="box prop"><span class="lab">القاعدة: التوصية تُقاس بثلاثة أسئلة</span><ol><li>هل يحتاجها العميل؟</li><li>هل تناسب حجم المشروع؟</li><li>هل الدليل عليها متحقق؟</li></ol><p style="margin:8px 0 0">إذا فشلت في واحد منها، لا تدخل النطاق حتى لو كانت "أفضل ممارسة".</p></div>
+</div></section>
+
+<!-- ============ need ============ -->
+<section class="band need" id="need"><div class="wrap">
+ <h2>ردود المدير (2026-12-17)</h2>
+ <ol>
+  <li><b>Oracle:</b> محسوم. لا نكمل في Oracle، ونبقى على PostgreSQL مع PostGIS كما اتفقنا (D-010).</li>
+  <li><b>موافق</b> على:
+   <ul><li>إضافة حالات الاختبار (TC-xx) وترقيم معايير القبول (طلبات التغيير CHG-xx اعتُمدت في D-019)؛</li><li>تعديل خطة التنفيذ للتقدير الواقعي، مع الالتزام بعد قياس أول أسبوعين.</li></ul></li>
+  <li><b>النموذج الأولي عُرض على العميل بالفعل.</b></li>
+ </ol>
+ <h3 style="margin-top:24px">الخطوات التالية</h3>
+ <ul>
+  <li>✔ سُجّلت حالات الاختبار وترقيم معايير القبول في القرار D-020 (2026-12-17). وأُضيفت أرقام المعايير للميزات F-01..F-14 (196 معيارًا، مثل F-09.AC-07).</li>
+  <li>✔ حُدّثت الخطة بالتقديرات الجديدة عبر طلب التغيير CHG-02 (2026-12-17). المتبقي: قياس أول أسبوعين، ثم إعادة تحديد التواريخ.</li>
+  <li>تسجيل نتيجة عرض النموذج على العميل، واعتماده البصري إن تم.</li>
+ </ul>
+</div></section>
+</main>
+
+<footer class="band"><div class="wrap">
+ <h3 style="margin-top:0">المصادر الخارجية المستخدمة في هذا الرد</h3>
+ <ul>
+  <li><a href="https://www.oracle.com/database/technologies/oaa-osg-licensing-change-faq.html">Oracle — ترخيص Spatial ضمن كل الإصدارات (FAQ)</a></li>
+  <li><a href="https://oracle.com/au/a/ocom/docs/corporate/pricing/technology-price-list-070617.pdf">Oracle — قائمة الأسعار</a></li>
+  <li><a href="https://www.oracle.com/database/free/faq/">Oracle Database Free — الحدود</a></li>
+  <li><a href="https://docs.oracle.com/en/database/oracle/oracle-database/26/odpnt/EFCore10features.html">Oracle EF Core 10 — دعم NetTopologySuite</a></li>
+  <li><a href="https://redresscompliance.com/oracle-spatial-on-standard-edition-2-what-you-can-do">Redress Compliance (المصدر المخالف بخصوص SE2)</a></li>
+  <li><a href="https://geosa.gov.sa/en/About/Pages/OfficialSaudiMap.aspx">GEOSA — الخريطة الرسمية للمملكة</a></li>
+  <li>مصادر القرارات D-008 وD-009 وD-010 وD-011 داخل كل سجل.</li>
+ </ul>
+ <p>مأخوذة من <code>docs/manager-review/2026-12-13-answers-ar.md</code>.</p>
+</div></footer>
+</body>
+</html>

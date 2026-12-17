@@ -11,39 +11,42 @@ An administrator registers a field asset from a computer or a phone, without nee
 
 ## Acceptance criteria
 ### Data and validation
-- [ ] Mandatory fields: name, category, status, location. Saving is blocked while any is missing, and each missing field is named (BR-12).
-- [ ] Name: one field, Arabic or English text, at most 100 characters. A name that already exists is accepted (BR-12).
-- [ ] Category: one value chosen from the category list (F-03).
-- [ ] Status: one of the three fixed statuses — بحالة جيدة / Good, يحتاج إلى صيانة / Needs maintenance, خارج الخدمة / Out of service.
-- [ ] Notes: optional, one field, Arabic or English text, at most 1,000 characters (BR-12).
-- [ ] Photo: optional, at most one, JPG or PNG, at most 5 MB. Any other type or size is refused with a message that states the allowed types and size (BR-9).
-- [ ] Text in names and notes is stored and shown exactly as entered, in either language (Q-22).
+- [ ] **AC-01** Mandatory fields: name, category, status, location. Saving is blocked while any is missing, and each missing field is named (BR-12).
+- [ ] **AC-02** Name: one field, Arabic or English text, at most 100 characters. A name that already exists is accepted (BR-12).
+- [ ] **AC-03** Category: one value chosen from the category list (F-03).
+- [ ] **AC-04** Status: one of the three fixed statuses — بحالة جيدة / Good, يحتاج إلى صيانة / Needs maintenance, خارج الخدمة / Out of service.
+- [ ] **AC-05** Notes: optional, one field, Arabic or English text, at most 1,000 characters (BR-12).
+- [ ] **AC-06** Photo: optional, at most one, JPG or PNG, at most 5 MB. Any other type or size is refused with a message that states the allowed types and size (BR-9).
+- [ ] **AC-07** Text in names and notes is stored and shown exactly as entered, in either language (Q-22).
 
 ### Location (BR-3)
-- [ ] The administrator picks exactly one point on the map. The chosen point is clearly marked and can be moved before saving.
-- [ ] A point outside the Kingdom of Saudi Arabia blocks saving, with a clear message saying the location must be inside the Kingdom.
-- [ ] Points anywhere inside the Kingdom are accepted.
-- [ ] Coordinates are not typed (Q-34); the device's GPS position is not required (Q-19, Q-34).
+- [ ] **AC-08** The administrator picks exactly one point on the map. The chosen point is clearly marked and can be moved before saving.
+- [ ] **AC-09** A point outside the Kingdom of Saudi Arabia blocks saving, with a clear message saying the location must be inside the Kingdom.
+- [ ] **AC-10** Points anywhere inside the Kingdom are accepted.
+- [ ] **AC-11** Coordinates are not typed (Q-34); the device's GPS position is not required (Q-19, Q-34).
 
 ### System values
-- [ ] On save, the system assigns an asset number that is unique across all assets, including deleted ones. It is shown after save and cannot be entered or edited (BR-2).
-- [ ] On save, the system sets the registration date in Saudi Arabia time. It is shown as Gregorian DD/MM/YYYY and cannot be edited (BR-13).
-- [ ] After save, the new asset appears in the list, on the map and in the dashboard counts (F-08, F-09, F-10).
-- [ ] Before saving, the nearby-asset warning runs (F-07).
+- [ ] **AC-12** On save, the system assigns an asset number that is unique across all assets, including deleted ones. It is shown after save and cannot be entered or edited (BR-2).
+- [ ] **AC-13** On save, the system sets the registration date in Saudi Arabia time. It is shown as Gregorian DD/MM/YYYY and cannot be edited (BR-13).
+- [ ] **AC-14** After save, the new asset appears in the list, on the map and in the dashboard counts (F-08, F-09, F-10).
+- [ ] **AC-15** Before saving, the nearby-asset warning runs (F-07).
 
 ### Access and devices
-- [ ] Viewers cannot reach the registration form or save an asset (BR-1).
-- [ ] The whole registration, including picking the location and attaching a photo, can be completed in a phone browser and in a computer browser.
+- [ ] **AC-16** Viewers cannot reach the registration form or save an asset (BR-1).
+- [ ] **AC-17** The whole registration, including picking the location and attaching a photo, can be completed in a phone browser and in a computer browser.
 
 ### Language (BR-21, BR-22)
-- [ ] All labels, status names, category names, hints and messages appear in the current interface language, with right-to-left / left-to-right layout. The map and form stay usable in both directions.
+- [ ] **AC-18** All labels, status names, category names, hints and messages appear in the current interface language, with right-to-left / left-to-right layout. The map and form stay usable in both directions.
 
 ### Accessibility
-- [ ] AX-4: the whole form, including picking and moving the location point on the map and attaching a photo, can be completed with the keyboard only.
-- [ ] AX-5: the focused field, button or map control is clearly visible.
-- [ ] AX-6: every field has a visible label and shows whether it is mandatory. Error messages name the field and say how to fix it.
-- [ ] AX-3: statuses in the form are chosen by their text label, not by colour alone.
-- [ ] AX-1, AX-2, AX-7: readable text, adequate contrast, usable when zoomed to 200 %.
+- [ ] **AC-19** AX-4: the whole form, including picking and moving the location point on the map and attaching a photo, can be completed with the keyboard only.
+- [ ] **AC-20** AX-5: the focused field, button or map control is clearly visible.
+- [ ] **AC-21** AX-6: every field has a visible label and shows whether it is mandatory. Error messages name the field and say how to fix it.
+- [ ] **AC-22** AX-3: statuses in the form are chosen by their text label, not by colour alone.
+- [ ] **AC-23** AX-1, AX-2, AX-7: readable text, adequate contrast, usable when zoomed to 200 %.
 
 ## Out of scope
 Phone GPS position and direct camera capture (FP-13). Typing coordinates (FP-20). Linear and area assets (FP-08). Bulk import (FP-07). Installation date, value, expected life (FP-04).
+
+## History
+- 2026-12-17 — Criterion IDs F-04.AC-01 to F-04.AC-23 added ([D-020](../decisions/D-020-test-cases-and-numbered-criteria.md)). Wording and meaning unchanged.

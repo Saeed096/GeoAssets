@@ -29,4 +29,6 @@
 | [F-13](F-13-security-and-technical-logs.md) | ممارسات الأمان الجيدة والسجلات التقنية | Security good practice and technical logs | Must | Agreed | All | BR-1, BR-18 |
 | [F-14](F-14-performance-with-synthetic-data.md) | التحقق من الأداء ببيانات تجريبية | Performance check with synthetic data | Must | Agreed | Team | 3 s / 2 s targets |
 
+**Criterion IDs:** every acceptance criterion carries a stable ID, written `**AC-nn**` in its feature and cited as `F-xx.AC-nn` (for example `F-09.AC-07`). IDs are never renumbered or reused; a new criterion takes the next free number ([D-020](../decisions/D-020-test-cases-and-numbered-criteria.md), added 2026-12-17: 196 criteria in F-01..F-14).
+
 All features link to the business goal in [analysis.md §2](../01-business-analysis/analysis.md#2-problem-and-goals). No technology is assumed; the stack is decided in Design (D-001).

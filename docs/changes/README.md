@@ -82,3 +82,4 @@ The client's choice, quoted, with its date.
 | ID | Title | Status | Requested | Closed |
 |---|---|---|---|---|
 | [CHG-01](CHG-01-arabic-search-rules.md) | Arabic search and list-order rules for F-09 (Q-40) | Approved (tests pending with T-09, T-10) | 2026-12-14 | — |
+| [CHG-02](CHG-02-realistic-plan-estimate.md) | Realistic estimate for the implementation plan (manager review §5) | Approved (re-dating after the two-week measurement) | 2026-12-13 | — |

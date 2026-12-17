@@ -11,35 +11,36 @@ All users see a list of active assets. They can search by asset number or name, 
 
 ## Acceptance criteria
 ### List
-- [ ] The list shows active assets only, with number, name, category, status and registration date (DD/MM/YYYY) (BR-5, BR-13).
-- [ ] "Out of service" assets are included (BR-6).
-- [ ] The list shows how many assets match, and handles 10,000 assets without becoming unusable (for example by pages).
-- [ ] The list shows the most recently registered assets first (BR-23, rule 9).
-- [ ] Selecting an asset opens its details (F-08).
+- [ ] **AC-01** The list shows active assets only, with number, name, category, status and registration date (DD/MM/YYYY) (BR-5, BR-13).
+- [ ] **AC-02** "Out of service" assets are included (BR-6).
+- [ ] **AC-03** The list shows how many assets match, and handles 10,000 assets without becoming unusable (for example by pages).
+- [ ] **AC-04** The list shows the most recently registered assets first (BR-23, rule 9).
+- [ ] **AC-05** Selecting an asset opens its details (F-08).
 
 ### Search and filters
-- [ ] Search by asset number finds the asset with that number, whether typed with digits 0–9 or Arabic-Indic digits ٠–٩ (BR-23, rule 6).
-- [ ] Search by name finds assets whose name contains the search text, in Arabic or English.
-- [ ] Name search ignores these differences between the search text and the stored name (BR-23, rules 1–5, 7, 8): alef forms أ إ آ ا; final ة / ه; final ى / ي; diacritics; tatweel; extra spaces at the start, end and between words; English letter case. Examples: «احمد» finds «أحمد», «مدرسه» finds «مَدْرَسَة», "park" finds "King Park".
-- [ ] Stored names are shown exactly as typed; the rules apply to matching only (BR-23).
-- [ ] Filter by category (one or more), status (one or more) and registration-date range (from / to, inclusive). Categories in the filter are sorted alphabetically in the interface language (BR-23, rule 10).
-- [ ] Search and all filters combine (an asset must match all of them).
-- [ ] The same result applies to the list and the map (BR-11).
-- [ ] Filters can be cleared in one action, returning to all active assets.
-- [ ] A search with no result shows a clear "no assets found" message, written as a whole sentence in each language (not built by joining translated words).
-- [ ] Search and filtering complete within 2 seconds with 10,000 assets (verified in F-14).
+- [ ] **AC-06** Search by asset number finds the asset with that number, whether typed with digits 0–9 or Arabic-Indic digits ٠–٩ (BR-23, rule 6).
+- [ ] **AC-07** Search by name finds assets whose name contains the search text, in Arabic or English.
+- [ ] **AC-08** Name search ignores these differences between the search text and the stored name (BR-23, rules 1–5, 7, 8): alef forms أ إ آ ا; final ة / ه; final ى / ي; diacritics; tatweel; extra spaces at the start, end and between words; English letter case. Examples: «احمد» finds «أحمد», «مدرسه» finds «مَدْرَسَة», "park" finds "King Park".
+- [ ] **AC-09** Stored names are shown exactly as typed; the rules apply to matching only (BR-23).
+- [ ] **AC-10** Filter by category (one or more), status (one or more) and registration-date range (from / to, inclusive). Categories in the filter are sorted alphabetically in the interface language (BR-23, rule 10).
+- [ ] **AC-11** Search and all filters combine (an asset must match all of them).
+- [ ] **AC-12** The same result applies to the list and the map (BR-11).
+- [ ] **AC-13** Filters can be cleared in one action, returning to all active assets.
+- [ ] **AC-14** A search with no result shows a clear "no assets found" message, written as a whole sentence in each language (not built by joining translated words).
+- [ ] **AC-15** Search and filtering complete within 2 seconds with 10,000 assets (verified in F-14).
 
 ### Language (BR-21, BR-22)
-- [ ] All labels, column titles, filter names, status and category names and messages appear in the current interface language, with right-to-left / left-to-right layout. Dates are entered and shown as Gregorian DD/MM/YYYY in both languages.
+- [ ] **AC-16** All labels, column titles, filter names, status and category names and messages appear in the current interface language, with right-to-left / left-to-right layout. Dates are entered and shown as Gregorian DD/MM/YYYY in both languages.
 
 ### Accessibility
-- [ ] AX-4, AX-5: search, every filter, the date range, clearing filters, moving through the list and opening an asset work with the keyboard only, with visible focus.
-- [ ] AX-6: search and filter fields have visible labels. The result count and "no results" message are clear text.
-- [ ] AX-3: status in the list is shown as a text label (with any colour as an extra).
-- [ ] AX-1, AX-2, AX-7: readable text, adequate contrast, usable when zoomed to 200 %.
+- [ ] **AC-17** AX-4, AX-5: search, every filter, the date range, clearing filters, moving through the list and opening an asset work with the keyboard only, with visible focus.
+- [ ] **AC-18** AX-6: search and filter fields have visible labels. The result count and "no results" message are clear text.
+- [ ] **AC-19** AX-3: status in the list is shown as a text label (with any colour as an extra).
+- [ ] **AC-20** AX-1, AX-2, AX-7: readable text, adequate contrast, usable when zoomed to 200 %.
 
 ## Out of scope
 Export (FP-11). Filter by administrative area (FP-10).
 
 ## History
 - 2026-12-14 — Changed by [CHG-01](../changes/CHG-01-arabic-search-rules.md) (client answer Q-40, option 1): search matching rules, Arabic-Indic digits, list order and category order (BR-23); "no results" message as a whole sentence.
+- 2026-12-17 — Criterion IDs F-09.AC-01 to F-09.AC-20 added ([D-020](../decisions/D-020-test-cases-and-numbered-criteria.md)). Wording and meaning unchanged.

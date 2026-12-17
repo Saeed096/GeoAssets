@@ -1,5 +1,5 @@
 # Question Log — GeoAssets
-Last updated: 2026-12-11 · Round 1 sent and answered 2026-12-11 · Round 2 (Q-28 to Q-34) answered 2026-12-11 · Round 3 (Q-35, Q-36) answered 2026-12-11 · Round 4 (Q-37 to Q-39, Kingdom boundary) answered 2026-12-13 · Round 5 (Q-40, Arabic search rules) answered 2026-12-14 · No open questions
+Last updated: 2026-12-11 · Round 1 sent and answered 2026-12-11 · Round 2 (Q-28 to Q-34) answered 2026-12-11 · Round 3 (Q-35, Q-36) answered 2026-12-11 · Round 4 (Q-37 to Q-39, Kingdom boundary) answered 2026-12-13 · Round 5 (Q-40, Arabic search rules) answered 2026-12-14 · Round 6 (Q-41, location accuracy) raised 2026-12-16, not yet sent · Open: Q-41
 
 > **Master copy.** This log is the internal working record. Client-facing versions per round: `client-questions-r<N>-en/ar` (.md and .html), e.g. [round 1 EN](client-questions-r1-en.md), [round 2 EN](client-questions-r2-en.md). They use the same Q-xx numbers, leave out withdrawn questions and internal references (G-xx, A-xx, S-n). When a question changes here, update both before sending.
 
@@ -332,3 +332,18 @@ Raised in the manager review (2026-12-13, §1.3): F-09 does not define Arabic ma
 | ID | Question | Options (our proposal first) | Default if no answer | Affects | Status |
 |---|---|---|---|---|---|
 | Q-40 | Do you agree with the proposed search rules? (1 alef forms · 2 ta marbuta/ha · 3 alef maqsura/ya · 4 ignore diacritics · 5 ignore tatweel · 6 Arabic-Indic digits for asset number · 7 ignore extra spaces · 8 English case-insensitive · 9 list newest first · 10 categories alphabetical per language) | 1. All ten rules · 2. With exceptions · 3. Exact text only (not recommended) | 1. All ten rules | F-09, F-08 (BR-11), F-03 lists, data-model design answer 1, T-10 | Answered (round 5): option 1, all ten rules ([source](sources/answers-round-5-2026-12-14.md)) → BR-23, applied by CHG-01 |
+
+## Round 6 — location accuracy (raised 2026-12-16, not yet sent)
+Raised while reviewing the tech-stack defense (question 3): comparing with the official GEOSA map checks the Kingdom border only (D-018), while administrators place assets by eye against the streets of the map (G-36). Client files: not yet prepared.
+
+### Q-41 — How accurate must an asset's location be?
+- **Question:** Administrators place each asset by picking a point on a street map, guided by streets and landmarks. How close must the saved location be to the real asset? Options, our proposal first:
+  1. **Accuracy of reading a street map is enough** for this assignment, with no figure in metres. Before the demo we check the map by eye in sample areas (your area first) and report any visible differences.
+  2. **A stated tolerance in metres** (please give the figure). Locations are then tested against it, and meeting it may need a more precise way to place assets, such as the phone's position (FP-13) or typed coordinates (FP-20), which are outside the current scope.
+  3. **Survey-grade accuracy** (not recommended for this assignment): it needs survey methods and equipment outside a proof of concept.
+- **Why we ask:** No accuracy is stated (G-36). The nearby warning works at 10 m (BR-4, Q-13). If saved locations can be off by about that much, the warning becomes unreliable in both directions: missed duplicates and false warnings. A standard public street map was accepted (A-18), but its accuracy was never stated as a requirement.
+- **What depends on it:** How locations are tested; whether the nearby warning's 10 m is meaningful; whether a more precise way to place assets must move from future proposals into scope.
+- **Default if unanswered:** Option 1 (A-36).
+- **Type:** Unasked · **Priority:** P2 — changes a feature's shape
+- **Status:** Open (round 6, not yet sent)
+- **Answer:** —

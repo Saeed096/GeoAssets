@@ -16,7 +16,9 @@ Do not start a phase before the previous one is agreed with the user. Do not wri
 |---|---|---|
 | Feature | `F-01` | business goal (phase 01) |
 | Task | `T-01` | ≥1 `F-xx` |
-| Bug | `BUG-01` | 1 `T-xx` |
+| Bug | `BUG-01` | 1 `T-xx` and the failing `TC-xx` |
+| Test case | `TC-01` | ≥1 numbered criterion `F-xx.AC-nn` and 1 `T-xx`; see D-020 |
+| Acceptance criterion | `F-09.AC-07` | its feature; numbered in order, never renumbered (D-020) |
 | Release | `R-1` | the `F-xx` it ships |
 | Decision | `D-001` | affected `F-xx` / `T-xx` |
 | Gap / Question / Assumption (phase 01) | `G-01` / `Q-01` / `A-01` | each other (G → Q and/or A) |

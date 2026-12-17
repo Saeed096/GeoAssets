@@ -1,5 +1,5 @@
 # Assumptions
-Last updated: 2026-12-11 (after round-3 answers)
+Last updated: 2026-12-16 (A-36 added; earlier rows as of round 3)
 
 | ID | Assumption | Basis | Linked | Status |
 |---|---|---|---|---|
@@ -38,3 +38,4 @@ Last updated: 2026-12-11 (after round-3 answers)
 | A-33 | "Archived" means the same as deleted (soft-deleted). There is no separate archive state. | Default for Q-33 | Q-33, G-33 | Confirmed (round 2). |
 | A-34 | Administrators set the location by picking it on the map or by typing latitude and longitude. A location outside the Kingdom is refused with a clear message. Using the phone's current position is a future proposal (FP-13). | Default for Q-34 | Q-34, G-34 | Rejected in part (round 2): map only, no typed coordinates. Outside the Kingdom → saving blocked with a clear message (confirmed). GPS current position is optional (FP-13). |
 | A-35 | Each user can switch the interface between Arabic and English at any time; Arabic is shown first. | Default for Q-35 | Q-35, G-35 | Confirmed (round 3): plus the choice is remembered on the device; RTL/LTR; both languages cover all interface elements, messages and alerts. |
+| A-36 | Location accuracy is what an administrator can reach by picking the point by eye on a standard public street map. No accuracy figure in metres is required in the POC. Before the demo, the street map is checked by eye in sample areas (the client's area first), and any visible differences are reported to the client. | Default for Q-41; follows A-18 (a standard public street map is enough) | Q-41, G-36 | Open (round 6, not yet sent) |

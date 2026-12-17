@@ -6,6 +6,7 @@
 
 ## Status
 - Plan drafted and **agreed by the user on 2026-12-13** (phase 04 exit). Phase 05 may start.
+- **2026-12-17:** the schedule was re-estimated by [CHG-02](../changes/CHG-02-realistic-plan-estimate.md). Tests follow [D-020](../decisions/D-020-test-cases-and-numbered-criteria.md): numbered criteria (F-xx.AC-nn) and test cases (TC-xx).
 - Inputs: the accepted design pack ([architecture](../03-design/architecture.md), [data model](../03-design/data-model.md), [interfaces](../03-design/interfaces.md)), D-001 and D-008..D-016.
 
 ## How the plan is built
@@ -24,8 +25,10 @@ Both choices below were approved by the user on 2026-12-13 ("approve the recomme
 - **the recommended approach, why it suits the business, and the rejected alternative**;
 - "Done when", including the language (BR-21, BR-22) and accessibility (AX) checks.
 
-## Tasks and schedule (about 7 weeks, one developer)
-| Week | Task | Features | Size |
+## Tasks and order
+> **Changed by [CHG-02](../changes/CHG-02-realistic-plan-estimate.md) (approved 2026-12-17).** The original heading said "about 7 weeks, one developer". The task sizes add up to about 65 working days, so the **Week** column below now shows **order only**, not dates. See [Estimate](#estimate).
+
+| Week (order) | Task | Features | Size |
 |---|---|---|---|
 | 1 | [T-01](T-01-project-skeleton-and-deployment.md) Project skeleton, Docker, test tooling | F-13, F-14 | M |
 | 1 | [T-02](T-02-nds-layout-shell.md) NDS layout shell and NDS JS loading | F-11, F-12 | M |
@@ -49,7 +52,35 @@ Both choices below were approved by the user on 2026-12-13 ("approve the recomme
 | 6 | [T-20](T-20-performance-measurement.md) Performance measurement | F-14 | M |
 | 7 | [T-21](T-21-demo-environment-and-runbook.md) Demo environment, runbook, rehearsal | F-13, F-14 | S |
 
-Week 7 also holds buffer for bugs (BUG-xx) found in weeks 5–6. The estimates are planning sizes, not commitments. The user confirms the dates.
+The estimates are planning sizes, not commitments. Dates are set after the two-week measurement (below).
+
+## Estimate
+Source: [CHG-02](../changes/CHG-02-realistic-plan-estimate.md), approved by the manager 2026-12-17. Each task is estimated as build (with Claude) + review (the user) + test, plus a reserve for bugs and client review.
+
+| Phase | Tasks | Days |
+|---|---|---|
+| Foundation and risks | T-01..T-07 | 19 |
+| Features | T-08..T-16 | 22 |
+| Verification | T-17..T-20 | 8.5 |
+| Delivery | T-21 | 2 |
+| Bug fixing and re-test | about 20 % of the build | 10 |
+| Client review and changes | showing and approving screens | 3 |
+| **Total** | | **about 65 days ≈ 13 weeks** (conservative) |
+
+| Scenario | Length |
+|---|---|
+| Optimistic | 8 weeks |
+| Likely | 10–11 weeks |
+| Conservative | 13 weeks |
+
+**Commitment rule:**
+1. After T-01 and T-02, record actual days against estimated days here.
+2. Scale the plan by that ratio, and re-date T-01..T-21 (CHG-02).
+3. Then commit to a date with the client.
+
+| Checkpoint | Estimated days | Actual days | Ratio | Committed length |
+|---|---|---|---|---|
+| After T-01, T-02 | — | — | — | — |
 
 ## Feature coverage (exit check)
 | Feature | Tasks |
