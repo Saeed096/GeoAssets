@@ -25,6 +25,9 @@ if [ ! -s "$DIR/tls.crt" ] || [ ! -s "$DIR/tls.key" ]; then
   openssl req -x509 -newkey rsa:2048 -nodes -days 825 -sha256 \
     -subj "/CN=$HOST_NAME/O=GeoAssets POC" \
     -addext "subjectAltName=DNS:localhost,DNS:$HOST_NAME,IP:127.0.0.1" \
+    -addext "basicConstraints=critical,CA:FALSE" \
+    -addext "keyUsage=critical,digitalSignature,keyEncipherment" \
+    -addext "extendedKeyUsage=serverAuth" \
     -keyout "$DIR/tls.key" -out "$DIR/tls.crt" 2>/dev/null
   echo "init: self-signed certificate generated for $HOST_NAME"
 else

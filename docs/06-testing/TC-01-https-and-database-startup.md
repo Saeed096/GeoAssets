@@ -12,6 +12,7 @@ Automated (`dotnet test`, real PostGIS through Testcontainers, D-021):
 Manual (Docker, D-023):
 5. On a machine with Docker only: `docker compose -f deploy/docker-compose.yml up -d --build`. Expected: `init` exits 0, `db` healthy, `app` running.
 6. `curl -I http://localhost:8080/` → 307 to `https://localhost:8443/`; `curl -k https://localhost:8443/` → 200; `curl -k https://localhost:8443/health` → `Healthy`.
+7. Certificate is for this server only ([BUG-01](BUG-01-self-signed-certificate-is-a-ca.md)): `docker cp geoassets-app-1:/run/geoassets-secrets/tls.crt .` then `openssl x509 -in tls.crt -noout -ext basicConstraints,extendedKeyUsage`. Expected: `CA:FALSE` (critical) and `TLS Web Server Authentication` only.
 
 ## Results
 | Date | Build / commit | Result | Bug |
@@ -20,3 +21,5 @@ Manual (Docker, D-023):
 | 2026-12-18 | 7adc820 + T-01 working tree · steps 5–6, Docker Desktop (Linux engine); HTTP on 8081 because 8080 was taken on this machine (`HTTP_PORT=8081`) | Pass | — |
 | 2026-12-18 | 7adc820 + T-01 working tree · steps 5–6 on a clean Linux Docker host (`docker:dind`, Alpine, no images or cache; only the files git would commit), default ports 8080/8443; build from nothing 5 min 20 s | Pass | — |
 | 2026-12-18 | 246c9f3 + T-02 working tree · steps 1–4 after the T-02 layout shell (`dotnet test`, 36 of 36) | Pass | — |
+| 2026-12-18 | 9cbc4bd, certificate made before the fix · step 7 | Fail: `CA:TRUE`, no key-usage limits | [BUG-01](BUG-01-self-signed-certificate-is-a-ca.md) |
+| 2026-12-18 | 9cbc4bd + BUG-01 fix · steps 5–7, Docker Desktop, HTTP on 8081; `init` regenerated the certificate (password kept) | Pass: End Entity (critical), Server Authentication only; 307 → 8443, 200, `Healthy` | [BUG-01](BUG-01-self-signed-certificate-is-a-ca.md) |
