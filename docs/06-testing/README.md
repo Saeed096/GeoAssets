@@ -20,4 +20,8 @@ Languages / devices: AR + EN · computer + phone (when relevant: BR-21, BR-22, A
 | Date | Build / commit | Result | Bug |
 |---|---|---|---|
 ```
+**Partial coverage ([D-021](../decisions/D-021-test-tooling.md)):** when a TC proves only part of a criterion, write it as `F-xx.AC-nn (partial)`. It does not count as covered until a full TC exists.
+
+**Coverage report:** `dotnet run tools/trace-check.cs` (add `-- --strict` to fail on broken links).
+
 **Exit:** acceptance criteria of in-scope features verified; open bugs triaged.

@@ -1,0 +1,67 @@
+# GeoAssets POC (T-01, D-001, D-023). Start with:  docker compose -f deploy/docker-compose.yml up -d --build
+# Optional settings (environment or deploy/.env, which is git-ignored):
+#   GEOASSETS_HOST        host name in the certificate (default localhost)
+#   HTTP_PORT, HTTPS_PORT host ports (default 8080, 8443)
+name: geoassets
+
+services:
+  init:
+    build: ./init
+    environment:
+      GEOASSETS_HOST: ${GEOASSETS_HOST:-localhost}
+    volumes:
+      - secrets:/secrets
+    restart: "no"
+
+  db:
+    image: postgis/postgis:18-3.7
+    depends_on:
+      init:
+        condition: service_completed_successfully
+    environment:
+      POSTGRES_DB: geoassets
+      POSTGRES_USER: geoassets
+      # Read from a file, never an environment value (D-017, D-023).
+      POSTGRES_PASSWORD_FILE: /run/geoassets-secrets/db_password
+    volumes:
+      - db-data:/var/lib/postgresql
+      - secrets:/run/geoassets-secrets:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U geoassets -d geoassets"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+    # No published port: the database is reachable only on the private network (architecture §1).
+    restart: unless-stopped
+
+  app:
+    build:
+      context: ..
+      dockerfile: deploy/Dockerfile
+    depends_on:
+      init:
+        condition: service_completed_successfully
+      db:
+        condition: service_healthy
+    environment:
+      ASPNETCORE_ENVIRONMENT: Production
+      # The ports come from the Kestrel endpoints below, not from the image default.
+      ASPNETCORE_HTTP_PORTS: ""
+      ConnectionStrings__GeoAssets: Host=db;Port=5432;Database=geoassets;Username=geoassets
+      Database__PasswordFile: /run/geoassets-secrets/db_password
+      Kestrel__Endpoints__Http__Url: http://+:8080
+      Kestrel__Endpoints__Https__Url: https://+:8443
+      Kestrel__Endpoints__Https__Certificate__Path: /run/geoassets-secrets/tls.crt
+      Kestrel__Endpoints__Https__Certificate__KeyPath: /run/geoassets-secrets/tls.key
+      # The HTTPS port the browser sees, used by the HTTP -> HTTPS redirect (F-13.AC-05).
+      HTTPS_PORT: ${HTTPS_PORT:-8443}
+    ports:
+      - "${HTTP_PORT:-8080}:8080"
+      - "${HTTPS_PORT:-8443}:8443"
+    volumes:
+      - secrets:/run/geoassets-secrets:ro
+    restart: unless-stopped
+
+volumes:
+  db-data:
+  secrets:

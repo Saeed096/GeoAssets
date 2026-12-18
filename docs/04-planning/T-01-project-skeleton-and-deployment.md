@@ -1,7 +1,7 @@
 # T-01 — Project skeleton, Docker setup and test tooling
-Status: Todo
+Status: Done (2026-12-18). Notes: [05-implementation/T-01](../05-implementation/T-01-project-skeleton-and-deployment.md). Tests: TC-01, TC-02
 Features: F-13, F-14
-Decisions: D-001, D-008, D-010, D-016
+Decisions: D-001, D-008, D-010, D-016; added during the task: D-021, D-022, D-023
 Size: M · Week 1 · Depends on: —
 
 ## What
@@ -24,8 +24,8 @@ Size: M · Week 1 · Depends on: —
 - **Rejected alternative.** Building features first and the Docker setup at the end. It saves a day now, but puts deployment risk in the last week.
 
 ## Done when
-- [ ] `docker compose up` on a clean Linux machine starts both containers and serves an HTTPS page; HTTP redirects to HTTPS.
-- [ ] No secret is in git: a search of the repository finds no password or key.
-- [ ] Logs are JSON with Saudi-time stamps, and contain no passwords.
-- [ ] One sample integration test runs against PostGIS in CI or locally with one command.
-- [ ] The test-tool decision is recorded as D-xxx.
+- [x] `docker compose up` on a clean Linux machine starts both containers and serves an HTTPS page; HTTP redirects to HTTPS. (TC-01: clean Linux Docker host and Docker Desktop, 2026-12-18)
+- [x] No secret is in git: a search of the repository finds no password or key. (Secrets are generated into a Docker volume, D-023; search of all committable files, 2026-12-18)
+- [x] Logs are JSON with Saudi-time stamps, and contain no passwords. (TC-02; D-022)
+- [x] One sample integration test runs against PostGIS in CI or locally with one command. (`dotnet test`, Testcontainers; TC-01, TC-02)
+- [x] The test-tool decision is recorded as D-xxx. ([D-021](../decisions/D-021-test-tooling.md); also [D-022](../decisions/D-022-structured-logging.md) logs, [D-023](../decisions/D-023-https-certificate-and-generated-secrets.md) certificate and secrets)

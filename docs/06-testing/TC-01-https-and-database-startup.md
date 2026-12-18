@@ -1,0 +1,21 @@
+# TC-01 — HTTPS only, and the app starts on a migrated PostGIS database
+Criteria: F-13.AC-05 · Task: T-01 · Kind: Automated (`HttpsAndDatabaseStartupTests`, trait `TC=TC-01`) + one manual Docker check
+Languages / devices: not language-dependent (transport); the empty page is Arabic first (`lang="ar" dir="rtl"`), checked in step 2
+
+## Steps and expected result
+Automated (`dotnet test`, real PostGIS through Testcontainers, D-021):
+1. `TC01_Http_request_is_redirected_to_https`: a request to `http://localhost/` gets **307** with `Location: https://localhost/`.
+2. `TC01_Https_request_serves_the_arabic_first_home_page`: `https://localhost/` returns **200** and `<html lang="ar" dir="rtl">`.
+3. `TC01_App_starts_on_a_migrated_postgis_database`: `/health` returns `Healthy`; the `InitialPostGis` migration is applied; the `postgis` extension (3.x) is installed.
+4. `TC01_Test_database_image_matches_the_compose_file`: the test PostGIS image equals the `db` image in `deploy/docker-compose.yml`.
+
+Manual (Docker, D-023):
+5. On a machine with Docker only: `docker compose -f deploy/docker-compose.yml up -d --build`. Expected: `init` exits 0, `db` healthy, `app` running.
+6. `curl -I http://localhost:8080/` → 307 to `https://localhost:8443/`; `curl -k https://localhost:8443/` → 200; `curl -k https://localhost:8443/health` → `Healthy`.
+
+## Results
+| Date | Build / commit | Result | Bug |
+|---|---|---|---|
+| 2026-12-18 | 7adc820 + T-01 working tree · steps 1–4, `dotnet test` on Windows 11 + Docker Desktop 28.5 | Pass | — |
+| 2026-12-18 | 7adc820 + T-01 working tree · steps 5–6, Docker Desktop (Linux engine); HTTP on 8081 because 8080 was taken on this machine (`HTTP_PORT=8081`) | Pass | — |
+| 2026-12-18 | 7adc820 + T-01 working tree · steps 5–6 on a clean Linux Docker host (`docker:dind`, Alpine, no images or cache; only the files git would commit), default ports 8080/8443; build from nothing 5 min 20 s | Pass | — |

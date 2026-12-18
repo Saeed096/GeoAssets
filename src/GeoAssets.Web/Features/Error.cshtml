@@ -1,0 +1,18 @@
+@page
+@* General error page: no internal details (F-13.AC-07). Details are in the log only. *@
+@{ Response.StatusCode = 500; }
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>حدث خطأ | Error</title>
+</head>
+<body>
+  <main>
+    <h1>حدث خطأ غير متوقع</h1>
+    <p>يرجى المحاولة مرة أخرى بعد قليل.</p>
+    <p lang="en" dir="ltr">An unexpected error occurred. Please try again shortly.</p>
+  </main>
+</body>
+</html>

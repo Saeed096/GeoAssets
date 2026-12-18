@@ -1,0 +1,8 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/GeoAssets.Web/GeoAssets.Web.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/GeoAssets.Tests/GeoAssets.Tests.csproj" />
+  </Folder>
+</Solution>

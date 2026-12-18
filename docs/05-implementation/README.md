@@ -4,3 +4,8 @@
 Code lives outside `docs/` (location decided in Design).
 **Rule:** a deviation that changes a design choice needs a new `D-xxx`.
 **Exit:** all planned tasks done.
+
+## Notes
+| Task | Notes |
+|---|---|
+| T-01 | [T-01-project-skeleton-and-deployment.md](T-01-project-skeleton-and-deployment.md) |
