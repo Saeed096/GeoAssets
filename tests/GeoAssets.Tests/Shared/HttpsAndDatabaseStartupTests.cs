@@ -42,7 +42,7 @@ public sealed class HttpsAndDatabaseStartupTests(PostGisDatabase database) : IAs
         var html = await response.Content.ReadAsStringAsync(TestContext.Current.CancellationToken);
 
         Assert.Equal(HttpStatusCode.OK, response.StatusCode);
-        Assert.Contains("<html lang=\"ar\" dir=\"rtl\">", html);
+        Assert.Contains("<html lang=\"ar\" dir=\"rtl\"", html);
     }
 
     [Fact]

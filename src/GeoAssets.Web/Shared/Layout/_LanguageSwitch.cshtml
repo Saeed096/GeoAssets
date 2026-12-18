@@ -1,0 +1,8 @@
+@*
+  Language switch (F-11.AC-02, AC-09, AC-10): names the OTHER language in its own script, with its own lang.
+  D-025: a ?culture= link until T-03 replaces it with POST /language and the cookie.
+*@
+@{ var other = T["Shell.OtherLanguageCode"].Value; }
+            <li class="nds-nav-item nds-icon-only" id="nav-language">
+              <a href="?culture=@other" class="nds-nav-link nds-btn nds-subtle nds-indicator" title="@T["Shell.OtherLanguageName"]" lang="@other"><i class="nds-icon nds-hgi-translation" aria-hidden="true"></i><span class="nds-label" data-hidden="sm md sr">@T["Shell.OtherLanguageName"]</span></a>
+            </li>

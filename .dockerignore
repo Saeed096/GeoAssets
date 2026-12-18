@@ -6,7 +6,11 @@
 .vscode/
 .claude/
 docs/
-design-system/
+# Only the NDS runtime files go into the image (T-02, D-024); the rest of design-system/ is reference.
+design-system/*
+!design-system/assets/
+# Local build copy of those files; the image build makes its own.
+src/GeoAssets.Web/wwwroot/lib/nds/
 tests/
 tools/
 deploy/secrets/

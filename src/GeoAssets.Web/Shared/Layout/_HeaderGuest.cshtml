@@ -1,0 +1,16 @@
+@* Guest header — prototype partial docs/03-design/ui/partials/header-guest.html. *@
+<header>
+  <nav class="nds-main-nav nds-content-wrapper" id="nds-main-nav" aria-label="@T["Shell.PrimaryNavigation"]">
+    <div class="nds-nav-container">
+<partial name="/Shared/Layout/_Brand.cshtml" />
+<partial name="/Shared/Layout/_NavToggler.cshtml" />
+      <div class="nds-nav-collapse" id="nds-nav-collapse" hidden>
+        <div class="nds-nav-collapse-content">
+          <ul class="nds-nav-actions">
+<partial name="/Shared/Layout/_LanguageSwitch.cshtml" />
+          </ul>
+        </div>
+      </div>
+    </div>
+  </nav>
+</header>

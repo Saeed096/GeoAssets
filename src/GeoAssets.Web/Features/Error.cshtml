@@ -1,18 +1,29 @@
 @page
-@* General error page: no internal details (F-13.AC-07). Details are in the log only. *@
-@{ Response.StatusCode = 500; }
-<!DOCTYPE html>
-<html lang="ar" dir="rtl">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>حدث خطأ | Error</title>
-</head>
-<body>
-  <main>
-    <h1>حدث خطأ غير متوقع</h1>
-    <p>يرجى المحاولة مرة أخرى بعد قليل.</p>
-    <p lang="en" dir="ltr">An unexpected error occurred. Please try again shortly.</p>
-  </main>
-</body>
-</html>
+@*
+  General error page: no internal details (F-13.AC-07). Details are in the log only.
+  NDS status section, as in docs/03-design/ui/session-ended.html, in the T-02 layout shell.
+*@
+@{
+    Response.StatusCode = 500;
+    ViewData["Title"] = T["Error.Title"].Value;
+}
+        <section class="nds-content-section nds-status-section" data-status="error">
+          <div class="nds-section-wrapper">
+            <div class="nds-section-icon">
+              <span class="nds-feedback nds-ring">
+                <span class="nds-feedback-icon">
+                  <i class="nds-icon" aria-hidden="true"></i>
+                </span>
+              </span>
+            </div>
+            <div class="nds-section-head">
+              <h1 class="nds-section-title">@T["Error.Heading"]</h1>
+              <p class="nds-section-description">@T["Error.Description"]</p>
+            </div>
+            <div class="nds-section-action">
+              <a href="/" class="nds-btn nds-primary">
+                <span class="nds-label">@T["Error.Home"]</span>
+              </a>
+            </div>
+          </div>
+        </section>

@@ -81,7 +81,7 @@ Source: [CHG-02](../changes/CHG-02-realistic-plan-estimate.md), approved by the 
 | Checkpoint | Estimated days | Actual days | Ratio | Committed length |
 |---|---|---|---|---|
 | T-01 (done 2026-12-18) | 3.5 (size M = 3–4) | 0.5 build with Claude (one session, 2026-12-18, including about 1 h waiting for D-021..D-023 approval). **The user's review time is not yet included; add it before computing the ratio.** | — | — |
-| T-02 | — | — | — | — |
+| T-02 (done 2026-12-18) | 3.5 (size M = 3–4) | 0.5 build with Claude (one session, 2026-12-18, including about 1.5 h waiting for the D-024/D-025 approval). **The user's review time is not yet included; add it before computing the ratio.** | — | — |
 | After T-01, T-02 | — | — | — | — |
 
 ## Feature coverage (exit check)
@@ -119,7 +119,7 @@ Pass rule: the F-14 targets (3 s pages, 2 s search) hold for the users in each s
 | Item | Where | Owner |
 |---|---|---|
 | Kingdom boundary source and map borders (D-001 open points 2, 3) | Client answered Q-37..Q-39 on 2026-12-13: our engineering choice. D-018 accepted: OSM boundary + check against GEOSA map; T-04, T-05 | Closed (D-018 accepted) |
-| NDS JS loading (open point 1) | T-02, new D-xxx | Team |
+| NDS JS loading (open point 1) | T-02: D-024 accepted 2026-12-18, upstream prebuilt bundles from the pinned commit | Closed (D-024 accepted) |
 | Basemap Arabic labels, keyboard on the map (open points 3, 4) | T-05 | Team |
 | Arabic name-search normalization as an interpretation of F-09 (design answer 1) | Show to the client with the plan | User → client |
 | Self password change (FP-21) | Client reconfirmed on 2026-12-13: out of scope, stays a future proposal | Closed |

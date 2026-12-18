@@ -1,6 +1,8 @@
 // GeoAssets POC — application entry point (T-01).
 // Stack: ASP.NET Core 10 Razor Pages + EF Core + Npgsql NetTopologySuite (D-008), PostgreSQL 18 + PostGIS (D-010).
 using GeoAssets.Web.Shared.Data;
+using GeoAssets.Web.Shared.Development;
+using GeoAssets.Web.Shared.Localization;
 using GeoAssets.Web.Shared.Logging;
 using GeoAssets.Web.Shared.Time;
 
@@ -13,6 +15,9 @@ builder.Logging.AddSaudiJsonConsole();
 builder.Services.AddSingleton(TimeProvider.System);
 
 builder.Services.AddGeoAssetsDatabase(builder.Configuration);
+builder.Services.AddGeoAssetsLocalization();
+// No sign-in yet (T-07). In Development only, a configured fake user shows the admin or viewer shell (T-02).
+DevelopmentShellUser.Register(builder);
 builder.Services.AddRazorPages(options => options.RootDirectory = "/Features");
 builder.Services.AddHealthChecks().AddDbContextCheck<GeoAssetsDbContext>("database");
 builder.Services.AddHsts(options => options.MaxAge = TimeSpan.FromDays(365));
@@ -33,8 +38,12 @@ if (!app.Environment.IsDevelopment())
 
 // F-13.AC-05: every HTTP request is redirected to HTTPS.
 app.UseHttpsRedirection();
+app.UseRequestLocalization();
 app.UseRouting();
+app.UseAuthentication();
 
+// NDS files from design-system/assets/, linked into wwwroot/lib/nds/ at build time (D-024).
+app.MapStaticAssets();
 app.MapRazorPages();
 // Healthy / Unhealthy only, no details (used by Docker and the tests).
 app.MapHealthChecks("/health");

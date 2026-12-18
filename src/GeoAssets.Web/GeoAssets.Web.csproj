@@ -4,6 +4,9 @@
        Packages stay on the 10.x line to match .NET 10 LTS (D-008); 11.x needs .NET 11. -->
   <PropertyGroup>
     <RootNamespace>GeoAssets.Web</RootNamespace>
+    <!-- T-02 / D-024: the build fills wwwroot/lib/nds/ (git-ignored); it is not a source folder. -->
+    <NdsAssetsSource>$([MSBuild]::NormalizeDirectory('$(MSBuildThisFileDirectory)', '..', '..', 'design-system', 'assets'))</NdsAssetsSource>
+    <DefaultItemExcludes>$(DefaultItemExcludes);wwwroot\lib\nds\**</DefaultItemExcludes>
   </PropertyGroup>
 
   <ItemGroup>
@@ -15,5 +18,23 @@
       <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
     </PackageReference>
   </ItemGroup>
+
+  <!-- T-02 / D-024: design-system/assets/ is the single source of the NDS files (CSS, fonts, images,
+       language packs and the upstream bundles from commit 779e1b2). Each file is a static web asset
+       linked to wwwroot/lib/nds/ (served at /lib/nds/; publish copies it from the source). The target
+       below also copies them there, because the app run from the project folder (dotnet run, tests)
+       reads wwwroot/ itself. No copy is kept in git. -->
+  <ItemGroup>
+    <NdsAsset Include="$(NdsAssetsSource)css\nds.css;$(NdsAssetsSource)fonts\**\*;$(NdsAssetsSource)img\**\*;$(NdsAssetsSource)i18n\**\*;$(NdsAssetsSource)js\**\*" />
+    <Content Include="@(NdsAsset)"
+             Link="wwwroot\lib\nds\$([MSBuild]::MakeRelative('$(NdsAssetsSource)', '%(FullPath)'))"
+             CopyToPublishDirectory="PreserveNewest" />
+  </ItemGroup>
+
+  <Target Name="CopyNdsAssetsToWwwroot" BeforeTargets="BeforeBuild">
+    <Copy SourceFiles="@(NdsAsset)"
+          DestinationFiles="@(NdsAsset->'$(MSBuildProjectDirectory)\wwwroot\lib\nds\$([MSBuild]::MakeRelative('$(NdsAssetsSource)', '%(FullPath)'))')"
+          SkipUnchangedFiles="true" />
+  </Target>
 
 </Project>

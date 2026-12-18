@@ -1,0 +1,12 @@
+@*
+  Menu button of the main navigation, canonical markup from design-system/ui-shell/main-nav.md (#mainnav-canon):
+  "ul.nds-nav-minimal … Required". The prototypes left it out, so below 960 px the language switch and the
+  user menu (sign-out) could not be reached (F-11.AC-02, F-12.AC-01/AC-02). Both ship hidden; NDS shows them.
+*@
+      <ul class="nds-nav-minimal" hidden>
+        <li class="nds-nav-toggler nds-nav-item">
+          <button type="button" class="nds-nav-link nds-btn nds-subtle nds-indicator" aria-label="@T["Shell.ToggleMenu"]" aria-expanded="false" aria-controls="nds-nav-collapse">
+            <i class="nds-icon nds-hgi-menu-01" aria-hidden="true"></i>
+          </button>
+        </li>
+      </ul>

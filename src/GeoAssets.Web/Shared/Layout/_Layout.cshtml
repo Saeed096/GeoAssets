@@ -1,0 +1,55 @@
+@using System.Globalization
+@*
+  NDS layout shell (T-02; F-11, F-12; D-003, D-004, D-006, D-009, D-024, D-025).
+  Ported from docs/03-design/ui/ (dashboard.html, asset-details-viewer.html, session-ended.html):
+  the markup between the partial markers there is the markup of the partials here.
+  - lang/dir come from the request culture (architecture §2, D-025); Arabic is the default (BR-21).
+  - nds.css is one compiled sheet (D-003); the NDS bundles are upstream's prebuilt files (D-024).
+    The loader stamps data-nds-loaded on <html> itself, so the server must not write it.
+  - data-cookies-no-auto-open: no NDS cookie-consent banner. The app sets only essential cookies
+    (session, antiforgery, language), and the prototypes have no banner.
+  - Texts come from SharedResource.ar/en.resx; the prototype's data-en twins are not used.
+*@
+@{
+    var culture = CultureInfo.CurrentUICulture;
+    var shellUser = ShellUser.From(User);
+    var pageTitle = ViewData["Title"] as string;
+    var title = string.IsNullOrEmpty(pageTitle) ? T["Shell.AppName"].Value : string.Format(culture, T["Shell.TitleFormat"].Value, pageTitle);
+}
+<!DOCTYPE html>
+<html lang="@culture.TwoLetterISOLanguageName" dir="@(culture.TextInfo.IsRightToLeft ? "rtl" : "ltr")" data-cookies-no-auto-open>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>@title</title>
+  <link rel="stylesheet" href="/lib/nds/css/nds.css">
+  <script defer src="/lib/nds/js/nds-main.min.js"></script>
+</head>
+<body>
+  <a class="nds-skip-link" href="#main-content">@T["Shell.SkipLink"]</a>
+@if (shellUser.IsSignedIn)
+{
+  <partial name="/Shared/Layout/_HeaderSignedIn.cshtml" model="shellUser" />
+  <main>
+    <div class="nds-content-layout nds-has-sidemenu nds-full-width">
+      <partial name="/Shared/Layout/_SideMenu.cshtml" model="shellUser" />
+      <div class="nds-content" id="main-content">
+        @RenderBody()
+      </div>
+    </div>
+  </main>
+}
+else
+{
+  <partial name="/Shared/Layout/_HeaderGuest.cshtml" />
+  <main>
+    <div class="nds-content-layout">
+      <div class="nds-content" id="main-content">
+        @RenderBody()
+      </div>
+    </div>
+  </main>
+}
+  @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

@@ -9,3 +9,4 @@ Code lives outside `docs/` (location decided in Design).
 | Task | Notes |
 |---|---|
 | T-01 | [T-01-project-skeleton-and-deployment.md](T-01-project-skeleton-and-deployment.md) |
+| T-02 | [T-02-nds-layout-shell.md](T-02-nds-layout-shell.md) |

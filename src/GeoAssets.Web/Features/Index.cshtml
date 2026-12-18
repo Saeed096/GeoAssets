@@ -1,17 +1,14 @@
 @page
-@* T-01 walking skeleton: an empty page. T-02 replaces it with the NDS layout shell; T-03 adds the language switch. *@
-<!DOCTYPE html>
-<html lang="ar" dir="rtl">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>سجل الأصول الميدانية | GeoAssets</title>
-</head>
-<body>
-  <main>
-    <h1>سجل الأصول الميدانية</h1>
-    <p>النظام قيد الإنشاء (نسخة تجريبية).</p>
-    <p lang="en" dir="ltr">GeoAssets field asset register — under construction (proof of concept).</p>
-  </main>
-</body>
-</html>
+@*
+  Home page in the NDS layout shell (T-02). Sign-in (T-07) and the dashboard (T-16) take over this route later.
+  Hero section markup as in docs/03-design/ui/dashboard.html.
+*@
+@{ ViewData["Title"] = T["Home.Title"].Value; }
+        <section class="nds-hero-section nds-sub">
+          <div class="nds-section-wrapper">
+            <div class="nds-section-head">
+              <h1 class="nds-section-title">@T["Home.Heading"]</h1>
+              <p class="nds-section-description">@T["Home.Description"]</p>
+            </div>
+          </div>
+        </section>

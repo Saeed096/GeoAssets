@@ -22,3 +22,6 @@ deploy/secrets/
 *.key
 *.pem
 *.crt
+
+# Built from design-system/assets/ by the web project (T-02, D-024)
+src/GeoAssets.Web/wwwroot/lib/nds/

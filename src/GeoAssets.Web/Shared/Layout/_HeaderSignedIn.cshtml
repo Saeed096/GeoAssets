@@ -1,0 +1,44 @@
+@model ShellUser
+@*
+  Administrator and viewer header — prototype partials site-header-admin (dashboard.html) and
+  site-header-viewer (asset-details-viewer.html). They differ only in the name and the role text.
+*@
+@{ var role = Model.IsAdmin ? T["Shell.RoleAdmin"] : T["Shell.RoleViewer"]; }
+<header>
+  <nav class="nds-main-nav nds-content-wrapper" id="nds-main-nav" aria-label="@T["Shell.PrimaryNavigation"]">
+    <div class="nds-nav-container">
+<partial name="/Shared/Layout/_Brand.cshtml" />
+<partial name="/Shared/Layout/_NavToggler.cshtml" />
+      <div class="nds-nav-collapse" id="nds-nav-collapse" hidden>
+        <div class="nds-nav-collapse-content">
+          <ul class="nds-nav-actions">
+<partial name="/Shared/Layout/_LanguageSwitch.cshtml" />
+            <li class="nds-nav-item nds-has-menu nds-icon-only" id="nav-user">
+              <button type="button" class="nds-nav-link nds-btn nds-subtle nds-lg nds-indicator" title="@T["Shell.AccountOf", Model.DisplayName]" aria-expanded="false"><i class="nds-icon nds-hgi-user-circle" aria-hidden="true"></i><span class="nds-label" data-hidden="sm md sr">@Model.DisplayName</span></button>
+              <div class="nds-nav-menu nds-fit" hidden>
+                <div class="nds-nav-menu-content">
+                  <div class="nds-nav-column">
+                    <div class="nds-persona nds-sm">
+                      <div class="nds-persona-info">
+                        <span class="nds-persona-name">@Model.DisplayName</span>
+                        <span class="nds-persona-role nds-truncate">@role</span>
+                      </div>
+                      <hr class="nds-divider">
+                      <div class="nds-persona-action">
+                        @* T-07 turns this into the sign-out form post. *@
+                        <a href="/" class="nds-btn nds-subtle nds-destructive nds-nav-menu-item">
+                          <i class="nds-icon nds-hgi-logout-01" aria-hidden="true"></i>
+                          <span class="nds-label">@T["Shell.SignOut"]</span>
+                        </a>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </nav>
+</header>

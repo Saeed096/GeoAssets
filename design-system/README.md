@@ -64,10 +64,23 @@ Compiled-CSS caveats:
 - The Hugeicons font bundle was left out. The only icons available are the 99 data-URI `nds-hgi-*` classes defined in `nds.css`.
 - Fixed 2026-12-13: `build/nds.scss` had left out upstream's "reveal gate" rules (from `assets/css/nds-main.min.scss` at 779e1b2). Without them, the page layout, main nav and hero actions stayed `visibility: hidden`. The two rules were copied verbatim to the end of `nds.scss` and `nds.css` was rebuilt. Nothing else changed.
 
+### Added later (same commit, 2026-12-18, T-02 / D-024)
+
+Upstream's prebuilt JS bundles, downloaded from `https://raw.githubusercontent.com/mazin-musleh/NDS-vanilla/779e1b29a3a957906b31979b478fab754a96e3a2/assets/js/<file>` with the user's approval (D-024). Each git blob hash equals the one in the upstream tree at that commit (GitHub tree API, 2026-12-18). The test TC-04 checks them.
+
+| Path | Bytes | Git blob hash | SHA-256 |
+|---|---|---|---|
+| `assets/js/nds-main.min.js` | 228,841 | `ffb71725e1fff58b6dfb52807d3561cd659ab5d3` | `765b091426206a5f6d15b14c70996f145f6628ca3d81b6de50d90738c3725cf2` |
+| `assets/js/nds-delegated.min.js` | 234,124 | `9369ed383b7b6cb4b234898761900dbc0fab09fa` | `781dfd1c0207796a16eeb0ed48af4256c825fcdd3efd020502e7c86ba3a52c03` |
+| `assets/js/nds-extras.min.js` | 110,981 | `52d544c571245e52e800657886c15e5db8830e65` | `fa7d186c5e6f1a860808ae33b2f048d5a29e536906594c61da8f145ec634346e` |
+
+- The leaf bundles (chart, editor, code, accessibility, cookies, audit) were not taken. A task that needs one adds it the same way (chart: T-16). The cookie banner is switched off with `data-cookies-no-auto-open` on `<html>`, so `nds-cookies.min.js` is never requested.
+- The `_js/` sources stay as reference for reading and debugging the minified bundles. `_js/` is not complete (for example `nds-sidemenu.js` is missing); the bundles are.
+
 ### Not copied
 
 - Other fonts and images (`assets/fonts`, `assets/img`): about 4 MB.
-- Prebuilt JS (`assets/js/*.min.js`) and the CSS entry files (`assets/css/*.scss`, which are Jekyll front-matter files).
+- The other prebuilt JS bundles (see above) and the CSS entry files (`assets/css/*.scss`, which are Jekyll front-matter files).
 - Jekyll site files (`_config.yml`, `_plugins`, `_layouts`, `_includes`, `_data`), changelogs, `.claude/`, seasonal event themes, and the other templates and examples.
 
 ### Notes for Design (phase 03)

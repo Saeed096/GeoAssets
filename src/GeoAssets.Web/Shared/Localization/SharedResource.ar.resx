@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Interface texts, Arabic (default, BR-21). T-02 adds the shell texts (D-025); T-03 adds the rest and the missing-key check (BR-22). -->
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <data name="Shell.AppName" xml:space="preserve"><value>جيو أصول</value></data>
+  <data name="Shell.Slogan" xml:space="preserve"><value>إدارة الأصول الجغرافية</value></data>
+  <data name="Shell.LogoAlt" xml:space="preserve"><value>شعار المملكة العربية السعودية</value></data>
+  <data name="Shell.SkipLink" xml:space="preserve"><value>انتقل إلى المحتوى الرئيسي</value></data>
+  <data name="Shell.PrimaryNavigation" xml:space="preserve"><value>التنقل الرئيسي</value></data>
+  <data name="Shell.TitleFormat" xml:space="preserve"><value>{0} — جيو أصول</value></data>
+  <data name="Shell.OtherLanguageName" xml:space="preserve"><value>English</value></data>
+  <data name="Shell.OtherLanguageCode" xml:space="preserve"><value>en</value></data>
+  <data name="Shell.AccountOf" xml:space="preserve"><value>حساب {0}</value></data>
+  <data name="Shell.SignOut" xml:space="preserve"><value>تسجيل الخروج</value></data>
+  <data name="Shell.RoleAdmin" xml:space="preserve"><value>مدير النظام</value></data>
+  <data name="Shell.RoleViewer" xml:space="preserve"><value>مشاهد</value></data>
+  <data name="Shell.ToggleMenu" xml:space="preserve"><value>فتح/إغلاق قائمة التنقل</value></data>
+  <data name="Shell.SideMenu" xml:space="preserve"><value>القائمة الجانبية</value></data>
+  <data name="Shell.SystemSections" xml:space="preserve"><value>أقسام النظام</value></data>
+  <data name="Shell.Sections" xml:space="preserve"><value>الأقسام</value></data>
+  <data name="Menu.Dashboard" xml:space="preserve"><value>لوحة المؤشرات</value></data>
+  <data name="Menu.Assets" xml:space="preserve"><value>الأصول</value></data>
+  <data name="Menu.RegisterAsset" xml:space="preserve"><value>تسجيل أصل</value></data>
+  <data name="Menu.Categories" xml:space="preserve"><value>التصنيفات</value></data>
+  <data name="Menu.Users" xml:space="preserve"><value>المستخدمون</value></data>
+  <data name="Home.Title" xml:space="preserve"><value>الرئيسية</value></data>
+  <data name="Home.Heading" xml:space="preserve"><value>سجل الأصول الميدانية</value></data>
+  <data name="Home.Description" xml:space="preserve"><value>النظام قيد الإنشاء (نسخة تجريبية لإثبات المفهوم).</value></data>
+  <data name="Error.Title" xml:space="preserve"><value>حدث خطأ</value></data>
+  <data name="Error.Heading" xml:space="preserve"><value>حدث خطأ غير متوقع</value></data>
+  <data name="Error.Description" xml:space="preserve"><value>يرجى المحاولة مرة أخرى بعد قليل.</value></data>
+  <data name="Error.Home" xml:space="preserve"><value>العودة إلى الرئيسية</value></data>
+  <data name="DevCheck.Title" xml:space="preserve"><value>فحص مكونات NDS</value></data>
+  <data name="DevCheck.Description" xml:space="preserve"><value>صفحة للتطوير فقط: تتحقق من أن سكربتات NDS تعمل (النافذة الحوارية والتبويبات).</value></data>
+  <data name="DevCheck.ModalHeading" xml:space="preserve"><value>النافذة الحوارية</value></data>
+  <data name="DevCheck.OpenModal" xml:space="preserve"><value>فتح النافذة</value></data>
+  <data name="DevCheck.ModalTitle" xml:space="preserve"><value>حذف الأصل 100248؟</value></data>
+  <data name="DevCheck.ModalText" xml:space="preserve"><value>سيُحذف من القائمة والخريطة والبحث ولوحة المؤشرات.</value></data>
+  <data name="DevCheck.Delete" xml:space="preserve"><value>حذف الأصل</value></data>
+  <data name="DevCheck.Cancel" xml:space="preserve"><value>إلغاء</value></data>
+  <data name="DevCheck.Close" xml:space="preserve"><value>إغلاق</value></data>
+  <data name="DevCheck.TabsHeading" xml:space="preserve"><value>التبويبات</value></data>
+  <data name="DevCheck.TabsLabel" xml:space="preserve"><value>تفاصيل الأصل</value></data>
+  <data name="DevCheck.TabDetails" xml:space="preserve"><value>البيانات</value></data>
+  <data name="DevCheck.TabLocation" xml:space="preserve"><value>الموقع</value></data>
+  <data name="DevCheck.TabPhotos" xml:space="preserve"><value>الصور</value></data>
+  <data name="DevCheck.PanelDetails" xml:space="preserve"><value>التصنيف والحالة وتاريخ التسجيل.</value></data>
+  <data name="DevCheck.PanelLocation" xml:space="preserve"><value>خط العرض وخط الطول على الخريطة.</value></data>
+  <data name="DevCheck.PanelPhotos" xml:space="preserve"><value>صور الأصل إن وُجدت.</value></data>
+  <data name="DevCheck.ShowMore" xml:space="preserve"><value>عرض المزيد</value></data>
+</root>

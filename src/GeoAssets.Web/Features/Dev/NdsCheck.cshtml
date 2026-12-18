@@ -1,0 +1,93 @@
+@page "/dev/nds-check"
+@model GeoAssets.Web.Features.Dev.NdsCheckModel
+@*
+  Markup from design-system/components/modal.md (#modal-dialog) and tabs.md (#tabs-standard),
+  texts in Arabic and English from the resources; the NDS data-i18n attributes are dropped (server texts).
+*@
+@{ ViewData["Title"] = T["DevCheck.Title"].Value; }
+        <section class="nds-hero-section nds-sub">
+          <div class="nds-section-wrapper">
+            <div class="nds-section-head">
+              <h1 class="nds-section-title">@T["DevCheck.Title"]</h1>
+              <p class="nds-section-description">@T["DevCheck.Description"]</p>
+            </div>
+          </div>
+        </section>
+
+        <section class="nds-content-section" aria-labelledby="check-modal-title">
+          <div class="nds-section-wrapper">
+            <div class="nds-section-head">
+              <h2 class="nds-section-title" id="check-modal-title">@T["DevCheck.ModalHeading"]</h2>
+            </div>
+            <div class="nds-section-body">
+              <button type="button" class="nds-btn nds-primary nds-lg" data-modal-target="check-modal">
+                <span class="nds-label">@T["DevCheck.OpenModal"]</span>
+              </button>
+              <dialog id="check-modal" class="nds-modal nds-card nds-stroke" aria-labelledby="check-modal-dialog-title">
+                <div class="nds-card-header">
+                  <div class="nds-card-featured-icon">
+                    <span class="nds-featured-icon nds-circle">
+                      <i class="nds-icon nds-hgi-delete-02" aria-hidden="true"></i>
+                    </span>
+                  </div>
+                  <button type="button" class="nds-close nds-modal-close nds-btn nds-subtle nds-icon-only" aria-label="@T["DevCheck.Close"]">
+                    <i class="nds-icon nds-hgi-cancel-01" aria-hidden="true"></i>
+                  </button>
+                </div>
+                <div class="nds-card-content">
+                  <div class="nds-card-text">
+                    <span class="nds-card-title" id="check-modal-dialog-title">@T["DevCheck.ModalTitle"]</span>
+                    <p class="nds-card-description">@T["DevCheck.ModalText"]</p>
+                  </div>
+                </div>
+                <div class="nds-card-actions nds-col-sm">
+                  <button type="button" class="nds-btn nds-primary nds-destructive nds-lg" data-modal-close>
+                    <span class="nds-label">@T["DevCheck.Delete"]</span>
+                  </button>
+                  <button type="button" class="nds-btn nds-secondary-outline nds-lg" data-modal-close>
+                    <span class="nds-label">@T["DevCheck.Cancel"]</span>
+                  </button>
+                </div>
+              </dialog>
+            </div>
+          </div>
+        </section>
+
+        <section class="nds-content-section" aria-labelledby="check-tabs-title">
+          <div class="nds-section-wrapper">
+            <div class="nds-section-head">
+              <h2 class="nds-section-title" id="check-tabs-title">@T["DevCheck.TabsHeading"]</h2>
+            </div>
+            <div class="nds-section-body">
+              <div class="nds-tabs">
+                <div class="nds-tab-list-container nds-scroll-more">
+                  <nav class="nds-tab-list nds-scroll-more-content" role="tablist" aria-label="@T["DevCheck.TabsLabel"]">
+                    <button type="button" class="nds-btn nds-subtle nds-tab" role="tab" aria-selected="true" aria-controls="panel-details" id="tab-details" tabindex="0">
+                      <span class="nds-label">@T["DevCheck.TabDetails"]</span>
+                    </button>
+                    <button type="button" class="nds-btn nds-subtle nds-tab" role="tab" aria-selected="false" aria-controls="panel-location" id="tab-location" tabindex="-1">
+                      <span class="nds-label">@T["DevCheck.TabLocation"]</span>
+                    </button>
+                    <button type="button" class="nds-btn nds-subtle nds-tab" role="tab" aria-selected="false" aria-controls="panel-photos" id="tab-photos" tabindex="-1">
+                      <span class="nds-label">@T["DevCheck.TabPhotos"]</span>
+                    </button>
+                  </nav>
+                  <button type="button" class="nds-btn nds-subtle nds-tab nds-show-more" aria-label="@T["DevCheck.ShowMore"]">
+                    <i class="nds-icon nds-hgi-arrow-down-01" aria-hidden="true"></i>
+                  </button>
+                </div>
+                <div class="nds-tab-content">
+                  <div class="nds-tab-panel" role="tabpanel" id="panel-details" aria-labelledby="tab-details" tabindex="0">
+                    <p>@T["DevCheck.PanelDetails"]</p>
+                  </div>
+                  <div class="nds-tab-panel" role="tabpanel" id="panel-location" aria-labelledby="tab-location" tabindex="-1" hidden>
+                    <p>@T["DevCheck.PanelLocation"]</p>
+                  </div>
+                  <div class="nds-tab-panel" role="tabpanel" id="panel-photos" aria-labelledby="tab-photos" tabindex="-1" hidden>
+                    <p>@T["DevCheck.PanelPhotos"]</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
