@@ -3,11 +3,13 @@
   NDS layout shell (T-02; F-11, F-12; D-003, D-004, D-006, D-009, D-024, D-025).
   Ported from docs/03-design/ui/ (dashboard.html, asset-details-viewer.html, session-ended.html):
   the markup between the partial markers there is the markup of the partials here.
-  - lang/dir come from the request culture (architecture §2, D-025); Arabic is the default (BR-21).
+  - lang/dir come from the request culture, chosen by the language cookie (architecture §2, D-014, T-03);
+    Arabic is the default (BR-21). language-switch.js keeps unsaved form values across a switch.
   - nds.css is one compiled sheet (D-003); the NDS bundles are upstream's prebuilt files (D-024).
     The loader stamps data-nds-loaded on <html> itself, so the server must not write it.
   - data-cookies-no-auto-open: no NDS cookie-consent banner. The app sets only essential cookies
     (session, antiforgery, language), and the prototypes have no banner.
+  - Texts: our texts from SharedResource.ar/en.resx; NDS component words from NDS's own i18n files (D-026).
   - Texts come from SharedResource.ar/en.resx; the prototype's data-en twins are not used.
 *@
 @{
@@ -24,6 +26,7 @@
   <title>@title</title>
   <link rel="stylesheet" href="/lib/nds/css/nds.css">
   <script defer src="/lib/nds/js/nds-main.min.js"></script>
+  <script defer src="/js/language-switch.js"></script>
 </head>
 <body>
   <a class="nds-skip-link" href="#main-content">@T["Shell.SkipLink"]</a>

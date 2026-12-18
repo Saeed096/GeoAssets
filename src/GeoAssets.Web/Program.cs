@@ -18,7 +18,7 @@ builder.Services.AddGeoAssetsDatabase(builder.Configuration);
 builder.Services.AddGeoAssetsLocalization();
 // No sign-in yet (T-07). In Development only, a configured fake user shows the admin or viewer shell (T-02).
 DevelopmentShellUser.Register(builder);
-builder.Services.AddRazorPages(options => options.RootDirectory = "/Features");
+builder.Services.AddRazorPages(options => options.RootDirectory = "/Features").AddGeoAssetsDataAnnotationsLocalization();
 builder.Services.AddHealthChecks().AddDbContextCheck<GeoAssetsDbContext>("database");
 builder.Services.AddHsts(options => options.MaxAge = TimeSpan.FromDays(365));
 
@@ -41,10 +41,13 @@ app.UseHttpsRedirection();
 app.UseRequestLocalization();
 app.UseRouting();
 app.UseAuthentication();
+app.UseAntiforgery();
 
 // NDS files from design-system/assets/, linked into wwwroot/lib/nds/ at build time (D-024).
 app.MapStaticAssets();
 app.MapRazorPages();
+// D-014: the language switch posts here; the choice is kept in the language cookie (T-03).
+app.MapLanguageSwitch();
 // Healthy / Unhealthy only, no details (used by Docker and the tests).
 app.MapHealthChecks("/health");
 

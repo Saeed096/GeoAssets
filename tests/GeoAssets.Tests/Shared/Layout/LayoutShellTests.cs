@@ -29,7 +29,7 @@ public sealed partial class LayoutShellTests(PostGisDatabase database) : IAsyncL
         var html = await GetAsync(GuestClient(), "/");
         var prototype = await File.ReadAllTextAsync(Path.Combine(Ui, "partials", "header-guest.html"), TestContext.Current.CancellationToken);
 
-        AssertSameStructure(prototype, Header(html));
+        AssertSameStructure(WithoutLanguageSwitch(prototype), Header(html));
         Assert.DoesNotContain("nds-sidemenu", html);
     }
 
@@ -39,7 +39,7 @@ public sealed partial class LayoutShellTests(PostGisDatabase database) : IAsyncL
         var html = await GetAsync(TestShellUser.CreateClient(_app, AdminName, "Admin"), "/");
         var screen = await File.ReadAllTextAsync(Path.Combine(Ui, "dashboard.html"), TestContext.Current.CancellationToken);
 
-        AssertSameStructure(MarkupSkeleton.PrototypePartial(screen, "site-header-admin"), Header(html));
+        AssertSameStructure(WithoutLanguageSwitch(MarkupSkeleton.PrototypePartial(screen, "site-header-admin")), Header(html));
         AssertSameStructure(MarkupSkeleton.PrototypePartial(screen, "side-menu-admin"), SideMenu(html));
         Assert.Contains($"<span class=\"nds-persona-role nds-truncate\">مدير النظام</span>", html);
     }
@@ -50,7 +50,7 @@ public sealed partial class LayoutShellTests(PostGisDatabase database) : IAsyncL
         var html = await GetAsync(TestShellUser.CreateClient(_app, ViewerName, "Viewer"), "/");
         var screen = await File.ReadAllTextAsync(Path.Combine(Ui, "asset-details-viewer.html"), TestContext.Current.CancellationToken);
 
-        AssertSameStructure(MarkupSkeleton.PrototypePartial(screen, "site-header-viewer"), Header(html));
+        AssertSameStructure(WithoutLanguageSwitch(MarkupSkeleton.PrototypePartial(screen, "site-header-viewer")), Header(html));
         AssertSameStructure(MarkupSkeleton.PrototypePartial(screen, "side-menu-viewer"), SideMenu(html));
         Assert.Contains($"<span class=\"nds-persona-role nds-truncate\">مشاهد</span>", html);
     }
@@ -82,7 +82,7 @@ public sealed partial class LayoutShellTests(PostGisDatabase database) : IAsyncL
     [Fact]
     public async Task TC03_English_is_left_to_right_with_every_shell_text_in_English()
     {
-        var html = await GetAsync(TestShellUser.CreateClient(_app, AdminName, "Admin"), "/?culture=en");
+        var html = await GetAsync(TestShellUser.CreateClient(_app, AdminName, "Admin"), "/", language: "en");
 
         Assert.Matches("<html lang=\"en\" dir=\"ltr\"[ >]", html);
         Assert.Contains("<title>Home — GeoAssets</title>", html);
@@ -99,11 +99,12 @@ public sealed partial class LayoutShellTests(PostGisDatabase database) : IAsyncL
     public async Task TC03_Language_switch_names_the_other_language_in_its_own_script()
     {
         var arabic = await GetAsync(GuestClient(), "/");
-        var english = await GetAsync(GuestClient(), "/?culture=en");
+        var english = await GetAsync(GuestClient(), "/", language: "en");
 
-        Assert.Contains("<a href=\"?culture=en\" class=\"nds-nav-link nds-btn nds-subtle nds-indicator\" title=\"English\" lang=\"en\">", arabic);
+        // T-03: a form post (D-014) instead of the T-02 ?culture= link; the markup of the button is in TC-07.
+        Assert.Contains("<button type=\"submit\" form=\"language-form\" class=\"nds-nav-link nds-btn nds-subtle nds-indicator\" title=\"English\" lang=\"en\">", arabic);
         Assert.Contains("<span class=\"nds-label\" data-hidden=\"sm md sr\">English</span>", arabic);
-        Assert.Contains("<a href=\"?culture=ar\" class=\"nds-nav-link nds-btn nds-subtle nds-indicator\" title=\"العربية\" lang=\"ar\">", english);
+        Assert.Contains("<button type=\"submit\" form=\"language-form\" class=\"nds-nav-link nds-btn nds-subtle nds-indicator\" title=\"العربية\" lang=\"ar\">", english);
         Assert.Contains("<span class=\"nds-label\" data-hidden=\"sm md sr\">العربية</span>", english);
     }
 
@@ -121,9 +122,15 @@ public sealed partial class LayoutShellTests(PostGisDatabase database) : IAsyncL
     private HttpClient GuestClient() =>
         _app.CreateClient(new WebApplicationFactoryClientOptions { BaseAddress = new Uri("https://localhost") });
 
-    private static async Task<string> GetAsync(HttpClient client, string path)
+    /// <summary>GET <paramref name="path"/>; <paramref name="language"/> sends the language cookie of D-014.</summary>
+    private static async Task<string> GetAsync(HttpClient client, string path, string? language = null)
     {
-        var response = await client.GetAsync(path, TestContext.Current.CancellationToken);
+        using var request = new HttpRequestMessage(HttpMethod.Get, path);
+        if (language is not null)
+        {
+            request.Headers.Add("Cookie", "lang=" + language);
+        }
+        var response = await client.SendAsync(request, TestContext.Current.CancellationToken);
         Assert.Equal(HttpStatusCode.OK, response.StatusCode);
         return await response.Content.ReadAsStringAsync(TestContext.Current.CancellationToken);
     }
@@ -137,8 +144,16 @@ public sealed partial class LayoutShellTests(PostGisDatabase database) : IAsyncL
     {
         var header = MarkupSkeleton.Element(html, "<header>", "header");
         var toggler = MarkupSkeleton.Element(header, "<ul class=\"nds-nav-minimal\" hidden>", "ul");
-        return header.Replace(toggler, "", StringComparison.Ordinal);
+        return WithoutLanguageSwitch(header.Replace(toggler, "", StringComparison.Ordinal));
     }
+
+    /// <summary>
+    /// The header without the language item. The prototypes switch with a link (lang-toggle.js); since T-03 the
+    /// app posts a form (D-014), so the item is a button plus a hidden form. TC-07 checks that item against
+    /// the NDS canon (design-system/ui-shell/main-nav.md #mainnav-language) instead.
+    /// </summary>
+    private static string WithoutLanguageSwitch(string header) =>
+        header.Replace(MarkupSkeleton.Element(header, "<li class=\"nds-nav-item nds-icon-only\" id=\"nav-language\">", "li"), "", StringComparison.Ordinal);
 
     private static string SideMenu(string html) => MarkupSkeleton.Element(html, "<aside class=\"nds-sidemenu\"", "aside");
 

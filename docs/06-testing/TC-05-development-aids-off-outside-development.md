@@ -7,7 +7,7 @@ Why: before sign-in exists (T-07), T-02 lets a developer see the administrator o
 ## Steps and expected result
 Automated (`dotnet test -- --filter-trait "TC=TC-05"`; the test host runs as "Testing", not Development):
 1. `TC05_Configured_shell_role_is_ignored_outside_development`: with `DevelopmentShell:Role = admin` configured, `/` shows the guest shell: no side menu, no user menu, no user name.
-2. `TC05_Nds_check_page_is_not_found_outside_development`: `/dev/nds-check` returns 404.
+2. `TC05_Development_check_pages_are_not_found_outside_development`: `/dev/nds-check` and `/dev/language-check` (T-03) return 404.
 
 ## Results
 | Date | Build / commit | Result | Bug |

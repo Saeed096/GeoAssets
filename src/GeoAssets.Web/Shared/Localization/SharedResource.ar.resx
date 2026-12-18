@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Interface texts, Arabic (default, BR-21). T-02 adds the shell texts (D-025); T-03 adds the rest and the missing-key check (BR-22). -->
+<!-- Interface texts, Arabic (default, BR-21). T-02 adds the shell texts (D-025); T-03 adds validation messages, Nds.* words copied from design-system/assets/i18n (D-026) and the missing-key check (TC-08, BR-22). -->
 <root>
   <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
   <resheader name="version"><value>2.0</value></resheader>
@@ -51,4 +51,35 @@
   <data name="DevCheck.PanelLocation" xml:space="preserve"><value>خط العرض وخط الطول على الخريطة.</value></data>
   <data name="DevCheck.PanelPhotos" xml:space="preserve"><value>صور الأصل إن وُجدت.</value></data>
   <data name="DevCheck.ShowMore" xml:space="preserve"><value>عرض المزيد</value></data>
+  <data name="Validation.MissingValueFor" xml:space="preserve"><value>لم تُدخَل قيمة للحقل «{0}».</value></data>
+  <data name="Validation.ValueRequired" xml:space="preserve"><value>هذه القيمة مطلوبة.</value></data>
+  <data name="Validation.ValueInvalid" xml:space="preserve"><value>القيمة «{0}» غير صحيحة.</value></data>
+  <data name="Validation.ValueInvalidFor" xml:space="preserve"><value>القيمة «{0}» غير صحيحة للحقل «{1}».</value></data>
+  <data name="Validation.SuppliedValueInvalidFor" xml:space="preserve"><value>القيمة المُدخلة غير صحيحة للحقل «{0}».</value></data>
+  <data name="Validation.SuppliedValueInvalid" xml:space="preserve"><value>القيمة المُدخلة غير صحيحة.</value></data>
+  <data name="Validation.MustBeNumber" xml:space="preserve"><value>يجب أن يكون الحقل «{0}» رقمًا.</value></data>
+  <data name="Validation.MustBeNumberNoName" xml:space="preserve"><value>يجب أن تكون القيمة رقمًا.</value></data>
+  <data name="Validation.Required" xml:space="preserve"><value>الحقل «{0}» مطلوب.</value></data>
+  <data name="Validation.MaxLength" xml:space="preserve"><value>يجب ألا يزيد الحقل «{0}» على {1} حرفًا.</value></data>
+  <data name="Nds.form.clear_input" xml:space="preserve"><value>مسح المدخل</value></data>
+  <data name="Nds.form.show_password" xml:space="preserve"><value>إظهار كلمة المرور</value></data>
+  <data name="DevLanguage.Title" xml:space="preserve"><value>فحص تبديل اللغة</value></data>
+  <data name="DevLanguage.Description" xml:space="preserve"><value>صفحة للتطوير فقط: اكتب في الحقول ثم بدّل اللغة؛ يجب أن تبقى القيم كما هي ما عدا كلمة المرور.</value></data>
+  <data name="DevLanguage.FormHeading" xml:space="preserve"><value>نموذج تجريبي</value></data>
+  <data name="DevLanguage.Name" xml:space="preserve"><value>اسم الأصل</value></data>
+  <data name="DevLanguage.NamePlaceholder" xml:space="preserve"><value>مثال: عمود إنارة طريق الملك فهد</value></data>
+  <data name="DevLanguage.Notes" xml:space="preserve"><value>ملاحظات</value></data>
+  <data name="DevLanguage.Category" xml:space="preserve"><value>التصنيف</value></data>
+  <data name="DevLanguage.ChooseCategory" xml:space="preserve"><value>اختر التصنيف</value></data>
+  <data name="DevLanguage.CategoryLight" xml:space="preserve"><value>أعمدة الإنارة</value></data>
+  <data name="DevLanguage.CategoryTree" xml:space="preserve"><value>الأشجار</value></data>
+  <data name="DevLanguage.CategorySign" xml:space="preserve"><value>اللوحات الإرشادية</value></data>
+  <data name="DevLanguage.Status" xml:space="preserve"><value>الحالة</value></data>
+  <data name="DevLanguage.StatusGood" xml:space="preserve"><value>سليم</value></data>
+  <data name="DevLanguage.StatusDamaged" xml:space="preserve"><value>تالف</value></data>
+  <data name="DevLanguage.Confirmed" xml:space="preserve"><value>تأكدت من البيانات</value></data>
+  <data name="DevLanguage.Password" xml:space="preserve"><value>كلمة المرور (لا تُحفظ عند التبديل)</value></data>
+  <data name="DevLanguage.Save" xml:space="preserve"><value>تحقّق</value></data>
+  <data name="DevLanguage.Valid" xml:space="preserve"><value>البيانات صحيحة. لم يُحفظ شيء.</value></data>
+  <data name="DevLanguage.Today" xml:space="preserve"><value>تاريخ اليوم بتوقيت السعودية:</value></data>
 </root>

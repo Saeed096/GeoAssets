@@ -2,13 +2,17 @@ using System.Globalization;
 using System.Text.Encodings.Web;
 using System.Text.Unicode;
 using Microsoft.AspNetCore.Localization;
+using Microsoft.AspNetCore.Mvc;
+using Microsoft.Extensions.Localization;
+using Microsoft.Extensions.Options;
 using Microsoft.Extensions.WebEncoders;
 
 namespace GeoAssets.Web.Shared.Localization;
 
 /// <summary>
-/// Arabic first, English second (BR-21, BR-22). The server picks the culture; the layout writes
-/// <c>lang</c> and <c>dir</c> from it (architecture §2).
+/// Arabic first, English second (BR-21, BR-22). The server picks the culture from the language cookie
+/// (D-014); the layout writes <c>lang</c> and <c>dir</c> from it (architecture §2). T-03 replaced the
+/// temporary <c>?culture=</c> query string of T-02 (D-025).
 /// </summary>
 public static class LocalizationSetup
 {
@@ -28,11 +32,30 @@ public static class LocalizationSetup
             options.SupportedUICultures = [Arabic, English];
             options.FallBackToParentCultures = false;
             options.FallBackToParentUICultures = false;
-            // D-025: until T-03, only "?culture=en" switches the language and nothing is remembered.
-            // T-03 replaces this provider with the language cookie and POST /language (D-014).
-            // The browser's Accept-Language is ignored on purpose: the first visit is always Arabic (BR-21).
-            options.RequestCultureProviders = [new QueryStringRequestCultureProvider()];
+            // D-014: only the language cookie chooses the language. With no cookie the page is Arabic (BR-21).
+            // The query string and the browser's Accept-Language are ignored on purpose.
+            options.RequestCultureProviders = [new LanguageCookieCultureProvider()];
         });
+        // Default model-binding messages ("The value '' is invalid.") come from the resource files,
+        // so no framework English reaches an Arabic form (BR-22, AX-6).
+        services.AddOptions<MvcOptions>().Configure<IStringLocalizerFactory>((options, factory) =>
+            ValidationMessages.Localize(options.ModelBindingMessageProvider, factory.Create(typeof(SharedResource))));
         return services;
     }
+
+    /// <summary>
+    /// Data-annotation messages and display names are resource keys of SharedResource
+    /// (for example <c>[Required(ErrorMessage = "Validation.Required")]</c>).
+    /// </summary>
+    public static IMvcBuilder AddGeoAssetsDataAnnotationsLocalization(this IMvcBuilder builder) =>
+        builder.AddDataAnnotationsLocalization(options =>
+            options.DataAnnotationLocalizerProvider = (_, factory) => factory.Create(typeof(SharedResource)));
+
+    /// <summary>The supported language for a code, or null (only "ar" and "en").</summary>
+    public static CultureInfo? Find(string? code) => code switch
+    {
+        "ar" => Arabic,
+        "en" => English,
+        _ => null,
+    };
 }

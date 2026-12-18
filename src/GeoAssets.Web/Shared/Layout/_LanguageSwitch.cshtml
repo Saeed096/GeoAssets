@@ -1,8 +1,22 @@
 @*
-  Language switch (F-11.AC-02, AC-09, AC-10): names the OTHER language in its own script, with its own lang.
-  D-025: a ?culture= link until T-03 replaces it with POST /language and the cookie.
+  Language switch (D-014; F-11.AC-02, AC-03, AC-09, AC-10). T-03 replaced the ?culture= link of T-02 (D-025).
+  - Names the OTHER language in its own script, with its own lang (AX-6).
+  - NDS markup: design-system/ui-shell/main-nav.md #mainnav-language, with a <button> instead of the canon's
+    <a> because the switch is a form post. The button stays the item's first child (NDS styles
+    .nds-nav-item > *:first-child); the form holds only hidden fields and is linked by form="language-form".
+  - returnUrl keeps the user's place: the server writes the current path and query; language-switch.js adds
+    the #fragment and saves unsaved form values in session storage before the post (F-11.AC-02).
+  - Works without JavaScript as a plain form post; the antiforgery token is checked on POST /language.
 *@
-@{ var other = T["Shell.OtherLanguageCode"].Value; }
+@{
+    var other = T["Shell.OtherLanguageCode"].Value;
+    var returnUrl = Context.Request.Path.ToString() + Context.Request.QueryString.ToString();
+}
             <li class="nds-nav-item nds-icon-only" id="nav-language">
-              <a href="?culture=@other" class="nds-nav-link nds-btn nds-subtle nds-indicator" title="@T["Shell.OtherLanguageName"]" lang="@other"><i class="nds-icon nds-hgi-translation" aria-hidden="true"></i><span class="nds-label" data-hidden="sm md sr">@T["Shell.OtherLanguageName"]</span></a>
+              <button type="submit" form="language-form" class="nds-nav-link nds-btn nds-subtle nds-indicator" title="@T["Shell.OtherLanguageName"]" lang="@other"><i class="nds-icon nds-hgi-translation" aria-hidden="true"></i><span class="nds-label" data-hidden="sm md sr">@T["Shell.OtherLanguageName"]</span></button>
+              <form id="language-form" method="post" action="/language" hidden>
+                <input type="hidden" name="language" value="@other">
+                <input type="hidden" name="returnUrl" value="@(string.IsNullOrEmpty(returnUrl) ? "/" : returnUrl)">
+                @Html.AntiForgeryToken()
+              </form>
             </li>

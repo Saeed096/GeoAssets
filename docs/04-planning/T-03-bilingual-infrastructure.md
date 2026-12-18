@@ -1,7 +1,7 @@
 # T-03 — Bilingual infrastructure: language cookie, resources, dates
-Status: Todo
+Status: Done (2026-12-18) · Notes: [T-03 implementation](../05-implementation/T-03-bilingual-infrastructure.md) · Tests: TC-07, TC-08, TC-09, TC-10
 Features: F-11
-Decisions: D-014, D-009
+Decisions: D-014, D-009, D-026
 Size: M · Week 1 · Depends on: T-02
 
 ## What
@@ -23,8 +23,8 @@ Size: M · Week 1 · Depends on: T-02
 - **Rejected alternative.** Arabic first, English added at the end. It halves early effort, but guarantees a late, error-prone translation pass.
 
 ## Done when
-- [ ] First visit opens in Arabic. After a switch, the choice survives closing the browser, before and after sign-in (BR-21).
-- [ ] Switching in the middle of a form keeps the typed values (F-11).
-- [ ] The missing-key check fails on a deliberately missing key, then passes.
-- [ ] Dates show as DD/MM/YYYY in both languages.
-- [ ] AX-4, AX-6: the language switch works by keyboard, and each language is named in its own script.
+- [x] First visit opens in Arabic. After a switch, the choice survives closing the browser, before and after sign-in (BR-21).
+- [x] Switching in the middle of a form keeps the typed values (F-11).
+- [x] The missing-key check fails on a deliberately missing key, then passes.
+- [x] Dates show as DD/MM/YYYY in both languages.
+- [x] AX-4, AX-6: the language switch works by keyboard, and each language is named in its own script.

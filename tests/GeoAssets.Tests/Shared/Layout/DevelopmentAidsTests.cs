@@ -32,12 +32,14 @@ public sealed class DevelopmentAidsTests(PostGisDatabase database) : IAsyncLifet
         Assert.DoesNotContain("سارة العتيبي", html);
     }
 
-    [Fact]
-    public async Task TC05_Nds_check_page_is_not_found_outside_development()
+    [Theory]
+    [InlineData("/dev/nds-check")]
+    [InlineData("/dev/language-check")] // T-03
+    public async Task TC05_Development_check_pages_are_not_found_outside_development(string path)
     {
         var client = _app.CreateClient(new WebApplicationFactoryClientOptions { BaseAddress = new Uri("https://localhost") });
 
-        var response = await client.GetAsync("/dev/nds-check", TestContext.Current.CancellationToken);
+        var response = await client.GetAsync(path, TestContext.Current.CancellationToken);
 
         Assert.Equal(HttpStatusCode.NotFound, response.StatusCode);
     }

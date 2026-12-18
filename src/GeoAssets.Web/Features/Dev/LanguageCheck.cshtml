@@ -1,0 +1,151 @@
+@page "/dev/language-check"
+@model GeoAssets.Web.Features.Dev.LanguageCheckModel
+@using GeoAssets.Web.Shared.Time
+@*
+  Development only (T-03, TC-09). Markup from design-system/components/form.md (#field-text, #field-textarea,
+  #field-select, #field-password), checkbox.md (#check-single), radio.md (#radio-group). The NDS data-i18n
+  attributes are dropped: the server writes the texts; NDS words come from Nds.* keys (D-026).
+*@
+@{
+    ViewData["Title"] = T["DevLanguage.Title"].Value;
+    var nameError = ViewData.ModelState[nameof(Model.Name)]?.Errors.FirstOrDefault()?.ErrorMessage;
+    var categoryError = ViewData.ModelState[nameof(Model.Category)]?.Errors.FirstOrDefault()?.ErrorMessage;
+    var notesError = ViewData.ModelState[nameof(Model.Notes)]?.Errors.FirstOrDefault()?.ErrorMessage;
+}
+        <section class="nds-hero-section nds-sub">
+          <div class="nds-section-wrapper">
+            <div class="nds-section-head">
+              <h1 class="nds-section-title">@T["DevLanguage.Title"]</h1>
+              <p class="nds-section-description">@T["DevLanguage.Description"]</p>
+              <p class="nds-section-description">@T["DevLanguage.Today"] @SaudiDate.Html(Model.Now)</p>
+            </div>
+          </div>
+        </section>
+
+        <section class="nds-content-section" aria-labelledby="sample-form-title">
+          <div class="nds-section-wrapper">
+            <div class="nds-section-head">
+              <h2 class="nds-section-title" id="sample-form-title">@T["DevLanguage.FormHeading"]</h2>
+            </div>
+            <div class="nds-section-body">
+@if (Model.Valid)
+{
+              <p role="status">@T["DevLanguage.Valid"]</p>
+}
+              <form class="nds-form" id="sample-form" method="post" novalidate>
+                <div class="nds-flex nds-col">
+                  <div class="nds-form-container" data-required>
+                    <div class="nds-form-header">
+                      <label for="asset-name">
+                        <span class="nds-label">@T["DevLanguage.Name"]</span>
+                      </label>
+                    </div>
+                    <div class="nds-form-control">
+                      <input type="text" id="asset-name" name="Name" value="@Model.Name" class="nds-input" placeholder="@T["DevLanguage.NamePlaceholder"]" autocomplete="off" aria-invalid="@(nameError is null ? null : "true")" aria-describedby="@(nameError is null ? null : "asset-name-error")">
+                      <div class="nds-form-action">
+                        <button class="nds-btn nds-subtle nds-clear nds-icon-only" type="button" aria-label="@T["Nds.form.clear_input"]" hidden>
+                          <i class="nds-icon nds-hgi-cancel-01" aria-hidden="true"></i>
+                        </button>
+                      </div>
+                    </div>
+@if (nameError is not null)
+{
+                    <div class="nds-form-footer">
+                      <span class="nds-feedback" data-status="error"><span class="nds-feedback-icon"><i class="nds-icon" aria-hidden="true"></i></span><span class="nds-feedback-message" id="asset-name-error">@nameError</span></span>
+                    </div>
+}
+                  </div>
+                  <div class="nds-form-container nds-textarea">
+                    <div class="nds-form-header">
+                      <label for="asset-notes">
+                        <span class="nds-label">@T["DevLanguage.Notes"]</span>
+                      </label>
+                    </div>
+                    <div class="nds-form-control">
+                      <textarea id="asset-notes" name="Notes" class="nds-textarea" rows="4" aria-describedby="@(notesError is null ? null : "asset-notes-error")">@Model.Notes</textarea>
+                    </div>
+@if (notesError is not null)
+{
+                    <div class="nds-form-footer">
+                      <span class="nds-feedback" data-status="error"><span class="nds-feedback-icon"><i class="nds-icon" aria-hidden="true"></i></span><span class="nds-feedback-message" id="asset-notes-error">@notesError</span></span>
+                    </div>
+}
+                  </div>
+                  <div class="nds-form-container nds-select" data-required>
+                    <div class="nds-form-header">
+                      <label for="asset-category">
+                        <span class="nds-label">@T["DevLanguage.Category"]</span>
+                      </label>
+                    </div>
+                    <div class="nds-form-control">
+                      <select id="asset-category" name="Category" class="nds-input" aria-describedby="@(categoryError is null ? null : "asset-category-error")">
+                        <option value="" disabled selected="@(string.IsNullOrEmpty(Model.Category))">@T["DevLanguage.ChooseCategory"]</option>
+                        <option value="light" selected="@(Model.Category == "light")">@T["DevLanguage.CategoryLight"]</option>
+                        <option value="tree" selected="@(Model.Category == "tree")">@T["DevLanguage.CategoryTree"]</option>
+                        <option value="sign" selected="@(Model.Category == "sign")">@T["DevLanguage.CategorySign"]</option>
+                      </select>
+                    </div>
+@if (categoryError is not null)
+{
+                    <div class="nds-form-footer">
+                      <span class="nds-feedback" data-status="error"><span class="nds-feedback-icon"><i class="nds-icon" aria-hidden="true"></i></span><span class="nds-feedback-message" id="asset-category-error">@categoryError</span></span>
+                    </div>
+}
+                  </div>
+                  <fieldset class="nds-form-group nds-radio-group">
+                    <legend class="nds-label">@T["DevLanguage.Status"]</legend>
+                    <div class="nds-form-container nds-radio">
+                      <div class="nds-form-header">
+                        <label for="status-good">
+                          <span class="nds-label">@T["DevLanguage.StatusGood"]</span>
+                        </label>
+                      </div>
+                      <div class="nds-form-control">
+                        <input type="radio" id="status-good" name="Status" value="good" class="nds-radio-input" checked="@(Model.Status == "good")">
+                      </div>
+                    </div>
+                    <div class="nds-form-container nds-radio">
+                      <div class="nds-form-header">
+                        <label for="status-damaged">
+                          <span class="nds-label">@T["DevLanguage.StatusDamaged"]</span>
+                        </label>
+                      </div>
+                      <div class="nds-form-control">
+                        <input type="radio" id="status-damaged" name="Status" value="damaged" class="nds-radio-input" checked="@(Model.Status == "damaged")">
+                      </div>
+                    </div>
+                  </fieldset>
+                  <div class="nds-form-container nds-checkbox">
+                    <div class="nds-form-header" data-feedback-target>
+                      <label for="confirmed">
+                        <span class="nds-label">@T["DevLanguage.Confirmed"]</span>
+                      </label>
+                    </div>
+                    <div class="nds-form-control">
+                      <input type="checkbox" id="confirmed" name="Confirmed" value="true" class="nds-checkbox-input" checked="@Model.Confirmed">
+                    </div>
+                  </div>
+                  <div class="nds-form-container">
+                    <div class="nds-form-header">
+                      <label for="check-password">
+                        <span class="nds-label">@T["DevLanguage.Password"]</span>
+                      </label>
+                    </div>
+                    <div class="nds-form-control">
+                      <i class="nds-icon nds-hgi-lock-password" aria-hidden="true"></i>
+                      <input type="password" id="check-password" name="Password" class="nds-input" autocomplete="off">
+                      <div class="nds-form-action">
+                        <button class="nds-btn nds-subtle nds-toggle-password nds-icon-only" type="button" aria-label="@T["Nds.form.show_password"]">
+                          <i class="nds-icon nds-hgi-view-off" aria-hidden="true"></i>
+                        </button>
+                      </div>
+                    </div>
+                  </div>
+                  <div>
+                    <button type="submit" class="nds-btn nds-primary nds-lg"><span class="nds-label">@T["DevLanguage.Save"]</span></button>
+                  </div>
+                </div>
+              </form>
+            </div>
+          </div>
+        </section>

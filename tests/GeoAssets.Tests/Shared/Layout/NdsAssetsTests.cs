@@ -92,8 +92,11 @@ public sealed class NdsAssetsTests(PostGisDatabase database) : IAsyncLifetime
         Assert.DoesNotContain("data-nds-loaded", html);
         Assert.DoesNotContain("data-nds-i18n", html);
         Assert.Contains("data-cookies-no-auto-open", html);
-        // Only NDS's own script: no inline scripts, no prototype toggle script.
-        Assert.Single(System.Text.RegularExpressions.Regex.Matches(html, "<script"));
+        // Only external scripts: NDS's main bundle and, since T-03, the language-switch helper (D-014).
+        // No inline script, no prototype toggle script.
+        Assert.Equal(
+            ["<script defer src=\"/lib/nds/js/nds-main.min.js\">", "<script defer src=\"/js/language-switch.js\">"],
+            System.Text.RegularExpressions.Regex.Matches(html, "<script[^>]*>").Select(m => m.Value));
     }
 
     /// <summary>Git's object id of a file (line endings as stored by git: LF).</summary>
