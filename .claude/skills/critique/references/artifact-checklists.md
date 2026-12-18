@@ -7,6 +7,8 @@ Use the section for the target's type, plus "All artifacts". These are prompts f
 - AX-1..AX-7 and BR-21/BR-22 are present wherever the artifact touches screens, text or tests (CLAUDE.md requires them in feature criteria, design and tests).
 - Numbers have units and limits (metres, seconds, MB, characters, inclusive or exclusive).
 - Terms are used consistently with `docs/01-business-analysis/glossary.md` and the fixed status names (بحالة جيدة / Good, يحتاج إلى صيانة / Needs maintenance, خارج الخدمة / Out of service).
+- Words with a project meaning are applied with that meaning: "active" includes "Out of service" (BR-6); "deleted" means soft-deleted and hidden everywhere (BR-5). A rule about "active assets" that never says this is an unstated assumption.
+- Any check shown before an action (a warning, a validation) is still valid at the moment of the action: re-checked after the user changes the input, and on the values actually saved.
 - No technology is assumed before D-001 is accepted.
 - Nothing out of scope (FP-xx, analysis §3) has crept in as a requirement.
 

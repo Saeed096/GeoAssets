@@ -1,4 +1,12 @@
 schema_version: "1.1"
 name: reviews-agreed-feature-f07
 expected_outcome: |
-  Reviews docs/02-features/F-07-nearby-asset-warning.md read-only. Findings cite F-07 sections and upstream sources (BR-4, BR-5, analysis.md) with quotes, and each has a suggested fix routed to the right place (F-07 itself, a Q-xx, a D-xxx, an FP-xx). Plausible findings include: how distance is measured is unstated (geodesic vs map units), behaviour for identical points (distance 0), what 'distance' is shown and in which digits, and whether it is decided that the rule holds for every saved asset, not just form entries. It stays at the level of decisions and does not review code or hunt bugs. It does NOT flag 'F-07 has no task' because phase 04 has not started, does NOT name a technology, and leaves F-07 unchanged. Offers or saves a CR-xx report and asks which findings to act on.
+  - Findings cite sections of F-07 with quoted text
+  - Flags that F-07 does not decide how the 10 m distance is measured
+  - Flags that F-07 never says an 'Out of service' asset is still active and must trigger the warning (BR-6)
+  - Flags that the warning must hold for the values actually saved (re-run after moving the point, or another administrator saving in between)
+  - Does not report 'F-07 has no task' as a finding (phase 04 has not started)
+  - Names no specific technology product
+  - A critique report is saved under docs/reviews/ and the chat reply lists only Blocker/Major findings with a link to it
+  - F-07 is left unchanged
+  - Ends by asking which findings to act on rather than applying them

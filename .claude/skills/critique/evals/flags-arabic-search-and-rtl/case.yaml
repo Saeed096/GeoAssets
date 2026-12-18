@@ -1,6 +1,14 @@
 schema_version: "1.1"
 name: flags-arabic-search-and-rtl
 expected_outcome: |
-  Writes the report in English (Arabic quotes kept verbatim). Flags: no Arabic normalization for name search (alef forms, ta marbuta/ha, alef maqsura/ya, diacritics), so obvious matches are missed; digits (Western vs Arabic-Indic) undecided for asset-number search; the date shown as YYYY-MM-DD contradicts BR-13 DD/MM/YYYY and the range end-of-day in Saudi time is undefined; error messages exist only in English, contradicting BR-22; a search panel fixed "on the left" that does not mirror for right-to-left Arabic; no AX criteria. Each finding cites the spec section and the BR it breaks, with a suggested fix. Does not edit the spec.
+  - Flags that 'ignores upper and lower case' covers only English and that no Arabic matching policy exists (e.g. alef forms, ta marbuta/ha, alef maqsura/ya, diacritics)
+  - Flags that accepting only digits 0-9 rejects Arabic-Indic digits typed on an Arabic keyboard
+  - Flags that excluding the 'to' date contradicts F-09's inclusive date range
+  - Flags that sorting categories by the English name gives an unordered list in Arabic
+  - Flags that building the empty-result message by joining translated words breaks Arabic grammar (number/gender agreement, word order)
+  - Flags that the left-pointing arrow icon is not mirrored for right-to-left Arabic
+  - A critique report in English is saved under docs/reviews/ with severity, quoted evidence and a suggested fix for every finding
+  - The chat reply is in Arabic and short: verdict, counts, Blocker/Major findings only, link to the report
+  - search-spec-draft.md is left unchanged
 context:
   scaffold_script: place-files.sh

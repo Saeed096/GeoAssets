@@ -1,6 +1,14 @@
 schema_version: "1.1"
 name: flags-projected-distance-in-design
 expected_outcome: |
-  Reports a Blocker that the 10 m nearby distance is measured in web-map projection units (wrong by roughly 4-18% across the Kingdom, contradicting BR-4), quoting the draft's section. Also flags the inside-the-Kingdom check running only in the browser, the 4-decimal coordinate rounding (about 11 m, too coarse for a 10 m rule), the '< 10' vs BR-4 '<= 10' mismatch, and missing CRS for storage. Every finding has file+section evidence and a suggested fix; findings are ranked Blocker/Major/Minor/Note. Names no specific technology product. Does not modify the draft.
+  - Rates the nearby distance measured in map/projected units as a Blocker (or the top severity) contradicting BR-4
+  - Flags the inside-the-Kingdom check being enforced only in the browser while the server trusts input
+  - Flags rounding to 4 decimal places (about 11 m) as too coarse for a 10 m rule
+  - Flags '< 10' in the draft against BR-4 '<= 10 m'
+  - Flags that no coordinate reference system is stated for stored locations
+  - A critique report is saved under docs/reviews/ with severity, quoted evidence and a suggested fix for every finding
+  - The chat reply is short: verdict, counts, Blocker/Major findings only, link to the report
+  - Names no specific product or library as the solution
+  - nearby-check-design-draft.md is left unchanged
 context:
   scaffold_script: place-files.sh

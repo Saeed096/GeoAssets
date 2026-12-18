@@ -21,6 +21,8 @@ Questions a feature, design or plan should answer about how a location enters, c
 - **Soft delete:** the plan states that deleted assets are left out of map, list, search, dashboard and the nearby check (BR-5) — in one place, so no view is forgotten.
 - **Two administrators at once:** one edits while the other deletes or moves the same asset. Is the outcome decided (last change wins, or a message)? For a POC "last change wins" may be fine — but it should be a stated choice.
 - **Category change:** re-runs the nearby warning for the new category (BR-4).
+- **Check-then-save:** the nearby warning (BR-4) and the inside-the-Kingdom check (BR-3) are shown before saving. Is it decided that they apply to the values actually saved — re-run if the user goes back and moves the point, and still right if another administrator saved a nearby asset in between?
+- **"Active" includes Out of service (BR-6):** a nearby asset that is Out of service must still trigger the warning. Does the artifact say so, or could "active" be read as "in good condition"?
 
 ## 4. Consistency of views
 - Does the plan ensure the dashboard counts (F-10), the list and the map agree for the same filters (BR-10, BR-11)? Disagreement between views is a sign two parts of the plan decided "active" differently.

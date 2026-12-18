@@ -1,5 +1,5 @@
 # D-002 — Keep critique reports as CR-xx files
-Status: Proposed
+Status: Accepted (approved by the user, 2026-12-11)
 Date: 2026-12-11
 Related: all phases (process change); skill `.claude/skills/critique/`
 
@@ -31,4 +31,4 @@ The project's process depends on traceability (CLAUDE.md ID rules) and on showin
 - After acceptance, add to `CLAUDE.md` ID rules: `CR-xx` | Critique report | links to the one artifact it reviews (file or ID); never reused; findings are `CR-xx.n`.
 - Create `docs/reviews/README.md` describing the folder.
 - CR files are not phase outputs and do not gate a phase on their own; the user decides which findings to act on.
-- Until this record is accepted, the `critique` skill should show its report in chat and ask before writing to `docs/reviews/`.
+- The `critique` skill saves every report to `docs/reviews/` without asking first.

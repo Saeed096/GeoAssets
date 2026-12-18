@@ -23,12 +23,14 @@ Do not start a phase before the previous one is agreed with the user. Do not wri
 | Decision | `D-001` | affected `F-xx` / `T-xx` |
 | Gap / Question / Assumption (phase 01) | `G-01` / `Q-01` / `A-01` | each other (G → Q and/or A) |
 | Future proposal (phase 01+) | `FP-01` | its source Q-xx / G-xx; becomes an `F-xx` only after the client approves it |
+| Critique report (any phase) | `CR-01` (findings `CR-01.1`, …) | the one artifact it reviews (file, ID or Claude message); see D-002 |
 | Change (any phase after approval) | `CHG-01` | the approved items it changes (BR / F / D / T) and the client's source text; see D-019, process in `docs/changes/README.md` |
 
 - IDs are sequential, never reused, never renumbered. Removed items are marked `Status: Dropped`, not deleted.
 - One file per item: `<ID>-short-name.md`.
 - Use the `business-analysis` skill for phase 01 (client briefs, gaps, questions, client answers).
 - Use the `process-traceability` skill when creating or checking F/T/BUG/R items.
+- Use the `critique` skill to challenge an analysis, feature, design, plan or Claude's reasoning; reports go to `docs/reviews/` (D-002).
 
 ## Tech stack
 Accepted in [D-001](docs/decisions/D-001-tech-stack.md) (2026-12-13). Summary: [docs/03-design/tech-stack.md](docs/03-design/tech-stack.md).

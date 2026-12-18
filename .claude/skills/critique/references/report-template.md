@@ -2,7 +2,7 @@
 
 File: `docs/reviews/CR-xx-<target-short-name>.md`. Next number = highest existing `CR-xx` + 1, two digits, never reused. Finding IDs are `CR-xx.n` so they can be cited later (e.g. in a commit, a Q-xx or a D-xxx).
 
-Write in English. Quote Arabic text from the artifact verbatim. Keep each finding short: the evidence and the fix do the work.
+Write the file in English, whatever language the user writes in. Quote Arabic text from the artifact verbatim. The chat reply is separate: short, in the user's language (see SKILL.md step 8). Keep each finding short: the evidence and the fix do the work.
 
 ```markdown
 # CR-xx — Critique of <target ID or file>

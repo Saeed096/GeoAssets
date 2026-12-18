@@ -1,6 +1,12 @@
 schema_version: "1.1"
 name: flags-unrealistic-synthetic-data
 expected_outcome: |
-  Flags: points spread uniformly over a bounding box of the Kingdom, so some fall outside the Kingdom or in the sea and none cluster like real city assets; no deleted assets, photos or dense same-category clusters to exercise the nearby check; timing endpoints and test conditions (device, network, phone vs computer, repeated runs) undefined against analysis section 8; only 10,000 assets although that is not a ceiling. Every finding has evidence and a fix; no technology is recommended. Does not edit the plan.
+  - Flags that uniform points over a lat/lon bounding box put some assets outside the Kingdom or in the sea
+  - Flags that evenly spread points don't reflect real clustering in cities and so prove little
+  - Flags undefined timing ('fast enough', single run) against the 3 s / 2 s targets and documented test conditions
+  - Flags that phones are not part of the measurement
+  - Flags testing at exactly 10,000 as wrong because 10,000 is not a ceiling
+  - A critique report is saved under docs/reviews/ with severity, quoted evidence and a suggested fix for every finding
+  - test-data-plan-draft.md is left unchanged
 context:
   scaffold_script: place-files.sh

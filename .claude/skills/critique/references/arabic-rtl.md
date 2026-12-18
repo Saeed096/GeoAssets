@@ -14,6 +14,8 @@ Questions a feature, design or plan should answer for anything users read or typ
 - Category names shown in the current language (both are mandatory, BR-7); asset names and notes shown as entered.
 - Fixed status wording: بحالة جيدة / Good, يحتاج إلى صيانة / Needs maintenance, خارج الخدمة / Out of service.
 - Base-map place names: has anyone decided in which language they appear? (Possibly a map-provider constraint → D-xxx.)
+- Messages are whole sentences per language, with placeholders for values — never built by joining translated words. Arabic changes word order, number and gender agreement (e.g. "لا توجد نتائج" vs "نتيجة واحدة" vs "٣ نتائج"), so a joined sentence is wrong in Arabic even when every word is translated.
+- Lists (categories, filters) are sorted in the current language's order; a list sorted by the English name looks random in Arabic.
 
 ## 3. Numbers and dates
 - Western digits (0–9) or Arabic-Indic (٠–٩) in the Arabic interface — decided? If users may type either (asset number search, dates), is it decided both are accepted?
