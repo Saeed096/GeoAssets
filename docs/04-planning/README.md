@@ -87,6 +87,7 @@ Source: [CHG-02](../changes/CHG-02-realistic-plan-estimate.md), approved by the 
 | T-03 (done 2026-12-18) | 3.5 (size M = 3–4) | 0.5 build with Claude (one session, 2026-12-18, including about 0.3 h waiting for the D-026 approval). **The user's review time is not yet included; add it before computing the ratio.** | — | — |
 | T-04 (done 2026-12-28) | 3.5 (size M = 3–4) | 0.5 build with Claude (one session, 2026-12-28). **The user's review time is not yet included; add it before computing the ratio.** | — | — |
 | T-06 (done 2026-12-28) | 1.5 (size S = 1–2) | 0.5 build with Claude (one session, 2026-12-28). **The user's review time is not yet included; add it before computing the ratio.** | — | — |
+| T-05 (done 2026-12-28) | 5 (size L) | 1 build with Claude (one session, 2026-12-28, including the waiting for D-028..D-031 and three phone measurements). **The user's review time is not yet included; add it before computing the ratio.** | — | — |
 | After T-01, T-02 | — | — | — | — |
 
 ## Feature coverage (exit check)
@@ -125,7 +126,8 @@ Pass rule: the F-14 targets (3 s pages, 2 s search) hold for the users in each s
 |---|---|---|
 | Kingdom boundary source and map borders (D-001 open points 2, 3) | Client answered Q-37..Q-39 on 2026-12-13: our engineering choice. D-018 accepted: OSM boundary + check against GEOSA map; T-04, T-05 | Closed (D-018 accepted) |
 | NDS JS loading (open point 1) | T-02: D-024 accepted 2026-12-18, upstream prebuilt bundles from the pinned commit | Closed (D-024 accepted) |
-| Basemap Arabic labels, keyboard on the map (open points 3, 4) | T-05 | Team |
+| Connection for the 3 s target (F-14.AC-04) | D-032 accepted 2026-12-28: at least 10 Mbit/s, speed written down | Closed (D-032 accepted) |
+| Basemap Arabic labels, keyboard on the map (open points 3, 4) | T-05: the keyboard works, the labels are correct, D-028 and D-030 accepted | Closed (T-05) |
 | Arabic name-search normalization as an interpretation of F-09 (design answer 1) | Show to the client with the plan | User → client |
 | Self password change (FP-21) | Client reconfirmed on 2026-12-13: out of scope, stays a future proposal | Closed |
 | First-administrator setup and access recovery | Client asked for a secure technical mechanism (round 4). D-017 accepted; T-07, T-19, T-21 | Closed (D-017 accepted) |

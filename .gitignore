@@ -28,3 +28,6 @@ src/GeoAssets.Web/wwwroot/lib/nds/
 
 # Asset photos when running without Docker (D-012)
 App_Data/
+
+# Basemap extract, about 440 MB: made again with the command in deploy/basemap/README.md (T-05)
+deploy/basemap/*.pmtiles

@@ -82,4 +82,28 @@
   <data name="DevLanguage.Save" xml:space="preserve"><value>تحقّق</value></data>
   <data name="DevLanguage.Valid" xml:space="preserve"><value>البيانات صحيحة. لم يُحفظ شيء.</value></data>
   <data name="DevLanguage.Today" xml:space="preserve"><value>تاريخ اليوم بتوقيت السعودية:</value></data>
+  <data name="DevMap.Title" xml:space="preserve"><value>فحص الخريطة</value></data>
+  <data name="DevMap.Description" xml:space="preserve"><value>صفحة للتطوير فقط: خريطة الأساس والأصول التجريبية وقياس السرعة على هذا الجهاز.</value></data>
+  <data name="DevMap.Region" xml:space="preserve"><value>خريطة الأصول</value></data>
+  <data name="DevMap.AllAssets" xml:space="preserve"><value>كل الأصول النشطة</value></data>
+  <data name="DevMap.Help" xml:space="preserve"><value>حرّك الخريطة بالأسهم وكبّرها بـ + و −. فعّل المجموعة للتقريب.</value></data>
+  <data name="DevMap.Canvas" xml:space="preserve"><value>خريطة تفاعلية للأصول</value></data>
+  <data name="DevMap.ToggleCredit" xml:space="preserve"><value>إظهار مصدر الخريطة</value></data>
+  <data name="DevMap.ZoomIn" xml:space="preserve"><value>تكبير</value></data>
+  <data name="DevMap.ZoomOut" xml:space="preserve"><value>تصغير</value></data>
+  <data name="DevMap.Home" xml:space="preserve"><value>عرض المملكة كاملة</value></data>
+  <data name="DevMap.Error" xml:space="preserve"><value>تعذّر تحميل جزء من الخريطة. حدّث الصفحة وحاول مرة أخرى.</value></data>
+  <data name="DevMap.LegendLabel" xml:space="preserve"><value>مفتاح الخريطة: حالات الأصول</value></data>
+  <data name="DevMap.Legend" xml:space="preserve"><value>مفتاح الخريطة:</value></data>
+  <data name="DevMap.Good" xml:space="preserve"><value>بحالة جيدة</value></data>
+  <data name="DevMap.NeedsMaintenance" xml:space="preserve"><value>يحتاج إلى صيانة</value></data>
+  <data name="DevMap.OutOfService" xml:space="preserve"><value>خارج الخدمة</value></data>
+  <data name="DevMap.Group" xml:space="preserve"><value>25 = مجموعة أصول متقاربة</value></data>
+  <data name="DevMap.Place" xml:space="preserve"><value>وضع الموقع في مركز الخريطة</value></data>
+  <data name="DevMap.Placed" xml:space="preserve"><value>الموقع:</value></data>
+  <data name="DevMap.Boundary" xml:space="preserve"><value>إظهار حدود الفحص</value></data>
+  <data name="DevMap.Measure" xml:space="preserve"><value>بدء القياس</value></data>
+  <data name="DevMap.Results" xml:space="preserve"><value>نتائج القياس</value></data>
+  <data name="DevMap.Running" xml:space="preserve"><value>جارٍ القياس، لا تلمس الشاشة:</value></data>
+  <data name="DevMap.Done" xml:space="preserve"><value>انتهى القياس.</value></data>
 </root>

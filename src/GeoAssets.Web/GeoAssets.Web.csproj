@@ -7,6 +7,8 @@
     <!-- T-02 / D-024: the build fills wwwroot/lib/nds/ (git-ignored); it is not a source folder. -->
     <NdsAssetsSource>$([MSBuild]::NormalizeDirectory('$(MSBuildThisFileDirectory)', '..', '..', 'design-system', 'assets'))</NdsAssetsSource>
     <DefaultItemExcludes>$(DefaultItemExcludes);wwwroot\lib\nds\**</DefaultItemExcludes>
+    <!-- T-05 / D-031: also compress the map fonts; the SDK does not know this file type. -->
+    <CompressionIncludePatterns>$(CompressionIncludePatterns);**/*.pbf</CompressionIncludePatterns>
   </PropertyGroup>
 
   <ItemGroup>

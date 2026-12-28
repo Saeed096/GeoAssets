@@ -82,4 +82,28 @@
   <data name="DevLanguage.Save" xml:space="preserve"><value>Check</value></data>
   <data name="DevLanguage.Valid" xml:space="preserve"><value>The data is valid. Nothing was saved.</value></data>
   <data name="DevLanguage.Today" xml:space="preserve"><value>Today in Saudi time:</value></data>
+  <data name="DevMap.Title" xml:space="preserve"><value>Map check</value></data>
+  <data name="DevMap.Description" xml:space="preserve"><value>Development only: the basemap, the synthetic assets, and speed measurement on this device.</value></data>
+  <data name="DevMap.Region" xml:space="preserve"><value>Asset map</value></data>
+  <data name="DevMap.AllAssets" xml:space="preserve"><value>All active assets</value></data>
+  <data name="DevMap.Help" xml:space="preserve"><value>Move the map with the arrow keys and zoom with + and −. Activate a group to zoom in.</value></data>
+  <data name="DevMap.Canvas" xml:space="preserve"><value>Interactive asset map</value></data>
+  <data name="DevMap.ToggleCredit" xml:space="preserve"><value>Show the map credit</value></data>
+  <data name="DevMap.ZoomIn" xml:space="preserve"><value>Zoom in</value></data>
+  <data name="DevMap.ZoomOut" xml:space="preserve"><value>Zoom out</value></data>
+  <data name="DevMap.Home" xml:space="preserve"><value>Show the whole Kingdom</value></data>
+  <data name="DevMap.Error" xml:space="preserve"><value>Part of the map did not load. Refresh the page and try again.</value></data>
+  <data name="DevMap.LegendLabel" xml:space="preserve"><value>Map legend: asset statuses</value></data>
+  <data name="DevMap.Legend" xml:space="preserve"><value>Legend:</value></data>
+  <data name="DevMap.Good" xml:space="preserve"><value>Good</value></data>
+  <data name="DevMap.NeedsMaintenance" xml:space="preserve"><value>Needs maintenance</value></data>
+  <data name="DevMap.OutOfService" xml:space="preserve"><value>Out of service</value></data>
+  <data name="DevMap.Group" xml:space="preserve"><value>25 = a group of close assets</value></data>
+  <data name="DevMap.Place" xml:space="preserve"><value>Place location at map centre</value></data>
+  <data name="DevMap.Placed" xml:space="preserve"><value>Location:</value></data>
+  <data name="DevMap.Boundary" xml:space="preserve"><value>Show the check boundary</value></data>
+  <data name="DevMap.Measure" xml:space="preserve"><value>Start measuring</value></data>
+  <data name="DevMap.Results" xml:space="preserve"><value>Measurement results</value></data>
+  <data name="DevMap.Running" xml:space="preserve"><value>Measuring, do not touch the screen:</value></data>
+  <data name="DevMap.Done" xml:space="preserve"><value>Measuring finished.</value></data>
 </root>

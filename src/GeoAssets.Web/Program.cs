@@ -1,5 +1,6 @@
 // GeoAssets POC — application entry point (T-01).
 // Stack: ASP.NET Core 10 Razor Pages + EF Core + Npgsql NetTopologySuite (D-008), PostgreSQL 18 + PostGIS (D-010).
+using GeoAssets.Web.Features.Dev;
 using GeoAssets.Web.Features.SyntheticData;
 using GeoAssets.Web.Shared.Data;
 using GeoAssets.Web.Shared.Development;
@@ -21,6 +22,8 @@ builder.Services.AddGeoAssetsLocalization();
 // No sign-in yet (T-07). In Development only, a configured fake user shows the admin or viewer shell (T-02).
 DevelopmentShellUser.Register(builder);
 builder.Services.AddRazorPages(options => options.RootDirectory = "/Features").AddGeoAssetsDataAnnotationsLocalization();
+// Development only: the map risk test (T-05).
+builder.AddMapCheck();
 builder.Services.AddHealthChecks().AddDbContextCheck<GeoAssetsDbContext>("database");
 builder.Services.AddHsts(options => options.MaxAge = TimeSpan.FromDays(365));
 
@@ -50,6 +53,7 @@ app.MapStaticAssets();
 app.MapRazorPages();
 // D-014: the language switch posts here; the choice is kept in the language cookie (T-03).
 app.MapLanguageSwitch();
+app.MapMapCheck();
 // Healthy / Unhealthy only, no details (used by Docker and the tests).
 app.MapHealthChecks("/health");
 

@@ -1,0 +1,13 @@
+/* Development only (T-05): the test map. Colours are NDS tokens (D-004). */
+.map-frame { position: relative; block-size: min(70vh, 40rem); min-block-size: 20rem; inline-size: 100%; }
+#map { position: absolute; inset: 0; }
+/* AX-5: a ring inside the canvas, so the frame cannot clip it. Black on white shows on any part of the map. */
+#map .maplibregl-canvas:focus-visible { outline: 3px solid var(--focus-outline); outline-offset: -3px; }
+#map .maplibregl-canvas-container:has(.maplibregl-canvas:focus-visible)::after { content: ""; position: absolute; inset: 3px; border: 3px solid var(--colors-base-white); pointer-events: none; }
+/* D-005 Q2: the fixed centre crosshair. */
+.map-crosshair { position: absolute; inset-block-start: 50%; left: 50%; inline-size: 32px; block-size: 32px; transform: translate(-50%, -50%); pointer-events: none; }
+.map-crosshair::before, .map-crosshair::after { content: ""; position: absolute; background: var(--colors-neutral-900); box-shadow: 0 0 0 1px var(--colors-base-white); }
+.map-crosshair::before { left: 15px; top: 0; width: 2px; height: 32px; }
+.map-crosshair::after { top: 15px; left: 0; height: 2px; width: 32px; }
+.map-tools { margin-block: 1rem; }
+.map-results { overflow: auto; white-space: pre-wrap; }

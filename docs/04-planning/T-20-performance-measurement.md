@@ -1,7 +1,7 @@
 # T-20 — Performance measurement with 10,000 assets
 Status: Todo
 Features: F-14
-Decisions: D-010, D-011
+Decisions: D-010, D-011, D-032
 Size: M · Week 6 · Depends on: T-05, T-06, T-10..T-16
 
 ## What
