@@ -1,5 +1,6 @@
 // GeoAssets POC — application entry point (T-01).
 // Stack: ASP.NET Core 10 Razor Pages + EF Core + Npgsql NetTopologySuite (D-008), PostgreSQL 18 + PostGIS (D-010).
+using GeoAssets.Web.Features.SyntheticData;
 using GeoAssets.Web.Shared.Data;
 using GeoAssets.Web.Shared.Development;
 using GeoAssets.Web.Shared.Localization;
@@ -15,6 +16,7 @@ builder.Logging.AddSaudiJsonConsole();
 builder.Services.AddSingleton(TimeProvider.System);
 
 builder.Services.AddGeoAssetsDatabase(builder.Configuration);
+builder.Services.AddScoped<SyntheticDataLoader>();
 builder.Services.AddGeoAssetsLocalization();
 // No sign-in yet (T-07). In Development only, a configured fake user shows the admin or viewer shell (T-02).
 DevelopmentShellUser.Register(builder);
@@ -52,6 +54,15 @@ app.MapLanguageSwitch();
 app.MapHealthChecks("/health");
 
 await app.MigrateDatabaseAsync();
+
+if (args.Contains(SyntheticDataLoader.Command))
+{
+    // A server command (F-14, T-06): load the test data and stop, without starting the website.
+    await using var scope = app.Services.CreateAsyncScope();
+    await scope.ServiceProvider.GetRequiredService<SyntheticDataLoader>().LoadAsync();
+    return;
+}
+
 await app.RunAsync();
 
 /// <summary>Visible to the integration tests (WebApplicationFactory).</summary>

@@ -24,6 +24,11 @@
     <Content Include="Shared\Data\Boundary\kingdom-boundary.geojson" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
   </ItemGroup>
 
+  <!-- T-06: the photo of the synthetic assets, copied from docs/03-design/ui/assets/. -->
+  <ItemGroup>
+    <Content Include="Features\SyntheticData\sample-asset-photo.png" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
+  </ItemGroup>
+
   <!-- T-02 / D-024: design-system/assets/ is the single source of the NDS files (CSS, fonts, images,
        language packs and the upstream bundles from commit 779e1b2). Each file is a static web asset
        linked to wwwroot/lib/nds/ (served at /lib/nds/; publish copies it from the source). The target

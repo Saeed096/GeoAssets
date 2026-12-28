@@ -1,5 +1,5 @@
 # T-06 — Synthetic data loader (10,000 assets, 50 users)
-Status: Todo
+Status: Done (2026-12-28) · Notes: [T-06 implementation](../05-implementation/T-06-synthetic-data.md) · Tests: TC-14
 Features: F-14
 Decisions: D-010, D-016
 Size: S · Week 2 · Depends on: T-04
@@ -26,6 +26,6 @@ Size: S · Week 2 · Depends on: T-04
 - **Rejected alternative.** Random points in a rectangle around the Kingdom. Faster to write, but many points would fall outside the borders or at sea, which breaks BR-3 and looks wrong on the map.
 
 ## Done when
-- [ ] One command loads the data into an empty database. Running it again gives the same data.
-- [ ] Every synthetic asset passes the inside-Kingdom check and the field rules (BR-12).
-- [ ] The data is clearly marked as not real (F-14).
+- [x] One command loads the data into an empty database. Running it again gives the same data.
+- [x] Every synthetic asset passes the inside-Kingdom check and the field rules (BR-12).
+- [x] The data is clearly marked as not real (F-14).

@@ -49,6 +49,8 @@ services:
       ASPNETCORE_HTTP_PORTS: ""
       ConnectionStrings__GeoAssets: Host=db;Port=5432;Database=geoassets;Username=geoassets
       Database__PasswordFile: /run/geoassets-secrets/db_password
+      # Asset photos: files on a volume, only the name in the database (D-012).
+      Photos__Folder: /data/photos
       Kestrel__Endpoints__Http__Url: http://+:8080
       Kestrel__Endpoints__Https__Url: https://+:8443
       Kestrel__Endpoints__Https__Certificate__Path: /run/geoassets-secrets/tls.crt
@@ -60,8 +62,10 @@ services:
       - "${HTTPS_PORT:-8443}:8443"
     volumes:
       - secrets:/run/geoassets-secrets:ro
+      - photos:/data/photos
     restart: unless-stopped
 
 volumes:
   db-data:
+  photos:
   secrets:

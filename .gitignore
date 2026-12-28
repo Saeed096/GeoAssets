@@ -25,3 +25,6 @@ deploy/secrets/
 
 # Built from design-system/assets/ by the web project (T-02, D-024)
 src/GeoAssets.Web/wwwroot/lib/nds/
+
+# Asset photos when running without Docker (D-012)
+App_Data/

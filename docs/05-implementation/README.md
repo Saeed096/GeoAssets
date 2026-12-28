@@ -12,3 +12,4 @@ Code lives outside `docs/` (location decided in Design).
 | T-02 | [T-02-nds-layout-shell.md](T-02-nds-layout-shell.md) |
 | T-03 | [T-03-bilingual-infrastructure.md](T-03-bilingual-infrastructure.md) |
 | T-04 | [T-04-database-schema-and-boundary.md](T-04-database-schema-and-boundary.md) |
+| T-06 | [T-06-synthetic-data.md](T-06-synthetic-data.md) |
