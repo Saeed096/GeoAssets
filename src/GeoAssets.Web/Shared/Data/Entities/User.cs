@@ -1,0 +1,46 @@
+namespace GeoAssets.Web.Shared.Data.Entities;
+
+/// <summary>Stored in the database: never renumber.</summary>
+public enum UserRole : short
+{
+    Administrator = 1,
+    Viewer = 2,
+}
+
+/// <summary>A user account (F-01, F-02). Holds only the minimum user data (F-13): no name, email or phone.</summary>
+public sealed class User
+{
+    private string _username = string.Empty;
+
+    public int Id { get; private set; }
+
+    /// <summary>As typed, shown in the UI. Setting it also sets <see cref="UsernameNormalized"/>.</summary>
+    public required string Username
+    {
+        get => _username;
+        set
+        {
+            _username = value.Trim();
+            UsernameNormalized = NormalizeUsername(value);
+        }
+    }
+
+    /// <summary>Unique: usernames match regardless of letter case (BR-17).</summary>
+    public string UsernameNormalized { get; private set; } = string.Empty;
+
+    public required string PasswordHash { get; set; }
+
+    public required UserRole Role { get; set; }
+
+    /// <summary>Accounts are deactivated, never deleted (BR-14).</summary>
+    public bool IsActive { get; set; } = true;
+
+    /// <summary>Changes on role change, deactivation and password reset, so old sessions stop working (BR-18, D-015).</summary>
+    public Guid SecurityStamp { get; set; } = Guid.NewGuid();
+
+    public bool MustChangePassword { get; set; }
+
+    public DateTimeOffset CreatedAt { get; private set; }
+
+    public static string NormalizeUsername(string username) => username.Trim().ToLowerInvariant();
+}

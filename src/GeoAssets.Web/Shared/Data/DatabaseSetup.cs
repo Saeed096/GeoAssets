@@ -50,7 +50,7 @@ public static class DatabaseSetup
         return builder.ConnectionString;
     }
 
-    /// <summary>Applies pending EF Core migrations on start (T-01), retrying while the database starts.</summary>
+    /// <summary>Applies pending EF Core migrations on start (T-01) and loads the Kingdom boundary once (T-04), retrying while the database starts.</summary>
     public static async Task MigrateDatabaseAsync(this WebApplication app, CancellationToken cancellationToken = default)
     {
         if (!app.Configuration.GetValue("Database:MigrateOnStart", true))
@@ -74,6 +74,7 @@ public static class DatabaseSetup
                 logger.LogInformation(
                     new EventId(1001, "DatabaseMigrated"),
                     "Database migrations applied: {MigrationCount}", after - before);
+                await KingdomBoundaryLoader.LoadIfEmptyAsync(db, app.Configuration, logger, cancellationToken);
                 return;
             }
             catch (Exception ex) when (attempt < attempts && ex is NpgsqlException or InvalidOperationException { InnerException: NpgsqlException })

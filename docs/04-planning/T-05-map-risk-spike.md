@@ -5,7 +5,7 @@ Decisions: D-005, D-011; D-001 open points 3 and 4
 Size: L · Week 2 · Depends on: T-01, T-06
 
 ## What
-- Build the Kingdom PMTiles extract and serve it from the app (D-011).
+- Build the Kingdom PMTiles extract and serve it from the app (D-011). Use the 2026-12-27 build, the same snapshot as the boundary loaded in T-04 (D-018).
 - Load MapLibre GL JS 6 with the RTL text plugin.
 - Show the 10,000 synthetic assets with built-in clustering and count labels, plus the three status markers (D-005 Q4).
 - Check that the basemap borders match the loaded Kingdom boundary (D-018: same OSM source, no extra border layer).

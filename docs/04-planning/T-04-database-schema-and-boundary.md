@@ -1,5 +1,5 @@
 # T-04 — Database schema, indexes and the Kingdom boundary
-Status: Todo
+Status: Done (2026-12-28) · Notes: [T-04 implementation](../05-implementation/T-04-database-schema-and-boundary.md) · Tests: TC-11, TC-12, TC-13
 Features: F-02, F-03, F-04, F-07, F-09, F-10
 Decisions: D-010, D-012, D-018
 Size: M · Week 1–2 · Depends on: T-01
@@ -25,11 +25,11 @@ Size: M · Week 1–2 · Depends on: T-01
 - **Rejected alternative.** Checks in code only. It is simpler to write, but a single missed path breaks data quality.
 
 ## Done when
-- [ ] Migrations create the schema on an empty database in one step.
-- [ ] Tests prove the database itself refuses these:
+- [x] Migrations create the schema on an empty database in one step.
+- [x] Tests prove the database itself refuses these:
   - a duplicate username in another letter case;
   - a duplicate category name in the same language;
   - deleting a used category;
   - a reused asset number.
-- [ ] `ST_Covers` returns true for prepared points inside the Kingdom (several regions) and false for points in neighbouring countries and at sea.
-- [ ] The boundary source, snapshot date and licence are stored in `kingdom_boundary.source`. The comparison with the GEOSA map is recorded, and any difference is reported to the user.
+- [x] `ST_Covers` returns true for prepared points inside the Kingdom (several regions) and false for points in neighbouring countries and at sea.
+- [x] The boundary source, snapshot date and licence are stored in `kingdom_boundary.source`. The comparison with the GEOSA map is recorded, and any difference is reported to the user.
