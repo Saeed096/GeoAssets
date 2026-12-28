@@ -7,7 +7,7 @@ Size: M · Week 6 · Depends on: T-05, T-06, T-10..T-16
 ## What
 Measure every F-14 target with the synthetic data:
 - main pages: 3 s or less;
-- search and filters: 2 s or less, for number, name, each filter and the combination.
+- search and filters: 2 s or less, for number, name (one word, and several words per BR-24, CHG-03), each filter and the combination.
 
 Measure in Arabic and English, on a computer and a phone. Run the concurrency scenarios in [README](README.md#concurrency-test-scenarios-f-14). Document the environment, device, connection and results.
 

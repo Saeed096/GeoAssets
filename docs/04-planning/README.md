@@ -7,6 +7,7 @@
 ## Status
 - Plan drafted and **agreed by the user on 2026-12-13** (phase 04 exit). Phase 05 may start.
 - **2026-12-17:** the schedule was re-estimated by [CHG-02](../changes/CHG-02-realistic-plan-estimate.md). Tests follow [D-020](../decisions/D-020-test-cases-and-numbered-criteria.md): numbered criteria (F-xx.AC-nn) and test cases (TC-xx).
+- **2026-12-28:** [CHG-03](../changes/CHG-03-relevant-search.md) (relevant search) adds about 1 day to T-10. Task order is unchanged, and no task is added.
 - Inputs: the accepted design pack ([architecture](../03-design/architecture.md), [data model](../03-design/data-model.md), [interfaces](../03-design/interfaces.md)), D-001 and D-008..D-016.
 
 ## How the plan is built
@@ -65,7 +66,8 @@ Source: [CHG-02](../changes/CHG-02-realistic-plan-estimate.md), approved by the 
 | Delivery | T-21 | 2 |
 | Bug fixing and re-test | about 20 % of the build | 10 |
 | Client review and changes | showing and approving screens | 3 |
-| **Total** | | **about 65 days ≈ 13 weeks** (conservative) |
+| Added by CHG-03 | T-10, relevant search | 1 |
+| **Total** | | **about 66 days ≈ 13 weeks** (conservative) |
 
 | Scenario | Length |
 |---|---|

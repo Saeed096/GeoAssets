@@ -67,7 +67,7 @@ Loaded once at setup from the approved source. The inside-Kingdom test is `ST_Co
 | GiST on `assets.location` | `ST_DWithin` for the 10 m check (F-07) |
 | GiST on `kingdom_boundary.area` | `ST_Covers` (BR-3) |
 | B-tree on `assets (category_id, status, registered_at)` **where `is_deleted = false`** | Filters (F-09) and dashboard counts (F-10) on active assets only |
-| GIN trigram (`pg_trgm`) on `assets.name_search` **where `is_deleted = false`** | "Name contains the text", in Arabic or English, after the same normalization is applied to the search text (F-09, BR-23) |
+| GIN trigram (`pg_trgm`) on `assets.name_search` **where `is_deleted = false`** | "Name contains the text", in Arabic or English, after the same normalization is applied to the search text (F-09, BR-23). Tested once per search word (BR-24) |
 | Unique on `assets.asset_number` | Search by number (F-09) and BR-2 |
 
 At 10,000 rows PostgreSQL could scan the table quickly anyway. The indexes keep the targets safe when the data grows (Q-25: no ceiling).
@@ -77,6 +77,7 @@ At 10,000 rows PostgreSQL could scan the table quickly anyway. The indexes keep 
 |---|---|
 | Inside the Kingdom (BR-3) | `SELECT EXISTS (SELECT 1 FROM kingdom_boundary WHERE ST_Covers(area, @point))` |
 | Nearby, 10 m inclusive (BR-4, F-07) | `SELECT asset_number, name, status, ST_Distance(location, @point) AS distance_m FROM assets WHERE NOT is_deleted AND category_id = @cat AND id <> @self AND ST_DWithin(location, @point, 10) ORDER BY distance_m` |
+| Name search (BR-24, F-09, CHG-03) | Normalize the text (BR-23), split it on spaces, drop a leading «ال» when at least three letters remain, then one test per word: `name_search LIKE '%' \|\| @word1 \|\| '%' AND name_search LIKE '%' \|\| @word2 \|\| '%'`. `%` and `_` typed by the user are escaped. Order: `(name_search LIKE '%' \|\| @wholeText \|\| '%') DESC, registered_at DESC, asset_number DESC`. No new column or index; names need no «ال» handling, because "contains" already finds «نظم» inside «النظم» |
 | Dashboard (F-10) | Three `GROUP BY` counts on active assets, with categories that have zero assets added by a left join |
 | Map points (F-08) | The filtered active assets, returning only number, status and coordinates |
 
@@ -96,3 +97,5 @@ All four recommendations accepted:
 2. English category names are unique regardless of letter case.
 3. Idle timeout is 30 minutes, with a warning 5 minutes before.
 4. A second concurrent save of the same asset is refused with a clear "changed by someone else, reload" message.
+
+**Changed by [CHG-03](../changes/CHG-03-relevant-search.md) (2026-12-28):** name search matches word by word and puts the closest match first (BR-24, §3). The tables and indexes are unchanged.

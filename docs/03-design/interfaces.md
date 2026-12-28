@@ -26,7 +26,7 @@ Policies: **Anon** = no sign-in needed; **SignedIn** = any active user; **Admin*
 | `/users/{id}/activate`, `/users/{id}/deactivate`, `/users/{id}/reset-password` | POST | Admin | `users.html` (dialogs) | F-02 |
 
 Filter parameters on `/assets` (same names on the points endpoint, BR-11):
-- `q`: number or name text;
+- `q`: asset number, or words of the name in any order (BR-24);
 - `category` (repeatable);
 - `status` (repeatable: `1`, `2`, `3`);
 - `from`, `to`: `DD/MM/YYYY`, inclusive, Saudi days;

@@ -22,13 +22,13 @@
 | [F-06](F-06-delete-asset.md) | حذف أصل (حذف منطقي) | Delete an asset (soft delete) | Must | Agreed | Admin | BR-5, BR-6 |
 | [F-07](F-07-nearby-asset-warning.md) | تنبيه الأصول المتقاربة | Nearby-asset warning (10 m) | Must | Agreed | Admin | BR-4 |
 | [F-08](F-08-asset-map-and-details.md) | خريطة الأصول وعرض التفاصيل | Asset map and asset details | Must | Agreed | All | BR-5, BR-6, BR-11, AX-3 |
-| [F-09](F-09-asset-list-search-filters.md) | قائمة الأصول والبحث والتصفية | Asset list, search and filters | Must | Agreed | All | BR-5, BR-11, BR-23 |
+| [F-09](F-09-asset-list-search-filters.md) | قائمة الأصول والبحث والتصفية | Asset list, search and filters | Must | Agreed | All | BR-5, BR-11, BR-23, BR-24 |
 | [F-10](F-10-dashboard.md) | لوحة المؤشرات | Dashboard (three counts) | Must | Agreed | All | BR-10 |
 | [F-11](F-11-bilingual-interface.md) | واجهة ثنائية اللغة | Bilingual interface | Must | Agreed | All | BR-21, BR-22 |
 | [F-12](F-12-accessibility-and-devices.md) | سهولة الوصول على الحاسب والجوال | Accessibility on computers and phones | Must | Agreed | All | AX-1 to AX-7 |
 | [F-13](F-13-security-and-technical-logs.md) | ممارسات الأمان الجيدة والسجلات التقنية | Security good practice and technical logs | Must | Agreed | All | BR-1, BR-18 |
 | [F-14](F-14-performance-with-synthetic-data.md) | التحقق من الأداء ببيانات تجريبية | Performance check with synthetic data | Must | Agreed | Team | 3 s / 2 s targets |
 
-**Criterion IDs:** every acceptance criterion carries a stable ID, written `**AC-nn**` in its feature and cited as `F-xx.AC-nn` (for example `F-09.AC-07`). IDs are never renumbered or reused; a new criterion takes the next free number ([D-020](../decisions/D-020-test-cases-and-numbered-criteria.md), added 2026-12-17: 196 criteria in F-01..F-14).
+**Criterion IDs:** every acceptance criterion carries a stable ID, written `**AC-nn**` in its feature and cited as `F-xx.AC-nn` (for example `F-09.AC-07`). IDs are never renumbered or reused; a new criterion takes the next free number ([D-020](../decisions/D-020-test-cases-and-numbered-criteria.md), added 2026-12-17: 196 criteria in F-01..F-14; 198 since CHG-03, 2026-12-28).
 
 All features link to the business goal in [analysis.md §2](../01-business-analysis/analysis.md#2-problem-and-goals). No technology is assumed; the stack is decided in Design (D-001).

@@ -1,5 +1,5 @@
 # Question Log — GeoAssets
-Last updated: 2026-12-11 · Round 1 sent and answered 2026-12-11 · Round 2 (Q-28 to Q-34) answered 2026-12-11 · Round 3 (Q-35, Q-36) answered 2026-12-11 · Round 4 (Q-37 to Q-39, Kingdom boundary) answered 2026-12-13 · Round 5 (Q-40, Arabic search rules) answered 2026-12-14 · Round 6 (Q-41, location accuracy) raised 2026-12-16, not yet sent · Open: Q-41
+Last updated: 2026-12-11 · Round 1 sent and answered 2026-12-11 · Round 2 (Q-28 to Q-34) answered 2026-12-11 · Round 3 (Q-35, Q-36) answered 2026-12-11 · Round 4 (Q-37 to Q-39, Kingdom boundary) answered 2026-12-13 · Round 5 (Q-40, Arabic search rules) answered 2026-12-14 · Round 6 (Q-41, location accuracy) raised 2026-12-16, not yet sent · Round 7 (Q-42, relevant search) answered 2026-12-28 · Open: Q-41
 
 > **Master copy.** This log is the internal working record. Client-facing versions per round: `client-questions-r<N>-en/ar` (.md and .html), e.g. [round 1 EN](client-questions-r1-en.md), [round 2 EN](client-questions-r2-en.md). They use the same Q-xx numbers, leave out withdrawn questions and internal references (G-xx, A-xx, S-n). When a question changes here, update both before sending.
 
@@ -347,3 +347,10 @@ Raised while reviewing the tech-stack defense (question 3): comparing with the o
 - **Type:** Unasked · **Priority:** P2 — changes a feature's shape
 - **Status:** Open (round 6, not yet sent)
 - **Answer:** —
+
+## Round 7 — relevant search (answered 2026-12-28)
+Raised by the business owner's request, relayed by the user ([source](sources/change-request-relevant-search-2026-12-28.md)). Change record with the impact and effort of each option: [CHG-03](../changes/CHG-03-relevant-search.md).
+
+| ID | Question | Options | Recommendation | Affects | Status |
+|---|---|---|---|---|---|
+| Q-42 | «النظم الجغرافية» must find «النظم الإدارية الجغرافية». How far should relevant search go? | 1. All the words, in any order, newest first · 2. Option 1 + closest match first + «ال» ignored · 3. Option 2 + some of the words and typing mistakes · 4. Keep the connected phrase | 2 | BR-23 rule 9, F-09, F-08 (BR-11), T-10, T-20 | Answered 2026-12-28 by the user in the working session: option 2 → BR-24, applied by CHG-03 |
