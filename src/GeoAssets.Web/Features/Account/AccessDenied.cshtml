@@ -1,0 +1,27 @@
+@page "/access-denied"
+@attribute [Authorize(Policy = Policies.SignedIn)]
+@* A signed-in user without the needed role (T-07; F-01.AC-11, F-13.AC-12, AC-13). Prototype: docs/03-design/ui/access-denied.html. *@
+@{
+    Response.StatusCode = StatusCodes.Status403Forbidden;
+    ViewData["Title"] = T["AccessDenied.Title"].Value;
+}
+        <section class="nds-content-section nds-status-section" data-status="error">
+          <div class="nds-section-wrapper">
+            <div class="nds-section-icon">
+              <span class="nds-feedback nds-ring">
+                <span class="nds-feedback-icon">
+                  <i class="nds-icon" aria-hidden="true"></i>
+                </span>
+              </span>
+            </div>
+            <div class="nds-section-head">
+              <h1 class="nds-section-title">@T["AccessDenied.Heading"]</h1>
+              <p class="nds-section-description">@T["AccessDenied.Description"]</p>
+            </div>
+            <div class="nds-section-action">
+              <a href="/" class="nds-btn nds-primary">
+                <span class="nds-label">@T["AccessDenied.Next"]</span>
+              </a>
+            </div>
+          </div>
+        </section>

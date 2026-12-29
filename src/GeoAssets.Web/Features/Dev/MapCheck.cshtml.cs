@@ -1,6 +1,8 @@
 using System.Globalization;
 using System.Text.Json;
 using GeoAssets.Web.Shared.Data;
+using GeoAssets.Web.Shared.Security;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
 using Microsoft.EntityFrameworkCore;
@@ -13,12 +15,13 @@ namespace GeoAssets.Web.Features.Dev;
 /// and measures itself on the device that opens it. T-11 builds the real map; this page then goes.
 /// Answers 404 outside Development (TC-05).
 /// </summary>
+[Authorize(Policy = Policies.SignedIn)]
 public sealed class MapCheckModel(IWebHostEnvironment environment) : PageModel
 {
     public IActionResult OnGet() => environment.IsDevelopment() ? Page() : NotFound();
 }
 
-/// <summary>The data the test map reads. Mapped in Development only, because there is no sign-in yet (T-07).</summary>
+/// <summary>The data the test map reads. Mapped in Development only, and for signed-in users only (T-07).</summary>
 public static class MapCheckEndpoints
 {
     public const string Path = "/dev/map-check";
@@ -81,12 +84,12 @@ public static class MapCheckEndpoints
             }
 
             return Results.Bytes(buffer.ToArray(), "application/geo+json");
-        });
+        }).RequireAuthorization(Policies.SignedIn);
 
         // The line the location check uses (BR-3), to lay over the basemap's own border (D-018).
         app.MapGet(Path + "/boundary", async (GeoAssetsDbContext db, CancellationToken cancel) => Results.Text(
             await db.Database.SqlQuery<string>($"SELECT ST_AsGeoJSON(area, 6) AS \"Value\" FROM kingdom_boundary").SingleAsync(cancel),
-            "application/geo+json"));
+            "application/geo+json")).RequireAuthorization(Policies.SignedIn);
 
         app.MapGet(Path + "/basemap.pmtiles", (IConfiguration configuration) =>
         {
@@ -96,7 +99,7 @@ public static class MapCheckEndpoints
                     entityTag: new EntityTagHeaderValue(string.Create(CultureInfo.InvariantCulture, $"\"{file.Length:x}-{file.LastWriteTimeUtc.Ticks:x}\"")),
                     enableRangeProcessing: true)
                 : Results.NotFound();
-        });
+        }).RequireAuthorization(Policies.SignedIn);
     }
 
     /// <summary>Six decimals are about 0.1 m, and keep the answer small.</summary>

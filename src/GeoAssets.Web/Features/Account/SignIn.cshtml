@@ -1,0 +1,83 @@
+@page "/sign-in"
+@model SignInModel
+@*
+  Sign-in (T-07; F-01, F-11, F-12, F-13). Form and texts: docs/03-design/ui/sign-in.html; alerts: components.html, "Alerts".
+  No "forgot password" link: BR-19, FP-21.
+*@
+@{
+    Layout = "/Shared/Layout/_MinimalLayout.cshtml";
+    ViewData["Title"] = T["SignIn.Title"].Value;
+    var usernameError = ViewData.ModelState[nameof(Model.Username)]?.Errors.FirstOrDefault()?.ErrorMessage;
+    var passwordError = ViewData.ModelState[nameof(Model.Password)]?.Errors.FirstOrDefault()?.ErrorMessage;
+    var (alert, status) = Model.Result switch
+    {
+        SignInResult.WrongUsernameOrPassword => ("SignIn.Wrong", "error"),
+        SignInResult.Deactivated => ("SignIn.Deactivated", "error"),
+        SignInResult.TooManyAttempts => ("SignIn.TooManyAttempts", "warning"),
+        _ => ("", ""),
+    };
+}
+                  <form class="nds-form" method="post">
+                    <div class="nds-card-content">
+                      <div class="nds-card-text nds-center">
+                        <h1 class="nds-card-title">@T["SignIn.Title"]</h1>
+                        <p class="nds-card-description">@T["SignIn.Description"]</p>
+                      </div>
+
+@if (alert.Length > 0)
+{
+                      <div class="nds-alert nds-card nds-inline" data-status="@status" role="alert">
+                        <span class="nds-feedback nds-alert-icon"><span class="nds-feedback-icon"><i class="nds-icon" aria-hidden="true"></i></span></span>
+                        <div class="nds-alert-content"><div class="nds-alert-text"><p class="nds-alert-description">@T[alert]</p></div></div>
+                      </div>
+}
+                      <div class="nds-form-container" data-required>
+                        <div class="nds-form-header">
+                          <label for="signin-username">
+                            <span class="nds-label">@T["SignIn.Username"]</span>
+                          </label>
+                        </div>
+                        <div class="nds-form-control">
+                          <i class="nds-icon nds-hgi-user-circle" aria-hidden="true"></i>
+                          <input type="text" id="signin-username" name="username" value="@Model.Username" class="nds-input" autocomplete="username" required aria-required="true" aria-invalid="@(usernameError is null ? null : "true")" aria-describedby="@(usernameError is null ? null : "signin-username-error")">
+                        </div>
+@if (usernameError is not null)
+{
+                        <div class="nds-form-footer">
+                          <span class="nds-feedback" data-status="error"><span class="nds-feedback-icon"><i class="nds-icon" aria-hidden="true"></i></span><span class="nds-feedback-message" id="signin-username-error">@usernameError</span></span>
+                        </div>
+}
+                      </div>
+
+                      <div class="nds-form-container" data-required>
+                        <div class="nds-form-header">
+                          <label for="signin-password">
+                            <span class="nds-label">@T["SignIn.Password"]</span>
+                            <span class="nds-info">@T["SignIn.PasswordHint"]</span>
+                          </label>
+                        </div>
+                        <div class="nds-form-control">
+                          <i class="nds-icon nds-hgi-lock-password" aria-hidden="true"></i>
+                          <input type="password" id="signin-password" name="password" class="nds-input" autocomplete="current-password" required aria-required="true" aria-invalid="@(passwordError is null ? null : "true")" aria-describedby="@(passwordError is null ? null : "signin-password-error")">
+                          <div class="nds-form-action">
+                            <button class="nds-btn nds-subtle nds-toggle-password nds-icon-only" type="button" aria-label="@T["Nds.form.show_password"]">
+                              <i class="nds-icon nds-hgi-view-off" aria-hidden="true"></i>
+                            </button>
+                          </div>
+                        </div>
+@if (passwordError is not null)
+{
+                        <div class="nds-form-footer">
+                          <span class="nds-feedback" data-status="error"><span class="nds-feedback-icon"><i class="nds-icon" aria-hidden="true"></i></span><span class="nds-feedback-message" id="signin-password-error">@passwordError</span></span>
+                        </div>
+}
+                      </div>
+                    </div>
+                    <div class="nds-card-actions nds-col">
+                      <button type="submit" class="nds-btn nds-primary nds-full">
+                        <i class="nds-icon nds-hgi-login-01" aria-hidden="true"></i>
+                        <span class="nds-label">@T["SignIn.Submit"]</span>
+                      </button>
+                    </div>
+                  </form>
+                  <p class="nds-note nds-center">@T["SignIn.Forgot"]</p>

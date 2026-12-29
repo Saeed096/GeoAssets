@@ -26,7 +26,7 @@ Date: 2026-12-18 · Tests: [TC-03](../06-testing/TC-03-layout-shell-matches-prot
 | What | Command (repository root) |
 |---|---|
 | Guest shell in Docker | `docker compose -f deploy/docker-compose.yml up -d --build` → `https://localhost:8443/`; English: `https://localhost:8443/?culture=en` |
-| Administrator or viewer shell (no sign-in until T-07) | PowerShell: `$env:ASPNETCORE_ENVIRONMENT='Development'; $env:Database__MigrateOnStart='false'; $env:DevelopmentShell__Role='admin'; $env:ASPNETCORE_URLS='http://localhost:5080'; dotnet run --project src/GeoAssets.Web --no-launch-profile` → `http://localhost:5080/` (`viewer` for the viewer shell). The shell needs no database; `/health` does. |
+| Administrator or viewer shell. **T-07 removed this fake user: sign in instead, see the [T-07 notes](T-07-sign-in-and-access-control.md)** | PowerShell: `$env:ASPNETCORE_ENVIRONMENT='Development'; $env:Database__MigrateOnStart='false'; $env:DevelopmentShell__Role='admin'; $env:ASPNETCORE_URLS='http://localhost:5080'; dotnet run --project src/GeoAssets.Web --no-launch-profile` → `http://localhost:5080/` (`viewer` for the viewer shell). The shell needs no database; `/health` does. |
 | NDS modal and tabs check (Development only) | `http://localhost:5080/dev/nds-check` |
 | Tests of this task | `dotnet test -- --filter-trait "TC=TC-03"` (and TC-04, TC-05) |
 
@@ -54,7 +54,7 @@ Date: 2026-12-18 · Tests: [TC-03](../06-testing/TC-03-layout-shell-matches-prot
 ## Follow-ups for later tasks (not done here)
 - **Prototypes (design pack):** add the NDS menu button to `header-guest.html` and the admin/viewer header blocks in the 15 screens, so the prototypes match the app on a phone. Then `node .claude/skills/ui-design-dga/scripts/check-ui.mjs docs/03-design/ui`.
 - **T-03:** replace the `?culture=` provider with the cookie and `POST /language`; move the switch to a form; add the rest of the texts and the missing-key check.
-- **T-07:** delete `Shared/Development/DevelopmentShellUser.cs`, add real sign-in and the sign-out form; keep `Features/Dev/` Development-only or remove it.
+- **T-07 (done):** delete `Shared/Development/DevelopmentShellUser.cs`, add real sign-in and the sign-out form; keep `Features/Dev/` Development-only or remove it.
 - **T-16:** take `nds-chart.min.js` from the same commit when the dashboard needs charts (D-024).
 - **T-18:** real phone (portrait, landscape) and real 200 % browser zoom; TC-06 used emulated sizes.
 - **T-19:** NDS needs JavaScript to reveal the page (above); a Content Security Policy can now be strict (no inline scripts).

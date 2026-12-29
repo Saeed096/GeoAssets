@@ -1,0 +1,49 @@
+@using System.Globalization
+@*
+  One card without header or menu (T-07): sign-in and the forced password change. NDS layout-minimal, as in
+  docs/03-design/ui/sign-in.html and change-password.html. The html attributes are explained in _Layout.cshtml.
+*@
+@{ var culture = CultureInfo.CurrentUICulture; }
+<!DOCTYPE html>
+<html lang="@culture.TwoLetterISOLanguageName" dir="@(culture.TextInfo.IsRightToLeft ? "rtl" : "ltr")" data-cookies-no-auto-open>
+<head>
+<partial name="/Shared/Layout/_Head.cshtml" />
+</head>
+<body class="nds-page-bg">
+  <a class="nds-skip-link" href="#main-content">@T["Shell.SkipLink"]</a>
+  <main>
+    <div class="nds-content-layout nds-content-wrapper nds-middle">
+      <div class="nds-content" id="main-content">
+        <section class="nds-content-section nds-ghost nds-flush">
+          <div class="nds-section-wrapper">
+            <div class="nds-section-body">
+              <div class="nds-block nds-flex nds-col nds-center">
+                <div class="nds-card nds-shadow nds-stroke" style="--card-width-max: 30rem;">
+                  <div class="nds-card-header nds-horizontal">
+                    <span class="nds-brand">
+                      <img class="nds-brand-logo" src="/lib/nds/img/palm_swords.svg" width="40" height="40" alt="@T["Shell.LogoAlt"]">
+                      <span class="nds-brand-name"><span>@T["Shell.AppName"]</span>
+                        <span class="nds-brand-slogan">@T["Shell.Slogan"]</span>
+                      </span>
+                    </span>
+                    <button type="submit" form="language-form" class="nds-btn nds-subtle" lang="@T["Shell.OtherLanguageCode"]">
+                      <i class="nds-icon nds-hgi-translation" aria-hidden="true"></i>
+                      <span class="nds-label">@T["Shell.OtherLanguageName"]</span>
+                    </button>
+                  </div>
+@RenderBody()
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+      </div>
+    </div>
+  </main>
+<partial name="/Shared/Layout/_LanguageForm.cshtml" />
+@if (User.Identity?.IsAuthenticated == true)
+{
+  <partial name="/Shared/Layout/_SessionForms.cshtml" />
+}
+</body>
+</html>

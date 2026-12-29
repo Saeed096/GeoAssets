@@ -52,7 +52,7 @@ None in scope. One environment item: on the developer machine port 8080 is used 
 - `dotnet run tools/trace-check.cs -- --strict`: 196 criteria, 2 TCs, no broken links; progress 1 of 196 (F-13.AC-05). A temporary TC without a result and a BUG without a TC were both reported and made the strict run fail (exit 1).
 
 ## Follow-ups for later tasks (not done here)
-- **T-07:** Data Protection keys are kept inside the container and are lost on restart (two warnings at start). Before cookie sign-in, store the keys on a volume (or in the database) so sessions survive a restart; architecture §6 already lists this for scale-out.
-- **T-07:** security events (sign-in, refused actions) and user-password checks extend TC-02's partial criteria with a new TC.
+- **T-07 (done):** Data Protection keys are kept inside the container and are lost on restart (two warnings at start). Before cookie sign-in, store the keys on a volume (or in the database) so sessions survive a restart; architecture §6 already lists this for scale-out.
+- **T-07 (done):** security events (sign-in, refused actions) and user-password checks extend TC-02's partial criteria with a new TC.
 - **T-21:** the demo browser must trust the self-signed certificate, or the certificate in the `secrets` volume is replaced (D-023).
 - **HSTS** is sent only for non-localhost host names (ASP.NET Core default); check it on the demo host name in T-19/T-21.

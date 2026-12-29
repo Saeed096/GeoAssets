@@ -1,0 +1,12 @@
+@using System.Globalization
+@* The document head of both layouts. *@
+@{
+    var pageTitle = ViewData["Title"] as string;
+    var title = string.IsNullOrEmpty(pageTitle) ? T["Shell.AppName"].Value : string.Format(CultureInfo.CurrentUICulture, T["Shell.TitleFormat"].Value, pageTitle);
+}
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>@title</title>
+  <link rel="stylesheet" href="/lib/nds/css/nds.css">
+  <script defer src="/lib/nds/js/nds-main.min.js"></script>
+  <script defer src="/js/language-switch.js"></script>

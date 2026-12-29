@@ -12,8 +12,8 @@ RUN dotnet publish src/GeoAssets.Web/GeoAssets.Web.csproj -c Release -o /app --n
 FROM mcr.microsoft.com/dotnet/aspnet:10.0
 WORKDIR /app
 COPY --from=build /app .
-# A new photos volume takes the owner of this folder, so the non-root user can write to it (D-012).
-RUN mkdir -p /data/photos && chown $APP_UID /data/photos
+# New volumes take the owner of these folders, so the non-root user can write to them (D-012, T-07).
+RUN mkdir -p /data/photos /data/keys && chown $APP_UID /data/photos /data/keys && chmod 700 /data/keys
 # Non-root user shipped with the .NET images (uid 1654).
 USER $APP_UID
 EXPOSE 8080 8443

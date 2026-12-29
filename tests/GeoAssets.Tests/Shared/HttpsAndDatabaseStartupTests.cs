@@ -1,5 +1,6 @@
 using System.Net;
 using GeoAssets.Tests.Infrastructure;
+using GeoAssets.Web.Shared.Data.Entities;
 using Microsoft.AspNetCore.Mvc.Testing;
 using Microsoft.EntityFrameworkCore;
 
@@ -34,11 +35,11 @@ public sealed class HttpsAndDatabaseStartupTests(PostGisDatabase database) : IAs
     }
 
     [Fact]
-    public async Task TC01_Https_request_serves_the_arabic_first_home_page()
+    public async Task TC01_Https_request_serves_the_arabic_first_sign_in_page()
     {
         var client = _app.CreateClient(new WebApplicationFactoryClientOptions { BaseAddress = new Uri("https://localhost") });
 
-        var response = await client.GetAsync("/", TestContext.Current.CancellationToken);
+        var response = await client.GetAsync("/sign-in", TestContext.Current.CancellationToken);
         var html = await response.Content.ReadAsStringAsync(TestContext.Current.CancellationToken);
 
         Assert.Equal(HttpStatusCode.OK, response.StatusCode);
@@ -48,7 +49,7 @@ public sealed class HttpsAndDatabaseStartupTests(PostGisDatabase database) : IAs
     [Fact]
     public async Task TC01_App_starts_on_a_migrated_postgis_database()
     {
-        var client = _app.CreateClient(new WebApplicationFactoryClientOptions { BaseAddress = new Uri("https://localhost") });
+        var client = await _app.SignedInAsync(UserRole.Viewer); // /health needs sign-in since T-07
 
         var health = await client.GetStringAsync("/health", TestContext.Current.CancellationToken);
         var migrations = await _app.AppliedMigrationsAsync();

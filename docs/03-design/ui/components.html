@@ -237,7 +237,7 @@
                   <div class="nds-form-control"><textarea id="c-notes" class="nds-textarea" rows="3" maxlength="1000"></textarea></div>
                 </div>
 
-                <h3 data-en="Password: sign-in and new password with its rule">كلمة المرور: الدخول، وكلمة مرور جديدة مع قاعدتها</h3>
+                <h3 data-en="Password: sign-in, new password with its rule, and repeat (change-password.html)">كلمة المرور: الدخول، وكلمة مرور جديدة مع قاعدتها، وتكرارها (change-password.html)</h3>
                 <div class="nds-form-container" data-required>
                   <div class="nds-form-header"><label for="c-pass"><span class="nds-label" data-en="Password">كلمة المرور</span></label></div>
                   <div class="nds-form-control">
@@ -263,6 +263,31 @@
                     </div>
                   </div>
                 </div>
+                      <div class="nds-form-container nds-password" data-required data-password-match="#c-newpass">
+                        <div class="nds-form-header">
+                          <label for="c-repeat-password">
+                            <span class="nds-label" data-en="Repeat the new password">تكرار كلمة المرور الجديدة</span>
+                          </label>
+                        </div>
+                        <div class="nds-form-control">
+                          <i class="nds-icon nds-hgi-lock-password" aria-hidden="true"></i>
+                          <input type="password" id="c-repeat-password" name="c-repeat-password" class="nds-input" autocomplete="new-password" required aria-required="true" aria-describedby="c-repeat-password-rules">
+                          <div class="nds-form-action">
+                            <button class="nds-btn nds-subtle nds-toggle-password nds-icon-only" type="button" aria-label="إظهار كلمة المرور" data-en-aria-label="Show password">
+                              <i class="nds-icon nds-hgi-view-off" aria-hidden="true"></i>
+                            </button>
+                          </div>
+                        </div>
+                        <div class="nds-form-footer" data-feedback-target>
+                          <div class="nds-password-rules" id="c-repeat-password-rules">
+                            <span class="nds-feedback nds-outline" data-permanent data-status="neutral" data-rule="match">
+                              <span class="nds-feedback-icon"><i class="nds-icon" aria-hidden="true"></i></span>
+                              <span class="nds-feedback-message" data-en="Matches the new password">مطابقة لكلمة المرور الجديدة</span>
+                            </span>
+                          </div>
+                          <span class="nds-password-status" role="status" aria-live="polite"></span>
+                        </div>
+                      </div>
 
                 <h3 data-en="Select: native (role) and custom (category, a value chosen; the NDS script builds the open list)">القائمة المنسدلة: الأصلية (الدور) والمخصصة (التصنيف، بقيمة مختارة، وسكربت NDS يبني القائمة المفتوحة)</h3>
                 <div class="nds-form-container nds-select">

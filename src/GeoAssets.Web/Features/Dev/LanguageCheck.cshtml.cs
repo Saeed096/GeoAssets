@@ -1,4 +1,6 @@
 using System.ComponentModel.DataAnnotations;
+using GeoAssets.Web.Shared.Security;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
 
@@ -9,6 +11,7 @@ namespace GeoAssets.Web.Features.Dev;
 /// (F-11.AC-02, TC-09), that validation messages follow the language (BR-22) and that dates show as
 /// DD/MM/YYYY (BR-13). Nothing is saved. Answers 404 outside Development (TC-05).
 /// </summary>
+[Authorize(Policy = Policies.SignedIn)]
 public sealed class LanguageCheckModel(IWebHostEnvironment environment, TimeProvider time) : PageModel
 {
     [BindProperty]

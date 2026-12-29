@@ -49,7 +49,7 @@ None. The plan's items are all built; the sample form page is an addition for th
 
 ## Follow-ups for later tasks (not done here)
 - **Prototypes (design pack):** change the language item in `partials/header-guest.html` and the admin/viewer headers to the button-plus-form markup (together with the T-02 menu-button follow-up), then run `check-ui.mjs`.
-- **T-07:** sign-in and sign-out must not delete the `lang` cookie; recheck TC-07 step 3 with real sign-in (F-11.AC-03 is partial until then). Put the switch on the sign-in page (F-11.AC-02).
+- **T-07 (done):** sign-in and sign-out must not delete the `lang` cookie; recheck TC-07 step 3 with real sign-in (F-11.AC-03 is partial until then). Put the switch on the sign-in page (F-11.AC-02).
 - **Every feature task:** add texts only as resource keys; use `SaudiDate` for every date; use `ErrorMessage = "Validation.…"` and `Display(Name = "…")` keys; check its form with a language switch (TC-09 step 1).
 - **T-17:** look at every screen in both languages for text written without a key (TC-08 cannot see it).
 - **T-19:** the language cookie is functional, not tracking; the PDPL consent question stays a go-live item (D-014).

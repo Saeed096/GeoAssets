@@ -2,6 +2,11 @@
 # Optional settings (environment or deploy/.env, which is git-ignored):
 #   GEOASSETS_HOST        host name in the certificate (default localhost)
 #   HTTP_PORT, HTTPS_PORT host ports (default 8080, 8443)
+#   ADMIN_USERNAME        name of the first administrator (default admin)
+# First administrator (D-017, T-07): before the first start, put a one-time password (8 to 128 characters) in
+# deploy/secrets/admin_password (git-ignored). On a Linux server uid 1654 must be able to read it. The app reads it only
+# while there is no administrator; delete the file after the first sign-in.
+# No administrator can sign in:  docker compose -f deploy/docker-compose.yml exec app dotnet GeoAssets.Web.dll recover --user <name>
 name: geoassets
 
 services:
@@ -51,6 +56,10 @@ services:
       Database__PasswordFile: /run/geoassets-secrets/db_password
       # Asset photos: files on a volume, only the name in the database (D-012).
       Photos__Folder: /data/photos
+      # Keys that protect the session cookies: kept, so a new container does not sign everyone out (T-07).
+      DataProtection__KeysFolder: /data/keys
+      Setup__AdminUsername: ${ADMIN_USERNAME:-admin}
+      Setup__AdminPasswordFile: /run/geoassets-setup/admin_password
       Kestrel__Endpoints__Http__Url: http://+:8080
       Kestrel__Endpoints__Https__Url: https://+:8443
       Kestrel__Endpoints__Https__Certificate__Path: /run/geoassets-secrets/tls.crt
@@ -63,9 +72,13 @@ services:
     volumes:
       - secrets:/run/geoassets-secrets:ro
       - photos:/data/photos
+      - keys:/data/keys
+      # A folder, not a compose secret: the app must also start after the file is deleted.
+      - ./secrets:/run/geoassets-setup:ro
     restart: unless-stopped
 
 volumes:
   db-data:
   photos:
+  keys:
   secrets:

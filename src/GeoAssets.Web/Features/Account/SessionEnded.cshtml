@@ -1,0 +1,25 @@
+@page "/session-ended"
+@model SessionEndedModel
+@* The idle time ended (T-07; F-13.AC-04, AC-12, AC-13). js/session-timeout.js comes here. Prototype: docs/03-design/ui/session-ended.html. *@
+@{ ViewData["Title"] = T["SessionEnded.Title"].Value; }
+        <section class="nds-content-section nds-status-section" data-status="info">
+          <div class="nds-section-wrapper">
+            <div class="nds-section-icon">
+              <span class="nds-feedback nds-ring">
+                <span class="nds-feedback-icon">
+                  <i class="nds-icon" aria-hidden="true"></i>
+                </span>
+              </span>
+            </div>
+            <div class="nds-section-head">
+              <h1 class="nds-section-title">@T["SessionEnded.Heading"]</h1>
+              <p class="nds-section-description">@T["SessionEnded.Description"]</p>
+            </div>
+            <div class="nds-section-action">
+              <a href="/sign-in" class="nds-btn nds-primary">
+                <i class="nds-icon nds-hgi-login-01" aria-hidden="true"></i>
+                <span class="nds-label">@T["SessionEnded.Next"]</span>
+              </a>
+            </div>
+          </div>
+        </section>

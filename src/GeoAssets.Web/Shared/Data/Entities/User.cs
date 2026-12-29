@@ -10,6 +10,9 @@ public enum UserRole : short
 /// <summary>A user account (F-01, F-02). Holds only the minimum user data (F-13): no name, email or phone.</summary>
 public sealed class User
 {
+    /// <summary>Test accounts start with this (T-06, F-14).</summary>
+    public const string SyntheticPrefix = "synthetic-";
+
     private string _username = string.Empty;
 
     public int Id { get; private set; }

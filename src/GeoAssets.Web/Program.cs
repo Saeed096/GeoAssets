@@ -1,12 +1,19 @@
 // GeoAssets POC — application entry point (T-01).
 // Stack: ASP.NET Core 10 Razor Pages + EF Core + Npgsql NetTopologySuite (D-008), PostgreSQL 18 + PostGIS (D-010).
+using GeoAssets.Web.Features.Account;
 using GeoAssets.Web.Features.Dev;
 using GeoAssets.Web.Features.SyntheticData;
 using GeoAssets.Web.Shared.Data;
-using GeoAssets.Web.Shared.Development;
 using GeoAssets.Web.Shared.Localization;
 using GeoAssets.Web.Shared.Logging;
+using GeoAssets.Web.Shared.Security;
 using GeoAssets.Web.Shared.Time;
+
+var terminal = Console.Out;
+if (args.Contains(AccessRecovery.Command) && !AccessRecovery.PrepareConsole(terminal))
+{
+    return 1;
+}
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -19,8 +26,11 @@ builder.Services.AddSingleton(TimeProvider.System);
 builder.Services.AddGeoAssetsDatabase(builder.Configuration);
 builder.Services.AddScoped<SyntheticDataLoader>();
 builder.Services.AddGeoAssetsLocalization();
-// No sign-in yet (T-07). In Development only, a configured fake user shows the admin or viewer shell (T-02).
-DevelopmentShellUser.Register(builder);
+// Sign-in, session and access rules (T-07, D-015).
+builder.AddGeoAssetsAccess();
+builder.Services.AddScoped<SignInHandler>();
+builder.Services.AddScoped<FirstAdministrator>();
+builder.Services.AddScoped<AccessRecovery>();
 builder.Services.AddRazorPages(options => options.RootDirectory = "/Features").AddGeoAssetsDataAnnotationsLocalization();
 // Development only: the map risk test (T-05).
 builder.AddMapCheck();
@@ -37,7 +47,8 @@ if (SaudiTime.UsesFixedOffsetFallback)
 if (!app.Environment.IsDevelopment())
 {
     // Users see a general message; details go to the log only (F-13.AC-07, architecture §2).
-    app.UseExceptionHandler("/Error");
+    // A new scope: otherwise the failed user check of the request would fail the error page too.
+    app.UseExceptionHandler(new ExceptionHandlerOptions { ExceptionHandlingPath = "/Error", CreateScopeForErrors = true });
     app.UseHsts();
 }
 
@@ -46,16 +57,20 @@ app.UseHttpsRedirection();
 app.UseRequestLocalization();
 app.UseRouting();
 app.UseAuthentication();
+// Deny by default: a page or endpoint without a policy, and an unknown address, need a signed-in user (T-07).
+app.UseAuthorization();
 app.UseAntiforgery();
 
 // NDS files from design-system/assets/, linked into wwwroot/lib/nds/ at build time (D-024).
-app.MapStaticAssets();
+// Open to everyone, and answered before the user check: a style file needs no database lookup.
+app.MapStaticAssets().ShortCircuit();
 app.MapRazorPages();
 // D-014: the language switch posts here; the choice is kept in the language cookie (T-03).
 app.MapLanguageSwitch();
+app.MapSession();
 app.MapMapCheck();
-// Healthy / Unhealthy only, no details (used by Docker and the tests).
-app.MapHealthChecks("/health");
+// Healthy / Unhealthy only, no details. Not on the list of open addresses, so it needs sign-in (T-07).
+app.MapHealthChecks("/health").RequireAuthorization(Policies.SignedIn);
 
 await app.MigrateDatabaseAsync();
 
@@ -64,10 +79,23 @@ if (args.Contains(SyntheticDataLoader.Command))
     // A server command (F-14, T-06): load the test data and stop, without starting the website.
     await using var scope = app.Services.CreateAsyncScope();
     await scope.ServiceProvider.GetRequiredService<SyntheticDataLoader>().LoadAsync();
-    return;
+    return 0;
+}
+
+if (args.Contains(AccessRecovery.Command))
+{
+    // A server command (D-017, T-07): give an administrator access again and stop.
+    await using var scope = app.Services.CreateAsyncScope();
+    return await scope.ServiceProvider.GetRequiredService<AccessRecovery>().RunAsync(args, terminal);
+}
+
+await using (var scope = app.Services.CreateAsyncScope())
+{
+    await scope.ServiceProvider.GetRequiredService<FirstAdministrator>().CreateIfNoneAsync();
 }
 
 await app.RunAsync();
+return 0;
 
 /// <summary>Visible to the integration tests (WebApplicationFactory).</summary>
 public partial class Program;

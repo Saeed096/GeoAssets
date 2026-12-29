@@ -14,3 +14,4 @@ Code lives outside `docs/` (location decided in Design).
 | T-04 | [T-04-database-schema-and-boundary.md](T-04-database-schema-and-boundary.md) |
 | T-05 | [T-05-map-risk-spike.md](T-05-map-risk-spike.md) |
 | T-06 | [T-06-synthetic-data.md](T-06-synthetic-data.md) |
+| T-07 | [T-07-sign-in-and-access-control.md](T-07-sign-in-and-access-control.md) |

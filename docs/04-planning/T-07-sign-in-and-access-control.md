@@ -1,5 +1,5 @@
 # T-07 — Sign-in, roles, session and first administrator
-Status: Todo
+Status: Done (2026-12-28) · Notes: [T-07 implementation](../05-implementation/T-07-sign-in-and-access-control.md) · Tests: TC-19 to TC-25
 Features: F-01, F-13
 Decisions: D-013 → D-017, D-015
 Size: L · Week 2 · Depends on: T-02, T-03, T-04
@@ -26,13 +26,13 @@ Size: L · Week 2 · Depends on: T-02, T-03, T-04
 - **Rejected alternative.** Securing each page on its own. That is the usual source of accidental exposure.
 
 ## Done when
-- [ ] All F-01 acceptance criteria pass, including the language and AX criteria.
-- [ ] Automated tests cover:
+- [ ] All F-01 acceptance criteria pass, including the language and AX criteria. **Open:** AC-08, AC-09, AC-10 and AC-11 need the pages of T-08 to T-16, and AC-18 needs a person with a real phone and real zoom (T-18). The other 13 criteria pass.
+- [x] Automated tests cover:
   - username matching regardless of case, and case-sensitive passwords;
   - one general error message;
-  - a viewer refused on every admin page and endpoint;
+  - a viewer refused on every admin page and endpoint (on a stand-in page until T-08);
   - a deactivated user or role change taking effect on the next request;
   - rate limiting after repeated failures;
   - the idle timeout.
-- [ ] Logs show sign-in success and failure and refused actions, with no passwords.
-- [ ] A clean start creates exactly one administrator, who must change the password at first sign-in.
+- [x] Logs show sign-in success and failure and refused actions, with no passwords.
+- [x] A clean start creates exactly one administrator, who must change the password at first sign-in.

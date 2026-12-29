@@ -40,7 +40,7 @@ public sealed class StructuredLoggingTests(PostGisDatabase database)
         var client = app.CreateClient(new WebApplicationFactoryClientOptions { BaseAddress = new Uri("https://localhost") });
 
         // Start-up (migrations), a normal page, a missing page and the health check all write logs.
-        await client.GetAsync("/", TestContext.Current.CancellationToken);
+        await client.GetAsync("/sign-in", TestContext.Current.CancellationToken);
         await client.GetAsync("/does-not-exist", TestContext.Current.CancellationToken);
         await client.GetAsync("/health", TestContext.Current.CancellationToken);
 

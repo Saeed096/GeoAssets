@@ -1,7 +1,7 @@
 using GeoAssets.Web.Shared.Data;
 using GeoAssets.Web.Shared.Data.Entities;
+using GeoAssets.Web.Shared.Security;
 using GeoAssets.Web.Shared.Text;
-using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
 
 namespace GeoAssets.Web.Features.SyntheticData;
@@ -14,7 +14,6 @@ public sealed class SyntheticDataLoader(
     GeoAssetsDbContext db, IConfiguration configuration, IHostEnvironment environment, ILogger<SyntheticDataLoader> logger)
 {
     public const string Command = "load-synthetic-data";
-    public const string UserPrefix = "synthetic-";
     public const int AdministratorCount = 10;
     public const int ViewerCount = 40;
 
@@ -78,13 +77,12 @@ public sealed class SyntheticDataLoader(
 
     private async Task SaveUsersAsync(string? password, CancellationToken cancellationToken)
     {
-        var hasher = new PasswordHasher<User>();
-        var existing = await db.Users.Where(u => u.UsernameNormalized.StartsWith(UserPrefix))
+        var existing = await db.Users.Where(u => u.UsernameNormalized.StartsWith(User.SyntheticPrefix))
             .ToDictionaryAsync(u => u.UsernameNormalized, cancellationToken);
         for (var i = 1; i <= AdministratorCount + ViewerCount; i++)
         {
             var isAdministrator = i <= AdministratorCount;
-            var name = isAdministrator ? $"{UserPrefix}admin-{i:00}" : $"{UserPrefix}viewer-{i - AdministratorCount:00}";
+            var name = isAdministrator ? $"{User.SyntheticPrefix}admin-{i:00}" : $"{User.SyntheticPrefix}viewer-{i - AdministratorCount:00}";
             if (!existing.TryGetValue(name, out var user))
             {
                 user = new User { Username = name, PasswordHash = "", Role = UserRole.Viewer };
@@ -92,7 +90,7 @@ public sealed class SyntheticDataLoader(
             }
 
             user.Role = isAdministrator ? UserRole.Administrator : UserRole.Viewer;
-            user.PasswordHash = hasher.HashPassword(user, password ?? Guid.NewGuid().ToString());
+            user.PasswordHash = UserPasswords.Hash(password ?? Guid.NewGuid().ToString());
             user.IsActive = password is not null;
             user.MustChangePassword = false;
             user.SecurityStamp = Guid.NewGuid();

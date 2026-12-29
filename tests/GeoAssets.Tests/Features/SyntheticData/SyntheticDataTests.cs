@@ -120,7 +120,7 @@ public sealed class SyntheticDataTests(LoadedDatabase loaded) : IClassFixture<Lo
         Assert.Equal(0, await QueryAsync(db => db.Assets.CountAsync(a => !a.IsSynthetic, Cancel)));
         Assert.Equal(0, await QueryAsync(db => db.Assets.CountAsync(
             a => !a.Name.EndsWith(SyntheticAssets.ArabicMark) && !a.Name.EndsWith(SyntheticAssets.EnglishMark), Cancel)));
-        Assert.Equal(0, await QueryAsync(db => db.Users.CountAsync(u => !u.Username.StartsWith(SyntheticDataLoader.UserPrefix), Cancel)));
+        Assert.Equal(0, await QueryAsync(db => db.Users.CountAsync(u => !u.Username.StartsWith(User.SyntheticPrefix), Cancel)));
     }
 
     [Theory]

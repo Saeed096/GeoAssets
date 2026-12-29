@@ -1,0 +1,6 @@
+@inject SessionTimes Times
+@* On every page of a signed-in user (T-07): the sign-out form behind the sign-out button, and the idle-session warning. *@
+  <form id="sign-out-form" method="post" action="/sign-out" hidden>
+    @Html.AntiForgeryToken()
+  </form>
+  <script defer src="/js/session-timeout.js" data-timeout="@((int)Times.IdleTimeout.TotalSeconds)" data-warn="@((int)Times.WarnBefore.TotalSeconds)"></script>

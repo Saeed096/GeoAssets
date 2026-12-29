@@ -105,7 +105,7 @@ public sealed class MapCheckTests(MigratedDatabase data) : IClassFixture<Migrate
         deleted.MarkDeleted(DateTimeOffset.UtcNow);
         await data.SaveAsync(kept, deleted);
 
-        using var client = Development();
+        using var client = await DevelopmentAsync();
         var request = new HttpRequestMessage(HttpMethod.Get, MapCheckEndpoints.Path + "/points");
         request.Headers.AcceptEncoding.Add(new StringWithQualityHeaderValue("gzip"));
         using var response = await client.SendAsync(request, Cancel);
@@ -123,7 +123,7 @@ public sealed class MapCheckTests(MigratedDatabase data) : IClassFixture<Migrate
     [Fact]
     public async Task TC16_Boundary_is_the_one_the_location_check_uses()
     {
-        using var client = Development();
+        using var client = await DevelopmentAsync();
 
         using var json = JsonDocument.Parse(await client.GetStringAsync(MapCheckEndpoints.Path + "/boundary", Cancel));
 
@@ -134,7 +134,7 @@ public sealed class MapCheckTests(MigratedDatabase data) : IClassFixture<Migrate
     public async Task TC16_Basemap_is_read_in_parts()
     {
         await File.WriteAllBytesAsync(_basemap, [0, 1, 2, 3, 4, 5, 6, 7, 8, 9], Cancel);
-        using var client = Development();
+        using var client = await DevelopmentAsync();
         var request = new HttpRequestMessage(HttpMethod.Get, MapCheckEndpoints.Path + "/basemap.pmtiles");
         request.Headers.Range = new RangeHeaderValue(2, 5);
 
@@ -149,8 +149,8 @@ public sealed class MapCheckTests(MigratedDatabase data) : IClassFixture<Migrate
     [InlineData("en", "Interactive asset map", "Good")]
     public async Task TC16_Page_texts_and_legend_follow_the_language(string language, string mapName, string status)
     {
-        using var client = Development();
-        client.DefaultRequestHeaders.Add("Cookie", "lang=" + language);
+        using var client = await DevelopmentAsync();
+        (await client.PostFormAsync("/language", await client.GetPageAsync("/"), ("language", language), ("returnUrl", "/"))).Dispose();
 
         var html = WebUtility.HtmlDecode(await client.GetStringAsync(MapCheckEndpoints.Path, Cancel));
 
@@ -159,9 +159,9 @@ public sealed class MapCheckTests(MigratedDatabase data) : IClassFixture<Migrate
         Assert.DoesNotContain("DevMap.", html);
     }
 
-    private HttpClient Development() => data.App
+    private Task<HttpClient> DevelopmentAsync() => data.App
         .WithWebHostBuilder(builder => builder.UseEnvironment("Development").UseSetting(MapCheckEndpoints.BasemapFileSetting, _basemap))
-        .CreateClient(new WebApplicationFactoryClientOptions { BaseAddress = new Uri("https://localhost") });
+        .SignedInAsync(UserRole.Viewer);
 
     public void Dispose() => File.Delete(_basemap);
 }

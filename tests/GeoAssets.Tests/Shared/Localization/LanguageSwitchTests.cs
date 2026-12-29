@@ -1,7 +1,7 @@
 using System.Net;
 using System.Text.RegularExpressions;
 using GeoAssets.Tests.Infrastructure;
-using Microsoft.AspNetCore.Mvc.Testing;
+using GeoAssets.Web.Shared.Data.Entities;
 
 namespace GeoAssets.Tests.Shared.Localization;
 
@@ -13,8 +13,6 @@ namespace GeoAssets.Tests.Shared.Localization;
 [Trait("TC", "TC-07")]
 public sealed partial class LanguageSwitchTests(PostGisDatabase database) : IAsyncLifetime
 {
-    private const string AdminName = "سارة العتيبي";
-
     private GeoAssetsAppFactory _app = null!;
 
     public async ValueTask InitializeAsync() => _app = await GeoAssetsAppFactory.CreateAsync(database);
@@ -25,7 +23,7 @@ public sealed partial class LanguageSwitchTests(PostGisDatabase database) : IAsy
     public async Task TC07_First_visit_is_Arabic_whatever_the_browser_or_address_asks()
     {
         var client = Guest();
-        using var request = new HttpRequestMessage(HttpMethod.Get, "/?culture=en&ui-culture=en");
+        using var request = new HttpRequestMessage(HttpMethod.Get, "/session-ended?culture=en&ui-culture=en");
         request.Headers.Add("Accept-Language", "en-US,en;q=0.9");
 
         var html = await ReadOkAsync(await client.SendAsync(request, Ct));
@@ -37,7 +35,7 @@ public sealed partial class LanguageSwitchTests(PostGisDatabase database) : IAsy
     [Fact]
     public async Task TC07_Switch_sets_a_one_year_cookie_and_returns_to_the_same_page()
     {
-        var client = Guest();
+        var client = await _app.SignedInAsync(UserRole.Viewer);
         var page = await ReadOkAsync(await client.GetAsync("/?page=2&q=%D8%A3%D8%B5%D9%84", Ct));
         Assert.Contains("name=\"returnUrl\" value=\"/?page=2&amp;q=%D8%A3%D8%B5%D9%84\"", page);
 
@@ -61,33 +59,26 @@ public sealed partial class LanguageSwitchTests(PostGisDatabase database) : IAsy
     [Fact]
     public async Task TC07_The_choice_belongs_to_the_device_before_and_after_sign_in()
     {
-        // Chosen as a guest, then used signed in: the cookie is not tied to the account (BR-21, D-014).
-        var guest = Guest();
-        var switched = await PostSwitchAsync(guest, await ReadOkAsync(await guest.GetAsync("/", Ct)), "en", "/");
-        var cookie = switched.Headers.GetValues("Set-Cookie").Single(c => c.StartsWith("lang=", StringComparison.Ordinal)).Split(';')[0];
+        // One browser, with real sign-in and sign-out: the cookie is not tied to the account (BR-21, D-014).
+        var user = await _app.AddUserAsync(UserRole.Administrator);
+        var browser = Guest();
+        (await PostSwitchAsync(browser, await browser.GetPageAsync("/sign-in"), "en", "/sign-in")).Dispose();
 
-        var signedIn = TestShellUser.CreateClient(_app, AdminName, "Admin");
-        using var request = new HttpRequestMessage(HttpMethod.Get, "/");
-        request.Headers.Add("Cookie", cookie);
-        var html = await ReadOkAsync(await signedIn.SendAsync(request, Ct));
-        Assert.Matches("<html lang=\"en\" dir=\"ltr\"[ >]", html);
-        Assert.Contains("Administrator", html);
+        (await browser.SignInAsync(user.Username)).Dispose();
+        var home = await browser.GetPageAsync("/");
+        Assert.Matches("<html lang=\"en\" dir=\"ltr\"[ >]", home);
+        Assert.Contains("Administrator", home);
 
-        // Chosen signed in (this client follows the 303 and keeps the cookie), then used as a guest after sign-out.
-        var adminClient = TestShellUser.CreateClient(_app, AdminName, "Admin");
-        var afterSwitch = await ReadOkAsync(await PostSwitchAsync(adminClient, await ReadOkAsync(await adminClient.GetAsync("/", Ct)), "en", "/"));
-        Assert.Matches("<html lang=\"en\" dir=\"ltr\"[ >]", afterSwitch);
-        Assert.Contains("Administrator", afterSwitch);
-        using var guestRequest = new HttpRequestMessage(HttpMethod.Get, "/");
-        guestRequest.Headers.Add("Cookie", cookie);
-        Assert.Matches("<html lang=\"en\" dir=\"ltr\"[ >]", await ReadOkAsync(await Guest().SendAsync(guestRequest, Ct)));
+        (await PostSwitchAsync(browser, home, "ar", "/")).Dispose();
+        (await browser.PostFormAsync("/sign-out", await browser.GetPageAsync("/"))).Dispose();
+        Assert.Matches("<html lang=\"ar\" dir=\"rtl\"[ >]", await browser.GetPageAsync("/sign-in"));
     }
 
     [Fact]
     public async Task TC07_Switch_without_the_antiforgery_token_is_refused()
     {
         var client = Guest();
-        await client.GetAsync("/", Ct);
+        await client.GetPageAsync("/sign-in");
 
         var response = await client.PostAsync("/language", new FormUrlEncodedContent(new Dictionary<string, string>
         {
@@ -109,7 +100,7 @@ public sealed partial class LanguageSwitchTests(PostGisDatabase database) : IAsy
     public async Task TC07_Switch_only_returns_to_a_page_of_this_site(string returnUrl, string expected)
     {
         var client = Guest();
-        var response = await PostSwitchAsync(client, await ReadOkAsync(await client.GetAsync("/", Ct)), "en", returnUrl);
+        var response = await PostSwitchAsync(client, await client.GetPageAsync("/sign-in"), "en", returnUrl);
 
         Assert.Equal(HttpStatusCode.SeeOther, response.StatusCode);
         Assert.Equal(expected, response.Headers.Location?.OriginalString);
@@ -119,7 +110,7 @@ public sealed partial class LanguageSwitchTests(PostGisDatabase database) : IAsy
     public async Task TC07_Unknown_language_is_refused()
     {
         var client = Guest();
-        var response = await PostSwitchAsync(client, await ReadOkAsync(await client.GetAsync("/", Ct)), "fr", "/");
+        var response = await PostSwitchAsync(client, await client.GetPageAsync("/sign-in"), "fr", "/");
 
         Assert.Equal(HttpStatusCode.BadRequest, response.StatusCode);
     }
@@ -127,7 +118,7 @@ public sealed partial class LanguageSwitchTests(PostGisDatabase database) : IAsy
     [Fact]
     public async Task TC07_Switch_is_an_NDS_main_nav_button_that_names_the_other_language_in_its_own_script()
     {
-        var html = await ReadOkAsync(await Guest().GetAsync("/", Ct));
+        var html = await Guest().GetPageAsync("/session-ended");
         var item = MarkupSkeleton.Element(html, "<li class=\"nds-nav-item nds-icon-only\" id=\"nav-language\">", "li");
 
         // NDS canon #mainnav-language (design-system/ui-shell/main-nav.md) with a button for the form post:
@@ -159,8 +150,7 @@ public sealed partial class LanguageSwitchTests(PostGisDatabase database) : IAsy
     private static CancellationToken Ct => TestContext.Current.CancellationToken;
 
     /// <summary>An HTTPS guest client that keeps cookies and does not follow redirects.</summary>
-    private HttpClient Guest() =>
-        _app.CreateClient(new WebApplicationFactoryClientOptions { BaseAddress = new Uri("https://localhost"), AllowAutoRedirect = false });
+    private HttpClient Guest() => _app.Browser();
 
     private static async Task<string> ReadOkAsync(HttpResponseMessage response)
     {

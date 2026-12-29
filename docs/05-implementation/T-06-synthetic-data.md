@@ -41,7 +41,7 @@ Two points in the task text are done in another way:
 
 ## Follow-ups for later tasks (not done here)
 - **T-05:** look at Jeddah, Yanbu, Jubail, Dammam and Jazan on the basemap.
-- **T-07:** if this command ran with a password before the first administrator was set up, the first start finds active synthetic administrators. The "no administrator yet" check should ignore accounts that start with `synthetic-`.
+- **T-07 (done):** if this command ran with a password before the first administrator was set up, the first start finds active synthetic administrators. The "no administrator yet" check should ignore accounts that start with `synthetic-`.
 - **T-08:** the last-administrator rule (BR-15) counts active synthetic administrators too.
 - **T-11, T-12:** read and write photos in `Photos:Folder`.
 - **T-13:** at exactly 10 m, floating-point rounding (less than a nanometre) can put the distance just over 10. The prepared pair is placed where this does not happen. The query should allow a tiny margin, for example 1 mm.

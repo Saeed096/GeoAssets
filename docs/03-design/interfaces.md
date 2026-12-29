@@ -11,6 +11,8 @@ Policies: **Anon** = no sign-in needed; **SignedIn** = any active user; **Admin*
 | `/sign-out` | POST | SignedIn | (header menu) | F-01 |
 | `/language` | POST | Anon | (header switch) | F-11 (D-014) |
 | `/session-ended` | GET | Anon | `session-ended.html` | F-13 |
+| `/change-password` (forced, after a one-time password) | GET, POST | Signed in with a one-time password | `change-password.html` | F-01, F-13 (D-017, T-07) |
+| `/Error` | any | Anon | — | F-13 (T-02) |
 | `/access-denied` | GET | SignedIn | `access-denied.html` | F-01, F-13 |
 | `/` (dashboard) | GET | SignedIn | `dashboard.html` | F-10 |
 | `/assets` (list + map, filters in the address) | GET | SignedIn | `assets.html`, `assets-empty.html` | F-08, F-09 |
@@ -35,6 +37,8 @@ Filter parameters on `/assets` (same names on the points endpoint, BR-11):
 ## 2. JSON and file endpoints
 | Address | Method | Policy | Returns | Features |
 |---|---|---|---|---|
+| `/session/keep-alive` | POST | SignedIn | 204. Renews the 30 minutes for "Stay signed in" (T-07) | F-13 |
+| `/health` | GET | SignedIn | `Healthy` or `Unhealthy`, no details (T-01, T-07) | F-13 |
 | `/api/assets/points?{filters}` | GET | SignedIn | GeoJSON `FeatureCollection`. Each feature holds the point plus `n` (asset number) and `s` (status) only, to keep it small. Gzip. | F-08, F-09, F-14 |
 | `/api/assets/check-location` | POST | Admin | Body: `{ lat, lng, categoryId, assetNumber? }`. Answer: `{ insideKingdom, nearby: [{ number, name, status, distanceM }] }` | F-04, F-05, F-07 |
 | `/photos/{assetNumber}` | GET | SignedIn | The asset's photo, after a permission check. It is not a public file (D-012). | F-08 |

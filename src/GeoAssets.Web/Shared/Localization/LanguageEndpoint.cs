@@ -31,7 +31,7 @@ public static class LanguageEndpoint
             LanguageCookie.Append(context.Response, language);
             // 303: the browser follows with a GET, so a reload does not post again.
             return new SeeOther(SafeReturnUrl(form.ReturnUrl));
-        });
+        }).AllowAnonymous();
         return app;
     }
 

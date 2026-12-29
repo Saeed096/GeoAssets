@@ -11,6 +11,8 @@ Automated (`dotnet test -- --filter-trait "TC=TC-16"`; Docker must be running).
 3. The basemap file is read in parts.
 4. Page texts and legend follow the language.
 
+Since T-07 the page and its data need sign-in.
+
 Manual, on `/dev/map-check` with the synthetic data:
 
 5. The whole Kingdom is shown, with counts that group close assets. Zoomed in, each status has its own marker sign.
@@ -25,3 +27,4 @@ Manual, on `/dev/map-check` with the synthetic data:
 | 2026-12-28 | 7486d3b + T-05 working tree · steps 1–4 | Pass | — |
 | 2026-12-28 | 7486d3b + T-05 working tree · steps 5–8, Edge 159 driven by a script, pictures looked at by Claude. Land border within 6 m. The numbers and the remarks (sea border, Jubail basins, names) are in the [T-05 notes](../05-implementation/T-05-map-risk-spike.md) | Pass | — |
 | 2026-12-28 | 7486d3b + T-05 working tree · step 9 (Kingdom, Gulf, Gulf of Aqaba and Riyadh views in Arabic; Kingdom and Gulf views in English), pictures looked at by Claude | Pass | — |
+| 2026-12-28 | 00c3840 + T-07 working tree · automated steps after real sign-in (215 of 215 pass) | Pass | — |

@@ -1,0 +1,7 @@
+@* The hidden form behind every language switch button (form="language-form"; D-014, _LanguageSwitch.cshtml). *@
+@{ var returnUrl = Context.Request.Path.ToString() + Context.Request.QueryString.ToString(); }
+              <form id="language-form" method="post" action="/language" hidden>
+                <input type="hidden" name="language" value="@T["Shell.OtherLanguageCode"]">
+                <input type="hidden" name="returnUrl" value="@(string.IsNullOrEmpty(returnUrl) ? "/" : returnUrl)">
+                @Html.AntiForgeryToken()
+              </form>

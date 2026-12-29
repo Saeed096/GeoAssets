@@ -2,6 +2,7 @@ using System.Net;
 using System.Security.Cryptography;
 using System.Text;
 using GeoAssets.Tests.Infrastructure;
+using GeoAssets.Web.Shared.Data.Entities;
 using Microsoft.AspNetCore.Mvc.Testing;
 
 namespace GeoAssets.Tests.Shared.Layout;
@@ -82,9 +83,7 @@ public sealed class NdsAssetsTests(PostGisDatabase database) : IAsyncLifetime
     [Fact]
     public async Task TC04_Every_page_loads_nds_css_and_the_main_bundle()
     {
-        var client = _app.CreateClient(new WebApplicationFactoryClientOptions { BaseAddress = new Uri("https://localhost") });
-
-        var html = await client.GetStringAsync("/", TestContext.Current.CancellationToken);
+        var html = await (await _app.SignedInAsync(UserRole.Viewer)).GetPageAsync("/");
 
         Assert.Contains("<link rel=\"stylesheet\" href=\"/lib/nds/css/nds.css\">", html);
         Assert.Contains("<script defer src=\"/lib/nds/js/nds-main.min.js\"></script>", html);
@@ -93,9 +92,10 @@ public sealed class NdsAssetsTests(PostGisDatabase database) : IAsyncLifetime
         Assert.DoesNotContain("data-nds-i18n", html);
         Assert.Contains("data-cookies-no-auto-open", html);
         // Only external scripts: NDS's main bundle and, since T-03, the language-switch helper (D-014).
+        // Since T-07, signed-in pages also load the idle-session warning.
         // No inline script, no prototype toggle script.
         Assert.Equal(
-            ["<script defer src=\"/lib/nds/js/nds-main.min.js\">", "<script defer src=\"/js/language-switch.js\">"],
+            ["<script defer src=\"/lib/nds/js/nds-main.min.js\">", "<script defer src=\"/js/language-switch.js\">", "<script defer src=\"/js/session-timeout.js\" data-timeout=\"1800\" data-warn=\"300\">"],
             System.Text.RegularExpressions.Regex.Matches(html, "<script[^>]*>").Select(m => m.Value));
     }
 

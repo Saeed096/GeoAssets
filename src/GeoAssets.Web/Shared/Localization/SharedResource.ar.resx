@@ -106,4 +106,32 @@
   <data name="DevMap.Results" xml:space="preserve"><value>نتائج القياس</value></data>
   <data name="DevMap.Running" xml:space="preserve"><value>جارٍ القياس، لا تلمس الشاشة:</value></data>
   <data name="DevMap.Done" xml:space="preserve"><value>انتهى القياس.</value></data>
+  <data name="SignIn.Title" xml:space="preserve"><value>تسجيل الدخول</value></data>
+  <data name="SignIn.Description" xml:space="preserve"><value>أدخل اسم المستخدم وكلمة المرور التي أعطاك إياها مدير النظام.</value></data>
+  <data name="SignIn.Username" xml:space="preserve"><value>اسم المستخدم</value></data>
+  <data name="SignIn.Password" xml:space="preserve"><value>كلمة المرور</value></data>
+  <data name="SignIn.PasswordHint" xml:space="preserve"><value>الأحرف الكبيرة والصغيرة مختلفة.</value></data>
+  <data name="SignIn.Submit" xml:space="preserve"><value>دخول</value></data>
+  <data name="SignIn.Forgot" xml:space="preserve"><value>نسيت كلمة المرور؟ اطلب من مدير النظام إعادة تعيينها.</value></data>
+  <data name="SignIn.Wrong" xml:space="preserve"><value>اسم المستخدم أو كلمة المرور غير صحيحة. تحقق منهما وحاول مرة أخرى.</value></data>
+  <data name="SignIn.Deactivated" xml:space="preserve"><value>هذا الحساب موقوف. تواصل مع مدير النظام.</value></data>
+  <data name="SignIn.TooManyAttempts" xml:space="preserve"><value>محاولات خاطئة كثيرة. انتظر بضع دقائق ثم حاول مرة أخرى.</value></data>
+  <data name="ChangePassword.Title" xml:space="preserve"><value>تعيين كلمة مرور جديدة</value></data>
+  <data name="ChangePassword.Description" xml:space="preserve"><value>كلمة المرور الحالية مؤقتة. اختر كلمة مرور جديدة لا يعرفها غيرك للمتابعة.</value></data>
+  <data name="ChangePassword.New" xml:space="preserve"><value>كلمة المرور الجديدة</value></data>
+  <data name="ChangePassword.Repeat" xml:space="preserve"><value>تكرار كلمة المرور الجديدة</value></data>
+  <data name="ChangePassword.RuleLength" xml:space="preserve"><value>8 أحرف على الأقل</value></data>
+  <data name="ChangePassword.RuleMatch" xml:space="preserve"><value>مطابقة لكلمة المرور الجديدة</value></data>
+  <data name="ChangePassword.Length" xml:space="preserve"><value>اكتب كلمة مرور من {2} إلى {1} حرفًا.</value></data>
+  <data name="ChangePassword.Mismatch" xml:space="preserve"><value>كلمتا المرور غير متطابقتين.</value></data>
+  <data name="ChangePassword.SameAsOld" xml:space="preserve"><value>اختر كلمة مرور مختلفة عن الحالية.</value></data>
+  <data name="ChangePassword.Submit" xml:space="preserve"><value>حفظ كلمة المرور والمتابعة</value></data>
+  <data name="AccessDenied.Title" xml:space="preserve"><value>لا تملك صلاحية</value></data>
+  <data name="AccessDenied.Heading" xml:space="preserve"><value>لا تملك صلاحية فتح هذه الصفحة</value></data>
+  <data name="AccessDenied.Description" xml:space="preserve"><value>هذه الصفحة لمديري النظام فقط، ولم يتغير أي شيء. إذا كنت تحتاج هذه الصلاحية فاطلبها من مدير النظام.</value></data>
+  <data name="AccessDenied.Next" xml:space="preserve"><value>الذهاب إلى لوحة المؤشرات</value></data>
+  <data name="SessionEnded.Title" xml:space="preserve"><value>انتهت الجلسة</value></data>
+  <data name="SessionEnded.Heading" xml:space="preserve"><value>انتهت جلستك</value></data>
+  <data name="SessionEnded.Description" xml:space="preserve"><value>سُجّل خروجك لعدم وجود نشاط لفترة. سجّل الدخول مرة أخرى للمتابعة. التغييرات التي لم تحفظها لم تُحفظ.</value></data>
+  <data name="SessionEnded.Next" xml:space="preserve"><value>تسجيل الدخول مرة أخرى</value></data>
 </root>

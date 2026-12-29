@@ -5,7 +5,7 @@ Languages / devices: AR + EN · computer (Chromium)
 Why partial: F-11.AC-02 is proved on the Development sample form; each later form (asset form, filtered list, sign-in) is rechecked in its own task and in T-17. F-11.AC-05: the server and NDS validation messages of the sample form only.
 
 ## Steps and expected result
-Run the app in Development as an administrator (see the T-02 notes; `DevelopmentShell__Role=admin`), open `/dev/language-check`.
+Run the app in Development as an administrator (since T-07 with a real sign-in, see the T-07 notes), open `/dev/language-check`.
 1. Type an asset name (Arabic), notes (Arabic and English), choose a category, choose the status "تالف", tick the checkbox, type a password, scroll down. Tab to the language switch and press Enter. Expected: the page is English (`lang="en" dir="ltr"`), at the same address and scroll position; name, notes, category, status and checkbox are as typed; the password is empty (never saved); our session-storage entry is removed after use.
 2. Keyboard: on `/`, Tab from the top. Expected: skip link, brand, then the language switch, with a visible outline; Space or Enter switches the language (AX-4, AX-5).
 3. Submit the form empty. Expected: the NDS browser check shows its own "هذا الحقل مطلوب" in Arabic and "This field is required" in English (NDS words, D-026). Switch after the error: the typed notes are kept.

@@ -15,18 +15,11 @@
 @{
     var culture = CultureInfo.CurrentUICulture;
     var shellUser = ShellUser.From(User);
-    var pageTitle = ViewData["Title"] as string;
-    var title = string.IsNullOrEmpty(pageTitle) ? T["Shell.AppName"].Value : string.Format(culture, T["Shell.TitleFormat"].Value, pageTitle);
 }
 <!DOCTYPE html>
 <html lang="@culture.TwoLetterISOLanguageName" dir="@(culture.TextInfo.IsRightToLeft ? "rtl" : "ltr")" data-cookies-no-auto-open>
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>@title</title>
-  <link rel="stylesheet" href="/lib/nds/css/nds.css">
-  <script defer src="/lib/nds/js/nds-main.min.js"></script>
-  <script defer src="/js/language-switch.js"></script>
+<partial name="/Shared/Layout/_Head.cshtml" />
 </head>
 <body>
   <a class="nds-skip-link" href="#main-content">@T["Shell.SkipLink"]</a>
@@ -41,6 +34,7 @@
       </div>
     </div>
   </main>
+  <partial name="/Shared/Layout/_SessionForms.cshtml" />
 }
 else
 {

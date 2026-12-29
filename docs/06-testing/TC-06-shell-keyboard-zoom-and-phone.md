@@ -5,7 +5,7 @@ Languages / devices: AR + EN · computer (1280 × 800), 200 % zoom (640 × 400 C
 Why partial: these criteria cover every screen and function; T-02 checks the shell (header, menus, skip link) and the NDS modal and tabs on the development check page. T-18 repeats this for every screen, on a real phone.
 
 ## Steps and expected result
-Run the app in Development as an administrator (`ASPNETCORE_ENVIRONMENT=Development`, `DevelopmentShell__Role=admin`, see the T-02 notes). Use the keyboard only.
+Run the app in Development as an administrator (`ASPNETCORE_ENVIRONMENT=Development`; since T-07 with a real sign-in, see the T-07 notes). Use the keyboard only.
 1. Skip link: on `/`, the first Tab shows "انتقل إلى المحتوى الرئيسي" with a visible outline; Enter moves to `#main-content`; on `/dev/nds-check` the next Tab lands on the first control in the content.
 2. User menu (computer): Tab to the user button, Enter opens the menu (`aria-expanded="true"`), Tab reaches "تسجيل الخروج" with a visible outline, Escape closes it and focus returns to the button.
 3. Modal (`/dev/nds-check`): Enter on "فتح النافذة" opens the dialog with focus on its close button; Tab cycles inside the dialog only; Escape closes it and focus returns to "فتح النافذة".

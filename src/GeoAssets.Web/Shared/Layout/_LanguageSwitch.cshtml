@@ -8,15 +8,8 @@
     the #fragment and saves unsaved form values in session storage before the post (F-11.AC-02).
   - Works without JavaScript as a plain form post; the antiforgery token is checked on POST /language.
 *@
-@{
-    var other = T["Shell.OtherLanguageCode"].Value;
-    var returnUrl = Context.Request.Path.ToString() + Context.Request.QueryString.ToString();
-}
+@{ var other = T["Shell.OtherLanguageCode"].Value; }
             <li class="nds-nav-item nds-icon-only" id="nav-language">
               <button type="submit" form="language-form" class="nds-nav-link nds-btn nds-subtle nds-indicator" title="@T["Shell.OtherLanguageName"]" lang="@other"><i class="nds-icon nds-hgi-translation" aria-hidden="true"></i><span class="nds-label" data-hidden="sm md sr">@T["Shell.OtherLanguageName"]</span></button>
-              <form id="language-form" method="post" action="/language" hidden>
-                <input type="hidden" name="language" value="@other">
-                <input type="hidden" name="returnUrl" value="@(string.IsNullOrEmpty(returnUrl) ? "/" : returnUrl)">
-                @Html.AntiForgeryToken()
-              </form>
+<partial name="/Shared/Layout/_LanguageForm.cshtml" />
             </li>

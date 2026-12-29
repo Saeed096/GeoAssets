@@ -1,7 +1,7 @@
 using System.Net;
 using System.Text.RegularExpressions;
 using GeoAssets.Tests.Infrastructure;
-using Microsoft.AspNetCore.Mvc.Testing;
+using GeoAssets.Web.Shared.Data.Entities;
 
 namespace GeoAssets.Tests.Shared.Layout;
 
@@ -26,7 +26,7 @@ public sealed partial class LayoutShellTests(PostGisDatabase database) : IAsyncL
     [Fact]
     public async Task TC03_Guest_header_matches_the_prototype_partial()
     {
-        var html = await GetAsync(GuestClient(), "/");
+        var html = await GetAsync(_app.Browser(), "/session-ended");
         var prototype = await File.ReadAllTextAsync(Path.Combine(Ui, "partials", "header-guest.html"), TestContext.Current.CancellationToken);
 
         AssertSameStructure(WithoutLanguageSwitch(prototype), Header(html));
@@ -36,10 +36,10 @@ public sealed partial class LayoutShellTests(PostGisDatabase database) : IAsyncL
     [Fact]
     public async Task TC03_Administrator_header_and_side_menu_match_the_prototype()
     {
-        var html = await GetAsync(TestShellUser.CreateClient(_app, AdminName, "Admin"), "/");
+        var html = await GetAsync(await _app.SignedInAsync(UserRole.Administrator, AdminName), "/");
         var screen = await File.ReadAllTextAsync(Path.Combine(Ui, "dashboard.html"), TestContext.Current.CancellationToken);
 
-        AssertSameStructure(WithoutLanguageSwitch(MarkupSkeleton.PrototypePartial(screen, "site-header-admin")), Header(html));
+        AssertSameStructure(WithoutLanguageSwitch(WithSignOutButton(MarkupSkeleton.PrototypePartial(screen, "site-header-admin"))), Header(html));
         AssertSameStructure(MarkupSkeleton.PrototypePartial(screen, "side-menu-admin"), SideMenu(html));
         Assert.Contains($"<span class=\"nds-persona-role nds-truncate\">مدير النظام</span>", html);
     }
@@ -47,10 +47,10 @@ public sealed partial class LayoutShellTests(PostGisDatabase database) : IAsyncL
     [Fact]
     public async Task TC03_Viewer_header_and_side_menu_match_the_prototype()
     {
-        var html = await GetAsync(TestShellUser.CreateClient(_app, ViewerName, "Viewer"), "/");
+        var html = await GetAsync(await _app.SignedInAsync(UserRole.Viewer, ViewerName), "/");
         var screen = await File.ReadAllTextAsync(Path.Combine(Ui, "asset-details-viewer.html"), TestContext.Current.CancellationToken);
 
-        AssertSameStructure(WithoutLanguageSwitch(MarkupSkeleton.PrototypePartial(screen, "site-header-viewer")), Header(html));
+        AssertSameStructure(WithoutLanguageSwitch(WithSignOutButton(MarkupSkeleton.PrototypePartial(screen, "site-header-viewer"))), Header(html));
         AssertSameStructure(MarkupSkeleton.PrototypePartial(screen, "side-menu-viewer"), SideMenu(html));
         Assert.Contains($"<span class=\"nds-persona-role nds-truncate\">مشاهد</span>", html);
     }
@@ -58,8 +58,8 @@ public sealed partial class LayoutShellTests(PostGisDatabase database) : IAsyncL
     [Fact]
     public async Task TC03_Viewer_menu_has_no_register_categories_or_users_items()
     {
-        var viewer = SideMenu(await GetAsync(TestShellUser.CreateClient(_app, ViewerName, "Viewer"), "/"));
-        var admin = SideMenu(await GetAsync(TestShellUser.CreateClient(_app, AdminName, "Admin"), "/"));
+        var viewer = SideMenu(await GetAsync(await _app.SignedInAsync(UserRole.Viewer, ViewerName), "/"));
+        var admin = SideMenu(await GetAsync(await _app.SignedInAsync(UserRole.Administrator, AdminName), "/"));
 
         string[] adminOnly = ["href=\"/assets/register\"", "href=\"/categories\"", "href=\"/users\""];
         Assert.All(adminOnly, link => Assert.Contains(link, admin));
@@ -71,7 +71,7 @@ public sealed partial class LayoutShellTests(PostGisDatabase database) : IAsyncL
     [Fact]
     public async Task TC03_Arabic_is_the_default_and_right_to_left()
     {
-        var html = await GetAsync(TestShellUser.CreateClient(_app, AdminName, "Admin"), "/");
+        var html = await GetAsync(await _app.SignedInAsync(UserRole.Administrator, AdminName), "/");
 
         Assert.Matches("<html lang=\"ar\" dir=\"rtl\"[ >]", html);
         Assert.Contains("<title>الرئيسية — جيو أصول</title>", html);
@@ -82,7 +82,7 @@ public sealed partial class LayoutShellTests(PostGisDatabase database) : IAsyncL
     [Fact]
     public async Task TC03_English_is_left_to_right_with_every_shell_text_in_English()
     {
-        var html = await GetAsync(TestShellUser.CreateClient(_app, AdminName, "Admin"), "/", language: "en");
+        var html = await GetAsync(await _app.SignedInAsync(UserRole.Administrator, AdminName), "/", language: "en");
 
         Assert.Matches("<html lang=\"en\" dir=\"ltr\"[ >]", html);
         Assert.Contains("<title>Home — GeoAssets</title>", html);
@@ -98,8 +98,8 @@ public sealed partial class LayoutShellTests(PostGisDatabase database) : IAsyncL
     [Fact]
     public async Task TC03_Language_switch_names_the_other_language_in_its_own_script()
     {
-        var arabic = await GetAsync(GuestClient(), "/");
-        var english = await GetAsync(GuestClient(), "/", language: "en");
+        var arabic = await GetAsync(_app.Browser(), "/session-ended");
+        var english = await GetAsync(_app.Browser(), "/session-ended", language: "en");
 
         // T-03: a form post (D-014) instead of the T-02 ?culture= link; the markup of the button is in TC-07.
         Assert.Contains("<button type=\"submit\" form=\"language-form\" class=\"nds-nav-link nds-btn nds-subtle nds-indicator\" title=\"English\" lang=\"en\">", arabic);
@@ -111,16 +111,13 @@ public sealed partial class LayoutShellTests(PostGisDatabase database) : IAsyncL
     [Fact]
     public async Task TC03_Every_page_has_one_skip_link_to_the_main_content()
     {
-        var html = await GetAsync(TestShellUser.CreateClient(_app, AdminName, "Admin"), "/");
+        var html = await GetAsync(await _app.SignedInAsync(UserRole.Administrator, AdminName), "/");
 
         Assert.StartsWith("<a class=\"nds-skip-link\" href=\"#main-content\">", Regex.Match(html, "<body>\\s*(<a[^>]*>)").Groups[1].Value);
         Assert.Single(Regex.Matches(html, "id=\"main-content\""));
         Assert.Contains("<div class=\"nds-content\" id=\"main-content\">", html);
         Assert.Single(Regex.Matches(html, "<h1[ >]"));
     }
-
-    private HttpClient GuestClient() =>
-        _app.CreateClient(new WebApplicationFactoryClientOptions { BaseAddress = new Uri("https://localhost") });
 
     /// <summary>GET <paramref name="path"/>; <paramref name="language"/> sends the language cookie of D-014.</summary>
     private static async Task<string> GetAsync(HttpClient client, string path, string? language = null)
@@ -154,6 +151,14 @@ public sealed partial class LayoutShellTests(PostGisDatabase database) : IAsyncL
     /// </summary>
     private static string WithoutLanguageSwitch(string header) =>
         header.Replace(MarkupSkeleton.Element(header, "<li class=\"nds-nav-item nds-icon-only\" id=\"nav-language\">", "li"), "", StringComparison.Ordinal);
+
+    /// <summary>The prototype signs out with a link; the app posts a form (T-07), so the same item is a button.</summary>
+    private static string WithSignOutButton(string header)
+    {
+        var link = MarkupSkeleton.Element(header, "<a href=\"sign-in.html\"", "a");
+        var button = link.Replace("<a href=\"sign-in.html\"", "<button type=\"submit\"", StringComparison.Ordinal).Replace("</a>", "</button>", StringComparison.Ordinal);
+        return header.Replace(link, button, StringComparison.Ordinal);
+    }
 
     private static string SideMenu(string html) => MarkupSkeleton.Element(html, "<aside class=\"nds-sidemenu\"", "aside");
 

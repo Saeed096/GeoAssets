@@ -1,6 +1,7 @@
 @page
+@attribute [Authorize(Policy = Policies.SignedIn)]
 @*
-  Home page in the NDS layout shell (T-02). Sign-in (T-07) and the dashboard (T-16) take over this route later.
+  Home page in the NDS layout shell (T-02). The dashboard (T-16) takes over this route later.
   Hero section markup as in docs/03-design/ui/dashboard.html.
 *@
 @{ ViewData["Title"] = T["Home.Title"].Value; }
