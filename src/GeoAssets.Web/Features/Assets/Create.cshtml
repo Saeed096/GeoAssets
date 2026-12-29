@@ -1,9 +1,9 @@
 @page "/assets/new"
 @model CreateModel
 @*
-  Register an asset (T-12; F-04, F-11, F-12). Prototype: docs/03-design/ui/asset-register.html; refused form: components.html, "Asset form".
+  Register an asset (T-12, T-13; F-04, F-07, F-11, F-12). Prototypes: docs/03-design/ui/asset-register.html, nearby-warning.html;
+  refused form: components.html, "Asset form".
   js/asset-form.js picks the location, checks it live and holds the photo; the save checks everything again.
-  Not here yet: the warning about assets nearby (T-13).
 *@
 @{
     ViewData["Title"] = T["Menu.RegisterAsset"].Value;
@@ -145,6 +145,10 @@
                       </div>
                     </div>
                     <div id="location-outside" hidden><partial name="_Alert" model='("error", T["Register.LocationOutside"].Value)' /></div>
+                    <div id="nearby-live" hidden>
+                      <partial name="_Alert" model='("warning", T["Nearby.Live"].Value)' />
+                      <partial name="_NearbyTable" model="Array.Empty<NearbyAsset>()" />
+                    </div>
                     <div class="nds-form-footer">
                       <div data-feedback-target><partial name="_FieldError" model='("asset-location", locationError)' /></div>
                       <span class="nds-feedback nds-outline" data-status="neutral" data-permanent id="location-hint">
@@ -207,6 +211,7 @@
                   </button>
                 </div>
               </form>
+              <partial name="_NearbyDialog" model="Model.Nearby" />
             </div>
           </div>
         </section>

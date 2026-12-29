@@ -1,0 +1,21 @@
+@model IReadOnlyList<NearbyAsset>
+@* The assets of the nearby warning (F-07.AC-05), in the dialog and under the map. js/asset-form.js fills it from the live check. *@
+              <div class="nds-table-wrapper" data-nearby-table>
+                <table class="nds-table">
+                  <caption>@T["Nearby.Caption"]</caption>
+                  <thead>
+                    <tr>
+                      <th scope="col">@T["Assets.Number"]</th>
+                      <th scope="col">@T["Assets.Name"]</th>
+                      <th scope="col">@T["Assets.Status"]</th>
+                      <th scope="col" data-align="end">@T["Nearby.Distance"]</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+@foreach (var asset in Model)
+{
+                    <partial name="_NearbyRow" model="asset" />
+}
+                  </tbody>
+                </table>
+              </div>

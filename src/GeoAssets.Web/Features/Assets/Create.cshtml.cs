@@ -14,7 +14,7 @@ using Npgsql;
 
 namespace GeoAssets.Web.Features.Assets;
 
-/// <summary>Registers an asset (T-12; F-04; BR-12). Every check runs here on save, whatever the browser checked before.</summary>
+/// <summary>Registers an asset (T-12, T-13; F-04, F-07; BR-4, BR-12). Every check runs here on save, whatever the browser checked before.</summary>
 [Authorize(Policy = Policies.Admin)]
 public sealed class CreateModel(GeoAssetsDbContext db, PhotoStore photos, IStringLocalizer<SharedResource> t) : PageModel
 {
@@ -45,6 +45,12 @@ public sealed class CreateModel(GeoAssetsDbContext db, PhotoStore photos, IStrin
 
     [BindProperty]
     public string? Notes { get; set; }
+
+    /// <summary>"Save anyway" in the nearby warning. It answers that warning only: every other check still runs.</summary>
+    [BindProperty]
+    public bool SaveAnyway { get; set; }
+
+    public NearbyWarning Nearby { get; private set; } = NearbyWarning.None;
 
     public IReadOnlyList<Category> Categories { get; private set; } = [];
 
@@ -93,6 +99,13 @@ public sealed class CreateModel(GeoAssetsDbContext db, PhotoStore photos, IStrin
         {
             Refuse(nameof(Photo), "Register.PhotoDamaged");
             return await RefusedAsync(cancellationToken);
+        }
+
+        if (!SaveAnyway && await db.NearbyAsync(location!, categoryId, except: null, cancellationToken) is { Count: > 0 } nearby)
+        {
+            var page = await RefusedAsync(cancellationToken);
+            Nearby = new(nearby, Categories.FirstOrDefault(c => c.Id == categoryId)?.Name(), PhotoLost: Photo is not null);
+            return page;
         }
 
         var asset = new Asset

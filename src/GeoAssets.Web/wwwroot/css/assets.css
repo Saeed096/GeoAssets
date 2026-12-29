@@ -12,3 +12,6 @@
 .map-crosshair::before, .map-crosshair::after { content: ""; position: absolute; background: var(--colors-neutral-900); box-shadow: 0 0 0 1px var(--colors-base-white); }
 .map-crosshair::before { left: 15px; top: 0; width: 2px; height: 32px; }
 .map-crosshair::after { top: 15px; left: 0; height: 2px; width: 32px; }
+
+/* T-13: on a low screen or at 200 % zoom NDS squeezes the list of the nearby warning to one line. Now the text and the list scroll together (AX-7). */
+#nearby-modal .nds-table-wrapper { flex: none; }

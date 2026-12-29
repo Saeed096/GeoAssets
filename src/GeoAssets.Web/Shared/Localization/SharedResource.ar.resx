@@ -303,6 +303,15 @@
   <data name="Register.StateInside" xml:space="preserve"><value>الموقع المحدد: {0}، {1} (داخل المملكة).</value></data>
   <data name="Register.StateOutside" xml:space="preserve"><value>الموقع المحدد: {0}، {1} (خارج المملكة).</value></data>
   <data name="Register.StateUnchecked" xml:space="preserve"><value>الموقع المحدد: {0}، {1}. تعذّر التحقق منه الآن، وسيُتحقَّق منه عند الحفظ.</value></data>
+  <data name="Nearby.Live" xml:space="preserve"><value>توجد أصول من التصنيف نفسه على بُعد 10 أمتار أو أقل من هذا الموقع. تأكد أنك لا تسجّل الأصل نفسه مرتين. يمكنك الحفظ على أي حال.</value></data>
+  <data name="Nearby.Title" xml:space="preserve"><value>تنبيه: أصول من التصنيف نفسه على بُعد 10 أمتار أو أقل: {0}</value></data>
+  <data name="Nearby.Description" xml:space="preserve"><value>هذه أصول نشطة من تصنيف «{0}» قريبة من الموقع الذي حددته. تأكد أنك لا تسجّل الأصل نفسه مرتين. يمكنك الحفظ على أي حال، أو الرجوع وتعديل الأصل.</value></data>
+  <data name="Nearby.PhotoLost" xml:space="preserve"><value>لم يحتفظ المتصفح بالصورة التي اخترتها. ارجع لتختارها مرة أخرى. إذا حفظت الآن، سيُحفظ الأصل بدونها.</value></data>
+  <data name="Nearby.Caption" xml:space="preserve"><value>الأصول القريبة من التصنيف نفسه</value></data>
+  <data name="Nearby.Distance" xml:space="preserve"><value>المسافة</value></data>
+  <data name="Nearby.Metres" xml:space="preserve"><value>{0} م</value></data>
+  <data name="Nearby.SaveAnyway" xml:space="preserve"><value>الحفظ على أي حال</value></data>
+  <data name="Nearby.GoBack" xml:space="preserve"><value>الرجوع وتعديل الأصل</value></data>
   <data name="Register.Photo" xml:space="preserve"><value>الصورة (اختيارية)</value></data>
   <data name="Register.PhotoInSummary" xml:space="preserve"><value>الصورة</value></data>
   <data name="Register.PhotoHint" xml:space="preserve"><value>صورة واحدة، JPG أو PNG، حتى 5 ميجابايت.</value></data>

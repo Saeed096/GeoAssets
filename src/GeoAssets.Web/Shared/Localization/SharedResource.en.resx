@@ -303,6 +303,15 @@
   <data name="Register.StateInside" xml:space="preserve"><value>Location picked: {0}, {1} (inside the Kingdom).</value></data>
   <data name="Register.StateOutside" xml:space="preserve"><value>Location picked: {0}, {1} (outside the Kingdom).</value></data>
   <data name="Register.StateUnchecked" xml:space="preserve"><value>Location picked: {0}, {1}. It could not be checked now; it will be checked when you save.</value></data>
+  <data name="Nearby.Live" xml:space="preserve"><value>There are assets of the same category within 10 m of this location. Check that you are not registering the same asset twice. You can save anyway.</value></data>
+  <data name="Nearby.Title" xml:space="preserve"><value>Warning: assets of the same category within 10 m: {0}</value></data>
+  <data name="Nearby.Description" xml:space="preserve"><value>These active “{0}” assets are close to the location you picked. Check that you are not registering the same asset twice. You can save anyway, or go back and change the asset.</value></data>
+  <data name="Nearby.PhotoLost" xml:space="preserve"><value>The browser did not keep the photo you chose. Go back to choose it again. If you save now, the asset is saved without it.</value></data>
+  <data name="Nearby.Caption" xml:space="preserve"><value>Nearby assets of the same category</value></data>
+  <data name="Nearby.Distance" xml:space="preserve"><value>Distance</value></data>
+  <data name="Nearby.Metres" xml:space="preserve"><value>{0} m</value></data>
+  <data name="Nearby.SaveAnyway" xml:space="preserve"><value>Save anyway</value></data>
+  <data name="Nearby.GoBack" xml:space="preserve"><value>Go back and change</value></data>
   <data name="Register.Photo" xml:space="preserve"><value>Photo (optional)</value></data>
   <data name="Register.PhotoInSummary" xml:space="preserve"><value>Photo</value></data>
   <data name="Register.PhotoHint" xml:space="preserve"><value>One photo, JPG or PNG, up to 5 MB.</value></data>
