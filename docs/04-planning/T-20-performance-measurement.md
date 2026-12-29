@@ -1,7 +1,7 @@
 # T-20 — Performance measurement with 10,000 assets
-Status: Todo
+Status: In progress (2026-12-29): the computer is done, the phone is open (TC-86) · Notes: [T-20 notes](../05-implementation/T-20-performance-measurement.md) · Tests: TC-83 to TC-87 · Bugs: BUG-25 (open)
 Features: F-14
-Decisions: D-010, D-011, D-032
+Decisions: D-010, D-011, D-032, D-039
 Size: M · Week 6 · Depends on: T-05, T-06, T-10..T-16
 
 ## What
@@ -20,5 +20,5 @@ Measure in Arabic and English, on a computer and a phone. Run the concurrency sc
 - **Rejected alternative.** A heavy load-testing campaign. The client set no concurrency figure, so a few reasoned scenarios are enough.
 
 ## Done when
-- [ ] Each target has a recorded result per language and device, with conditions.
-- [ ] Any missed target is raised as BUG-xx with the measured value.
+- [ ] Each target has a recorded result per language and device, with conditions. **Open:** the phone, in both languages (TC-86). The computer is recorded in both languages (TC-83 to TC-85, TC-87).
+- [x] Any missed target is raised as BUG-xx with the measured value: BUG-25, for the computer. A miss on the phone would be raised too.
