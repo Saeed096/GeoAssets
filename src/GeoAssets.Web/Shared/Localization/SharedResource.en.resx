@@ -38,6 +38,12 @@
   <data name="Error.Title" xml:space="preserve"><value>Error</value></data>
   <data name="Error.Heading" xml:space="preserve"><value>An unexpected error occurred</value></data>
   <data name="Error.Description" xml:space="preserve"><value>Please try again shortly.</value></data>
+  <data name="Error.NotFoundTitle" xml:space="preserve"><value>Page not found</value></data>
+  <data name="Error.NotFoundHeading" xml:space="preserve"><value>Page not found</value></data>
+  <data name="Error.NotFoundDescription" xml:space="preserve"><value>Check the address, or go back to home.</value></data>
+  <data name="Error.RefusedTitle" xml:space="preserve"><value>The form could not be sent</value></data>
+  <data name="Error.RefusedHeading" xml:space="preserve"><value>The form could not be sent</value></data>
+  <data name="Error.RefusedDescription" xml:space="preserve"><value>The page may have been open for too long, and nothing was saved. Go back, reload the page and try again.</value></data>
   <data name="Error.Home" xml:space="preserve"><value>Back to home</value></data>
   <data name="DevCheck.Title" xml:space="preserve"><value>NDS component check</value></data>
   <data name="DevCheck.Description" xml:space="preserve"><value>Development only: checks that the NDS scripts work (modal and tabs).</value></data>
@@ -127,13 +133,13 @@
   <data name="Users.Active" xml:space="preserve"><value>Active</value></data>
   <data name="Users.Deactivated" xml:space="preserve"><value>Deactivated</value></data>
   <data name="Users.Edit" xml:space="preserve"><value>Edit</value></data>
-  <data name="Users.EditOf" xml:space="preserve"><value>Edit {0}</value></data>
+  <data name="Users.EditOf" xml:space="preserve"><value>Edit &#x2068;{0}&#x2069;</value></data>
   <data name="Users.Reset" xml:space="preserve"><value>Reset password</value></data>
-  <data name="Users.ResetOf" xml:space="preserve"><value>Reset password for {0}</value></data>
+  <data name="Users.ResetOf" xml:space="preserve"><value>Reset password for &#x2068;{0}&#x2069;</value></data>
   <data name="Users.Deactivate" xml:space="preserve"><value>Deactivate</value></data>
-  <data name="Users.DeactivateOf" xml:space="preserve"><value>Deactivate {0}</value></data>
+  <data name="Users.DeactivateOf" xml:space="preserve"><value>Deactivate &#x2068;{0}&#x2069;</value></data>
   <data name="Users.Reactivate" xml:space="preserve"><value>Reactivate</value></data>
-  <data name="Users.ReactivateOf" xml:space="preserve"><value>Reactivate {0}</value></data>
+  <data name="Users.ReactivateOf" xml:space="preserve"><value>Reactivate &#x2068;{0}&#x2069;</value></data>
   <data name="Users.OwnAccount" xml:space="preserve"><value>You cannot deactivate your own account or change your own role.</value></data>
   <data name="Users.OwnPassword" xml:space="preserve"><value>You cannot reset your own password. Ask another administrator.</value></data>
   <data name="Users.Pages" xml:space="preserve"><value>User list pages</value></data>
@@ -149,7 +155,7 @@
   <data name="Users.RoleHint" xml:space="preserve"><value>Administrator: manages assets, categories and users. Viewer: views the map, list, details and dashboard only.</value></data>
   <data name="Users.Cancel" xml:space="preserve"><value>Cancel</value></data>
   <data name="Users.Close" xml:space="preserve"><value>Close</value></data>
-  <data name="Users.EditTitle" xml:space="preserve"><value>Edit user {0}</value></data>
+  <data name="Users.EditTitle" xml:space="preserve"><value>Edit user &#x2068;{0}&#x2069;</value></data>
   <data name="Users.EditDescription" xml:space="preserve"><value>A new role or a deactivation applies from the user's next request, and they must sign in again. To change the password, use "Reset password" in the list.</value></data>
   <data name="Users.EditSubmit" xml:space="preserve"><value>Save changes</value></data>
   <data name="Users.ActiveAccount" xml:space="preserve"><value>Active account</value></data>
@@ -157,24 +163,24 @@
   <data name="Users.UsernameRequired" xml:space="preserve"><value>Enter the username. It is required.</value></data>
   <data name="Users.UsernameLength" xml:space="preserve"><value>Use a username of at most {1} characters.</value></data>
   <data name="Users.UsernameTaken" xml:space="preserve"><value>This username is already used (letter case does not matter). Choose another username.</value></data>
-  <data name="Users.UsernameReserved" xml:space="preserve"><value>Names that start with synthetic- are reserved for test accounts. Choose another username.</value></data>
+  <data name="Users.UsernameReserved" xml:space="preserve"><value>Names that start with &#x2068;synthetic-&#x2069; are reserved for test accounts. Choose another username.</value></data>
   <data name="Users.PasswordRequired" xml:space="preserve"><value>Enter the password. It is required.</value></data>
   <data name="Users.RoleRequired" xml:space="preserve"><value>Choose a role: Administrator or Viewer.</value></data>
   <data name="Users.LastAdministrator" xml:space="preserve"><value>Not saved: at least one active administrator must remain.</value></data>
-  <data name="Users.ResetTitle" xml:space="preserve"><value>Set a new password for {0}</value></data>
+  <data name="Users.ResetTitle" xml:space="preserve"><value>Set a new password for &#x2068;{0}&#x2069;</value></data>
   <data name="Users.ResetDescription" xml:space="preserve"><value>The old password stops working. Give the new one to the user yourself; it is not shown again after you save.</value></data>
   <data name="Users.ResetSubmit" xml:space="preserve"><value>Save new password</value></data>
-  <data name="Users.DeactivateTitle" xml:space="preserve"><value>Deactivate the account {0}?</value></data>
+  <data name="Users.DeactivateTitle" xml:space="preserve"><value>Deactivate the account &#x2068;{0}&#x2069;?</value></data>
   <data name="Users.DeactivateDescription" xml:space="preserve"><value>The user is signed out and cannot sign in until you reactivate the account. Nothing is deleted.</value></data>
   <data name="Users.DeactivateSubmit" xml:space="preserve"><value>Deactivate account</value></data>
-  <data name="Users.ReactivateTitle" xml:space="preserve"><value>Reactivate the account {0}?</value></data>
+  <data name="Users.ReactivateTitle" xml:space="preserve"><value>Reactivate the account &#x2068;{0}&#x2069;?</value></data>
   <data name="Users.ReactivateDescription" xml:space="preserve"><value>The user can sign in again with the current password and the same role.</value></data>
   <data name="Users.ReactivateSubmit" xml:space="preserve"><value>Reactivate account</value></data>
-  <data name="Users.NoticeCreated" xml:space="preserve"><value>The account {0} was created. It is active.</value></data>
-  <data name="Users.NoticeSaved" xml:space="preserve"><value>The changes to the account {0} were saved.</value></data>
-  <data name="Users.NoticeDeactivated" xml:space="preserve"><value>The account {0} was deactivated.</value></data>
-  <data name="Users.NoticeActivated" xml:space="preserve"><value>The account {0} was reactivated.</value></data>
-  <data name="Users.NoticePasswordReset" xml:space="preserve"><value>The new password for the account {0} was saved. Give it to the user yourself.</value></data>
+  <data name="Users.NoticeCreated" xml:space="preserve"><value>The account &#x2068;{0}&#x2069; was created. It is active.</value></data>
+  <data name="Users.NoticeSaved" xml:space="preserve"><value>The changes to the account &#x2068;{0}&#x2069; were saved.</value></data>
+  <data name="Users.NoticeDeactivated" xml:space="preserve"><value>The account &#x2068;{0}&#x2069; was deactivated.</value></data>
+  <data name="Users.NoticeActivated" xml:space="preserve"><value>The account &#x2068;{0}&#x2069; was reactivated.</value></data>
+  <data name="Users.NoticePasswordReset" xml:space="preserve"><value>The new password for the account &#x2068;{0}&#x2069; was saved. Give it to the user yourself.</value></data>
   <data name="Categories.Description" xml:space="preserve"><value>Each category has an Arabic name and an English name. A category used by any asset cannot be deleted.</value></data>
   <data name="Categories.Add" xml:space="preserve"><value>Add category</value></data>
   <data name="Categories.List" xml:space="preserve"><value>Category list</value></data>

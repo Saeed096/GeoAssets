@@ -59,8 +59,8 @@ else if (Model.Message is { } notice)
 @foreach (var category in Model.Categories)
 {
                       <tr>
-                        <td lang="ar">@category.NameAr</td>
-                        <td lang="en">@category.NameEn</td>
+                        <td lang="ar"><bdi dir="rtl">@category.NameAr</bdi></td>
+                        <td lang="en"><bdi dir="ltr">@category.NameEn</bdi></td>
                         <td class="nds-actions-column">
                           <div class="nds-table-actions">
                             <a href="/categories/@category.Id/edit" class="nds-btn nds-subtle nds-md nds-icon-only" aria-label="@T["Categories.RenameOf", category.Name()]"><i class="nds-icon nds-hgi-edit-02" aria-hidden="true"></i></a>

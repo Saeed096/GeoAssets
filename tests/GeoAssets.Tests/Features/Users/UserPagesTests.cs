@@ -180,7 +180,7 @@ public sealed partial class UserPagesTests(PostGisDatabase database) : IAsyncLif
         (await EditAsync(user.Id, ("username", "after"), ("role", "Viewer"), ("isActive", "true"))).Dispose();
 
         // A new name is not a change of rights: the session goes on, under the name that the log and the header must show.
-        Assert.Contains("<span class=\"nds-persona-name\">after</span>", await session.GetPageAsync("/"));
+        Assert.Contains("<span class=\"nds-persona-name\" dir=\"auto\">after</span>", await session.GetPageAsync("/"));
     }
 
     [Fact]

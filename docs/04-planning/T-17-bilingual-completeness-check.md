@@ -1,5 +1,5 @@
 # T-17 — Bilingual completeness check on every screen
-Status: Todo
+Status: Done (2026-12-29) · Notes: [T-17 notes](../05-implementation/T-17-bilingual-check.md) · Tests: TC-67 to TC-70 · Bugs found and fixed: BUG-02 to BUG-08
 Features: F-11
 Decisions: D-014
 Size: S · Week 6 · Depends on: T-07..T-16
@@ -20,5 +20,5 @@ Record the results per screen for phase 06.
 - **Rejected alternative.** A spot check of the main pages. It is quicker, but misses error messages, which are where untranslated text usually hides.
 
 ## Done when
-- [ ] Every screen has been checked in both languages, and the result is recorded.
-- [ ] No untranslated text is found, or each finding is raised as BUG-xx.
+- [x] Every screen has been checked in both languages, and the result is recorded.
+- [x] No untranslated text is found, or each finding is raised as BUG-xx.

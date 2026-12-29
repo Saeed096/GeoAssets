@@ -38,6 +38,12 @@
   <data name="Error.Title" xml:space="preserve"><value>حدث خطأ</value></data>
   <data name="Error.Heading" xml:space="preserve"><value>حدث خطأ غير متوقع</value></data>
   <data name="Error.Description" xml:space="preserve"><value>يرجى المحاولة مرة أخرى بعد قليل.</value></data>
+  <data name="Error.NotFoundTitle" xml:space="preserve"><value>الصفحة غير موجودة</value></data>
+  <data name="Error.NotFoundHeading" xml:space="preserve"><value>الصفحة غير موجودة</value></data>
+  <data name="Error.NotFoundDescription" xml:space="preserve"><value>تحقق من العنوان، أو عد إلى الرئيسية.</value></data>
+  <data name="Error.RefusedTitle" xml:space="preserve"><value>تعذّر إرسال النموذج</value></data>
+  <data name="Error.RefusedHeading" xml:space="preserve"><value>تعذّر إرسال النموذج</value></data>
+  <data name="Error.RefusedDescription" xml:space="preserve"><value>ربما بقيت الصفحة مفتوحة مدة طويلة، ولم يُحفظ شيء. ارجع إلى الصفحة وحدّثها، ثم حاول مرة أخرى.</value></data>
   <data name="Error.Home" xml:space="preserve"><value>العودة إلى الرئيسية</value></data>
   <data name="DevCheck.Title" xml:space="preserve"><value>فحص مكونات NDS</value></data>
   <data name="DevCheck.Description" xml:space="preserve"><value>صفحة للتطوير فقط: تتحقق من أن سكربتات NDS تعمل (النافذة الحوارية والتبويبات).</value></data>
@@ -127,13 +133,13 @@
   <data name="Users.Active" xml:space="preserve"><value>نشط</value></data>
   <data name="Users.Deactivated" xml:space="preserve"><value>موقوف</value></data>
   <data name="Users.Edit" xml:space="preserve"><value>تعديل</value></data>
-  <data name="Users.EditOf" xml:space="preserve"><value>تعديل {0}</value></data>
+  <data name="Users.EditOf" xml:space="preserve"><value>تعديل &#x2068;{0}&#x2069;</value></data>
   <data name="Users.Reset" xml:space="preserve"><value>إعادة تعيين</value></data>
-  <data name="Users.ResetOf" xml:space="preserve"><value>إعادة تعيين كلمة مرور {0}</value></data>
+  <data name="Users.ResetOf" xml:space="preserve"><value>إعادة تعيين كلمة مرور &#x2068;{0}&#x2069;</value></data>
   <data name="Users.Deactivate" xml:space="preserve"><value>إيقاف</value></data>
-  <data name="Users.DeactivateOf" xml:space="preserve"><value>إيقاف {0}</value></data>
+  <data name="Users.DeactivateOf" xml:space="preserve"><value>إيقاف &#x2068;{0}&#x2069;</value></data>
   <data name="Users.Reactivate" xml:space="preserve"><value>إعادة تفعيل</value></data>
-  <data name="Users.ReactivateOf" xml:space="preserve"><value>إعادة تفعيل {0}</value></data>
+  <data name="Users.ReactivateOf" xml:space="preserve"><value>إعادة تفعيل &#x2068;{0}&#x2069;</value></data>
   <data name="Users.OwnAccount" xml:space="preserve"><value>لا يمكنك إيقاف حسابك أو تغيير دورك بنفسك.</value></data>
   <data name="Users.OwnPassword" xml:space="preserve"><value>لا يمكنك إعادة تعيين كلمة مرورك بنفسك. اطلب ذلك من مدير آخر.</value></data>
   <data name="Users.Pages" xml:space="preserve"><value>صفحات قائمة المستخدمين</value></data>
@@ -149,7 +155,7 @@
   <data name="Users.RoleHint" xml:space="preserve"><value>المدير: يدير الأصول والتصنيفات والمستخدمين. المشاهد: يطّلع على الخريطة والقائمة والتفاصيل ولوحة المؤشرات فقط.</value></data>
   <data name="Users.Cancel" xml:space="preserve"><value>إلغاء</value></data>
   <data name="Users.Close" xml:space="preserve"><value>إغلاق</value></data>
-  <data name="Users.EditTitle" xml:space="preserve"><value>تعديل المستخدم {0}</value></data>
+  <data name="Users.EditTitle" xml:space="preserve"><value>تعديل المستخدم &#x2068;{0}&#x2069;</value></data>
   <data name="Users.EditDescription" xml:space="preserve"><value>تغيير الدور أو إيقاف الحساب يسري من الطلب التالي للمستخدم، ويحتاج إلى تسجيل الدخول من جديد. لتغيير كلمة المرور استخدم «إعادة تعيين» في القائمة.</value></data>
   <data name="Users.EditSubmit" xml:space="preserve"><value>حفظ التغييرات</value></data>
   <data name="Users.ActiveAccount" xml:space="preserve"><value>الحساب نشط</value></data>
@@ -157,24 +163,24 @@
   <data name="Users.UsernameRequired" xml:space="preserve"><value>أدخل اسم المستخدم، فهو إلزامي.</value></data>
   <data name="Users.UsernameLength" xml:space="preserve"><value>اكتب اسم مستخدم لا يزيد على {1} حرفاً.</value></data>
   <data name="Users.UsernameTaken" xml:space="preserve"><value>اسم المستخدم مستخدم من قبل (حالة الأحرف لا تهم). اختر اسماً آخر.</value></data>
-  <data name="Users.UsernameReserved" xml:space="preserve"><value>الأسماء التي تبدأ بـ synthetic- محجوزة للحسابات التجريبية. اختر اسماً آخر.</value></data>
+  <data name="Users.UsernameReserved" xml:space="preserve"><value>الأسماء التي تبدأ بـ &#x2068;synthetic-&#x2069; محجوزة للحسابات التجريبية. اختر اسماً آخر.</value></data>
   <data name="Users.PasswordRequired" xml:space="preserve"><value>أدخل كلمة المرور، فهي إلزامية.</value></data>
   <data name="Users.RoleRequired" xml:space="preserve"><value>اختر الدور: مدير النظام أو مشاهد.</value></data>
   <data name="Users.LastAdministrator" xml:space="preserve"><value>لم يُحفظ التغيير: يجب أن يبقى مدير نشط واحد على الأقل.</value></data>
-  <data name="Users.ResetTitle" xml:space="preserve"><value>تعيين كلمة مرور جديدة للمستخدم {0}</value></data>
+  <data name="Users.ResetTitle" xml:space="preserve"><value>تعيين كلمة مرور جديدة للمستخدم &#x2068;{0}&#x2069;</value></data>
   <data name="Users.ResetDescription" xml:space="preserve"><value>تتوقف كلمة المرور القديمة عن العمل. سلّم الجديدة للمستخدم بنفسك، فهي لا تظهر مرة أخرى بعد الحفظ.</value></data>
   <data name="Users.ResetSubmit" xml:space="preserve"><value>حفظ كلمة المرور</value></data>
-  <data name="Users.DeactivateTitle" xml:space="preserve"><value>إيقاف حساب {0}؟</value></data>
+  <data name="Users.DeactivateTitle" xml:space="preserve"><value>إيقاف حساب &#x2068;{0}&#x2069;؟</value></data>
   <data name="Users.DeactivateDescription" xml:space="preserve"><value>يُسجَّل خروجه ولا يستطيع الدخول حتى تعيد تفعيل حسابه. لا يُحذف شيء.</value></data>
   <data name="Users.DeactivateSubmit" xml:space="preserve"><value>إيقاف الحساب</value></data>
-  <data name="Users.ReactivateTitle" xml:space="preserve"><value>إعادة تفعيل حساب {0}؟</value></data>
+  <data name="Users.ReactivateTitle" xml:space="preserve"><value>إعادة تفعيل حساب &#x2068;{0}&#x2069;؟</value></data>
   <data name="Users.ReactivateDescription" xml:space="preserve"><value>يستطيع الدخول مرة أخرى بكلمة المرور الحالية وبالدور نفسه.</value></data>
   <data name="Users.ReactivateSubmit" xml:space="preserve"><value>إعادة تفعيل الحساب</value></data>
-  <data name="Users.NoticeCreated" xml:space="preserve"><value>أُنشئ الحساب {0}، وهو نشط.</value></data>
-  <data name="Users.NoticeSaved" xml:space="preserve"><value>حُفظت تغييرات الحساب {0}.</value></data>
-  <data name="Users.NoticeDeactivated" xml:space="preserve"><value>أُوقف الحساب {0}.</value></data>
-  <data name="Users.NoticeActivated" xml:space="preserve"><value>أُعيد تفعيل الحساب {0}.</value></data>
-  <data name="Users.NoticePasswordReset" xml:space="preserve"><value>حُفظت كلمة المرور الجديدة للحساب {0}. سلّمها للمستخدم بنفسك.</value></data>
+  <data name="Users.NoticeCreated" xml:space="preserve"><value>أُنشئ الحساب &#x2068;{0}&#x2069;، وهو نشط.</value></data>
+  <data name="Users.NoticeSaved" xml:space="preserve"><value>حُفظت تغييرات الحساب &#x2068;{0}&#x2069;.</value></data>
+  <data name="Users.NoticeDeactivated" xml:space="preserve"><value>أُوقف الحساب &#x2068;{0}&#x2069;.</value></data>
+  <data name="Users.NoticeActivated" xml:space="preserve"><value>أُعيد تفعيل الحساب &#x2068;{0}&#x2069;.</value></data>
+  <data name="Users.NoticePasswordReset" xml:space="preserve"><value>حُفظت كلمة المرور الجديدة للحساب &#x2068;{0}&#x2069;. سلّمها للمستخدم بنفسك.</value></data>
   <data name="Categories.Description" xml:space="preserve"><value>لكل تصنيف اسم بالعربية واسم بالإنجليزية. لا يمكن حذف تصنيف يستخدمه أي أصل.</value></data>
   <data name="Categories.Add" xml:space="preserve"><value>إضافة تصنيف</value></data>
   <data name="Categories.List" xml:space="preserve"><value>قائمة التصنيفات</value></data>

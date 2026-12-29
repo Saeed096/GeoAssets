@@ -35,7 +35,7 @@ public sealed partial class CategoryPagesTests(PostGisDatabase database) : IAsyn
         Assert.Equal(["أعمدة إنارة", "Street-light poles"], NamesIn(html).Single());
         Assert.Contains($"href=\"/categories/{category.Id}/edit\"", html);
         Assert.Contains($"action=\"/categories/{category.Id}/delete\"", html);
-        Assert.Equal(MarkupSkeleton.Of(Row(prototype, "أعمدة إنارة")), MarkupSkeleton.Of(Row(html, "أعمدة إنارة")));
+        Assert.Equal(MarkupSkeleton.Of(Row(prototype, "أعمدة إنارة")), MarkupSkeleton.Of(Row(html, "أعمدة إنارة")).Where(tag => tag is not ("bdi" or "/bdi"))); // typed text is a <bdi>
         Assert.Equal(MarkupSkeleton.Of(Hero(prototype)), MarkupSkeleton.Of(Hero(html)));
     }
 
@@ -199,7 +199,7 @@ public sealed partial class CategoryPagesTests(PostGisDatabase database) : IAsyn
     private static string Alert(string html) => MarkupSkeleton.Element(MainOf(html), "<div class=\"nds-alert", "div");
 
     private static string Row(string html, string arabicName) =>
-        Assert.Single(RowPattern().Matches(html), m => m.Value.Contains($">{arabicName}</td>")).Value;
+        Assert.Single(RowPattern().Matches(html), m => m.Value.Contains($">{arabicName}<")).Value;
 
     /// <summary>The Arabic and the English name of each row, in the order of the page.</summary>
     private static List<string[]> NamesIn(string html) =>
@@ -214,12 +214,12 @@ public sealed partial class CategoryPagesTests(PostGisDatabase database) : IAsyn
     [GeneratedRegex("<tr>.*?</tr>", RegexOptions.Singleline)]
     private static partial Regex RowPattern();
 
-    [GeneratedRegex("<td lang=\"ar\">([^<]*)</td>\\s*<td lang=\"en\">([^<]*)</td>")]
+    [GeneratedRegex("<td lang=\"ar\"><bdi dir=\"rtl\">([^<]*)</bdi></td>\\s*<td lang=\"en\"><bdi dir=\"ltr\">([^<]*)</bdi></td>")]
     private static partial Regex NamesPattern();
 
     [GeneratedRegex("id=\"cat-name-..-error\"")]
     private static partial Regex ErrorPattern();
 
-    [GeneratedRegex("<td lang=\"ar\">[^<]*</td>|<input [^>]*id=\"cat-name-ar\"[^>]*>|“[^”]*”")]
+    [GeneratedRegex("<td lang=\"ar\"><bdi dir=\"rtl\">[^<]*</bdi></td>|<input [^>]*id=\"cat-name-ar\"[^>]*>|“[^”]*”|<span class=\"nds-label\">العربية</span>")]
     private static partial Regex ArabicNamePattern();
 }
