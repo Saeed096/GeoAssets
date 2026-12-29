@@ -1,0 +1,25 @@
+@model (UserRow User, bool Refused)
+@* components.html, "Reset password (F-02, BR-19)", in the NDS modal. The rule and its error are the ones of the user form. *@
+@{
+    var id = $"reset-{Model.User.Id}";
+}
+              <dialog id="@id" class="nds-modal nds-card nds-stroke" aria-labelledby="@id-title" data-open-on-load="@(Model.Refused ? "" : null)">
+                <div class="nds-card-header">
+                  <div class="nds-card-featured-icon"><span class="nds-featured-icon nds-circle"><i class="nds-icon nds-hgi-lock-password" aria-hidden="true"></i></span></div>
+                  <button type="button" class="nds-close nds-modal-close nds-btn nds-subtle nds-icon-only" aria-label="@T["Users.Close"]"><i class="nds-icon nds-hgi-cancel-01" aria-hidden="true"></i></button>
+                </div>
+                <div class="nds-card-content">
+                  <div class="nds-card-text">
+                    <span class="nds-card-title" id="@id-title">@T["Users.ResetTitle", Model.User.Username]</span>
+                    <p class="nds-card-description">@T["Users.ResetDescription"]</p>
+                  </div>
+                  <form id="@id-form" class="nds-form" method="post" action="/users/@Model.User.Id/reset-password">
+                    @Html.AntiForgeryToken()
+                    <partial name="_PasswordField" model='(id + "-password", T["ChangePassword.New"].Value, (string?)null, Model.Refused ? T["ChangePassword.Length", "", UserPasswords.MaxLength, UserPasswords.MinLength].Value : null, true)' />
+                  </form>
+                </div>
+                <div class="nds-card-actions nds-col-sm">
+                  <button type="submit" form="@id-form" class="nds-btn nds-primary nds-lg"><span class="nds-label">@T["Users.ResetSubmit"]</span></button>
+                  <button type="button" class="nds-btn nds-secondary-outline nds-lg" data-modal-close><span class="nds-label">@T["Users.Cancel"]</span></button>
+                </div>
+              </dialog>

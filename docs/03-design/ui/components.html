@@ -666,6 +666,14 @@
                 </div>
 
                 <h3 data-en="Users and categories (F-02, F-03)">المستخدمون والتصنيفات (F-02، F-03)</h3>
+                <div class="nds-alert nds-card nds-inline" data-status="success" role="status">
+                  <span class="nds-feedback nds-alert-icon"><span class="nds-feedback-icon"><i class="nds-icon" aria-hidden="true"></i></span></span>
+                  <div class="nds-alert-content"><div class="nds-alert-text"><p class="nds-alert-description" data-en="The account k.alshehri was created. It is active.">أُنشئ الحساب k.alshehri، وهو نشط.</p></div></div>
+                </div>
+                <div class="nds-alert nds-card nds-inline" data-status="error" role="alert">
+                  <span class="nds-feedback nds-alert-icon"><span class="nds-feedback-icon"><i class="nds-icon" aria-hidden="true"></i></span></span>
+                  <div class="nds-alert-content"><div class="nds-alert-text"><p class="nds-alert-description" data-en="You cannot deactivate your own account or change your own role.">لا يمكنك إيقاف حسابك أو تغيير دورك بنفسك.</p></div></div>
+                </div>
                 <div class="nds-alert nds-card nds-inline" data-status="error" role="alert">
                   <span class="nds-feedback nds-alert-icon"><span class="nds-feedback-icon"><i class="nds-icon" aria-hidden="true"></i></span></span>
                   <div class="nds-alert-content"><div class="nds-alert-text"><p class="nds-alert-description" data-en="Not saved: at least one active administrator must remain.">لم يُحفظ التغيير: يجب أن يبقى مدير نشط واحد على الأقل.</p></div></div>
@@ -708,6 +716,38 @@
                   </div>
                   <div class="nds-card-actions nds-col-sm">
                     <button type="button" class="nds-btn nds-primary nds-lg"><span class="nds-label" data-en="Save new password">حفظ كلمة المرور</span></button>
+                    <button type="button" class="nds-btn nds-secondary-outline nds-lg"><span class="nds-label" data-en="Cancel">إلغاء</span></button>
+                  </div>
+                </div>
+
+                <h3 data-en="Deactivate and reactivate an account (F-02, BR-14)">إيقاف حساب وإعادة تفعيله (F-02، BR-14)</h3>
+                <div class="nds-card nds-stroke" role="group" aria-labelledby="c-deactivate-title">
+                  <div class="nds-card-header">
+                    <div class="nds-card-featured-icon"><span class="nds-featured-icon nds-circle"><i class="nds-icon nds-hgi-user-circle" aria-hidden="true"></i></span></div>
+                  </div>
+                  <div class="nds-card-content">
+                    <div class="nds-card-text">
+                      <span class="nds-card-title" id="c-deactivate-title" data-en="Deactivate the account k.alshehri?">إيقاف حساب k.alshehri؟</span>
+                      <p class="nds-card-description" data-en="The user is signed out and cannot sign in until you reactivate the account. Nothing is deleted.">يُسجَّل خروجه ولا يستطيع الدخول حتى تعيد تفعيل حسابه. لا يُحذف شيء.</p>
+                    </div>
+                  </div>
+                  <div class="nds-card-actions nds-col-sm">
+                    <button type="button" class="nds-btn nds-primary nds-destructive nds-lg"><span class="nds-label" data-en="Deactivate account">إيقاف الحساب</span></button>
+                    <button type="button" class="nds-btn nds-secondary-outline nds-lg"><span class="nds-label" data-en="Cancel">إلغاء</span></button>
+                  </div>
+                </div>
+                <div class="nds-card nds-stroke" role="group" aria-labelledby="c-reactivate-title">
+                  <div class="nds-card-header">
+                    <div class="nds-card-featured-icon"><span class="nds-featured-icon nds-circle"><i class="nds-icon nds-hgi-user-circle" aria-hidden="true"></i></span></div>
+                  </div>
+                  <div class="nds-card-content">
+                    <div class="nds-card-text">
+                      <span class="nds-card-title" id="c-reactivate-title" data-en="Reactivate the account n.alharbi?">إعادة تفعيل حساب n.alharbi؟</span>
+                      <p class="nds-card-description" data-en="The user can sign in again with the current password and the same role.">يستطيع الدخول مرة أخرى بكلمة المرور الحالية وبالدور نفسه.</p>
+                    </div>
+                  </div>
+                  <div class="nds-card-actions nds-col-sm">
+                    <button type="button" class="nds-btn nds-primary nds-lg"><span class="nds-label" data-en="Reactivate account">إعادة تفعيل الحساب</span></button>
                     <button type="button" class="nds-btn nds-secondary-outline nds-lg"><span class="nds-label" data-en="Cancel">إلغاء</span></button>
                   </div>
                 </div>

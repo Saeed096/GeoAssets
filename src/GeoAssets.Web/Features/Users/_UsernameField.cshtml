@@ -1,0 +1,18 @@
+@model (string? Value, string? Error)
+                  <div class="nds-form-container" data-required>
+                    <div class="nds-form-header">
+                      <label for="user-username">
+                        <span class="nds-label">@T["SignIn.Username"]</span>
+                        <span class="nds-info">@T["Users.UsernameHint"]</span>
+                      </label>
+                    </div>
+                    <div class="nds-form-control">
+                      <input type="text" id="user-username" name="username" value="@Model.Value" class="nds-input" dir="ltr" autocomplete="off" maxlength="50" required aria-required="true" aria-invalid="@(Model.Error is null ? null : "true")" aria-describedby="@(Model.Error is null ? null : "user-username-error")">
+                    </div>
+@if (Model.Error is not null)
+{
+                    <div class="nds-form-footer">
+                      <span class="nds-feedback" data-status="error"><span class="nds-feedback-icon"><i class="nds-icon" aria-hidden="true"></i></span><span class="nds-feedback-message" id="user-username-error">@Model.Error</span></span>
+                    </div>
+}
+                  </div>

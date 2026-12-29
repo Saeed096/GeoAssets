@@ -45,5 +45,8 @@ public sealed class User
 
     public DateTimeOffset CreatedAt { get; private set; }
 
+    /// <summary>A test account, by its name (T-06). The last-administrator rule does not count it (BR-15, T-08).</summary>
+    public bool IsSynthetic => UsernameNormalized.StartsWith(SyntheticPrefix, StringComparison.Ordinal);
+
     public static string NormalizeUsername(string username) => username.Trim().ToLowerInvariant();
 }

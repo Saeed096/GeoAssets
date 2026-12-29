@@ -3,6 +3,7 @@
 using GeoAssets.Web.Features.Account;
 using GeoAssets.Web.Features.Dev;
 using GeoAssets.Web.Features.SyntheticData;
+using GeoAssets.Web.Features.Users;
 using GeoAssets.Web.Shared.Data;
 using GeoAssets.Web.Shared.Localization;
 using GeoAssets.Web.Shared.Logging;
@@ -68,6 +69,7 @@ app.MapRazorPages();
 // D-014: the language switch posts here; the choice is kept in the language cookie (T-03).
 app.MapLanguageSwitch();
 app.MapSession();
+app.MapUserActions();
 app.MapMapCheck();
 // Healthy / Unhealthy only, no details. Not on the list of open addresses, so it needs sign-in (T-07).
 app.MapHealthChecks("/health").RequireAuthorization(Policies.SignedIn);

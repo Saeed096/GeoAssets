@@ -1,0 +1,131 @@
+@page "/users"
+@model ListModel
+@*
+  User accounts (T-08; F-02, F-11, F-12). Prototype: docs/03-design/ui/users.html; dialogs and messages: components.html.
+  Pagination: NDS canon #pg-links (one address per page). The rules are on the server (AccountChanges); disabled controls only help.
+*@
+@{
+    ViewData["Title"] = T["Menu.Users"].Value;
+    var first = (Model.PageNumber - 1) * UserMessages.PageSize + 1;
+}
+        <section class="nds-hero-section nds-sub">
+          <div class="nds-section-wrapper">
+            <div class="nds-section-head">
+              <h1 class="nds-section-title">@T["Menu.Users"]</h1>
+              <p class="nds-section-description">@T["Users.Description"]</p>
+            </div>
+            <div class="nds-section-action">
+              <a href="/users/new" class="nds-btn nds-primary">
+                <i class="nds-icon nds-hgi-plus-sign" aria-hidden="true"></i>
+                <span class="nds-label">@T["Users.Create"]</span>
+              </a>
+            </div>
+          </div>
+        </section>
+
+        <section class="nds-content-section" aria-labelledby="users-title">
+          <div class="nds-section-wrapper">
+            <div class="nds-section-head">
+              <h2 class="nds-section-title" id="users-title">@T["Users.Accounts"]</h2>
+            </div>
+            <div class="nds-section-body">
+              <div class="nds-flex nds-col">
+@if (Model.Messages.Notice is { } notice)
+{
+              <partial name="_Alert" model='("success", T[notice, Model.Messages.Username!].Value)' />
+}
+@if (Model.Messages.Refusal is { } refusal)
+{
+              <partial name="_Alert" model='("error", T[refusal].Value)' />
+}
+                <div class="nds-toolbar">
+                  <div class="nds-toolbar-row">
+                    <div class="nds-toolbar-start">
+                      <span class="nds-toolbar-text">@T["Users.Range", first, first + Model.Users.Count - 1, Model.Total]</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="nds-table-wrapper">
+                <table class="nds-table">
+                  <caption>@T["Users.Accounts"]</caption>
+                  <thead>
+                    <tr>
+                      <th scope="col">@T["SignIn.Username"]</th>
+                      <th scope="col">@T["Users.Role"]</th>
+                      <th scope="col">@T["Users.State"]</th>
+                      <th scope="col" class="nds-actions-column">@T["Users.Actions"]</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+@foreach (var user in Model.Users)
+{
+    var own = user.Id == Model.OwnId;
+                    <tr>
+                      <td><span dir="auto">@user.Username</span>@if (own) {<text> <span class="nds-tag nds-sm"><span class="nds-label">@T["Users.You"]</span></span></text>}</td>
+                      <td>@T[user.Role == UserRole.Administrator ? "Shell.RoleAdmin" : "Shell.RoleViewer"]</td>
+                      <td><span class="nds-tag nds-sm" data-status="@(user.IsActive ? "success" : "neutral")"><span class="nds-label">@T[user.IsActive ? "Users.Active" : "Users.Deactivated"]</span></span></td>
+                      <td class="nds-actions-column">
+                        <div class="nds-table-actions">
+                          <a href="/users/@user.Id/edit" class="nds-btn nds-subtle nds-md" aria-label="@T["Users.EditOf", user.Username]"><i class="nds-icon nds-hgi-edit-02" aria-hidden="true"></i><span class="nds-label">@T["Users.Edit"]</span></a>
+@if (own)
+{
+                          <button type="button" class="nds-btn nds-subtle nds-md" disabled aria-describedby="self-note"><span class="nds-label">@T["Users.Deactivate"]</span></button>
+}
+else
+{
+                          <button type="button" class="nds-btn nds-subtle nds-md" aria-label="@T["Users.ResetOf", user.Username]" data-modal-target="reset-@user.Id"><i class="nds-icon nds-hgi-lock-password" aria-hidden="true"></i><span class="nds-label">@T["Users.Reset"]</span></button>
+@if (user.IsActive)
+{
+                          <button type="button" class="nds-btn nds-subtle nds-md nds-destructive" aria-label="@T["Users.DeactivateOf", user.Username]" data-modal-target="state-@user.Id"><span class="nds-label">@T["Users.Deactivate"]</span></button>
+}
+else
+{
+                          <button type="button" class="nds-btn nds-subtle nds-md" aria-label="@T["Users.ReactivateOf", user.Username]" data-modal-target="state-@user.Id"><span class="nds-label">@T["Users.Reactivate"]</span></button>
+}
+}
+                        </div>
+                      </td>
+                    </tr>
+}
+                  </tbody>
+                </table>
+              </div>
+              <p class="nds-note" id="self-note">@T["Users.OwnAccount"]</p>
+@if (Model.PageCount > 1)
+{
+              <nav class="nds-pagination" aria-label="@T["Users.Pages"]">
+                <ul class="nds-pagination-list">
+                  <li class="nds-pagination-item nds-pagination-prev">
+                    <a href="@(Model.PageNumber > 1 ? UserMessages.ListAddress(Model.PageNumber - 1) : null)" class="nds-btn nds-subtle nds-icon-only" role="@(Model.PageNumber > 1 ? null : "link")" aria-label="@T["Users.PreviousPage"]" aria-disabled="@(Model.PageNumber > 1 ? null : "true")">
+                      <i class="nds-icon nds-hgi-arrow-prev-01" aria-hidden="true"></i>
+                    </a>
+                  </li>
+@for (var number = 1; number <= Model.PageCount; number++)
+{
+                  <li class="nds-pagination-item">
+                    <a href="@UserMessages.ListAddress(number)" class="nds-btn nds-subtle nds-indicator" aria-current="@(number == Model.PageNumber ? "page" : null)" aria-label="@T["Users.Page", number]"><span class="nds-label">@number</span></a>
+                  </li>
+}
+                  <li class="nds-pagination-item nds-pagination-next">
+                    <a href="@(Model.PageNumber < Model.PageCount ? UserMessages.ListAddress(Model.PageNumber + 1) : null)" class="nds-btn nds-subtle nds-icon-only" role="@(Model.PageNumber < Model.PageCount ? null : "link")" aria-label="@T["Users.NextPage"]" aria-disabled="@(Model.PageNumber < Model.PageCount ? null : "true")">
+                      <i class="nds-icon nds-hgi-arrow-next-01" aria-hidden="true"></i>
+                    </a>
+                  </li>
+                </ul>
+              </nav>
+}
+@foreach (var user in Model.Users.Where(u => u.Id != Model.OwnId))
+{
+              <partial name="_ResetDialog" model="(user, user.Id == Model.Messages.RefusedResetId)" />
+              <partial name="_StateDialog" model="user" />
+}
+            </div>
+          </div>
+        </section>
+@section Scripts {
+@if (Model.Messages.RefusedResetId is not null)
+{
+  <script defer src="/js/open-dialog.js"></script>
+}
+}

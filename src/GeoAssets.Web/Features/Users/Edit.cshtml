@@ -1,0 +1,61 @@
+@page "/users/{id:int}/edit"
+@model EditModel
+@*
+  Edit a user (T-08; F-02, F-11, F-12). Prototype: docs/03-design/ui/user-form.html without the password, with the switch of
+  components.html. On your own account the role and the switch are disabled (BR-16); the server refuses them too.
+*@
+@{
+    var title = T["Users.EditTitle", Model.CurrentName].Value;
+    ViewData["Title"] = title;
+    string? ErrorOf(string field) => ViewData.ModelState[field]?.Errors.FirstOrDefault()?.ErrorMessage;
+}
+        <section class="nds-hero-section nds-sub">
+          <partial name="_Breadcrumb" model="title" />
+          <div class="nds-section-wrapper">
+            <div class="nds-section-head">
+              <h1 class="nds-section-title">@title</h1>
+              <p class="nds-section-description">@T[Model.IsOwn ? "Users.OwnAccount" : "Users.EditDescription"]</p>
+            </div>
+          </div>
+        </section>
+
+        <section class="nds-content-section">
+          <div class="nds-section-wrapper">
+            <div class="nds-section-body">
+              <form class="nds-form" method="post">
+                <div class="nds-flex nds-col">
+@if (Model.Refusal is not null)
+{
+                  <partial name="_Alert" model='("error", T[Model.Refusal].Value)' />
+}
+                  <partial name="_UsernameField" model='(Model.Username, ErrorOf(nameof(Model.Username)))' />
+                  <partial name="_RoleField" model='(Model.Role, ErrorOf(nameof(Model.Role)) is null ? null : T["Users.RoleRequired"].Value, Model.IsOwn)' />
+                  <div class="nds-form-container nds-switch" data-state="@(Model.IsOwn ? "disabled" : null)">
+                    <div class="nds-form-header" data-feedback-target>
+                      <label for="user-active"><span class="nds-label">@T["Users.ActiveAccount"]</span><span class="nds-info">@T["Users.ActiveHint"]</span></label>
+                    </div>
+                    <div class="nds-form-control">
+                      <div class="nds-switch-toggle">
+                        <input type="checkbox" id="user-active" name="isActive" value="true" class="nds-switch-input" checked="@(Model.IsActive == true)" disabled="@Model.IsOwn">
+                        <div class="nds-switch-track"><div class="nds-switch-thumb"></div></div>
+                      </div>
+                    </div>
+                  </div>
+@if (!Model.IsOwn)
+{
+                  @* A switch that is off sends nothing, so this value says "off". When it is on, the first value counts. *@
+                  <input type="hidden" name="isActive" value="false">
+}
+                </div>
+                <div class="nds-form-actions">
+                  <a href="/users" class="nds-btn nds-secondary-outline">
+                    <span class="nds-label">@T["Users.Cancel"]</span>
+                  </a>
+                  <button type="submit" class="nds-btn nds-primary">
+                    <span class="nds-label">@T["Users.EditSubmit"]</span>
+                  </button>
+                </div>
+              </form>
+            </div>
+          </div>
+        </section>

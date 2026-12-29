@@ -40,4 +40,15 @@ public sealed class SecurityLog(ILoggerFactory loggers)
 
     public void AccessRecovered(string username) =>
         _logger.LogWarning(new EventId(1110, nameof(AccessRecovered)), "Access recovered from the server: {Username}", username);
+
+    // Account changes (T-08): who changed which account. The username, role and state only; never a password.
+    public void AccountCreated(string? by, string username, string role) =>
+        _logger.LogInformation(new EventId(1111, nameof(AccountCreated)), "Account created: {Username}, {Role}, by {By}", username, role, by);
+
+    public void AccountChanged(string? by, string username, string change) =>
+        _logger.LogInformation(new EventId(1112, nameof(AccountChanged)), "Account changed: {Username}, {Change}, by {By}", username, change, by);
+
+    public void AccountChangeRefused(string? by, string username, string reason) =>
+        _logger.LogWarning(new EventId(1113, nameof(AccountChangeRefused)), "Account change refused: {Username}, reason: {Reason}, by {By}",
+            username, reason, by);
 }

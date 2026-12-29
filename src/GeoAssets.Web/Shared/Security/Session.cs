@@ -31,6 +31,13 @@ public static class Session
         return context.SignInAsync(new ClaimsPrincipal(new ClaimsIdentity(claims, CookieAuthenticationDefaults.AuthenticationScheme)));
     }
 
+    public static void Rename(ClaimsPrincipal user, string username)
+    {
+        var identity = (ClaimsIdentity)user.Identity!;
+        identity.RemoveClaim(identity.FindFirst(ClaimTypes.Name));
+        identity.AddClaim(new Claim(ClaimTypes.Name, username));
+    }
+
     public static string RoleName(UserRole role) => role == UserRole.Administrator ? AdminRole : ViewerRole;
 
     public static int? UserId(ClaimsPrincipal user) => int.TryParse(user.FindFirstValue(ClaimTypes.NameIdentifier), out var id) ? id : null;

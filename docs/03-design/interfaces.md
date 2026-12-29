@@ -23,7 +23,7 @@ Policies: **Anon** = no sign-in needed; **SignedIn** = any active user; **Admin*
 | `/categories` | GET | Admin | `categories.html` | F-03 |
 | `/categories/new`, `/categories/{id}/edit` | GET, POST | Admin | `category-form.html` | F-03 |
 | `/categories/{id}/delete` | POST | Admin | `categories.html` (dialog) | F-03 |
-| `/users` | GET | Admin | `users.html` | F-02 |
+| `/users` (`?page=` for the next pages, 25 per page) | GET | Admin | `users.html` | F-02 |
 | `/users/new`, `/users/{id}/edit` | GET, POST | Admin | `user-form.html` | F-02 |
 | `/users/{id}/activate`, `/users/{id}/deactivate`, `/users/{id}/reset-password` | POST | Admin | `users.html` (dialogs) | F-02 |
 

@@ -1,5 +1,6 @@
 using Microsoft.AspNetCore.Authentication.Cookies;
 using Microsoft.AspNetCore.DataProtection;
+using Microsoft.AspNetCore.Mvc;
 
 namespace GeoAssets.Web.Shared.Security;
 
@@ -24,6 +25,7 @@ public static class AccessSetup
         services.AddSingleton<SecurityLog>();
         services.AddSingleton<SignInLimiter>();
         services.AddScoped<SessionEvents>();
+        services.AddScoped<AccountChanges>();
 
         services.AddAuthentication(CookieAuthenticationDefaults.AuthenticationScheme).AddCookie(options =>
         {
@@ -42,8 +44,10 @@ public static class AccessSetup
         });
         services.AddAuthorization(Policies.Configure);
         // Development also runs on http://localhost, where "Always" makes every page with a form fail.
-        services.AddAntiforgery(options => options.Cookie.SecurePolicy =
-            builder.Environment.IsDevelopment() ? CookieSecurePolicy.SameAsRequest : CookieSecurePolicy.Always);
+        var secure = builder.Environment.IsDevelopment() ? CookieSecurePolicy.SameAsRequest : CookieSecurePolicy.Always;
+        services.AddAntiforgery(options => options.Cookie.SecurePolicy = secure);
+        // Holds a message for the next page after a save (T-08), encrypted.
+        services.Configure<CookieTempDataProviderOptions>(options => options.Cookie.SecurePolicy = secure);
 
         // The keys that encrypt the cookies. In Docker they are on a volume, so a new container keeps everyone signed in.
         var protection = services.AddDataProtection().SetApplicationName("GeoAssets");

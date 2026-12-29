@@ -1,5 +1,5 @@
 # T-08 — User-account management
-Status: Todo
+Status: Done (2026-12-29) · Notes: [T-08 implementation](../05-implementation/T-08-user-account-management.md) · Tests: TC-26 to TC-29
 Features: F-02
 Decisions: D-015
 Size: M · Week 3 · Depends on: T-07
@@ -18,8 +18,8 @@ Build the users list, create, edit, role change, deactivate and reactivate, and 
 - **Rejected alternative.** Hiding the buttons only. That fails F-01's "direct attempt is refused".
 
 ## Done when
-- [ ] All F-02 acceptance criteria pass, including the language and AX criteria.
-- [ ] Tests:
+- [ ] All F-02 acceptance criteria pass, including the language and AX criteria. **Open:** AC-16 needs a person with a real phone and real zoom (T-18). The other 15 criteria pass.
+- [x] Tests:
   - BR-15 holds under two simultaneous requests;
   - BR-16 is refused even by a direct request;
   - a password reset changes the security stamp and ends the user's sessions.

@@ -1,0 +1,25 @@
+@model (UserRole? Value, string? Error, bool Disabled)
+                  <div class="nds-form-container nds-select" data-required data-state="@(Model.Disabled ? "disabled" : null)">
+                    <div class="nds-form-header">
+                      <label for="user-role">
+                        <span class="nds-label">@T["Users.Role"]</span>
+                      </label>
+                    </div>
+                    <div class="nds-form-control">
+                      <select id="user-role" name="role" class="nds-input" required aria-required="true" aria-invalid="@(Model.Error is null ? null : "true")" aria-describedby="@(Model.Error is null ? null : "user-role-error ")user-role-hint" disabled="@Model.Disabled">
+                        <option value="" disabled selected="@(Model.Value is null)">@T["Users.ChooseRole"]</option>
+                        <option value="Administrator" selected="@(Model.Value == UserRole.Administrator)">@T["Shell.RoleAdmin"]</option>
+                        <option value="Viewer" selected="@(Model.Value == UserRole.Viewer)">@T["Shell.RoleViewer"]</option>
+                      </select>
+                    </div>
+                    <div class="nds-form-footer" data-feedback-target>
+@if (Model.Error is not null)
+{
+                      <span class="nds-feedback" data-status="error"><span class="nds-feedback-icon"><i class="nds-icon" aria-hidden="true"></i></span><span class="nds-feedback-message" id="user-role-error">@Model.Error</span></span>
+}
+                      <span class="nds-feedback nds-outline" data-status="neutral" data-permanent id="user-role-hint">
+                        <span class="nds-feedback-icon"><i class="nds-icon" aria-hidden="true"></i></span>
+                        <span class="nds-feedback-message">@T["Users.RoleHint"]</span>
+                      </span>
+                    </div>
+                  </div>

@@ -1,0 +1,38 @@
+@page "/users/new"
+@model CreateModel
+@* New user (T-08; F-02, F-11, F-12, F-13). Prototype: docs/03-design/ui/user-form.html. The typed password is never sent back. *@
+@{
+    ViewData["Title"] = T["Users.Create"].Value;
+    string? ErrorOf(string field) => ViewData.ModelState[field]?.Errors.FirstOrDefault()?.ErrorMessage;
+}
+        <section class="nds-hero-section nds-sub">
+          <partial name="_Breadcrumb" model='T["Users.Create"].Value' />
+          <div class="nds-section-wrapper">
+            <div class="nds-section-head">
+              <h1 class="nds-section-title">@T["Users.Create"]</h1>
+              <p class="nds-section-description">@T["Users.CreateDescription"]</p>
+            </div>
+          </div>
+        </section>
+
+        <section class="nds-content-section">
+          <div class="nds-section-wrapper">
+            <div class="nds-section-body">
+              <form class="nds-form" method="post">
+                <div class="nds-flex nds-col">
+                  <partial name="_UsernameField" model='(Model.Username, ErrorOf(nameof(Model.Username)))' />
+                  <partial name="_PasswordField" model='("user-password", T["SignIn.Password"].Value, T["Users.PasswordHint"].Value, ErrorOf(nameof(Model.Password)), false)' />
+                  <partial name="_RoleField" model='(Model.Role, ErrorOf(nameof(Model.Role)) is null ? null : T["Users.RoleRequired"].Value, false)' />
+                </div>
+                <div class="nds-form-actions">
+                  <a href="/users" class="nds-btn nds-secondary-outline">
+                    <span class="nds-label">@T["Users.Cancel"]</span>
+                  </a>
+                  <button type="submit" class="nds-btn nds-primary">
+                    <span class="nds-label">@T["Users.CreateSubmit"]</span>
+                  </button>
+                </div>
+              </form>
+            </div>
+          </div>
+        </section>

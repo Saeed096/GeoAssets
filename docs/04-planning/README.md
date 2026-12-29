@@ -89,6 +89,7 @@ Source: [CHG-02](../changes/CHG-02-realistic-plan-estimate.md), approved by the 
 | T-06 (done 2026-12-28) | 1.5 (size S = 1–2) | 0.5 build with Claude (one session, 2026-12-28). **The user's review time is not yet included; add it before computing the ratio.** | — | — |
 | T-05 (done 2026-12-28) | 5 (size L) | 1 build with Claude (one session, 2026-12-28, including the waiting for D-028..D-031 and three phone measurements). **The user's review time is not yet included; add it before computing the ratio.** | — | — |
 | T-07 (done 2026-12-28) | 5 (size L) | 1 build with Claude (one session, 2026-12-28). **The user's review time is not yet included; add it before computing the ratio.** | — | — |
+| T-08 (done 2026-12-29) | 3.5 (size M = 3–4) | 0.5 build with Claude (one session, 2026-12-29). **The user's review time is not yet included; add it before computing the ratio.** | — | — |
 | After T-01, T-02 | — | — | — | — |
 
 ## Feature coverage (exit check)

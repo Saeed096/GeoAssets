@@ -1,0 +1,25 @@
+@model UserRow
+@* Confirms a deactivation or a reactivation (components.html, "Deactivate and reactivate an account"). *@
+@{
+    var id = $"state-{Model.Id}";
+    var action = Model.IsActive ? "Deactivate" : "Reactivate";
+}
+              <dialog id="@id" class="nds-modal nds-card nds-stroke" aria-labelledby="@id-title">
+                <div class="nds-card-header">
+                  <div class="nds-card-featured-icon"><span class="nds-featured-icon nds-circle"><i class="nds-icon nds-hgi-user-circle" aria-hidden="true"></i></span></div>
+                  <button type="button" class="nds-close nds-modal-close nds-btn nds-subtle nds-icon-only" aria-label="@T["Users.Close"]"><i class="nds-icon nds-hgi-cancel-01" aria-hidden="true"></i></button>
+                </div>
+                <div class="nds-card-content">
+                  <div class="nds-card-text">
+                    <span class="nds-card-title" id="@id-title">@T[$"Users.{action}Title", Model.Username]</span>
+                    <p class="nds-card-description">@T[$"Users.{action}Description"]</p>
+                  </div>
+                </div>
+                <div class="nds-card-actions nds-col-sm">
+                  <button type="submit" form="@id-form" class="nds-btn nds-primary @(Model.IsActive ? "nds-destructive" : null) nds-lg"><span class="nds-label">@T[$"Users.{action}Submit"]</span></button>
+                  <button type="button" class="nds-btn nds-secondary-outline nds-lg" data-modal-close><span class="nds-label">@T["Users.Cancel"]</span></button>
+                </div>
+                <form id="@id-form" method="post" action="/users/@Model.Id/@(Model.IsActive ? "deactivate" : "activate")" hidden>
+                  @Html.AntiForgeryToken()
+                </form>
+              </dialog>

@@ -22,10 +22,18 @@ public sealed class SessionEvents(GeoAssetsDbContext db, SecurityLog log) : Cook
         var principal = context.Principal!;
         var id = Session.UserId(principal);
         var user = await db.Users.AsNoTracking().Where(u => u.Id == id)
-            .Select(u => new { u.IsActive, u.Role, u.SecurityStamp })
+            .Select(u => new { u.Username, u.IsActive, u.Role, u.SecurityStamp })
             .SingleOrDefaultAsync(context.HttpContext.RequestAborted);
         if (user is { IsActive: true } && principal.IsInRole(Session.RoleName(user.Role)) && user.SecurityStamp == Session.Stamp(principal))
         {
+            // A new name (T-08) is not a change of rights, so the session goes on. The header and the log must show the new one:
+            // the old name can belong to someone else by now.
+            if (principal.Identity?.Name != user.Username)
+            {
+                Session.Rename(principal, user.Username);
+                context.ShouldRenew = true;
+            }
+
             return;
         }
 
