@@ -1,7 +1,7 @@
 # T-21 — Demo environment and runbook
-Status: Todo
+Status: In progress
 Features: F-13, F-14
-Decisions: D-001, D-016, D-017, D-018, D-033
+Decisions: D-001, D-016, D-017, D-018, D-023, D-029, D-030, D-032, D-033, D-038, D-042
 Size: S · Week 7 · Depends on: T-01..T-20
 
 ## What
@@ -19,6 +19,6 @@ Size: S · Week 7 · Depends on: T-01..T-20
 - **Rejected alternative.** Demo from the developer's laptop. It is easy, but hides setup problems and does not prove the system can be installed.
 
 ## Done when
-- [ ] A person following only the runbook brings up a working system on a clean Linux machine.
-- [ ] Backup and restore are tested once.
-- [ ] The dress rehearsal covers every feature F-01..F-14.
+- [ ] A person following only the runbook brings up a working system on a clean Linux machine. (Not run yet: no person is named. Claude did it with the runbook on 2026-12-29, TC-96)
+- [x] Backup and restore are tested once. (TC-96, steps 7 and 8)
+- [x] The dress rehearsal covers every feature F-01..F-14. (TC-97, by a script in Arabic and English; not yet by the person who presents)
