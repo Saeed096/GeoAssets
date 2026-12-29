@@ -1,5 +1,5 @@
 # D-035 — Tool for the automated accessibility check
-Status: Proposed
+Status: Accepted (the user chose option A, 2026-12-29)
 Date: 2026-12-29
 Related: D-003, D-005, D-009, D-021, D-033; F-12 (and the AX criteria of F-01 to F-11); T-18; Q-36
 
@@ -45,7 +45,7 @@ No automated tool finds everything. Whichever is chosen, the keyboard, focus, zo
 - Cons: we write and defend the rules ourselves. Wrong ARIA, heading order, duplicate names and similar faults are easily missed. The evidence is weaker for the client, who asked to see these practices in the tests (Q-36).
 
 ## Decision
-Option A (proposed, waiting for the user).
+Option A.
 
 ## Rationale
 - It is the smallest download that brings an independent, widely used set of rules.

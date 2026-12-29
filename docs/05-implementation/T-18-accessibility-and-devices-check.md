@@ -1,12 +1,13 @@
 # T-18 implementation notes — Accessibility and devices check
-Task: [T-18](../04-planning/T-18-accessibility-and-devices-check.md) · Features: F-12 · Decisions: D-033; D-035 (proposed)
+Task: [T-18](../04-planning/T-18-accessibility-and-devices-check.md) · Features: F-12 · Decisions: D-033, D-035
 Date: 2026-12-29 · Tests: TC-71 to TC-76 · State: **not finished**, see "Open"
 
 ## Result so far
 - Every function works with the keyboard only, in both languages, at computer and phone size.
 - No screen of the system scrolls sideways at 200 % zoom or phone size (emulated).
 - All texts have enough contrast, and no status depends on colour alone.
-- Five bugs, all Minor. No product code was changed.
+- The automated scan found nothing on most screens, and three new points on the filter panel, some dialogs and the users page (TC-74).
+- Eight bugs, all Minor. No product code was changed.
 
 | Bug | Built in | Short |
 |---|---|---|
@@ -15,6 +16,9 @@ Date: 2026-12-29 · Tests: TC-71 to TC-76 · State: **not finished**, see "Open"
 | [BUG-12](../06-testing/BUG-12-field-borders-have-low-contrast.md) | T-02 | Field borders have a contrast of 2.5:1 (NDS colour) |
 | [BUG-13](../06-testing/BUG-13-hidden-page-number-is-not-in-the-button-name.md) | T-10 | A screen reader does not hear which page of the list is open |
 | [BUG-14](../06-testing/BUG-14-user-menu-stays-open-when-tab-leaves-it.md) | T-02 | The user menu stays open when Tab leaves it |
+| [BUG-15](../06-testing/BUG-15-filter-menu-has-the-wrong-role.md) | T-10 | The filter panel is announced as a menu, but it holds a form |
+| [BUG-16](../06-testing/BUG-16-scrolling-dialog-text-is-not-focusable.md) | T-13 | Scrolling text of three dialogs has no focus stop of its own |
+| [BUG-17](../06-testing/BUG-17-two-regions-with-one-name-on-users.md) | T-08 | Two regions of the users page have the same name |
 
 BUG-11 and BUG-12 need a choice of the user before the fix (a new screen; a change of an NDS colour).
 
@@ -31,14 +35,15 @@ BUG-11 and BUG-12 need a choice of the user before the fix (a new screen; a chan
 | Manager review | Compare with the prototypes | TC-76 |
 
 ## How it was run
-Docker project of its own with the 10,000 synthetic assets, over HTTP on `localhost`, and Edge without a window, driven by Node scripts. Nothing was installed. The scripts are not part of the product and are not in git.
+Docker project of its own with the 10,000 synthetic assets, over HTTP on `localhost`, and Edge without a window, driven by Node scripts. The scripts are not part of the product and are not in git.
+
+**The tool (D-035):** `axe-core` 4.14.1 from the npm registry, one package, no install scripts run, kept outside the repository. Package checksum, equal to the one npm publishes: `sha512-FHfa+lmNjQZfJz1q8wKqIDwC6DExcHt/pkjNQb09a3NPjCKg2rhu5qb2S4r76ASyFNNtuFooJpZe37OgudVGtQ==`. SHA-256 of `axe.min.js`: `29348999450cdf2849a8e70b7912fc2da85a849da39c0d0d5394f51d4a9ed95c`.
 
 **Limits:** sizes, touch and zoom were emulated. The computed contrast does not cover text over pictures or the map; the map was computed in T-11.
 
 ## Open
-1. **User:** choose the tool in D-035. Then the scan of TC-74 runs on the same screens.
-2. **User:** the checklist of TC-75, best after the bugs are fixed. The phone needs `https://<computer address>:8443`; plain HTTP cannot keep a session (T-07).
-3. After the fixes: repeat TC-71 and TC-73.
+1. **User:** the checklist of TC-75, best after the bugs are fixed. The phone needs `https://<computer address>:8443`; plain HTTP cannot keep a session (T-07).
+2. After the fixes: repeat TC-71, TC-73 and TC-74.
 
 ## Verification (2026-12-29)
-Full test suite: 596 of 596 pass. `trace-check --strict` reports TC-74 and TC-75 as test cases without a result, and exits with 1 until they are run.
+Full test suite: 596 of 596 pass. Run before the scan; only documents changed after it. `trace-check --strict` passes. TC-75 has the result "Not run yet", which does not count as passed.

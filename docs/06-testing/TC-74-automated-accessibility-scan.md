@@ -11,4 +11,29 @@ Why partial: an automated tool finds only a part of the problems.
 ## Results
 | Date | Build / commit | Result | Bug |
 |---|---|---|---|
-| — | **Not run.** D-035 is proposed and waits for the user. Nothing was installed or downloaded | — | — |
+| 2026-12-29 | cf2df09 · axe-core 4.14.1, rules for WCAG 2.0 to 2.2 A and AA and best practices, by Claude, in Edge driven by a script. 41 screens and states in both languages and four sizes (328 scans), then the forced password change in the same sizes, its errors, the open filter panel, and the side menu on a phone. Eight states were scanned again after 2 seconds | Fail | BUG-11, BUG-15, BUG-16, BUG-17 |
+| — | To repeat after the bugs are fixed | — | — |
+
+## Violations
+| axe severity | Rule | Where | Bug |
+|---|---|---|---|
+| Critical | `aria-required-children` | Filter panel of the asset list, when open | BUG-15 |
+| Serious | `scrollable-region-focusable` | Nearby warning at 200 % zoom and landscape; delete an asset and session warning in landscape | BUG-16 |
+| Moderate | `landmark-unique` | Users, when the table scrolls sideways | BUG-17 |
+| Moderate | `landmark-one-main`, `region`, `meta-viewport` | The browser's own page for an unknown address | BUG-11 |
+
+No other screen or state has a violation.
+
+**Only while a page was still opening, so no bug:** the same scrolling rule on the empty asset list and on the live nearby list, and `target-size` in the phone menu. After 2 seconds NDS had made the tables reachable, and the menu had finished opening. The second scan found nothing there.
+
+## "Needs review" results, looked at
+All of them are `color-contrast`: the tool could not tell the background.
+
+| Where | Why it could not tell | Checked by hand |
+|---|---|---|
+| Map credit | it lies over the map | 10.2:1 |
+| Error alerts, nearby alert | a drawn layer in the alert | 6.4:1 and 5.2:1 |
+| Text in dialogs | the dialog lies over the page | 10.2:1 (delete an asset); the others use the same colours |
+| Map legend, page links, texts next to an open menu or dialog | covered by another part, or a drawn line | passed in the measurement of TC-71 |
+
+The tool does not check the borders of fields (BUG-12), the invisible Tab stop (BUG-10), the page number in the button (BUG-13) or the open user menu (BUG-14). Those came from the other checks.
