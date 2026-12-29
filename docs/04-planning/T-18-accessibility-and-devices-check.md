@@ -1,5 +1,5 @@
 # T-18 — Accessibility and devices check (AX-1..AX-7)
-Status: In progress
+Status: Done (2026-12-29) · Notes: [T-18 notes](../05-implementation/T-18-accessibility-and-devices-check.md) · Tests: TC-71 to TC-76 · Bugs: BUG-10 to BUG-17 (seven fixed, BUG-12 accepted in D-038)
 Features: F-12
 Decisions: D-003, D-005, D-009, D-033, D-035, D-038
 Size: M · Week 6 · Depends on: T-07..T-16
@@ -24,6 +24,6 @@ Size: M · Week 6 · Depends on: T-07..T-16
 - **Rejected alternative.** A formal WCAG audit. It is out of scope (go-live considerations, item 8).
 
 ## Done when
-- [ ] Every screen has a recorded result for AX-1..AX-7 in both languages and both device types. **Partly:** recorded for every screen with emulated sizes (TC-71 to TC-74). **Open:** a real phone, real zoom and a screen reader (TC-75) need the user.
-- [x] Every failure is raised as BUG-xx linked to the task that built the screen. (BUG-10 to BUG-17; TC-75 can add more)
+- [x] Every screen has a recorded result for AX-1..AX-7 in both languages and both device types: every screen with emulated sizes (TC-71 to TC-74), and the main functions on a real phone, with real zoom and a screen reader, by the user (TC-75).
+- [x] Every failure is raised as BUG-xx linked to the task that built the screen. (BUG-10 to BUG-17)
 - [x] The tool choice is recorded as D-xxx: axe-core, [D-035](../decisions/D-035-accessibility-check-tool.md).

@@ -1,6 +1,6 @@
 # T-18 implementation notes — Accessibility and devices check
 Task: [T-18](../04-planning/T-18-accessibility-and-devices-check.md) · Features: F-12 · Decisions: D-033, D-035, D-038
-Date: 2026-12-29 · Tests: TC-71 to TC-76 · State: **not finished**, see "Open"
+Date: 2026-12-29 · Tests: TC-71 to TC-76 · State: done
 
 ## Result so far
 - Every function works with the keyboard only, in both languages, at computer and phone size.
@@ -33,7 +33,7 @@ BUG-11 was the same as BUG-03 of T-17. For BUG-12 the user chose to keep the NDS
 | T-02, T-05 | Keyboard and focus on the real screens, the map included | TC-72, TC-73 |
 | T-02, T-07 | The page without JavaScript | Not tested, JavaScript is required (D-033) |
 | T-08 to T-16, and TC-06 to TC-66 | Contrast | TC-71 |
-| T-07 to T-16, and TC-06 to TC-66 | Real phone, real zoom, screen reader | Open: TC-75, by the user |
+| T-07 to T-16, and TC-06 to TC-66 | Real phone, real zoom, screen reader | TC-75, by the user: pass |
 | Manager review | Compare with the prototypes | TC-76 |
 
 ## How it was run
@@ -44,7 +44,8 @@ Docker project of its own with the 10,000 synthetic assets, over HTTP on `localh
 **Limits:** sizes, touch and zoom were emulated. The computed contrast does not cover text over pictures or the map; the map was computed in T-11.
 
 ## Open
-1. **User:** the checklist of TC-75. The phone needs `https://<computer address>:8443`; plain HTTP cannot keep a session (T-07).
+Nothing. For the record of TC-75, the model of the phone, the browser and the screen reader are still missing. On a phone the system needs `https://<computer address>:8443`; plain HTTP cannot keep a session (T-07).
 
 ## Verification (2026-12-29)
-Full test suite: 596 of 596 pass. Run before the scan; only documents changed after it. `trace-check --strict` passes. TC-75 has the result "Not run yet", which does not count as passed.
+- The check itself: 596 of 596 tests pass.
+- After the merge with T-17, T-19 and the fixes: 624 of 624 pass (a93f00b). `trace-check --strict` and `check-ui.mjs` pass.

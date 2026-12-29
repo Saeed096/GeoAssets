@@ -55,3 +55,4 @@ ipconfig
 | Date | Build / commit | Result | Bug |
 |---|---|---|---|
 | 2026-12-29 | — | Not run yet. Prepared only; a person must do it, and it waits for the user | — |
+| 2026-12-29 | 75af6dd · by the user, on the Docker stack over `https`. The user reported "everything is fine" for the checklist as a whole. The phone, the browser and the screen reader were not named | Pass | — |

@@ -25,5 +25,5 @@ Code lives outside `docs/` (location decided in Design).
 | T-15 | [T-15-delete-asset.md](T-15-delete-asset.md) |
 | T-16 | [T-16-dashboard.md](T-16-dashboard.md) |
 | T-17 | [T-17-bilingual-check.md](T-17-bilingual-check.md) |
-| T-18 (not finished) | [T-18-accessibility-and-devices-check.md](T-18-accessibility-and-devices-check.md) |
+| T-18 | [T-18-accessibility-and-devices-check.md](T-18-accessibility-and-devices-check.md) |
 | T-19 | [T-19-security-review.md](T-19-security-review.md) |
