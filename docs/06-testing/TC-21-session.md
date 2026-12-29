@@ -11,8 +11,11 @@ Automated (`dotnet test -- --filter-trait "TC=TC-21"`; Docker must be running).
 5. The session-ended page closes a session that is still open.
 6. The cookie is `Secure`, `HttpOnly`, `SameSite=Strict`, has no end date and holds nothing readable.
 7. A new container with the same keys folder keeps the sessions. Without it, they end.
+8. After sign-out a copy of the cookie is refused, and so are the other devices of the same user. Other users stay signed in, and the user can sign in again (D-037, BUG-21).
+9. The end after 30 minutes in one browser leaves the other devices signed in.
 
 ## Results
 | Date | Build / commit | Result | Bug |
 |---|---|---|---|
 | 2026-12-28 | 00c3840 + T-07 working tree · all steps; full suite, 215 of 215 pass | Pass | — |
+| 2026-12-29 | b3eba40 + BUG-21 fix · all steps, 8 and 9 are new; full suite, 602 of 602 pass | Pass | BUG-21 |

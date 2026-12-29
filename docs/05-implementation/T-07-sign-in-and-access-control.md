@@ -55,6 +55,6 @@ On a Linux server, user id 1654 must be able to read the setup file.
 - **T-08:** use `UserPasswords` for hashes and rules, and change the security stamp on every role, state or password change. The `Admin` policy goes on each page; TC-20 fails if a policy is missing. The last-administrator rule must also cover synthetic administrators (T-06 notes).
 - **T-11:** the points, photo and basemap addresses need `SignedIn`.
 - **T-18, T-20:** a phone must use HTTPS and accept the certificate. The plain-HTTP way of the T-05 phone measurements cannot keep a session. The side-menu button covers a little of the text at the page edge on a phone.
-- **T-19:** sign-out clears the cookie in that browser only. A stolen copy works until its 30 minutes end.
+- **T-19 (done):** sign-out cleared the cookie in that browser only, and a copy went on. Since BUG-21 sign-out ends every session of the user (D-037).
 - **T-19:** when the database is stopped, the error page takes about 47 seconds, because the app retries the connection five times (`EnableRetryOnFailure`, T-04). Since T-07 every signed-in page asks the database, so this now affects every page. Fewer or shorter retries would help.
 - **T-21:** the runbook needs the setup file and `recover` steps above.

@@ -38,7 +38,7 @@ public sealed class User
     /// <summary>Accounts are deactivated, never deleted (BR-14).</summary>
     public bool IsActive { get; set; } = true;
 
-    /// <summary>Changes on role change, deactivation and password reset, so old sessions stop working (BR-18, D-015).</summary>
+    /// <summary>Changes on role change, deactivation, password reset and sign-out, so old sessions stop working (BR-18, D-015, D-037).</summary>
     public Guid SecurityStamp { get; set; } = Guid.NewGuid();
 
     public bool MustChangePassword { get; set; }

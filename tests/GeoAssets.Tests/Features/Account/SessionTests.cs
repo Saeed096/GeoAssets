@@ -8,7 +8,7 @@ using Microsoft.Extensions.DependencyInjection;
 
 namespace GeoAssets.Tests.Features.Account;
 
-/// <summary>TC-21 — The session: idle timeout, renewal, cookie and restart (T-07; F-13.AC-04; D-015). See docs/06-testing/TC-21-session.md.</summary>
+/// <summary>TC-21 — The session: idle timeout, renewal, cookie and restart (T-07; F-13.AC-04; D-015, D-037). See docs/06-testing/TC-21-session.md.</summary>
 [Trait("TC", "TC-21")]
 public sealed class SessionTests(MigratedDatabase data) : IClassFixture<MigratedDatabase>, IAsyncLifetime
 {
@@ -99,6 +99,56 @@ public sealed class SessionTests(MigratedDatabase data) : IClassFixture<Migrated
         response.AssertSentToSignIn();
     }
 
+    /// <summary>BUG-21: the cookie holds the whole session, so deleting it in one browser is not enough.</summary>
+    [Fact]
+    public async Task TC21_After_sign_out_a_copy_of_the_cookie_is_refused()
+    {
+        var user = await _app.AddUserAsync(UserRole.Viewer);
+        var browser = _app.Browser();
+        using var signIn = await browser.SignInAsync(user.Username);
+        var copy = _app.Browser();
+        copy.DefaultRequestHeaders.Add("Cookie", SessionCookie(signIn).Split(';')[0]);
+        await copy.GetPageAsync("/");
+
+        await SignOutAsync(browser);
+
+        using var response = await copy.GetAsync("/", Cancel);
+        response.AssertSentToSignIn();
+    }
+
+    [Fact]
+    public async Task TC21_Sign_out_ends_the_sessions_of_this_user_on_all_devices_and_of_nobody_else()
+    {
+        var user = await _app.AddUserAsync(UserRole.Viewer);
+        HttpClient computer = _app.Browser(), phone = _app.Browser();
+        (await computer.SignInAsync(user.Username)).Dispose();
+        (await phone.SignInAsync(user.Username)).Dispose();
+        var colleague = await _app.SignedInAsync(UserRole.Viewer);
+
+        await SignOutAsync(computer);
+
+        using var response = await phone.GetAsync("/", Cancel);
+        response.AssertSentToSignIn();
+        await colleague.GetPageAsync("/");
+        // The account itself is as before.
+        (await phone.SignInAsync(user.Username)).Dispose();
+        await phone.GetPageAsync("/");
+    }
+
+    /// <summary>D-037: only the sign-out button ends the other sessions, so a forgotten tab does not stop the work elsewhere.</summary>
+    [Fact]
+    public async Task TC21_The_idle_end_in_one_browser_leaves_the_other_devices_signed_in()
+    {
+        var user = await _app.AddUserAsync(UserRole.Viewer);
+        HttpClient forgotten = _app.Browser(), phone = _app.Browser();
+        (await forgotten.SignInAsync(user.Username)).Dispose();
+        (await phone.SignInAsync(user.Username)).Dispose();
+
+        await forgotten.GetPageAsync("/session-ended");
+
+        await phone.GetPageAsync("/");
+    }
+
     [Fact]
     public async Task TC21_The_cookie_is_secure_and_holds_nothing_readable()
     {
@@ -147,6 +197,12 @@ public sealed class SessionTests(MigratedDatabase data) : IClassFixture<Migrated
         browser.DefaultRequestHeaders.Add("Cookie", cookie);
         using var response = await browser.GetAsync("/", Cancel);
         return response.StatusCode;
+    }
+
+    private static async Task SignOutAsync(HttpClient browser)
+    {
+        using var response = await browser.PostFormAsync("/sign-out", await browser.GetPageAsync("/"));
+        Assert.Equal("/sign-in", response.PathOf());
     }
 
     private static string SessionCookie(HttpResponseMessage response) =>

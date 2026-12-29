@@ -1,5 +1,7 @@
+using GeoAssets.Web.Shared.Data;
 using Microsoft.AspNetCore.Antiforgery;
 using Microsoft.AspNetCore.Authentication;
+using Microsoft.EntityFrameworkCore;
 
 namespace GeoAssets.Web.Shared.Security;
 
@@ -11,13 +13,18 @@ public static class SessionEndpoints
 
     public static void MapSession(this IEndpointRouteBuilder app)
     {
-        app.MapPost(SignOutPath, async (HttpContext context, IAntiforgery antiforgery, SecurityLog log) =>
+        app.MapPost(SignOutPath, async (HttpContext context, IAntiforgery antiforgery, GeoAssetsDbContext db, SecurityLog log) =>
         {
             if (!await antiforgery.IsRequestValidAsync(context))
             {
                 return Results.BadRequest();
             }
 
+            // The cookie holds the whole session, so a copy of it would go on. A new stamp ends every session of the user (D-037, BUG-21).
+            // Not cancelled when the browser leaves: a sign-out that was asked for must happen.
+            var id = Session.UserId(context.User);
+            await db.Users.Where(u => u.Id == id)
+                .ExecuteUpdateAsync(set => set.SetProperty(u => u.SecurityStamp, Guid.NewGuid()), CancellationToken.None);
             await context.SignOutAsync();
             log.SignedOut(context.User.Identity?.Name);
             return Results.Redirect(AccessSetup.SignInPath);

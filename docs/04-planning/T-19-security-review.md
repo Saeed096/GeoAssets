@@ -1,5 +1,5 @@
 # T-19 — Security good-practice review
-Status: Todo
+Status: Done (2026-12-29), with 4 open bugs · Notes: [T-19 implementation](../05-implementation/T-19-security-review.md) · Tests: TC-77 to TC-82
 Features: F-13
 Decisions: D-012, D-013 → D-017, D-015, D-016, D-018 (ODbL reading)
 Size: S · Week 6 · Depends on: T-07..T-16
@@ -23,6 +23,6 @@ Review the finished system against every F-13 criterion and record the result:
 - **Rejected alternative.** An external penetration test. That is valuable before go-live, but beyond a POC with synthetic data.
 
 ## Done when
-- [ ] Every F-13 criterion is checked, with evidence, in the phase 06 records.
-- [ ] The all-endpoints refusal test passes.
-- [ ] Findings are raised as BUG-xx.
+- [x] Every F-13 criterion is checked, with evidence, in the phase 06 records. All pass; AC-04 after the fix of BUG-21.
+- [x] The all-endpoints refusal test passes (TC-77).
+- [x] Findings are raised as BUG-xx: BUG-20 to BUG-24; BUG-21 is fixed.
