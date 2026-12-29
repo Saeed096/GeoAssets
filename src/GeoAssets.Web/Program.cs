@@ -1,13 +1,14 @@
 // GeoAssets POC — application entry point (T-01).
 // Stack: ASP.NET Core 10 Razor Pages + EF Core + Npgsql NetTopologySuite (D-008), PostgreSQL 18 + PostGIS (D-010).
 using GeoAssets.Web.Features.Account;
+using GeoAssets.Web.Features.Assets;
 using GeoAssets.Web.Features.Categories;
-using GeoAssets.Web.Features.Dev;
 using GeoAssets.Web.Features.SyntheticData;
 using GeoAssets.Web.Features.Users;
 using GeoAssets.Web.Shared.Data;
 using GeoAssets.Web.Shared.Localization;
 using GeoAssets.Web.Shared.Logging;
+using GeoAssets.Web.Shared.Photos;
 using GeoAssets.Web.Shared.Security;
 using GeoAssets.Web.Shared.Time;
 
@@ -34,8 +35,8 @@ builder.Services.AddScoped<SignInHandler>();
 builder.Services.AddScoped<FirstAdministrator>();
 builder.Services.AddScoped<AccessRecovery>();
 builder.Services.AddRazorPages(options => options.RootDirectory = "/Features").AddGeoAssetsDataAnnotationsLocalization();
-// Development only: the map risk test (T-05).
-builder.AddMapCheck();
+builder.Services.AddSingleton<PhotoStore>();
+builder.Services.AddMapPoints();
 builder.Services.AddHealthChecks().AddDbContextCheck<GeoAssetsDbContext>("database");
 builder.Services.AddHsts(options => options.MaxAge = TimeSpan.FromDays(365));
 
@@ -62,6 +63,7 @@ app.UseAuthentication();
 // Deny by default: a page or endpoint without a policy, and an unknown address, need a signed-in user (T-07).
 app.UseAuthorization();
 app.UseAntiforgery();
+app.UseMapPointsCompression();
 
 // NDS files from design-system/assets/, linked into wwwroot/lib/nds/ at build time (D-024).
 // Open to everyone, and answered before the user check: a style file needs no database lookup.
@@ -72,7 +74,9 @@ app.MapLanguageSwitch();
 app.MapSession();
 app.MapUserActions();
 app.MapDeleteCategory();
-app.MapMapCheck();
+app.MapMapPoints();
+app.MapBasemap();
+app.MapAssetPhoto();
 // Healthy / Unhealthy only, no details. Not on the list of open addresses, so it needs sign-in (T-07).
 app.MapHealthChecks("/health").RequireAuthorization(Policies.SignedIn);
 

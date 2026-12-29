@@ -1,9 +1,0 @@
-# T-05 only: runs the test map page /dev/map-check, which exists in Development only. Never use it for a real
-# deployment. Steps: docs/05-implementation/T-05-map-risk-spike.md
-services:
-  app:
-    environment:
-      ASPNETCORE_ENVIRONMENT: Development
-      Basemap__File: /data/basemap/ksa.pmtiles
-    volumes:
-      - ./basemap:/data/basemap:ro

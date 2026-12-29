@@ -82,30 +82,6 @@
   <data name="DevLanguage.Save" xml:space="preserve"><value>تحقّق</value></data>
   <data name="DevLanguage.Valid" xml:space="preserve"><value>البيانات صحيحة. لم يُحفظ شيء.</value></data>
   <data name="DevLanguage.Today" xml:space="preserve"><value>تاريخ اليوم بتوقيت السعودية:</value></data>
-  <data name="DevMap.Title" xml:space="preserve"><value>فحص الخريطة</value></data>
-  <data name="DevMap.Description" xml:space="preserve"><value>صفحة للتطوير فقط: خريطة الأساس والأصول التجريبية وقياس السرعة على هذا الجهاز.</value></data>
-  <data name="DevMap.Region" xml:space="preserve"><value>خريطة الأصول</value></data>
-  <data name="DevMap.AllAssets" xml:space="preserve"><value>كل الأصول النشطة</value></data>
-  <data name="DevMap.Help" xml:space="preserve"><value>حرّك الخريطة بالأسهم وكبّرها بـ + و −. فعّل المجموعة للتقريب.</value></data>
-  <data name="DevMap.Canvas" xml:space="preserve"><value>خريطة تفاعلية للأصول</value></data>
-  <data name="DevMap.ToggleCredit" xml:space="preserve"><value>إظهار مصدر الخريطة</value></data>
-  <data name="DevMap.ZoomIn" xml:space="preserve"><value>تكبير</value></data>
-  <data name="DevMap.ZoomOut" xml:space="preserve"><value>تصغير</value></data>
-  <data name="DevMap.Home" xml:space="preserve"><value>عرض المملكة كاملة</value></data>
-  <data name="DevMap.Error" xml:space="preserve"><value>تعذّر تحميل جزء من الخريطة. حدّث الصفحة وحاول مرة أخرى.</value></data>
-  <data name="DevMap.LegendLabel" xml:space="preserve"><value>مفتاح الخريطة: حالات الأصول</value></data>
-  <data name="DevMap.Legend" xml:space="preserve"><value>مفتاح الخريطة:</value></data>
-  <data name="DevMap.Good" xml:space="preserve"><value>بحالة جيدة</value></data>
-  <data name="DevMap.NeedsMaintenance" xml:space="preserve"><value>يحتاج إلى صيانة</value></data>
-  <data name="DevMap.OutOfService" xml:space="preserve"><value>خارج الخدمة</value></data>
-  <data name="DevMap.Group" xml:space="preserve"><value>25 = مجموعة أصول متقاربة</value></data>
-  <data name="DevMap.Place" xml:space="preserve"><value>وضع الموقع في مركز الخريطة</value></data>
-  <data name="DevMap.Placed" xml:space="preserve"><value>الموقع:</value></data>
-  <data name="DevMap.Boundary" xml:space="preserve"><value>إظهار حدود الفحص</value></data>
-  <data name="DevMap.Measure" xml:space="preserve"><value>بدء القياس</value></data>
-  <data name="DevMap.Results" xml:space="preserve"><value>نتائج القياس</value></data>
-  <data name="DevMap.Running" xml:space="preserve"><value>جارٍ القياس، لا تلمس الشاشة:</value></data>
-  <data name="DevMap.Done" xml:space="preserve"><value>انتهى القياس.</value></data>
   <data name="SignIn.Title" xml:space="preserve"><value>تسجيل الدخول</value></data>
   <data name="SignIn.Description" xml:space="preserve"><value>أدخل اسم المستخدم وكلمة المرور التي أعطاك إياها مدير النظام.</value></data>
   <data name="SignIn.Username" xml:space="preserve"><value>اسم المستخدم</value></data>
@@ -226,7 +202,7 @@
   <data name="Categories.NoticeAdded" xml:space="preserve"><value>أُضيف التصنيف «{0}».</value></data>
   <data name="Categories.NoticeSaved" xml:space="preserve"><value>حُفظ اسم التصنيف «{0}».</value></data>
   <data name="Categories.NoticeDeleted" xml:space="preserve"><value>حُذف التصنيف «{0}».</value></data>
-  <data name="Assets.Description" xml:space="preserve"><value>ابحث في الأصول النشطة وصفِّها.</value></data>
+  <data name="Assets.Description" xml:space="preserve"><value>ابحث في الأصول النشطة وصفِّها. تعرض الخريطة والقائمة دائماً النتيجة نفسها.</value></data>
   <data name="Assets.SearchTitle" xml:space="preserve"><value>البحث والتصفية</value></data>
   <data name="Assets.SearchPlaceholder" xml:space="preserve"><value>رقم الأصل أو جزء من اسمه</value></data>
   <data name="Assets.SearchLabel" xml:space="preserve"><value>ابحث برقم الأصل أو الاسم</value></data>
@@ -266,4 +242,38 @@
   <data name="AssetStatus.Good" xml:space="preserve"><value>بحالة جيدة</value></data>
   <data name="AssetStatus.NeedsMaintenance" xml:space="preserve"><value>يحتاج إلى صيانة</value></data>
   <data name="AssetStatus.OutOfService" xml:space="preserve"><value>خارج الخدمة</value></data>
+  <data name="Map.Title" xml:space="preserve"><value>الخريطة</value></data>
+  <data name="Map.Region" xml:space="preserve"><value>خريطة الأصول</value></data>
+  <data name="Map.AllAssets" xml:space="preserve"><value>كل الأصول النشطة</value></data>
+  <data name="Map.ResultAssets" xml:space="preserve"><value>الأصول في النتيجة الحالية</value></data>
+  <data name="Map.NoAssets" xml:space="preserve"><value>لا توجد أصول على الخريطة</value></data>
+  <data name="Map.Help" xml:space="preserve"><value>اختر مجموعة للتقريب، أو أصلاً لفتح تفاصيله. بلوحة المفاتيح: حرّك الخريطة بالأسهم وكبّرها بـ + و −، وافتح الأصول من القائمة أدناه.</value></data>
+  <data name="Map.Canvas" xml:space="preserve"><value>خريطة تفاعلية للأصول</value></data>
+  <data name="Map.ToggleCredit" xml:space="preserve"><value>إظهار مصدر الخريطة</value></data>
+  <data name="Map.Wheel" xml:space="preserve"><value>اضغط Ctrl مع عجلة الفأرة لتكبير الخريطة</value></data>
+  <data name="Map.Touch" xml:space="preserve"><value>حرّك الخريطة بإصبعين</value></data>
+  <data name="Map.ZoomIn" xml:space="preserve"><value>تكبير</value></data>
+  <data name="Map.ZoomOut" xml:space="preserve"><value>تصغير</value></data>
+  <data name="Map.Home" xml:space="preserve"><value>عرض المملكة كاملة</value></data>
+  <data name="Map.Error" xml:space="preserve"><value>تعذّر تحميل جزء من الخريطة. حدّث الصفحة وحاول مرة أخرى.</value></data>
+  <data name="Map.LegendLabel" xml:space="preserve"><value>مفتاح الخريطة: حالات الأصول</value></data>
+  <data name="Map.Legend" xml:space="preserve"><value>مفتاح الخريطة:</value></data>
+  <data name="Map.Group" xml:space="preserve"><value>25 = مجموعة أصول متقاربة</value></data>
+  <data name="Map.Shown" xml:space="preserve"><value>الأصل {0} في وسط الخريطة، حوله دائرة.</value></data>
+  <data name="Assets.ListDescription" xml:space="preserve"><value>افتح الأصل لعرض تفاصيله، أو أظهره على الخريطة.</value></data>
+  <data name="Assets.Actions" xml:space="preserve"><value>الإجراءات</value></data>
+  <data name="Assets.ShowOnMap" xml:space="preserve"><value>إظهار الأصل {0} على الخريطة</value></data>
+  <data name="Asset.Title" xml:space="preserve"><value>الأصل {0}</value></data>
+  <data name="Asset.NumberIs" xml:space="preserve"><value>رقم الأصل {0}</value></data>
+  <data name="Asset.Data" xml:space="preserve"><value>بيانات الأصل</value></data>
+  <data name="Asset.Location" xml:space="preserve"><value>الموقع</value></data>
+  <data name="Asset.ShowOnMap" xml:space="preserve"><value>إظهار على الخريطة</value></data>
+  <data name="Asset.Notes" xml:space="preserve"><value>الملاحظات</value></data>
+  <data name="Asset.PhotoOf" xml:space="preserve"><value>صورة الأصل {0}</value></data>
+  <data name="Asset.LocationOf" xml:space="preserve"><value>موقع الأصل {0} على الخريطة</value></data>
+  <data name="Asset.MapHelp" xml:space="preserve"><value>حرّك الخريطة بالأسهم وكبّرها بـ + و −.</value></data>
+  <data name="Asset.Back" xml:space="preserve"><value>العودة إلى قائمة الأصول</value></data>
+  <data name="Asset.NotFoundTitle" xml:space="preserve"><value>أصل غير موجود</value></data>
+  <data name="Asset.NotFound" xml:space="preserve"><value>لم يُعثر على هذا الأصل</value></data>
+  <data name="Asset.NotFoundDescription" xml:space="preserve"><value>ربما حُذف الأصل، أو أن رقمه في العنوان غير صحيح. ابحث عنه في قائمة الأصول.</value></data>
 </root>

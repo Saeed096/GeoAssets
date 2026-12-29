@@ -36,6 +36,9 @@ public sealed class ListModel(GeoAssetsDbContext db, IStringLocalizer<SharedReso
 
     public int PageCount { get; private set; }
 
+    /// <summary>For the links to the details and to the map, which lead back to this page.</summary>
+    public ListPlace Place => new(Filter, PageNumber);
+
     public int First => (PageNumber - 1) * PageSize + 1;
 
     // The query is read by hand: "page" is also the name of a Razor Pages route value.

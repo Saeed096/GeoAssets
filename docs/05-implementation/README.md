@@ -18,3 +18,4 @@ Code lives outside `docs/` (location decided in Design).
 | T-08 | [T-08-user-account-management.md](T-08-user-account-management.md) |
 | T-09 | [T-09-category-management.md](T-09-category-management.md) |
 | T-10 | [T-10-asset-list-search-filters.md](T-10-asset-list-search-filters.md) |
+| T-11 | [T-11-asset-map-and-details.md](T-11-asset-map-and-details.md) |

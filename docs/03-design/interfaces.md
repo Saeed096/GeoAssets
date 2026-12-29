@@ -32,7 +32,8 @@ Filter parameters on `/assets` (same names on the points endpoint, BR-11):
 - `category` (repeatable);
 - `status` (repeatable: `1`, `2`, `3`);
 - `from`, `to`: `DD/MM/YYYY`, inclusive, Saudi days;
-- `page`.
+- `page`;
+- `show`: an asset number. The map opens on it. Not a filter, and not on the points endpoint (T-11).
 
 ## 2. JSON and file endpoints
 | Address | Method | Policy | Returns | Features |

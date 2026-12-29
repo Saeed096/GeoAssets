@@ -2,7 +2,7 @@
 Criteria: F-01.AC-01 (partial) · Task: T-02 · Kind: Automated (`DevelopmentAidsTests`, trait `TC=TC-05`)
 Languages / devices: not language-dependent
 
-Why: the check pages of T-02, T-03 and T-05 are for developers only. T-07 removed the fake user of T-02, and its test with it. Partial: F-01.AC-01 as a whole is TC-20.
+Why: the check pages of T-02 and T-03 are for developers only. The one of T-05 was removed by T-11. T-07 removed the fake user of T-02, and its test with it. Partial: F-01.AC-01 as a whole is TC-20.
 
 ## Steps and expected result
 Automated (`dotnet test -- --filter-trait "TC=TC-05"`; the test host runs as "Testing", not Development):

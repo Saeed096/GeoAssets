@@ -12,9 +12,14 @@ export const asExpression = (filter) => {
   throw new Error("Unknown map filter: " + JSON.stringify(filter));
 };
 
-/** D-030: names inside the Kingdom only. Seas keep their names, and the Gulf is the Arabian Gulf in English too. */
-export const basemapLayers = (source, lang) =>
+/**
+ * D-030: names inside the Kingdom only. Seas keep their names, and the Gulf is the Arabian Gulf in English too.
+ * The borders of Protomaps are thin and light grey, so they get a darker colour and a wider line (AX-2).
+ */
+export const basemapLayers = (source, lang, borderColour) =>
   basemaps.layers(source, basemaps.namedFlavor("light"), { lang }).map((layer) => {
+    if (layer.id === "boundaries_country") return { ...layer, paint: { ...layer.paint, "line-color": borderColour, "line-width": 1.5 } };
+    if (layer.id === "boundaries") return { ...layer, paint: { ...layer.paint, "line-color": borderColour, "line-width": 0.8 } };
     if (layer.type !== "symbol") return layer;
     if (layer.id !== SEA_NAMES) {
       return { ...layer, filter: ["all", asExpression(layer.filter), ["within", kingdomOutline]] };

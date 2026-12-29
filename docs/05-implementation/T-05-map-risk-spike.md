@@ -2,6 +2,8 @@
 Task: [T-05](../04-planning/T-05-map-risk-spike.md) · Features: F-08, F-12, F-14 · Decisions: D-005, D-011, D-018; [D-028](../decisions/D-028-arabic-text-on-the-map.md), [D-029](../decisions/D-029-where-the-basemap-file-is-kept.md), [D-030](../decisions/D-030-names-outside-the-kingdom.md), [D-031](../decisions/D-031-map-first-opening-on-a-phone.md)
 Date: 2026-12-28 · Tests: [TC-15](../06-testing/TC-15-map-files-self-hosted.md), [TC-16](../06-testing/TC-16-map-content.md), [TC-17](../06-testing/TC-17-map-keyboard.md), [TC-18](../06-testing/TC-18-map-speed.md)
 
+**Since T-11 (2026-12-29)** the test page `/dev/map-check` and its compose file no longer exist. They are in the git history (46c7360). The real map is on `/assets`: [T-11 notes](T-11-asset-map-and-details.md).
+
 ## Result
 - **On the computer the map passes:** ready in about 0.5 s, and 2.4 s in a browser that has just started. The target is 3 s.
 - **On the phone the map passes on a good connection:** 1.2 s at the first opening, then 0.8 to 1.0 s.

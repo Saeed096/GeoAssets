@@ -1,5 +1,6 @@
 using GeoAssets.Web.Shared.Data;
 using GeoAssets.Web.Shared.Data.Entities;
+using GeoAssets.Web.Shared.Photos;
 using GeoAssets.Web.Shared.Security;
 using GeoAssets.Web.Shared.Text;
 using Microsoft.EntityFrameworkCore;
@@ -21,7 +22,7 @@ public sealed class SyntheticDataLoader(
     {
         var assets = SyntheticAssets.Generate();
         var password = ReadPassword();
-        var photoFolder = Path.Combine(environment.ContentRootPath, configuration["Photos:Folder"] ?? "App_Data/photos");
+        var photoFolder = new PhotoStore(configuration, environment).Folder;
         await WritePhotosAsync(photoFolder, assets, cancellationToken);
 
         string[] oldPhotos = [];

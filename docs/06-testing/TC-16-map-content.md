@@ -1,11 +1,13 @@
 # TC-16 — The test map shows the active assets on the Kingdom basemap
-Criteria: F-08.AC-01 (partial), F-08.AC-02 (partial), F-08.AC-03 (partial), F-08.AC-05 (partial), F-08.AC-09 (partial) · Task: T-05 · Kind: Automated (`MapCheckTests`, trait `TC=TC-16`), plus manual checks
+Criteria: F-08.AC-01 (partial), F-08.AC-02 (partial), F-08.AC-03 (partial), F-08.AC-05 (partial), F-08.AC-09 (partial) · Task: T-05 · Kind: Manual
 Languages / devices: AR + EN · computer
 
-Why partial: this is the Development test page. T-11 repeats the checks on the real map.
+**Closed on 2026-12-29:** T-11 removed the test page `/dev/map-check` and its automated tests. The real map is checked by TC-38, TC-41 and TC-42. The results below stay as the record of T-05.
+
+Why partial: this was the Development test page.
 
 ## Steps and expected result
-Automated (`dotnet test -- --filter-trait "TC=TC-16"`; Docker must be running).
+Automated until T-11 (`MapCheckTests`).
 1. The points are the active assets only (BR-5), with number, status and saved location, compressed.
 2. The boundary shown is the one the location check uses.
 3. The basemap file is read in parts.

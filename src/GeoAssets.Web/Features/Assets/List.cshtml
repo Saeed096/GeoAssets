@@ -1,14 +1,17 @@
 @page "/assets"
 @model ListModel
 @*
-  Assets (T-10; F-09, F-11, F-12). Prototypes: docs/03-design/ui/assets.html and assets-empty.html.
-  Not here yet: the map and the links to an asset's details (T-11), "Register asset" (T-12) and "Edit" (T-14). Their pages do not exist.
+  Assets (T-10, T-11; F-08, F-09, F-11, F-12). Prototypes: docs/03-design/ui/assets.html and assets-empty.html.
+  The list is the keyboard path to every asset; the map gives none (D-005 Q4).
+  Not here yet: "Register asset" (T-12) and "Edit" (T-14). Their pages do not exist.
   Pagination: NDS builds the links from the address, for a server that renders each page (design-system/components/pagination.md, "Page links").
 *@
 @{
     ViewData["Title"] = T["Menu.Assets"].Value;
     var hasText = Model.Filter.Text.Length > 0;
 }
+        <link rel="stylesheet" href="/lib/map/maplibre-gl.css">
+        <link rel="stylesheet" href="/css/assets.css">
         <section class="nds-hero-section nds-sub">
           <div class="nds-section-wrapper">
             <div class="nds-section-head">
@@ -35,10 +38,37 @@
           </div>
         </section>
 
+        <section class="nds-content-section" id="asset-map" aria-labelledby="map-title">
+          <div class="nds-section-wrapper">
+            <div class="nds-section-head">
+              <h2 class="nds-section-title" id="map-title">@T["Map.Title"]</h2>
+            </div>
+            <div class="nds-section-body">
+              <div class="nds-card nds-stroke" role="region" aria-label="@T["Map.Region"]" data-points="@(MapPoints.Path + Model.Filter.ToQuery())" data-details="@Model.Place.Details("{number}")">
+                <div class="nds-card-header nds-horizontal">
+                  <div class="nds-card-text">
+                    <span class="nds-card-title">@T[Model.Total == 0 ? "Map.NoAssets" : Model.Filter.IsActive ? "Map.ResultAssets" : "Map.AllAssets"]</span>
+                    <span class="nds-card-subtitle" id="map-help">@T["Map.Help"]</span>
+                  </div>
+                  <partial name="_MapControls" model="true" />
+                </div>
+                <div class="nds-card-content">
+                  <partial name="_MapCanvas" />
+                  <p class="nds-note" id="map-shown" role="status" data-text="@T["Map.Shown"]"></p>
+                </div>
+                <div class="nds-card-actions">
+                  <partial name="_MapLegend" />
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
         <section class="nds-content-section" aria-labelledby="list-title">
           <div class="nds-section-wrapper">
             <div class="nds-section-head">
               <h2 class="nds-section-title" id="list-title">@T["Assets.List"]</h2>
+              <p class="nds-section-description">@T["Assets.ListDescription"]</p>
             </div>
             <div class="nds-section-body">
 @if (Model.Total > 0)
@@ -61,13 +91,14 @@
                       <th scope="col">@T["Assets.Category"]</th>
                       <th scope="col">@T["Assets.Status"]</th>
                       <th scope="col">@T["Assets.RegisteredAt"]</th>
+                      <th scope="col" class="nds-actions-column">@T["Assets.Actions"]</th>
                     </tr>
                   </thead>
 @if (Model.Total == 0)
 {
                   <tbody data-nds-empty-placeholder>
                     <tr data-nds-empty-placeholder>
-                      <td colspan="5">
+                      <td colspan="6">
                         <i class="nds-icon nds-hgi-search-01" aria-hidden="true"></i>
                         <span class="nds-empty-message" role="status">@T[Model.Filter.IsActive ? "Assets.NoneFound" : "Assets.NoneYet"]</span>
                       </td>
@@ -81,10 +112,15 @@ else
 {
                     <tr>
                       <td>@asset.Number</td>
-                      <td><span dir="auto">@asset.Name</span></td>
+                      <td><a href="@Model.Place.Details(asset.Number)" dir="auto">@asset.Name</a></td>
                       <td>@asset.Category.Name()</td>
                       <td><partial name="_StatusTag" model="asset.Status" /></td>
                       <td>@SaudiDate.Html(asset.RegisteredAt)</td>
+                      <td class="nds-actions-column">
+                        <div class="nds-table-actions">
+                          <a href="@Model.Place.OnMap(asset.Number)" class="nds-btn nds-subtle nds-md nds-icon-only" data-show="@asset.Number" aria-label="@T["Assets.ShowOnMap", asset.Number]"><i class="nds-icon nds-hgi-location-01" aria-hidden="true"></i></a>
+                        </div>
+                      </td>
                     </tr>
 }
                   </tbody>
@@ -109,3 +145,6 @@ else
             </div>
           </div>
         </section>
+@section Scripts {
+  <partial name="_MapScripts" model='"asset-map"' />
+}

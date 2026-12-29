@@ -1,0 +1,132 @@
+@page "/assets/{number:long}"
+@using System.Globalization
+@model DetailsModel
+@*
+  Asset details (T-11; F-08, F-11, F-12). Prototypes: docs/03-design/ui/asset-details.html and asset-details-viewer.html.
+  Not here yet: the administrator's Edit (T-14) and Delete (T-15). Their pages do not exist.
+*@
+@if (Model.Asset is not { } asset)
+{
+    ViewData["Title"] = T["Asset.NotFoundTitle"].Value;
+        <section class="nds-content-section nds-status-section" data-status="error">
+          <div class="nds-section-wrapper">
+            <div class="nds-section-icon">
+              <span class="nds-feedback nds-ring">
+                <span class="nds-feedback-icon">
+                  <i class="nds-icon" aria-hidden="true"></i>
+                </span>
+              </span>
+            </div>
+            <div class="nds-section-head">
+              <h1 class="nds-section-title">@T["Asset.NotFound"]</h1>
+              <p class="nds-section-description">@T["Asset.NotFoundDescription"]</p>
+            </div>
+            <div class="nds-section-action">
+              <a href="@Model.Place.List" class="nds-btn nds-primary">
+                <span class="nds-label">@T["Asset.Back"]</span>
+              </a>
+            </div>
+          </div>
+        </section>
+    return;
+}
+@{
+    var title = T["Asset.Title", asset.AssetNumber].Value;
+    ViewData["Title"] = title;
+}
+        <link rel="stylesheet" href="/lib/map/maplibre-gl.css">
+        <link rel="stylesheet" href="/css/assets.css">
+        <section class="nds-hero-section nds-sub">
+          <nav class="nds-breadcrumb-nav" aria-label="@T["Users.Breadcrumb"]">
+            <ol class="nds-breadcrumb">
+              <li><a href="@Model.Place.List">@T["Menu.Assets"]</a></li>
+              <li class="nds-truncate" aria-current="page">@title</li>
+            </ol>
+          </nav>
+          <div class="nds-section-wrapper">
+            <div class="nds-section-head">
+              <h1 class="nds-section-title"><bdi>@asset.Name</bdi></h1>
+              <p class="nds-section-description">@T["Asset.NumberIs", asset.AssetNumber]</p>
+            </div>
+          </div>
+        </section>
+
+        <section class="nds-content-section" aria-labelledby="details-title">
+          <div class="nds-section-wrapper">
+            <div class="nds-section-head">
+              <h2 class="nds-section-title" id="details-title">@T["Asset.Data"]</h2>
+            </div>
+            <div class="nds-section-body">
+              <div class="nds-grid" style="@(asset.PhotoFile is null ? "--max-track: 1fr; --mid-track: 1fr;" : "--max-track: 1fr 1fr; --mid-track: 1fr;")">
+                <dl class="nds-definition-list nds-card nds-stroke">
+                  <div class="nds-definition-item">
+                    <dt><span class="nds-label">@T["Assets.Number"]</span></dt>
+                    <dd>@asset.AssetNumber</dd>
+                  </div>
+                  <div class="nds-definition-item">
+                    <dt><span class="nds-label">@T["Assets.Name"]</span></dt>
+                    <dd><bdi>@asset.Name</bdi></dd>
+                  </div>
+                  <div class="nds-definition-item">
+                    <dt><span class="nds-label">@T["Assets.Category"]</span></dt>
+                    <dd>@asset.Category!.Name()</dd>
+                  </div>
+                  <div class="nds-definition-item">
+                    <dt><span class="nds-label">@T["Assets.Status"]</span></dt>
+                    <dd><partial name="_StatusTag" model="asset.Status" /></dd>
+                  </div>
+                  <div class="nds-definition-item">
+                    <dt><span class="nds-label">@T["Assets.RegisteredAt"]</span></dt>
+                    <dd>@SaudiDate.Html(asset.RegisteredAt)</dd>
+                  </div>
+                  <div class="nds-definition-item">
+                    <dt><span class="nds-label">@T["Asset.Location"]</span></dt>
+                    <dd><a href="@Model.Place.OnMap(asset.AssetNumber)">@T["Asset.ShowOnMap"]</a></dd>
+                  </div>
+@if (!string.IsNullOrWhiteSpace(asset.Notes))
+{
+                  <div class="nds-definition-item">
+                    <dt><span class="nds-label">@T["Asset.Notes"]</span></dt>
+                    <dd data-notes><bdi>@asset.Notes</bdi></dd>
+                  </div>
+}
+                </dl>
+@if (asset.PhotoFile is not null)
+{
+                <figure class="nds-image" style="--image-ratio: auto;">
+                  <img src="@AssetPhoto.Address(asset.AssetNumber)" alt="@T["Asset.PhotoOf", asset.AssetNumber]">
+                </figure>
+}
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="nds-content-section" aria-labelledby="location-title">
+          <div class="nds-section-wrapper">
+            <div class="nds-section-head">
+              <h2 class="nds-section-title" id="location-title">@T["Asset.Location"]</h2>
+            </div>
+            <div class="nds-section-body">
+              <div class="nds-card nds-stroke" role="region" aria-label="@T["Asset.LocationOf", asset.AssetNumber]" data-longitude="@MapPoints.Coordinate(asset.Location.X).ToString(CultureInfo.InvariantCulture)" data-latitude="@MapPoints.Coordinate(asset.Location.Y).ToString(CultureInfo.InvariantCulture)" data-status="@((short)asset.Status)">
+                <div class="nds-card-header nds-horizontal">
+                  <div class="nds-card-text">
+                    <span class="nds-card-subtitle" id="map-help">@T["Asset.MapHelp"]</span>
+                  </div>
+                  <partial name="_MapControls" model="false" />
+                </div>
+                <div class="nds-card-content">
+                  <partial name="_MapCanvas" />
+                </div>
+              </div>
+            </div>
+            <div class="nds-section-action">
+              <a href="@Model.Place.List" class="nds-btn nds-secondary-outline nds-prev">
+                <span class="nds-label">@T["Asset.Back"]</span>
+              </a>
+            </div>
+          </div>
+        </section>
+@section Scripts {
+  <partial name="_MapScripts" model='"asset-place"' />
+}

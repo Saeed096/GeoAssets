@@ -1,0 +1,9 @@
+/* Assets (T-11). NDS has no map component (D-005), so the size and the focus ring of the map are here, with NDS tokens only (D-004). */
+/* "isolation": the help over the map must not cover the fixed site header. */
+.map-frame { position: relative; isolation: isolate; block-size: min(70vh, 40rem); min-block-size: 20rem; inline-size: 100%; }
+#map { position: absolute; inset: 0; }
+/* AX-5: a ring inside the canvas, so the frame cannot clip it. Black and white together show on any part of the map. */
+#map .maplibregl-canvas:focus-visible { outline: 3px solid var(--focus-outline); outline-offset: -3px; }
+#map .maplibregl-canvas-container:has(.maplibregl-canvas:focus-visible)::after { content: ""; position: absolute; inset: 3px; border: 3px solid var(--colors-base-white); pointer-events: none; }
+/* The lines of the notes, as typed. */
+[data-notes] { white-space: pre-line; }

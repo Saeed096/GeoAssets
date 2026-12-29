@@ -1,0 +1,11 @@
+@* Prototype partial map-legend. *@
+                  <div class="nds-flex nds-wrap" role="group" aria-label="@T["Map.LegendLabel"]">
+                    <span class="nds-label">@T["Map.Legend"]</span>
+                    <div class="nds-tags">
+@foreach (var status in Enum.GetValues<AssetStatus>())
+{
+                      <partial name="_StatusTag" model="status" />
+}
+                      <span class="nds-tag nds-sm"><span class="nds-label">@T["Map.Group"]</span></span>
+                    </div>
+                  </div>

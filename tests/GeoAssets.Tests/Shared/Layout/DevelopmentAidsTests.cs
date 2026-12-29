@@ -21,10 +21,6 @@ public sealed class DevelopmentAidsTests(PostGisDatabase database) : IAsyncLifet
     [Theory]
     [InlineData("/dev/nds-check")]
     [InlineData("/dev/language-check")] // T-03
-    [InlineData("/dev/map-check")] // T-05
-    [InlineData("/dev/map-check/points")]
-    [InlineData("/dev/map-check/boundary")]
-    [InlineData("/dev/map-check/basemap.pmtiles")]
     public async Task TC05_Development_check_pages_are_not_found_outside_development(string path)
     {
         var client = await _app.SignedInAsync(UserRole.Administrator);

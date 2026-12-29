@@ -11,4 +11,4 @@ Served at `/lib/map/`. Taken unchanged from the published packages, except that 
 
 A letter outside these font ranges is drawn with a font of the device.
 
-To update: take the new package files, remove the `sourceMappingURL` line, change the versions here, and run the T-05 checks again.
+To update: take the new package files, remove the `sourceMappingURL` line, change the versions here, and run TC-15, TC-42 and TC-43 again.

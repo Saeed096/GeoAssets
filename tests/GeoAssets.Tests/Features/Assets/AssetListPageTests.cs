@@ -47,7 +47,7 @@ public sealed partial class AssetListPageTests(PostGisDatabase database) : IAsyn
 
         Assert.Equal(
             [$"{asset.AssetNumber}", "عمود &lt;b&gt;إنارة&lt;/b&gt; – طريق الملك فهد 14", "أعمدة إنارة", "بحالة جيدة", "12/11/2026"], // the Saudi day
-            Cells(row));
+            Cells(row)[..5]); // then the actions (TC-39)
         // The status is a text with an icon, not only a colour (AX-3).
         Assert.Equal(
             MarkupSkeleton.Of(MarkupSkeleton.Element(prototype[prototype.IndexOf("<tbody>", StringComparison.Ordinal)..], "<span class=\"nds-tag nds-green", "span")),

@@ -2,6 +2,8 @@
 Criteria: F-08.AC-11 (partial), F-08.AC-12 (partial), F-12.AC-06 (partial), F-12.AC-07 (partial) · Task: T-05 · Kind: Manual
 Languages / devices: AR + EN · computer
 
+**Closed on 2026-12-29:** T-11 removed the test page `/dev/map-check`. The real map is checked by TC-42. The results below stay as the record of T-05.
+
 Why partial: opening an asset from the linked list comes with T-10 and T-11, and T-18 checks every screen.
 
 ## Steps and expected result

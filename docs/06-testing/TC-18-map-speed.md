@@ -2,6 +2,8 @@
 Criteria: F-14.AC-04 (partial), F-14.AC-06 (partial), F-14.AC-07 (partial) · Task: T-05 · Kind: Manual
 Languages / devices: AR + EN · computer + real mid-range phone
 
+**Closed on 2026-12-29:** T-11 removed the test page `/dev/map-check`. The real map is checked by TC-43, and by T-20 for a phone. The results below stay as the record of T-05.
+
 Why partial: this measures the test page only. T-20 measures every main page.
 
 ## Steps and expected result

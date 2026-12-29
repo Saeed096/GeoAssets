@@ -1,0 +1,19 @@
+@model bool
+@* The buttons of a map (prototype assets.html). The model says whether the map can show the whole Kingdom. *@
+                  <div class="nds-btn-group">
+                    <button type="button" class="nds-btn nds-secondary-outline nds-icon-only" id="map-zoom-in">
+                      <i class="nds-icon nds-hgi-zoom-in-area" aria-hidden="true"></i>
+                      <span class="nds-label">@T["Map.ZoomIn"]</span>
+                    </button>
+                    <button type="button" class="nds-btn nds-secondary-outline nds-icon-only" id="map-zoom-out">
+                      <i class="nds-icon nds-hgi-zoom-out-area" aria-hidden="true"></i>
+                      <span class="nds-label">@T["Map.ZoomOut"]</span>
+                    </button>
+@if (Model)
+{
+                    <button type="button" class="nds-btn nds-secondary-outline nds-icon-only" id="map-home">
+                      <i class="nds-icon nds-hgi-home-01" aria-hidden="true"></i>
+                      <span class="nds-label">@T["Map.Home"]</span>
+                    </button>
+}
+                  </div>

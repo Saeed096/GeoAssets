@@ -2,7 +2,7 @@
 Criteria: F-08.AC-01 (partial) · Task: T-05 · Kind: Automated (`MapFilesTests`, trait `TC=TC-15`)
 Languages / devices: not language- or device-dependent
 
-Why partial: F-08.AC-01 is about the real map screen, built in T-11.
+Why partial: F-08.AC-01 is about moving and zooming the map (TC-42).
 
 ## Steps and expected result
 Automated (`dotnet test -- --filter-trait "TC=TC-15"`; Docker must be running).
@@ -15,3 +15,4 @@ Automated (`dotnet test -- --filter-trait "TC=TC-15"`; Docker must be running).
 | Date | Build / commit | Result | Bug |
 |---|---|---|---|
 | 2026-12-28 | 7486d3b + T-05 working tree · steps 1–4 | Pass | — |
+| 2026-12-29 | 46c7360 + T-11 working tree · steps 1–4, with the scripts of the real map | Pass | — |

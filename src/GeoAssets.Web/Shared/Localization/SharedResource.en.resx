@@ -82,30 +82,6 @@
   <data name="DevLanguage.Save" xml:space="preserve"><value>Check</value></data>
   <data name="DevLanguage.Valid" xml:space="preserve"><value>The data is valid. Nothing was saved.</value></data>
   <data name="DevLanguage.Today" xml:space="preserve"><value>Today in Saudi time:</value></data>
-  <data name="DevMap.Title" xml:space="preserve"><value>Map check</value></data>
-  <data name="DevMap.Description" xml:space="preserve"><value>Development only: the basemap, the synthetic assets, and speed measurement on this device.</value></data>
-  <data name="DevMap.Region" xml:space="preserve"><value>Asset map</value></data>
-  <data name="DevMap.AllAssets" xml:space="preserve"><value>All active assets</value></data>
-  <data name="DevMap.Help" xml:space="preserve"><value>Move the map with the arrow keys and zoom with + and −. Activate a group to zoom in.</value></data>
-  <data name="DevMap.Canvas" xml:space="preserve"><value>Interactive asset map</value></data>
-  <data name="DevMap.ToggleCredit" xml:space="preserve"><value>Show the map credit</value></data>
-  <data name="DevMap.ZoomIn" xml:space="preserve"><value>Zoom in</value></data>
-  <data name="DevMap.ZoomOut" xml:space="preserve"><value>Zoom out</value></data>
-  <data name="DevMap.Home" xml:space="preserve"><value>Show the whole Kingdom</value></data>
-  <data name="DevMap.Error" xml:space="preserve"><value>Part of the map did not load. Refresh the page and try again.</value></data>
-  <data name="DevMap.LegendLabel" xml:space="preserve"><value>Map legend: asset statuses</value></data>
-  <data name="DevMap.Legend" xml:space="preserve"><value>Legend:</value></data>
-  <data name="DevMap.Good" xml:space="preserve"><value>Good</value></data>
-  <data name="DevMap.NeedsMaintenance" xml:space="preserve"><value>Needs maintenance</value></data>
-  <data name="DevMap.OutOfService" xml:space="preserve"><value>Out of service</value></data>
-  <data name="DevMap.Group" xml:space="preserve"><value>25 = a group of close assets</value></data>
-  <data name="DevMap.Place" xml:space="preserve"><value>Place location at map centre</value></data>
-  <data name="DevMap.Placed" xml:space="preserve"><value>Location:</value></data>
-  <data name="DevMap.Boundary" xml:space="preserve"><value>Show the check boundary</value></data>
-  <data name="DevMap.Measure" xml:space="preserve"><value>Start measuring</value></data>
-  <data name="DevMap.Results" xml:space="preserve"><value>Measurement results</value></data>
-  <data name="DevMap.Running" xml:space="preserve"><value>Measuring, do not touch the screen:</value></data>
-  <data name="DevMap.Done" xml:space="preserve"><value>Measuring finished.</value></data>
   <data name="SignIn.Title" xml:space="preserve"><value>Sign in</value></data>
   <data name="SignIn.Description" xml:space="preserve"><value>Enter the username and password your administrator gave you.</value></data>
   <data name="SignIn.Username" xml:space="preserve"><value>Username</value></data>
@@ -226,7 +202,7 @@
   <data name="Categories.NoticeAdded" xml:space="preserve"><value>The category “{0}” was added.</value></data>
   <data name="Categories.NoticeSaved" xml:space="preserve"><value>The names of the category “{0}” were saved.</value></data>
   <data name="Categories.NoticeDeleted" xml:space="preserve"><value>The category “{0}” was deleted.</value></data>
-  <data name="Assets.Description" xml:space="preserve"><value>Search and filter the active assets.</value></data>
+  <data name="Assets.Description" xml:space="preserve"><value>Search and filter the active assets. The map and the list always show the same result.</value></data>
   <data name="Assets.SearchTitle" xml:space="preserve"><value>Search and filters</value></data>
   <data name="Assets.SearchPlaceholder" xml:space="preserve"><value>Asset number or part of its name</value></data>
   <data name="Assets.SearchLabel" xml:space="preserve"><value>Search by asset number or name</value></data>
@@ -266,4 +242,38 @@
   <data name="AssetStatus.Good" xml:space="preserve"><value>Good</value></data>
   <data name="AssetStatus.NeedsMaintenance" xml:space="preserve"><value>Needs maintenance</value></data>
   <data name="AssetStatus.OutOfService" xml:space="preserve"><value>Out of service</value></data>
+  <data name="Map.Title" xml:space="preserve"><value>Map</value></data>
+  <data name="Map.Region" xml:space="preserve"><value>Asset map</value></data>
+  <data name="Map.AllAssets" xml:space="preserve"><value>All active assets</value></data>
+  <data name="Map.ResultAssets" xml:space="preserve"><value>Assets in the current result</value></data>
+  <data name="Map.NoAssets" xml:space="preserve"><value>No assets on the map</value></data>
+  <data name="Map.Help" xml:space="preserve"><value>Select a group to zoom in, or an asset to open its details. With the keyboard: move the map with the arrow keys, zoom with + and −, and open assets from the list below.</value></data>
+  <data name="Map.Canvas" xml:space="preserve"><value>Interactive asset map</value></data>
+  <data name="Map.ToggleCredit" xml:space="preserve"><value>Show the map credit</value></data>
+  <data name="Map.Wheel" xml:space="preserve"><value>Hold Ctrl and scroll to zoom the map</value></data>
+  <data name="Map.Touch" xml:space="preserve"><value>Use two fingers to move the map</value></data>
+  <data name="Map.ZoomIn" xml:space="preserve"><value>Zoom in</value></data>
+  <data name="Map.ZoomOut" xml:space="preserve"><value>Zoom out</value></data>
+  <data name="Map.Home" xml:space="preserve"><value>Show the whole Kingdom</value></data>
+  <data name="Map.Error" xml:space="preserve"><value>Part of the map did not load. Refresh the page and try again.</value></data>
+  <data name="Map.LegendLabel" xml:space="preserve"><value>Map legend: asset statuses</value></data>
+  <data name="Map.Legend" xml:space="preserve"><value>Legend:</value></data>
+  <data name="Map.Group" xml:space="preserve"><value>25 = group of assets</value></data>
+  <data name="Map.Shown" xml:space="preserve"><value>Asset {0} is in the middle of the map, inside a ring.</value></data>
+  <data name="Assets.ListDescription" xml:space="preserve"><value>Open an asset to see its details, or show it on the map.</value></data>
+  <data name="Assets.Actions" xml:space="preserve"><value>Actions</value></data>
+  <data name="Assets.ShowOnMap" xml:space="preserve"><value>Show asset {0} on the map</value></data>
+  <data name="Asset.Title" xml:space="preserve"><value>Asset {0}</value></data>
+  <data name="Asset.NumberIs" xml:space="preserve"><value>Asset number {0}</value></data>
+  <data name="Asset.Data" xml:space="preserve"><value>Asset data</value></data>
+  <data name="Asset.Location" xml:space="preserve"><value>Location</value></data>
+  <data name="Asset.ShowOnMap" xml:space="preserve"><value>Show on the map</value></data>
+  <data name="Asset.Notes" xml:space="preserve"><value>Notes</value></data>
+  <data name="Asset.PhotoOf" xml:space="preserve"><value>Photo of asset {0}</value></data>
+  <data name="Asset.LocationOf" xml:space="preserve"><value>Location of asset {0} on the map</value></data>
+  <data name="Asset.MapHelp" xml:space="preserve"><value>Move the map with the arrow keys and zoom with + and −.</value></data>
+  <data name="Asset.Back" xml:space="preserve"><value>Back to the asset list</value></data>
+  <data name="Asset.NotFoundTitle" xml:space="preserve"><value>Asset not found</value></data>
+  <data name="Asset.NotFound" xml:space="preserve"><value>This asset was not found</value></data>
+  <data name="Asset.NotFoundDescription" xml:space="preserve"><value>It may have been deleted, or its number in the address is wrong. Look for it in the asset list.</value></data>
 </root>
