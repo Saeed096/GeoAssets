@@ -15,7 +15,7 @@ public sealed class RegisterNumberTests(MigratedDatabase data) : IClassFixture<M
     public async Task TC47_BR2_Assets_saved_at_the_same_time_get_different_numbers()
     {
         var admin = await data.App.SignedInAsync(UserRole.Administrator);
-        var form = await RegisterForm.NewAsync(data);
+        var form = (await RegisterForm.NewAsync(data)).Anyway();
 
         var numbers = await Task.WhenAll(Enumerable.Range(0, 10).Select(_ => form.SaveAsync(admin)));
 

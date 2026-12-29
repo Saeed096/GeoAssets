@@ -1,0 +1,7 @@
+@model NearbyAsset
+                  <tr data-status="@((short)Model.Status)">
+                    <td>@Model.Number</td>
+                    <td><bdi>@Model.Name</bdi></td>
+                    <td><partial name="_StatusTag" model="Model.Status" /></td>
+                    <td data-align="end">@T["Nearby.Metres", Model.DistanceM.ToString(System.Globalization.CultureInfo.InvariantCulture)]</td>
+                  </tr>

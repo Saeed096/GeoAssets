@@ -205,7 +205,7 @@ public sealed partial class RegisterAssetTests(MigratedDatabase data) : IClassFi
         var form = (await RegisterForm.NewAsync(data)) with { Name = name, Notes = "  <script>x</script> إ " };
 
         var first = await form.SaveAsync(_admin);
-        var second = await form.SaveAsync(_admin);
+        var second = await form.Anyway().SaveAsync(_admin);
 
         Assert.NotEqual(first, second);
         var asset = await RegisterForm.FindAsync(data, second);

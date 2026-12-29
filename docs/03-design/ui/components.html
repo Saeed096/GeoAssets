@@ -774,6 +774,33 @@
                 <p class="nds-note" data-en="Choose the photo again: the browser does not keep it when the language changes.">اختر الصورة مرة أخرى: لا يحتفظ بها المتصفح عند تغيير اللغة.</p>
                 <p class="nds-note" data-en="The location marker is grey with a dot until a status is chosen; then it takes the colour and sign of the status.">علامة الموقع رمادية وبداخلها نقطة حتى تُختار الحالة، ثم تأخذ لون الحالة وعلامتها.</p>
 
+                <h3 data-en="Nearby warning while the location is picked (T-13): under the map, before saving">تنبيه القرب أثناء تحديد الموقع (T-13): تحت الخريطة وقبل الحفظ</h3>
+                <div class="nds-alert nds-card nds-inline" data-status="warning" role="status">
+                  <span class="nds-feedback nds-alert-icon"><span class="nds-feedback-icon"><i class="nds-icon" aria-hidden="true"></i></span></span>
+                  <div class="nds-alert-content"><div class="nds-alert-text"><p class="nds-alert-description" data-en="There are assets of the same category within 10 m of this location. Check that you are not registering the same asset twice. You can save anyway.">توجد أصول من التصنيف نفسه على بُعد 10 أمتار أو أقل من هذا الموقع. تأكد أنك لا تسجّل الأصل نفسه مرتين. يمكنك الحفظ على أي حال.</p></div></div>
+                </div>
+                <div class="nds-table-wrapper">
+                  <table class="nds-table" data-nds-table-initialized="true">
+                    <caption data-en="Nearby assets of the same category">الأصول القريبة من التصنيف نفسه</caption>
+                    <thead>
+                      <tr>
+                        <th scope="col" data-en="Asset number">رقم الأصل</th>
+                        <th scope="col" data-en="Name">الاسم</th>
+                        <th scope="col" data-en="Status">الحالة</th>
+                        <th scope="col" data-align="end" data-en="Distance">المسافة</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr>
+                        <td>100248</td>
+                        <td lang="ar">عمود إنارة – طريق الملك فهد 14</td>
+                        <td><span class="nds-tag nds-green nds-sm"><i class="nds-icon nds-hgi-checkmark-circle-02" aria-hidden="true"></i><span class="nds-label" data-en="Good">بحالة جيدة</span></span></td>
+                        <td data-align="end" data-en="9.4 m">9.4 م</td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+
                 <h3 data-en="Asset list: a wrong date, and a range that ends before it starts (F-09)">قائمة الأصول: تاريخ غير صحيح، وفترة تنتهي قبل أن تبدأ (F-09)</h3>
                 <div class="nds-alert nds-card nds-inline" data-status="error" role="alert">
                   <span class="nds-feedback nds-alert-icon"><span class="nds-feedback-icon"><i class="nds-icon" aria-hidden="true"></i></span></span>
@@ -904,6 +931,45 @@
                   <div class="nds-card-actions nds-col-sm">
                     <button type="button" class="nds-btn nds-primary nds-destructive nds-lg"><span class="nds-label" data-en="Delete category">حذف التصنيف</span></button>
                     <button type="button" class="nds-btn nds-secondary-outline nds-lg"><span class="nds-label" data-en="Cancel">إلغاء</span></button>
+                  </div>
+                </div>
+
+                <h3 data-en="Nearby warning (F-07, T-13): the title for any number of assets, and the line shown only when the browser lost the photo">تنبيه القرب (F-07، T-13): عنوان يصلح لأي عدد، والسطر الذي يظهر فقط إذا فُقدت الصورة</h3>
+                <div class="nds-card nds-stroke" role="group" aria-labelledby="c-nearby-title">
+                  <div class="nds-card-header">
+                    <div class="nds-card-featured-icon"><span class="nds-featured-icon nds-circle"><i class="nds-icon nds-hgi-alert-circle" aria-hidden="true"></i></span></div>
+                  </div>
+                  <div class="nds-card-content">
+                    <div class="nds-card-text">
+                      <span class="nds-card-title" id="c-nearby-title" data-en="Warning: assets of the same category within 10 m: 1">تنبيه: أصول من التصنيف نفسه على بُعد 10 أمتار أو أقل: 1</span>
+                      <p class="nds-card-description" data-en="These active “Street-light poles” assets are close to the location you picked. Check that you are not registering the same asset twice. You can save anyway, or go back and change the asset.">هذه أصول نشطة من تصنيف «أعمدة إنارة» قريبة من الموقع الذي حددته. تأكد أنك لا تسجّل الأصل نفسه مرتين. يمكنك الحفظ على أي حال، أو الرجوع وتعديل الأصل.</p>
+                      <p class="nds-card-description" data-en="The browser did not keep the photo you chose. Go back to choose it again. If you save now, the asset is saved without it.">لم يحتفظ المتصفح بالصورة التي اخترتها. ارجع لتختارها مرة أخرى. إذا حفظت الآن، سيُحفظ الأصل بدونها.</p>
+                    </div>
+                    <div class="nds-table-wrapper">
+                      <table class="nds-table" data-nds-table-initialized="true">
+                        <caption data-en="Nearby assets of the same category">الأصول القريبة من التصنيف نفسه</caption>
+                        <thead>
+                          <tr>
+                            <th scope="col" data-en="Asset number">رقم الأصل</th>
+                            <th scope="col" data-en="Name">الاسم</th>
+                            <th scope="col" data-en="Status">الحالة</th>
+                            <th scope="col" data-align="end" data-en="Distance">المسافة</th>
+                          </tr>
+                        </thead>
+                        <tbody>
+                          <tr>
+                            <td>100248</td>
+                            <td lang="ar">عمود إنارة – طريق الملك فهد 14</td>
+                            <td><span class="nds-tag nds-green nds-sm"><i class="nds-icon nds-hgi-checkmark-circle-02" aria-hidden="true"></i><span class="nds-label" data-en="Good">بحالة جيدة</span></span></td>
+                            <td data-align="end" data-en="9.4 m">9.4 م</td>
+                          </tr>
+                        </tbody>
+                      </table>
+                    </div>
+                  </div>
+                  <div class="nds-card-actions nds-col-sm">
+                    <button type="button" class="nds-btn nds-primary nds-lg"><span class="nds-label" data-en="Save anyway">الحفظ على أي حال</span></button>
+                    <button type="button" class="nds-btn nds-secondary-outline nds-lg"><span class="nds-label" data-en="Go back and change">الرجوع وتعديل الأصل</span></button>
                   </div>
                 </div>
 

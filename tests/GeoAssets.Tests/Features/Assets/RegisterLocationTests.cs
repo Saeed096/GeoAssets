@@ -83,8 +83,7 @@ public sealed class RegisterLocationTests(MigratedDatabase data) : IClassFixture
 
         Assert.Equal(HttpStatusCode.OK, response.StatusCode);
         var answer = await response.Content.ReadFromJsonAsync<JsonElement>(Cancel);
-        // No "nearby" before T-13: an empty list would say that nothing is near.
-        Assert.Equal(["insideKingdom"], answer.EnumerateObject().Select(p => p.Name));
+        Assert.Equal(["insideKingdom", "nearby"], answer.EnumerateObject().Select(p => p.Name));
         Assert.Equal(inside, answer.GetProperty("insideKingdom").GetBoolean());
     }
 

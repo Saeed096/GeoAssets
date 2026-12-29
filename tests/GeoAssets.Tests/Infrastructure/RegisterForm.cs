@@ -18,6 +18,9 @@ public sealed record RegisterForm(int CategoryId)
     public string PhotoName { get; init; } = "photo.jpg";
     public (string Name, string Value)[] More { get; init; } = [];
 
+    /// <summary>"Save anyway" in the nearby warning (T-13), for a test that saves two assets of one category at one place.</summary>
+    public RegisterForm Anyway() => this with { More = [.. More, ("saveAnyway", "true")] };
+
     /// <summary>Posts the form with the antiforgery token of <paramref name="page"/>, or of the form itself.</summary>
     public async Task<HttpResponseMessage> PostAsync(HttpClient browser, string? page = null)
     {

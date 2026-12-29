@@ -1,4 +1,5 @@
-// The registration form (T-12; F-04): picks the location, checks it live and holds the photo. The server checks everything again on save.
+// The registration form (T-12, T-13; F-04, F-07): picks the location, checks it live, warns about assets nearby and holds the photo.
+// The server checks everything again on save.
 import { addPins, openMap } from "/js/map.js";
 
 const byId = (id) => document.getElementById(id);
@@ -22,6 +23,7 @@ const state = byId("location-state");
 const outside = byId("location-outside");
 const none = state.textContent;
 let inside = null; // true, false, or null when it is not known
+let nearby = []; // active assets of the chosen category within 10 m
 let checks = 0;
 
 const place = () => (lat.value && lng.value ? [Number(lat.value), Number(lng.value)] : null);
@@ -42,25 +44,40 @@ const ask = async ([y, x]) => {
     const response = await fetch("/api/assets/check-location", {
       method: "POST",
       headers: { "Content-Type": "application/json", RequestVerificationToken: form.elements.__RequestVerificationToken.value },
-      body: JSON.stringify({ lat: y, lng: x }),
+      body: JSON.stringify({ lat: y, lng: x, categoryId: Number(category.value) || null }),
       signal: AbortSignal.timeout(10_000),
     });
-    return response.ok ? (await response.json()).insideKingdom : null;
+    return response.ok ? await response.json() : null;
   } catch {
     return null;
   }
 };
 
+// The rows of the nearby warning, in the dialog and under the map. The server drew a row for each status, with its colour, icon and text.
+const fillNearby = (part) => {
+  part.querySelector("[data-nearby-table] tbody").replaceChildren(...nearby.map((asset) => {
+    const row = byId("nearby-rows").content.querySelector(`tr[data-status="${asset.status}"]`).cloneNode(true);
+    const [number, title, , distance] = row.cells;
+    number.textContent = asset.number;
+    title.firstElementChild.textContent = asset.name;
+    distance.textContent = distance.textContent.replace("0", asset.distanceM);
+    return row;
+  }));
+};
+
 const check = async () => {
   const at = place();
   const mine = ++checks;
-  inside = null;
+  [inside, nearby] = [null, []];
   const answer = at && (await ask(at));
-  if (mine !== checks) return; // the location moved while the server answered
-  inside = answer;
-  const text = !at ? none : state.dataset[answer === null ? "unchecked" : answer ? "inside" : "outside"];
+  if (mine !== checks) return; // the location or the category changed while the server answered
+  inside = answer?.insideKingdom ?? null;
+  nearby = (inside && answer.nearby) || [];
+  const text = !at ? none : state.dataset[inside === null ? "unchecked" : inside ? "inside" : "outside"];
   state.textContent = text.replace("{0}", at?.[0].toFixed(5)).replace("{1}", at?.[1].toFixed(5));
-  outside.hidden = answer !== false;
+  outside.hidden = inside !== false;
+  fillNearby(byId("nearby-live"));
+  byId("nearby-live").hidden = !nearby.length;
   byId("asset-location-error")?.closest(".nds-feedback").remove(); // what the save said about the earlier location
   NDS.Form.clearStatus(byId("asset-location"));
 };
@@ -111,11 +128,52 @@ NDS.validation.addRule("#photo-files", (list) => {
   return { valid: !refused, message: "", focus: list.querySelector("button") };
 });
 
-// NDS empties the file field after each choice, so the photo goes back into it for the save.
-form.addEventListener("nds:form:valid", () => {
+// ----- Save: ask about assets nearby before the form is sent, so the page and its photo stay while the warning is open (F-07). -----
+// When the check cannot answer, the form is sent, and the server warns in the same dialog.
+const modal = byId("nearby-modal");
+let sure = false; // the check is done, or the administrator chose "Save anyway"
+let asking;
+
+// NDS moves the focus to "Go back" but draws no ring there, because by then "Save" has lost its own (F-07.AC-09).
+const openWarning = () => {
+  NDS.Modal.open(modal);
+  document.activeElement.blur();
+  modal.querySelector("[data-modal-close]").focus({ focusVisible: true });
+};
+
+const warn = () => {
+  const names = category.closest(".nds-form-control").querySelectorAll(".nds-select-option");
+  const chosenName = [...names].find((option) => option.dataset.value === category.value)?.textContent.trim();
+  for (const [id, value] of [["nearby-modal-title", nearby.length], ["nearby-modal-desc", chosenName]]) {
+    byId(id).textContent = byId(id).dataset.text.replace("{0}", () => value);
+  }
+  byId("nearby-photo")?.remove(); // from the server; the photo in the form now is still there
+  fillNearby(modal);
+  openWarning();
+};
+
+modal.querySelector("[name=saveAnyway]").addEventListener("click", () => { sure = true; });
+form.addEventListener("nds:form:invalid", () => { sure = false; });
+window.addEventListener("pageshow", () => { sure = false; }); // back from the page of the saved asset
+
+form.addEventListener("nds:form:valid", ({ detail }) => {
+  if (!sure) detail.waitUntil(asking = check());
+  // NDS empties the file field after each choice, so the photo goes back into it for the save.
   const files = new DataTransfer();
   for (const { file } of chosen()) files.items.add(file);
   if (files.files.length) photoInput.files = files.files;
+});
+
+// On the document: NDS stops a form with mistakes before it gets here.
+document.addEventListener("submit", async (event) => {
+  if (event.target !== form || event.defaultPrevented || sure) return;
+  event.preventDefault();
+  await asking;
+  setTimeout(() => { // NDS first ends the waiting state of the form
+    if (nearby.length) return warn();
+    sure = true;
+    form.requestSubmit();
+  });
 });
 
 // ----- After a language switch (js/language-switch.js) the hidden values come back; what shows them follows. -----
@@ -124,6 +182,7 @@ const restored = () => {
   if (photoFlag.value && !chosen().length) photoAgain.textContent = photoAgain.dataset.text;
 };
 category.addEventListener("change", restored, { once: true }); // setValue sends "change" again
+category.addEventListener("change", () => place() && check());
 photoFlag.addEventListener("change", restored);
 lng.addEventListener("change", () => {
   if (map && place()) map.jumpTo({ center: place().toReversed(), zoom: 15 });
@@ -133,3 +192,4 @@ lng.addEventListener("change", () => {
 restored();
 // After a refused save its reason is already at the field.
 if (place() && !byId("asset-location-error")) check();
+if ("openOnLoad" in modal.dataset) openWarning();

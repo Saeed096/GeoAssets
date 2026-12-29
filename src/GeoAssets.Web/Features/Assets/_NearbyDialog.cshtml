@@ -1,0 +1,43 @@
+@model NearbyWarning
+@*
+  The warning before an asset is saved (T-13; F-07). Prototype: docs/03-design/ui/nearby-warning.html.
+  js/asset-form.js fills and opens it over the form. The server fills it when the form arrived without that check.
+  "Save anyway" sends the form "asset-form" again; every other check still runs.
+*@
+@{
+    var count = Model.Assets.Count;
+}
+          <dialog id="nearby-modal" class="nds-modal nds-card nds-stroke" data-modal-static @(count > 0 ? Html.Raw("data-open-on-load") : null) aria-labelledby="nearby-modal-title" aria-describedby="nearby-modal-desc@(Model.PhotoLost ? " nearby-photo" : null)">
+            <div class="nds-card-header">
+              <div class="nds-card-featured-icon">
+                <span class="nds-featured-icon nds-circle">
+                  <i class="nds-icon nds-hgi-alert-circle" aria-hidden="true"></i>
+                </span>
+              </div>
+            </div>
+            <div class="nds-card-content">
+              <div class="nds-card-text">
+                <span class="nds-card-title" id="nearby-modal-title" data-text="@T["Nearby.Title"]">@(count > 0 ? T["Nearby.Title", count].Value : null)</span>
+                <p class="nds-card-description" id="nearby-modal-desc" data-text="@T["Nearby.Description"]">@(count > 0 ? T["Nearby.Description", Model.Category!].Value : null)</p>
+@if (Model.PhotoLost)
+{
+                <p class="nds-card-description" id="nearby-photo">@T["Nearby.PhotoLost"]</p>
+}
+              </div>
+              <partial name="_NearbyTable" model="Model.Assets" />
+            </div>
+            <div class="nds-card-actions nds-col-sm">
+              <button type="submit" form="asset-form" name="saveAnyway" value="true" class="nds-btn nds-primary nds-lg">
+                <span class="nds-label">@T["Nearby.SaveAnyway"]</span>
+              </button>
+              <button type="button" class="nds-btn nds-secondary-outline nds-lg" data-modal-close>
+                <span class="nds-label">@T["Nearby.GoBack"]</span>
+              </button>
+            </div>
+          </dialog>
+          <template id="nearby-rows">
+@foreach (var status in Enum.GetValues<AssetStatus>())
+{
+            <partial name="_NearbyRow" model='new NearbyAsset(0, "", status, 0)' />
+}
+          </template>

@@ -45,7 +45,7 @@ Filter parameters on `/assets` (same names on the points endpoint, BR-11):
 | `/photos/{assetNumber}` | GET | SignedIn | The asset's photo, after a permission check. It is not a public file (D-012). | F-08 |
 | `/basemap/ksa.pmtiles` | GET (HTTP range requests) | SignedIn | Basemap tiles for MapLibre (D-011) | F-08 |
 
-Until T-13 the check-location answer has only `insideKingdom`: an empty `nearby` would say that nothing is near.
+Without a `categoryId`, `nearby` is `null`: an empty list would say that nothing is near. `status` is 1, 2 or 3, `distanceM` is rounded to one decimal, and the nearest asset comes first (T-13).
 The check-location endpoint is a help for the user only. The same checks run again on save (architecture §2).
 
 ## 3. Feature coverage
