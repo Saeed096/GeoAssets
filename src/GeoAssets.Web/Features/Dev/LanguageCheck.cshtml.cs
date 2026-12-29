@@ -9,10 +9,10 @@ namespace GeoAssets.Web.Features.Dev;
 /// <summary>
 /// Development only (T-03): a sample form to check by hand that typed values survive a language switch
 /// (F-11.AC-02, TC-09), that validation messages follow the language (BR-22) and that dates show as
-/// DD/MM/YYYY (BR-13). Nothing is saved. Answers 404 outside Development (TC-05).
+/// DD/MM/YYYY (BR-13). Nothing is saved. It has no address outside Development (Program.cs, TC-05).
 /// </summary>
 [Authorize(Policy = Policies.SignedIn)]
-public sealed class LanguageCheckModel(IWebHostEnvironment environment, TimeProvider time) : PageModel
+public sealed class LanguageCheckModel(TimeProvider time) : PageModel
 {
     [BindProperty]
     [Display(Name = "DevLanguage.Name")]
@@ -40,15 +40,5 @@ public sealed class LanguageCheckModel(IWebHostEnvironment environment, TimeProv
 
     public DateTimeOffset Now => time.GetUtcNow();
 
-    public IActionResult OnGet() => environment.IsDevelopment() ? Page() : NotFound();
-
-    public IActionResult OnPost()
-    {
-        if (!environment.IsDevelopment())
-        {
-            return NotFound();
-        }
-        Valid = ModelState.IsValid;
-        return Page();
-    }
+    public void OnPost() => Valid = ModelState.IsValid;
 }

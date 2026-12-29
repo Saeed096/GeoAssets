@@ -1,5 +1,5 @@
 # BUG-22 — A null character in a text field gives the general error page
-Status: Open
+Status: Fixed
 Task: T-12 · Test case: TC-79 (step 9)
 Severity: Minor
 Found: 2026-12-29, T-19
@@ -17,3 +17,9 @@ Found: 2026-12-29, T-19
 
 ## Proposed fix
 One rule for all forms instead of one per field: refuse a posted form value with this character with 400, in one middleware or page filter registered in `src/GeoAssets.Web/Program.cs`. Add a test for the sign-in page and one form.
+
+## Fix
+`Shared/Security/RequestRules.cs`, one filter for all Razor pages: a form value with a null character gives 400 and the page "The form could not be sent".
+
+## Verification
+TC-79 step 9, run 2026-12-29: an automated test for sign-in, a category and an asset. It failed before the fix.

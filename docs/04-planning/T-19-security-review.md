@@ -1,5 +1,5 @@
 # T-19 — Security good-practice review
-Status: Done (2026-12-29), with 4 open bugs · Notes: [T-19 implementation](../05-implementation/T-19-security-review.md) · Tests: TC-77 to TC-82
+Status: Done (2026-12-29), with 1 open bug (BUG-24, Minor) · Notes: [T-19 implementation](../05-implementation/T-19-security-review.md) · Tests: TC-77 to TC-82
 Features: F-13
 Decisions: D-012, D-013 → D-017, D-015, D-016, D-018 (ODbL reading)
 Size: S · Week 6 · Depends on: T-07..T-16
@@ -25,4 +25,4 @@ Review the finished system against every F-13 criterion and record the result:
 ## Done when
 - [x] Every F-13 criterion is checked, with evidence, in the phase 06 records. All pass; AC-04 after the fix of BUG-21.
 - [x] The all-endpoints refusal test passes (TC-77).
-- [x] Findings are raised as BUG-xx: BUG-20 to BUG-24; BUG-21 is fixed.
+- [x] Findings are raised as BUG-xx: BUG-20 to BUG-24; BUG-20 to BUG-23 are fixed.

@@ -34,7 +34,15 @@ builder.AddGeoAssetsAccess();
 builder.Services.AddScoped<SignInHandler>();
 builder.Services.AddScoped<FirstAdministrator>();
 builder.Services.AddScoped<AccessRecovery>();
-builder.Services.AddRazorPages(options => options.RootDirectory = "/Features").AddGeoAssetsDataAnnotationsLocalization();
+builder.Services.AddRazorPages(options =>
+{
+    options.RootDirectory = "/Features";
+    if (!builder.Environment.IsDevelopment())
+    {
+        // The development pages have no address outside Development (TC-05, BUG-23).
+        options.Conventions.AddFolderRouteModelConvention("/Dev", page => page.Selectors.Clear());
+    }
+}).AddMvcOptions(options => options.Filters.Add<RequestRules>()).AddGeoAssetsDataAnnotationsLocalization();
 builder.Services.AddSingleton<PhotoStore>();
 builder.Services.AddMapPoints();
 builder.Services.AddHealthChecks().AddDbContextCheck<GeoAssetsDbContext>("database");
@@ -46,6 +54,8 @@ if (SaudiTime.UsesFixedOffsetFallback)
 {
     app.Logger.LogWarning(new EventId(1000, "SaudiTimeFallback"), "Asia/Riyadh zone data not found; logs use a fixed +03:00 offset");
 }
+
+app.UseSecurityHeaders();
 
 if (!app.Environment.IsDevelopment())
 {

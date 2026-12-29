@@ -15,3 +15,5 @@ Found: 2026-12-29, T-19
 
 ## Proposed fix
 Set `AllowedHosts` in `deploy/docker-compose.yml` from `GEOASSETS_HOST`, together with `localhost`. The runbook (T-21) must say that the system opens only with this name. A demo opened by IP address needs the address in the list too.
+
+**Put off to T-21 (2026-12-29):** a phone opens the system by IP address (TC-75 of T-18, T-20), and this fix would refuse that. The runbook decides the final name and addresses.

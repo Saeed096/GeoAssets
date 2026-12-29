@@ -1,5 +1,5 @@
 # TC-79 — Crafted requests to the asset pages and the forms
-Criteria: F-13.AC-06, F-13.AC-07 · Task: T-19 · Kind: Manual (a script against the Docker instance)
+Criteria: F-13.AC-06, F-13.AC-07 · Task: T-19 · Kind: Manual (a script against the Docker instance); steps 9 and 11 also automated (`HardeningTests`, trait `TC=TC-79`)
 Languages / devices: not device-dependent
 
 Production settings, over HTTPS, on a local instance with synthetic data. The requests go directly to the server, past the checks in the browser.
@@ -15,6 +15,7 @@ Production settings, over HTTPS, on a local instance with synthetic data. The re
 8. A return address of another site at sign-in: ignored.
 9. A null character in a text field: refused as any wrong text, without a server error.
 10. Every error answer: no exception, no path, no database text.
+11. A method that a page has no action for (`PUT`, `DELETE`, a post to a page without a form): 405.
 
 ## Results
 | Date | Build / commit | Result | Bug |
@@ -22,3 +23,4 @@ Production settings, over HTTPS, on a local instance with synthetic data. The re
 | 2026-12-29 | cf2df09 · Docker, Production · steps 1 to 8 and 10 | Pass | — |
 | 2026-12-29 | cf2df09 · Docker, Production · step 9: the general error page (500), nothing saved | Fail | BUG-22 |
 | 2026-12-29 | cf2df09 · extra check: a method that a page has no action for skips the check of that page | Fail | BUG-23 |
+| 2026-12-29 | 820c44f + fixes · `HardeningTests` · steps 9 and 11 | Pass | BUG-22, BUG-23 (fixed) |

@@ -1,5 +1,5 @@
 # TC-80 — Security headers, cookies, session end, sign-in limit and TLS
-Criteria: F-13.AC-03, F-13.AC-04, F-13.AC-05, F-13.AC-06 (partial) · Task: T-19 · Kind: Manual (a script against the Docker instance)
+Criteria: F-13.AC-03, F-13.AC-04, F-13.AC-05, F-13.AC-06 (partial) · Task: T-19 · Kind: Manual (a script against the Docker instance); step 5 also automated (`HardeningTests`, trait `TC=TC-80`)
 Languages / devices: not device-dependent
 
 Partial for F-13.AC-06: the headers are the second layer; the checks of the input are in TC-79.
@@ -26,3 +26,5 @@ The end after 30 minutes without activity is proved by TC-21.
 | 2026-12-29 | cf2df09 · step 8: the redirect repeats any host name of the request | Fail | BUG-24 |
 | 2026-12-29 | b3eba40 + BUG-21 fix · Docker, Production · steps 6 and 7: the copy and a second device go to sign-in, another user stays signed in | Pass | BUG-21 (fixed) |
 | 2026-12-29 | Steps 5 and 8 were not run again: their bugs are open | Fail | BUG-20, BUG-24 |
+| 2026-12-29 | 820c44f + fixes · step 5: `HardeningTests`, and all screens in Edge in Arabic and English on Docker (Development, HTTP): no policy violation | Pass | BUG-20 (fixed) |
+| 2026-12-29 | Step 8 was not run again: the fix is put off to T-21 | Fail | BUG-24 |

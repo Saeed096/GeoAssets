@@ -3,7 +3,7 @@ Task: [T-19](../04-planning/T-19-security-review.md) · Features: F-13 · Decisi
 Date: 2026-12-29 · Tests: TC-77 to TC-82 · Reviewed: cf2df09
 
 ## Result
-No way was found to read or change data without the right account. Permissions, antiforgery, uploads, error pages, logs, TLS and secrets pass. Five bugs were found. BUG-21 (Major) is fixed; BUG-20 (Major) and three Minor ones are open.
+No way was found to read or change data without the right account. Permissions, antiforgery, uploads, error pages, logs, TLS and secrets pass. Five bugs were found. BUG-20 to BUG-23 are fixed. BUG-24 (Minor) is open and put off to T-21.
 
 ## F-13, criterion by criterion
 | Criterion | Result | Evidence |
@@ -13,8 +13,8 @@ No way was found to read or change data without the right account. Permissions, 
 | AC-03 repeated failures | Pass | `Shared/Security/SignInLimiter.cs`: 5 per username and 30 per address in 5 minutes. TC-80, TC-19 |
 | AC-04 session end | Pass after the fix of BUG-21 | 30 minutes without activity, and sign-out on all devices (D-037): TC-21, TC-80 |
 | AC-05 encryption | Pass | TLS 1.2 and 1.3 only, redirect, HSTS: `Program.cs`, TC-80, TC-01. Minor: **BUG-24** |
-| AC-06 inputs and photos | Pass, two bugs | Type by content, 5 MB, 50 megapixels, written again: `Features/Assets/AssetFormModel.cs`, `Shared/Photos/PhotoImage.cs`. TC-79, TC-46, TC-63. No raw HTML from data and no SQL built from text in `src/`. Second layer missing: **BUG-20**. Null character: **BUG-22** |
-| AC-07 error messages | Pass | `Features/Error.cshtml`; all error answers of TC-79; TC-24. Minor: **BUG-23** ends in this page |
+| AC-06 inputs and photos | Pass, two bugs | Type by content, 5 MB, 50 megapixels, written again: `Features/Assets/AssetFormModel.cs`, `Shared/Photos/PhotoImage.cs`. TC-79, TC-46, TC-63. No raw HTML from data and no SQL built from text in `src/`. Second layer: `Shared/Security/SecurityHeaders.cs` (BUG-20, fixed). Null character: BUG-22, fixed |
+| AC-07 error messages | Pass | `Features/Error.cshtml`; all error answers of TC-79; TC-24. BUG-23 is fixed |
 | AC-08 logs | Pass | `Shared/Security/SecurityLog.cs`, `Shared/Logging/SaudiJsonConsoleFormatter.cs`. TC-81, TC-24 |
 | AC-09 logs hidden, minimum data | Pass | No address shows them; username only, and no name that matches no account. TC-81 |
 | AC-10 minimum user data | Pass | Table `users`: `Shared/Data/Entities/User.cs`. TC-81 |
@@ -33,7 +33,8 @@ Other points of the task: antiforgery on every POST (TC-78); no secrets in git a
 - **A request over 30 MB** gets 400 without a page. The browser check stops such a photo earlier.
 
 ## Follow-ups
-- After BUG-20 and BUG-22 to BUG-24 are fixed: run steps 5 and 8 of TC-80 and step 9 of TC-79 again, and remove the BUG-23 limit in the test.
+- **T-21:** BUG-24 (allowed host names), then step 8 of TC-80 again.
+- A new screen that needs an inline script or a file of another site is stopped by the Content Security Policy. Put the script in a file.
 - Before real operation: an external penetration test (T-19, rejected for the POC) and a scan of the container images.
 
 ## Verification (2026-12-29)

@@ -1,5 +1,5 @@
 # BUG-23 — A method without an action skips the check of the page
-Status: Open
+Status: Fixed
 Task: T-02 · Test case: TC-79 (extra check), TC-77 (step 4)
 Severity: Minor
 Found: 2026-12-29, T-19, by the all-endpoints test
@@ -19,3 +19,9 @@ Permissions are not affected: guests are sent to sign-in and viewers are refused
 - Refuse a method for which a page has no action with 405: one page filter, registered in `src/GeoAssets.Web/Program.cs`.
 - Do not register `Features/Dev/*` outside Development, instead of a check inside each page.
 - Then remove the limit to GET and HEAD in `AllEndpointsTests`, and the two entries of its development list.
+
+## Fix
+`Shared/Security/RequestRules.cs`: a method that a page has no action for gives 405. Outside Development the pages in `Features/Dev` have no address at all (`Program.cs`), so the check inside each page is gone. The limit and the list in `AllEndpointsTests` are removed.
+
+## Verification
+TC-79 step 11, TC-77 step 4 and TC-05, run 2026-12-29. The new tests failed before the fix.

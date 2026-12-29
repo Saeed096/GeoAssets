@@ -30,9 +30,6 @@ public sealed partial class AllEndpointsTests(MigratedDatabase data) : IClassFix
         "/health", "/photos/{number:long}", "/session/keep-alive", "/sign-out",
     ];
 
-    /// <summary>Development aids. Registered everywhere, but outside Development nobody finds anything there (TC-05).</summary>
-    private static readonly string[] OnlyInDevelopment = ["/dev/language-check", "/dev/nds-check"];
-
     private static CancellationToken Cancel => TestContext.Current.CancellationToken;
 
     private sealed record Target(string Route, string Method, string Address)
@@ -68,9 +65,9 @@ public sealed partial class AllEndpointsTests(MigratedDatabase data) : IClassFix
     {
         var rows = await AddRowsAsync();
         var all = Targets(rows);
-        var targets = all.Where(t => !Open.Contains(t.Route) && !ForViewers.Contains(t.Route) && !OnlyInDevelopment.Contains(t.Route)).ToList();
+        var targets = all.Where(t => !Open.Contains(t.Route) && !ForViewers.Contains(t.Route)).ToList();
         // Addresses that are gone must leave the lists too.
-        Assert.Empty(Open.Concat(ForViewers).Concat(OnlyInDevelopment).Except(all.Select(t => t.Route)));
+        Assert.Empty(Open.Concat(ForViewers).Except(all.Select(t => t.Route)));
         Assert.Equal(
             [
                 "/api/assets/check-location", "/assets/new", "/assets/{number:long}/delete", "/assets/{number:long}/edit",
@@ -92,13 +89,7 @@ public sealed partial class AllEndpointsTests(MigratedDatabase data) : IClassFix
             Assert.True(script.StatusCode == HttpStatusCode.Forbidden, $"{target}, script: {script.StatusCode}");
         }
 
-        // Other methods open them today: BUG-23.
-        foreach (var target in all.Where(t => OnlyInDevelopment.Contains(t.Route) && t.Method is ("GET" or "HEAD")))
-        {
-            using var response = await SendAsync(viewer, target, home);
-            Assert.True(response.StatusCode == HttpStatusCode.NotFound, $"{target}: {response.StatusCode}");
-        }
-
+        Assert.DoesNotContain(all, t => t.Route.StartsWith("/dev/", StringComparison.Ordinal)); // not registered outside Development (TC-05, BUG-23)
         await AssertUnchangedAsync(rows);
     }
 
