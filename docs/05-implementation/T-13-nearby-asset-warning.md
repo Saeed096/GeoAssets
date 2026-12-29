@@ -20,7 +20,7 @@ Date: 2026-12-29 · Tests: TC-50 to TC-52
 - **The title gives the count after a colon** ("… within 10 m: 2"), so it is correct in Arabic for every number.
 - **The focus ring in the dialog is set by our script.** NDS moves the focus to the button but draws no ring.
 
-## New screen states (waiting for the user's approval)
+## New screen states (approved by the user, 2026-12-29)
 Built from NDS components and added to `docs/03-design/ui/components.html`:
 - the live warning under the map, with the list ("Alerts and messages");
 - the dialog title with the count after a colon, which differs from the prototype's "2 similar assets" ("Dialogs");
