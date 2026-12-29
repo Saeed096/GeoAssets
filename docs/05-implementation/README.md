@@ -20,3 +20,6 @@ Code lives outside `docs/` (location decided in Design).
 | T-10 | [T-10-asset-list-search-filters.md](T-10-asset-list-search-filters.md) |
 | T-11 | [T-11-asset-map-and-details.md](T-11-asset-map-and-details.md) |
 | T-12 | [T-12-register-asset.md](T-12-register-asset.md) |
+| T-13 | [T-13-nearby-asset-warning.md](T-13-nearby-asset-warning.md) |
+| T-15 | [T-15-delete-asset.md](T-15-delete-asset.md) |
+| T-16 | [T-16-dashboard.md](T-16-dashboard.md) |
