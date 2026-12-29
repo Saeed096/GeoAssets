@@ -45,7 +45,7 @@ Both languages, and all four sizes. **P** = pass, **—** = the screen has nothi
 | Date | Build / commit | Result | Bug |
 |---|---|---|---|
 | 2026-12-29 | cf2df09 · 42 screens and states in both languages, by Claude, in Edge driven by a script. 41 of them in four sizes give 328 measurements; the forced password change was measured in the same sizes with a script of its own, without the contrast figure, which comes from the same fields on the other forms. Steps 2, 5, 6 and 7 as expected on every screen of the system | Fail | BUG-11 (step 1), BUG-12 (step 3), BUG-13 (step 4) |
-| — | To repeat after the bugs are fixed | — | — |
+| 2026-12-29 | dd7b6f1 (with T-17, T-19 and the fixes) · 41 screens and states, 328 measurements. All steps as expected, except step 3: the field borders | Fail | BUG-12 (open, waits for the user) |
 
 ## Observed, not a failure
 - The smallest text is 12 px, in the map credit and the text of alerts. Everything else is 14 px or more.
