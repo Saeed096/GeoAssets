@@ -98,6 +98,8 @@ Source: [CHG-02](../changes/CHG-02-realistic-plan-estimate.md), approved by the 
 | T-14 (done 2026-12-29) | 3.5 (size M = 3–4) | 0.5 build with Claude (one session, 2026-12-29). **The user's review time is not yet included; add it before computing the ratio.** | — | — |
 | T-15 (done 2026-12-29) | 1.5 (size S = 1–2) | 0.5 build with Claude (one session, 2026-12-29, in parallel with the other two of T-13, T-15 and T-16). **The user's review time is not yet included; add it before computing the ratio.** | — | — |
 | T-16 (done 2026-12-29) | 1.5 (size S = 1–2) | 0.5 build with Claude (one session, 2026-12-29, in parallel with the other two of T-13, T-15 and T-16). **The user's review time is not yet included; add it before computing the ratio.** | — | — |
+| T-17 (done 2026-12-29) | 1.5 (size S = 1–2) | 0.5 check and fixes with Claude (one session, 2026-12-29, in parallel with the other two of T-17, T-18 and T-19). **The user's review time is not yet included; add it before computing the ratio.** | — | — |
+| T-19 (done 2026-12-29) | 1.5 (size S = 1–2) | 0.5 check and fixes with Claude (one session, 2026-12-29, in parallel with the other two of T-17, T-18 and T-19). **The user's review time is not yet included; add it before computing the ratio.** | — | — |
 | After T-01, T-02 | — | — | — | — |
 
 ## Feature coverage (exit check)
