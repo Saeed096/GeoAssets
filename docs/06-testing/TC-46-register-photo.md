@@ -15,3 +15,4 @@ Automated (`dotnet test -- --filter-trait "TC=TC-46"`; Docker must be running).
 | Date | Build / commit | Result | Bug |
 |---|---|---|---|
 | 2026-12-29 | a02c3b2 + T-12 working tree · all steps | Pass | — |
+| 2026-12-29 | cf7fa6b · all steps (20 of 20). Without the fix step 6 failed in 4 of its 5 cases, as expected | Pass | [BUG-25](BUG-25-details-page-sends-the-full-photo.md) |
