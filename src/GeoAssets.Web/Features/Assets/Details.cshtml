@@ -53,6 +53,10 @@
 
         <section class="nds-content-section" aria-labelledby="details-title">
           <div class="nds-section-wrapper">
+@if (Model.JustSaved)
+{
+            <partial name="_Alert" model='("success", T["Register.Saved", asset.AssetNumber, SaudiDate.Format(asset.RegisteredAt)].Value)' />
+}
             <div class="nds-section-head">
               <h2 class="nds-section-title" id="details-title">@T["Asset.Data"]</h2>
             </div>
@@ -116,7 +120,7 @@
                   <partial name="_MapControls" model="false" />
                 </div>
                 <div class="nds-card-content">
-                  <partial name="_MapCanvas" />
+                  <partial name="_MapCanvas" model="null" />
                 </div>
               </div>
             </div>

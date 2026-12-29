@@ -61,7 +61,7 @@ public sealed partial class LayoutShellTests(PostGisDatabase database) : IAsyncL
         var viewer = SideMenu(await GetAsync(await _app.SignedInAsync(UserRole.Viewer, ViewerName), "/"));
         var admin = SideMenu(await GetAsync(await _app.SignedInAsync(UserRole.Administrator, AdminName), "/"));
 
-        string[] adminOnly = ["href=\"/assets/register\"", "href=\"/categories\"", "href=\"/users\""];
+        string[] adminOnly = ["href=\"/assets/new\"", "href=\"/categories\"", "href=\"/users\""];
         Assert.All(adminOnly, link => Assert.Contains(link, admin));
         Assert.All(adminOnly, link => Assert.DoesNotContain(link, viewer));
         Assert.Contains("href=\"/dashboard\"", viewer);

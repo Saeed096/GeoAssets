@@ -3,7 +3,7 @@
 @*
   Assets (T-10, T-11; F-08, F-09, F-11, F-12). Prototypes: docs/03-design/ui/assets.html and assets-empty.html.
   The list is the keyboard path to every asset; the map gives none (D-005 Q4).
-  Not here yet: "Register asset" (T-12) and "Edit" (T-14). Their pages do not exist.
+  Not here yet: "Edit" (T-14). Its page does not exist.
   Pagination: NDS builds the links from the address, for a server that renders each page (design-system/components/pagination.md, "Page links").
 *@
 @{
@@ -18,6 +18,15 @@
               <h1 class="nds-section-title">@T["Menu.Assets"]</h1>
               <p class="nds-section-description">@T["Assets.Description"]</p>
             </div>
+@if (User.IsInRole(Session.AdminRole))
+{
+            <div class="nds-section-action">
+              <a href="@CreateModel.Address" class="nds-btn nds-primary">
+                <i class="nds-icon nds-hgi-plus-sign" aria-hidden="true"></i>
+                <span class="nds-label">@T["Menu.RegisterAsset"]</span>
+              </a>
+            </div>
+}
           </div>
         </section>
 
@@ -53,7 +62,7 @@
                   <partial name="_MapControls" model="true" />
                 </div>
                 <div class="nds-card-content">
-                  <partial name="_MapCanvas" />
+                  <partial name="_MapCanvas" model="null" />
                   <p class="nds-note" id="map-shown" role="status" data-text="@T["Map.Shown"]"></p>
                 </div>
                 <div class="nds-card-actions">

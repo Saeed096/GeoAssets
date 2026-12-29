@@ -1,8 +1,8 @@
 // Language switch helper (T-03; D-014; F-11.AC-02).
 // Before the switch posts to /language, save the page's unsaved form values and scroll position in
 // session storage; after the reload of the same address, put them back once, then forget them.
-// Never saved: passwords, hidden fields (antiforgery tokens, ids), files, buttons, and any field or form
-// marked data-keep-on-switch="off". Session storage stays in this tab and is cleared when the tab closes.
+// Never saved: passwords, hidden fields (antiforgery tokens, ids) without data-keep-on-switch="on", files, buttons,
+// and any field or form marked data-keep-on-switch="off". Session storage stays in this tab and is cleared when the tab closes.
 (() => {
   "use strict";
   const KEY = "geoassets:language-switch";
@@ -14,7 +14,7 @@
     [...form.elements].filter((el) =>
       el.name &&
       !el.disabled &&
-      !SKIPPED_TYPES.has(el.type) &&
+      (!SKIPPED_TYPES.has(el.type) || (el.type === "hidden" && el.dataset.keepOnSwitch === "on")) &&
       el.closest("[data-keep-on-switch='off']") === null &&
       (el instanceof HTMLInputElement || el instanceof HTMLTextAreaElement || el instanceof HTMLSelectElement));
 

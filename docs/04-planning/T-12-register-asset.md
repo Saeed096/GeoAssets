@@ -1,7 +1,7 @@
 # T-12 — Register an asset with map location picking and photo
-Status: Todo
+Status: Done (2026-12-29) · Notes: [T-12 implementation](../05-implementation/T-12-register-asset.md) · Tests: TC-44 to TC-49
 Features: F-04
-Decisions: D-005, D-010, D-012
+Decisions: D-005, D-010, D-012, D-034
 Size: L · Week 4 · Depends on: T-11, T-09
 
 ## What
@@ -21,9 +21,9 @@ Size: L · Week 4 · Depends on: T-11, T-09
 - **Rejected alternative.** A client-side check only. Fast, but anyone can bypass it, and it breaks "data quality".
 
 ## Done when
-- [ ] All F-04 acceptance criteria pass, including the language and AX criteria (keyboard-only registration including location and photo).
-- [ ] Tests:
+- [ ] All F-04 acceptance criteria pass, including the language and AX criteria (keyboard-only registration including location and photo). **Open:** AC-15, the nearby warning, comes with T-13. In AC-14, the dashboard counts come with T-16. AC-17 and AC-23 need a person with a real phone and real zoom (T-18). The other 19 criteria pass.
+- [x] Tests:
   - outside-Kingdom refused by the server even when the live check is skipped;
   - wrong file type or size over 5 MB refused with a bilingual message;
   - asset number unique and assigned by the database.
-- [ ] A full registration works on a phone browser.
+- [ ] A full registration works on a phone browser. **Open:** it works at phone size with emulated touch (TC-49); a real phone is T-18.

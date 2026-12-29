@@ -1,3 +1,4 @@
+using System.Globalization;
 using GeoAssets.Web.Shared.Data;
 using GeoAssets.Web.Shared.Data.Entities;
 using GeoAssets.Web.Shared.Security;
@@ -14,6 +15,9 @@ public sealed class DetailsModel(GeoAssetsDbContext db) : PageModel
     /// <summary>Null when there is no active asset with this number.</summary>
     public Asset? Asset { get; private set; }
 
+    /// <summary>The user comes from registering this asset (F-04.AC-12, AC-13). Shown once.</summary>
+    public bool JustSaved { get; private set; }
+
     public ListPlace Place { get; private set; } = new(new(), 1);
 
     public async Task OnGetAsync(long number, CancellationToken cancellationToken)
@@ -23,6 +27,9 @@ public sealed class DetailsModel(GeoAssetsDbContext db) : PageModel
         if (Asset is null)
         {
             Response.StatusCode = StatusCodes.Status404NotFound;
+            return;
         }
+
+        JustSaved = TempData[CreateModel.SavedNumber] is string saved && saved == number.ToString(CultureInfo.InvariantCulture);
     }
 }

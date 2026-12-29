@@ -1,0 +1,215 @@
+@page "/assets/new"
+@model CreateModel
+@*
+  Register an asset (T-12; F-04, F-11, F-12). Prototype: docs/03-design/ui/asset-register.html; refused form: components.html, "Asset form".
+  js/asset-form.js picks the location, checks it live and holds the photo; the save checks everything again.
+  Not here yet: the warning about assets nearby (T-13).
+*@
+@{
+    ViewData["Title"] = T["Menu.RegisterAsset"].Value;
+    string? ErrorOf(string field) => ViewData.ModelState[field]?.Errors.FirstOrDefault()?.ErrorMessage;
+    string? nameError = ErrorOf(nameof(Model.Name)), categoryError = ErrorOf(nameof(Model.Category)), statusError = ErrorOf(nameof(Model.Status)),
+        locationError = ErrorOf(nameof(Model.Lat)), photoError = ErrorOf(nameof(Model.Photo)), notesError = ErrorOf(nameof(Model.Notes));
+    (string? Error, string Id, string Label)[] summary =
+    [
+        (nameError, "asset-name", "Register.Name"), (categoryError, "asset-category", "Assets.Category"), (statusError, "asset-status", "Assets.Status"),
+        (locationError, "asset-location", "Register.LocationInSummary"), (photoError, "asset-photo", "Register.PhotoInSummary"), (notesError, "asset-notes", "Asset.Notes"),
+    ];
+}
+        <link rel="stylesheet" href="/lib/map/maplibre-gl.css">
+        <link rel="stylesheet" href="/css/assets.css">
+        <section class="nds-hero-section nds-sub">
+          <nav class="nds-breadcrumb-nav" aria-label="@T["Users.Breadcrumb"]">
+            <ol class="nds-breadcrumb">
+              <li><a href="/assets">@T["Menu.Assets"]</a></li>
+              <li class="nds-truncate" aria-current="page">@T["Menu.RegisterAsset"]</li>
+            </ol>
+          </nav>
+          <div class="nds-section-wrapper">
+            <div class="nds-section-head">
+              <h1 class="nds-section-title">@T["Register.Title"]</h1>
+              <p class="nds-section-description">@T["Register.Description"]</p>
+            </div>
+          </div>
+        </section>
+
+        <section class="nds-content-section">
+          <div class="nds-section-wrapper">
+            <div class="nds-section-body">
+              <form class="nds-form" id="asset-form" method="post" enctype="multipart/form-data">
+                <div class="nds-flex nds-col">
+@if (!ViewData.ModelState.IsValid)
+{
+                  <div class="nds-alert nds-card" data-status="error" role="alert">
+                    <span class="nds-feedback nds-alert-icon"><span class="nds-feedback-icon"><i class="nds-icon" aria-hidden="true"></i></span></span>
+                    <div class="nds-alert-content">
+                      <div class="nds-alert-text">
+                        <span class="nds-alert-title">@T["Register.NotSaved"]</span>
+                        <ul>
+@foreach (var (error, id, label) in summary.Where(s => s.Error is not null))
+{
+                          <li><a href="#@id">@T[label]</a></li>
+}
+                        </ul>
+                      </div>
+                    </div>
+                  </div>
+}
+                  <div class="nds-form-container" data-required data-name-field data-error-message="@T["Register.NameRequired"]">
+                    <div class="nds-form-header">
+                      <label for="asset-name">
+                        <span class="nds-label">@T["Register.Name"]</span>
+                      </label>
+                    </div>
+                    <div class="nds-form-control">
+                      <input type="text" id="asset-name" name="name" value="@Model.Name" class="nds-input" maxlength="100" autocomplete="off" required aria-required="true" aria-invalid="@(nameError is null ? null : "true")" aria-describedby="@(nameError is null ? null : "asset-name-error ")asset-name-hint">
+                    </div>
+                    <div class="nds-form-footer" data-feedback-target>
+                      <partial name="_FieldError" model='("asset-name", nameError)' />
+                      <span class="nds-feedback nds-outline" data-status="neutral" data-permanent id="asset-name-hint">
+                        <span class="nds-feedback-icon"><i class="nds-icon" aria-hidden="true"></i></span>
+                        <span class="nds-feedback-message">@T["Register.NameHint"]</span>
+                      </span>
+                    </div>
+                  </div>
+
+                  <div class="nds-form-container nds-select" data-required data-error-message="@T["Register.CategoryRequired"]">
+                    <div class="nds-form-header">
+                      <label for="asset-category">
+                        <span class="nds-label">@T["Assets.Category"]</span>
+                      </label>
+                    </div>
+                    <div class="nds-form-control">
+                      <input type="text" id="asset-category" class="nds-input nds-select-input" placeholder="@T["Register.ChooseCategory"]" readonly required aria-required="true" aria-invalid="@(categoryError is null ? null : "true")" aria-describedby="@(categoryError is null ? null : "asset-category-error")">
+                      <input type="hidden" name="category" class="nds-select-value" value="@Model.Category" data-keep-on-switch="on">
+                      <div class="nds-select-dropdown" hidden>
+                        <div class="nds-select-options">
+@foreach (var category in Model.Categories)
+{
+                          <button type="button" class="nds-btn nds-subtle nds-select-option" data-value="@category.Id"><span class="nds-option-text"><span class="nds-label">@category.Name()</span></span></button>
+}
+                        </div>
+                      </div>
+                    </div>
+@if (categoryError is not null || Model.Categories.Count == 0)
+{
+                    <div class="nds-form-footer">
+                      <partial name="_FieldError" model='("asset-category", categoryError)' />
+@if (Model.Categories.Count == 0)
+{
+                      <p class="nds-note">@T["Register.NoCategories"] <a href="/categories">@T["Register.GoToCategories"]</a></p>
+}
+                    </div>
+}
+                  </div>
+
+                  <fieldset class="nds-form-group nds-radio-group" data-required data-error-message="@T["Register.StatusRequired"]" id="asset-status" aria-describedby="@(statusError is null ? null : "asset-status-error")">
+                    <legend class="nds-label">@T["Assets.Status"]</legend>
+@foreach (var status in Enum.GetValues<AssetStatus>())
+{
+    var value = ((short)status).ToString(System.Globalization.CultureInfo.InvariantCulture);
+                    <div class="nds-form-container nds-radio">
+                      <div class="nds-form-header">
+                        <label for="status-@value">
+                          <span class="nds-label">@T["AssetStatus." + status]</span>
+                          <span class="nds-info">@T["Register.StatusHint." + status]</span>
+                        </label>
+                      </div>
+                      <div class="nds-form-control">
+                        <input type="radio" id="status-@value" name="status" value="@value" class="nds-radio-input" required="@(status == AssetStatus.Good)" checked="@(Model.Status == value)">
+                      </div>
+                    </div>
+}
+                    <partial name="_FieldError" model='("asset-status", statusError)' />
+                  </fieldset>
+
+                  <fieldset class="nds-form-group" data-required id="asset-location" aria-describedby="@(locationError is null ? null : "asset-location-error ")location-hint location-state">
+                    <legend class="nds-label">@T["Asset.Location"]</legend>
+                    <input type="hidden" name="lat" id="asset-lat" value="@Model.Lat" data-keep-on-switch="on">
+                    <input type="hidden" name="lng" id="asset-lng" value="@Model.Lng" data-keep-on-switch="on">
+                    <div class="nds-card nds-stroke" role="region" aria-label="@T["Register.MapRegion"]">
+                      <div class="nds-card-header nds-horizontal">
+                        <div class="nds-card-text">
+                          <span class="nds-card-title">@T["Register.PickLocation"]</span>
+                        </div>
+                        <partial name="_MapControls" model="false" />
+                      </div>
+                      <div class="nds-card-content">
+                        <partial name="_MapCanvas" model="true" />
+                      </div>
+                      <div class="nds-card-actions">
+                        <button type="button" class="nds-btn nds-secondary" id="map-place">
+                          <i class="nds-icon nds-hgi-location-01" aria-hidden="true"></i>
+                          <span class="nds-label">@T["Register.PlaceAtCentre"]</span>
+                        </button>
+                      </div>
+                    </div>
+                    <div id="location-outside" hidden><partial name="_Alert" model='("error", T["Register.LocationOutside"].Value)' /></div>
+                    <div class="nds-form-footer">
+                      <div data-feedback-target><partial name="_FieldError" model='("asset-location", locationError)' /></div>
+                      <span class="nds-feedback nds-outline" data-status="neutral" data-permanent id="location-hint">
+                        <span class="nds-feedback-icon"><i class="nds-icon" aria-hidden="true"></i></span>
+                        <span class="nds-feedback-message">@T["Register.LocationHint"]</span>
+                      </span>
+                      <p class="nds-note" id="location-state" role="status" data-inside="@T["Register.StateInside"]" data-outside="@T["Register.StateOutside"]" data-unchecked="@T["Register.StateUnchecked"]" data-missing="@T["Register.LocationRequired"]" data-move="@T["Register.LocationMove"]">@T["Register.StateNone"]</p>
+                    </div>
+                  </fieldset>
+
+                  <div class="nds-form-container nds-upload" data-state="single" data-max-file-size="@GeoAssets.Web.Shared.Photos.PhotoImage.MaxBytes" data-allowed-types="jpg,jpeg,png" data-allowed-mime-types="image/jpeg,image/png" data-refused="@T["Register.PhotoRefused"]">
+                    <div class="nds-form-header">
+                      <label for="asset-photo">
+                        <span class="nds-label">@T["Register.Photo"]</span>
+                        <span class="nds-info">@T["Register.PhotoHint"]</span>
+                      </label>
+                    </div>
+                    <div class="nds-form-control">
+                      <input type="file" id="asset-photo" name="photo" accept=".jpg,.jpeg,.png,image/jpeg,image/png" class="nds-upload-input" aria-describedby="@(photoError is null ? null : "asset-photo-error")">
+                      <div class="nds-form-action">
+                        <button type="button" class="nds-btn nds-neutral nds-md nds-upload-browse">
+                          <i class="nds-icon nds-hgi-upload-04" aria-hidden="true"></i>
+                          <span class="nds-label">@T["Register.ChoosePhoto"]</span>
+                        </button>
+                      </div>
+                    </div>
+                    <div class="nds-file-list" id="photo-files" aria-live="polite"></div>
+@if (photoError is not null)
+{
+                    <div class="nds-form-footer"><partial name="_FieldError" model='("asset-photo", photoError)' /></div>
+}
+                    <input type="hidden" name="photoWasChosen" id="photo-was-chosen" data-keep-on-switch="on">
+                    <p class="nds-note" id="photo-again" role="status" data-text="@T["Register.PhotoAgainAfterSwitch"]"></p>
+                  </div>
+
+                  <div class="nds-form-container nds-textarea">
+                    <div class="nds-form-header">
+                      <label for="asset-notes">
+                        <span class="nds-label">@T["Register.Notes"]</span>
+                        <span class="nds-info">@T["Register.NotesHint"]</span>
+                      </label>
+                    </div>
+                    <div class="nds-form-control">
+                      <textarea id="asset-notes" name="notes" class="nds-textarea" rows="4" maxlength="1000" aria-invalid="@(notesError is null ? null : "true")" aria-describedby="@(notesError is null ? null : "asset-notes-error")">
+@Model.Notes</textarea>
+                    </div>
+@if (notesError is not null)
+{
+                    <div class="nds-form-footer"><partial name="_FieldError" model='("asset-notes", notesError)' /></div>
+}
+                  </div>
+                </div>
+
+                <div class="nds-form-actions">
+                  <a href="/assets" class="nds-btn nds-secondary-outline">
+                    <span class="nds-label">@T["Users.Cancel"]</span>
+                  </a>
+                  <button type="submit" class="nds-btn nds-primary">
+                    <span class="nds-label">@T["Register.Submit"]</span>
+                  </button>
+                </div>
+              </form>
+            </div>
+          </div>
+        </section>
+@section Scripts {
+  <partial name="_MapScripts" model='"asset-form"' />
+}

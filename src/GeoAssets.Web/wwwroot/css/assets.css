@@ -7,3 +7,8 @@
 #map .maplibregl-canvas-container:has(.maplibregl-canvas:focus-visible)::after { content: ""; position: absolute; inset: 3px; border: 3px solid var(--colors-base-white); pointer-events: none; }
 /* The lines of the notes, as typed. */
 [data-notes] { white-space: pre-line; }
+/* T-12: the fixed mark in the middle of the map, where "Place location at map centre" puts the location (D-005 Q2). "left", not a logical side: the middle is the same in both directions. */
+.map-crosshair { position: absolute; inset-block-start: 50%; left: 50%; inline-size: 32px; block-size: 32px; transform: translate(-50%, -50%); pointer-events: none; }
+.map-crosshair::before, .map-crosshair::after { content: ""; position: absolute; background: var(--colors-neutral-900); box-shadow: 0 0 0 1px var(--colors-base-white); }
+.map-crosshair::before { left: 15px; top: 0; width: 2px; height: 32px; }
+.map-crosshair::after { top: 15px; left: 0; height: 2px; width: 32px; }

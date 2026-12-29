@@ -1,5 +1,10 @@
-@* The map itself (D-005: NDS has none). js/map.js draws in it, and reads its texts from here; css/assets.css gives it a size and a focus ring. *@
+@model bool?
+@* The map itself (D-005: NDS has none). js/map.js draws in it, and reads its texts from here; css/assets.css gives it a size and a focus ring. True adds the fixed mark in the middle (T-12). *@
                   <div class="map-frame">
                     <div id="map" data-label="@T["Map.Canvas"]" data-credit="@T["Map.ToggleCredit"]" data-wheel="@T["Map.Wheel"]" data-touch="@T["Map.Touch"]"></div>
+@if (Model == true)
+{
+                    <div class="map-crosshair" aria-hidden="true"></div>
+}
                   </div>
                   <div id="map-error" hidden><partial name="_Alert" model='("error", T["Map.Error"].Value)' /></div>

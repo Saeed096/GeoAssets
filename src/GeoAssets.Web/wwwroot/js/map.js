@@ -85,7 +85,9 @@ export function openMap(view = { bounds: KINGDOM, fitBoundsOptions: FIT }) {
 }
 
 // Pins of the approved prototypes (D-007): the sign in the pin tells the status without colour (AX-3).
+// 0 is the place of an asset whose status is not chosen yet (T-12): no status colour, and a dot.
 const PINS = {
+  0: { fill: "--colors-neutral-600", ink: "--colors-base-white", sign: "M-1 0 A1 1 0 1 1 1 0 A1 1 0 1 1 -1 0 Z" },
   1: { fill: "--colors-green-600", ink: "--colors-base-white", sign: "M-6 0 L-1.5 4.5 L6.5 -4" },
   2: { fill: "--colors-yellow-500", ink: "--colors-neutral-900", sign: "M0 -6.5 V1.5 M0 6 V6.1" },
   3: { fill: "--colors-red-600", ink: "--colors-base-white", sign: "M-5 -5 L5 5 M5 -5 L-5 5" },

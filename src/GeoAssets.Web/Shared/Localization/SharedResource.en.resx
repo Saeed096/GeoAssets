@@ -276,4 +276,45 @@
   <data name="Asset.NotFoundTitle" xml:space="preserve"><value>Asset not found</value></data>
   <data name="Asset.NotFound" xml:space="preserve"><value>This asset was not found</value></data>
   <data name="Asset.NotFoundDescription" xml:space="preserve"><value>It may have been deleted, or its number in the address is wrong. Look for it in the asset list.</value></data>
+  <data name="Register.Name" xml:space="preserve"><value>Asset name</value></data>
+  <data name="Register.Title" xml:space="preserve"><value>Register an asset</value></data>
+  <data name="Register.Description" xml:space="preserve"><value>Fields marked with * are required. The asset number and the registration date are set automatically when you save.</value></data>
+  <data name="Register.NameHint" xml:space="preserve"><value>Up to 100 characters, in Arabic or English. Names may repeat.</value></data>
+  <data name="Register.NameRequired" xml:space="preserve"><value>Enter the asset name. It is required.</value></data>
+  <data name="Register.NameLength" xml:space="preserve"><value>Write a name of {1} characters or fewer.</value></data>
+  <data name="Register.ChooseCategory" xml:space="preserve"><value>Choose a category</value></data>
+  <data name="Register.CategoryRequired" xml:space="preserve"><value>Choose the asset's category. It is required.</value></data>
+  <data name="Register.CategoryGone" xml:space="preserve"><value>The category you chose no longer exists. Choose another one.</value></data>
+  <data name="Register.NoCategories" xml:space="preserve"><value>There are no categories yet, and an asset cannot be saved without one.</value></data>
+  <data name="Register.GoToCategories" xml:space="preserve"><value>Add the first category</value></data>
+  <data name="Register.StatusRequired" xml:space="preserve"><value>Choose the asset's status. It is required.</value></data>
+  <data name="Register.StatusHint.Good" xml:space="preserve"><value>Suitable for use; no maintenance needed</value></data>
+  <data name="Register.StatusHint.NeedsMaintenance" xml:space="preserve"><value>Needs maintenance or repair</value></data>
+  <data name="Register.StatusHint.OutOfService" xml:space="preserve"><value>Not available for use or operation</value></data>
+  <data name="Register.MapRegion" xml:space="preserve"><value>Location picker map</value></data>
+  <data name="Register.PickLocation" xml:space="preserve"><value>Pick the location on the map</value></data>
+  <data name="Register.PlaceAtCentre" xml:space="preserve"><value>Place location at map centre</value></data>
+  <data name="Register.LocationHint" xml:space="preserve"><value>Move the map with the arrow keys and zoom with + and −, then press the button. With a mouse or a finger, click or tap the place. The location must be inside the Kingdom.</value></data>
+  <data name="Register.LocationRequired" xml:space="preserve"><value>Pick the location on the map. It is required.</value></data>
+  <data name="Register.LocationOutside" xml:space="preserve"><value>This location is outside the Kingdom of Saudi Arabia. Pick a location inside the Kingdom to save.</value></data>
+  <data name="Register.LocationMove" xml:space="preserve"><value>Move the location to a place inside the Kingdom.</value></data>
+  <data name="Register.LocationInSummary" xml:space="preserve"><value>Location: pick it on the map</value></data>
+  <data name="Register.StateNone" xml:space="preserve"><value>No location picked yet.</value></data>
+  <data name="Register.StateInside" xml:space="preserve"><value>Location picked: {0}, {1} (inside the Kingdom).</value></data>
+  <data name="Register.StateOutside" xml:space="preserve"><value>Location picked: {0}, {1} (outside the Kingdom).</value></data>
+  <data name="Register.StateUnchecked" xml:space="preserve"><value>Location picked: {0}, {1}. It could not be checked now; it will be checked when you save.</value></data>
+  <data name="Register.Photo" xml:space="preserve"><value>Photo (optional)</value></data>
+  <data name="Register.PhotoInSummary" xml:space="preserve"><value>Photo</value></data>
+  <data name="Register.PhotoHint" xml:space="preserve"><value>One photo, JPG or PNG, up to 5 MB.</value></data>
+  <data name="Register.ChoosePhoto" xml:space="preserve"><value>Choose photo</value></data>
+  <data name="Register.PhotoRefused" xml:space="preserve"><value>Not accepted: choose one JPG or PNG photo of 5 MB or less.</value></data>
+  <data name="Register.PhotoDamaged" xml:space="preserve"><value>The photo could not be opened: it may be damaged, or its dimensions are too large. Choose another photo.</value></data>
+  <data name="Register.PhotoAgain" xml:space="preserve"><value>Choose the photo again: the browser does not keep it when the form is not saved.</value></data>
+  <data name="Register.PhotoAgainAfterSwitch" xml:space="preserve"><value>Choose the photo again: the browser does not keep it when the language changes.</value></data>
+  <data name="Register.Notes" xml:space="preserve"><value>Notes (optional)</value></data>
+  <data name="Register.NotesHint" xml:space="preserve"><value>Up to 1,000 characters, in Arabic or English.</value></data>
+  <data name="Register.NotesLength" xml:space="preserve"><value>Write notes of 1,000 characters or fewer.</value></data>
+  <data name="Register.Submit" xml:space="preserve"><value>Save asset</value></data>
+  <data name="Register.NotSaved" xml:space="preserve"><value>The asset was not saved. Complete these fields:</value></data>
+  <data name="Register.Saved" xml:space="preserve"><value>Asset saved. Asset number {0}, registered on {1}.</value></data>
 </root>

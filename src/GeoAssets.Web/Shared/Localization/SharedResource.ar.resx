@@ -276,4 +276,45 @@
   <data name="Asset.NotFoundTitle" xml:space="preserve"><value>أصل غير موجود</value></data>
   <data name="Asset.NotFound" xml:space="preserve"><value>لم يُعثر على هذا الأصل</value></data>
   <data name="Asset.NotFoundDescription" xml:space="preserve"><value>ربما حُذف الأصل، أو أن رقمه في العنوان غير صحيح. ابحث عنه في قائمة الأصول.</value></data>
+  <data name="Register.Name" xml:space="preserve"><value>اسم الأصل</value></data>
+  <data name="Register.Title" xml:space="preserve"><value>تسجيل أصل جديد</value></data>
+  <data name="Register.Description" xml:space="preserve"><value>الحقول المعلَّمة بـ * إلزامية. يُعطى رقم الأصل وتاريخ التسجيل تلقائياً عند الحفظ.</value></data>
+  <data name="Register.NameHint" xml:space="preserve"><value>حتى 100 حرف، بالعربية أو الإنجليزية. يمكن تكرار الاسم.</value></data>
+  <data name="Register.NameRequired" xml:space="preserve"><value>أدخل اسم الأصل، فهو إلزامي.</value></data>
+  <data name="Register.NameLength" xml:space="preserve"><value>اكتب اسماً لا يزيد على {1} حرف.</value></data>
+  <data name="Register.ChooseCategory" xml:space="preserve"><value>اختر التصنيف</value></data>
+  <data name="Register.CategoryRequired" xml:space="preserve"><value>اختر تصنيف الأصل، فهو إلزامي.</value></data>
+  <data name="Register.CategoryGone" xml:space="preserve"><value>التصنيف الذي اخترته لم يعد موجوداً. اختر تصنيفاً آخر.</value></data>
+  <data name="Register.NoCategories" xml:space="preserve"><value>لا توجد تصنيفات بعد، ولا يُحفظ أصل بدون تصنيف.</value></data>
+  <data name="Register.GoToCategories" xml:space="preserve"><value>أضف أول تصنيف</value></data>
+  <data name="Register.StatusRequired" xml:space="preserve"><value>اختر حالة الأصل، فهي إلزامية.</value></data>
+  <data name="Register.StatusHint.Good" xml:space="preserve"><value>صالح للاستخدام ولا يحتاج إلى صيانة</value></data>
+  <data name="Register.StatusHint.NeedsMaintenance" xml:space="preserve"><value>يحتاج إلى صيانة أو إصلاح</value></data>
+  <data name="Register.StatusHint.OutOfService" xml:space="preserve"><value>غير متاح للاستخدام أو التشغيل</value></data>
+  <data name="Register.MapRegion" xml:space="preserve"><value>خريطة اختيار الموقع</value></data>
+  <data name="Register.PickLocation" xml:space="preserve"><value>حدد الموقع على الخريطة</value></data>
+  <data name="Register.PlaceAtCentre" xml:space="preserve"><value>ضع الموقع في مركز الخريطة</value></data>
+  <data name="Register.LocationHint" xml:space="preserve"><value>حرّك الخريطة بالأسهم وكبّرها بـ + و −، ثم اضغط الزر. بالماوس أو اللمس اضغط على المكان مباشرة. يجب أن يكون الموقع داخل المملكة.</value></data>
+  <data name="Register.LocationRequired" xml:space="preserve"><value>حدد الموقع على الخريطة، فهو إلزامي.</value></data>
+  <data name="Register.LocationOutside" xml:space="preserve"><value>هذا الموقع خارج المملكة العربية السعودية. اختر موقعاً داخل المملكة لتتمكن من الحفظ.</value></data>
+  <data name="Register.LocationMove" xml:space="preserve"><value>انقل الموقع إلى مكان داخل المملكة.</value></data>
+  <data name="Register.LocationInSummary" xml:space="preserve"><value>الموقع: حدده على الخريطة</value></data>
+  <data name="Register.StateNone" xml:space="preserve"><value>لم يُحدَّد الموقع بعد.</value></data>
+  <data name="Register.StateInside" xml:space="preserve"><value>الموقع المحدد: {0}، {1} (داخل المملكة).</value></data>
+  <data name="Register.StateOutside" xml:space="preserve"><value>الموقع المحدد: {0}، {1} (خارج المملكة).</value></data>
+  <data name="Register.StateUnchecked" xml:space="preserve"><value>الموقع المحدد: {0}، {1}. تعذّر التحقق منه الآن، وسيُتحقَّق منه عند الحفظ.</value></data>
+  <data name="Register.Photo" xml:space="preserve"><value>الصورة (اختيارية)</value></data>
+  <data name="Register.PhotoInSummary" xml:space="preserve"><value>الصورة</value></data>
+  <data name="Register.PhotoHint" xml:space="preserve"><value>صورة واحدة، JPG أو PNG، حتى 5 ميجابايت.</value></data>
+  <data name="Register.ChoosePhoto" xml:space="preserve"><value>اختر صورة</value></data>
+  <data name="Register.PhotoRefused" xml:space="preserve"><value>غير مقبول: اختر صورة واحدة بصيغة JPG أو PNG لا يزيد حجمها على 5 ميجابايت.</value></data>
+  <data name="Register.PhotoDamaged" xml:space="preserve"><value>تعذّر فتح الصورة: ربما كانت تالفة أو أبعادها كبيرة جداً. اختر صورة أخرى.</value></data>
+  <data name="Register.PhotoAgain" xml:space="preserve"><value>اختر الصورة مرة أخرى: لا يحتفظ بها المتصفح عندما لا يُحفظ النموذج.</value></data>
+  <data name="Register.PhotoAgainAfterSwitch" xml:space="preserve"><value>اختر الصورة مرة أخرى: لا يحتفظ بها المتصفح عند تغيير اللغة.</value></data>
+  <data name="Register.Notes" xml:space="preserve"><value>الملاحظات (اختيارية)</value></data>
+  <data name="Register.NotesHint" xml:space="preserve"><value>حتى 1,000 حرف، بالعربية أو الإنجليزية.</value></data>
+  <data name="Register.NotesLength" xml:space="preserve"><value>اكتب ملاحظات لا تزيد على 1,000 حرف.</value></data>
+  <data name="Register.Submit" xml:space="preserve"><value>حفظ الأصل</value></data>
+  <data name="Register.NotSaved" xml:space="preserve"><value>لم يُحفظ الأصل. أكمل الحقول التالية:</value></data>
+  <data name="Register.Saved" xml:space="preserve"><value>حُفظ الأصل. رقم الأصل {0}، وتاريخ تسجيله {1}.</value></data>
 </root>

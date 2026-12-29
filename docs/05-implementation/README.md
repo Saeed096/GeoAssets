@@ -19,3 +19,4 @@ Code lives outside `docs/` (location decided in Design).
 | T-09 | [T-09-category-management.md](T-09-category-management.md) |
 | T-10 | [T-10-asset-list-search-filters.md](T-10-asset-list-search-filters.md) |
 | T-11 | [T-11-asset-map-and-details.md](T-11-asset-map-and-details.md) |
+| T-12 | [T-12-register-asset.md](T-12-register-asset.md) |

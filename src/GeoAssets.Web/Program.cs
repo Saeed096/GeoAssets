@@ -75,6 +75,7 @@ app.MapSession();
 app.MapUserActions();
 app.MapDeleteCategory();
 app.MapMapPoints();
+app.MapCheckLocation();
 app.MapBasemap();
 app.MapAssetPhoto();
 // Healthy / Unhealthy only, no details. Not on the list of open addresses, so it needs sign-in (T-07).
