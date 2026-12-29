@@ -25,3 +25,4 @@ Manual (browser, computer size):
 | 2026-12-18 | 246c9f3 + T-02 working tree · step 9 in the Claude desktop app's built-in browser (Chromium), 1280 × 800. Arabic: brand x 1081 / 1066, switch x 90 / 90, user x 32 / 32, side menu 260 wide at x 1020 / 1005, content 1020 / 1005 wide (app / prototype; the 15 px difference is the prototype's scroll bar). English: mirrored, brand x 32 / 32, side menu x 0 / 0, same widths. | Pass | — |
 | 2026-12-18 | 9cbc4bd + T-03 working tree · steps 1–8 after T-03 moved the language to the cookie and the switch to a form post (63 of 63 tests pass) | Pass | — |
 | 2026-12-28 | 00c3840 + T-07 working tree · automated steps after real sign-in (215 of 215 pass) | Pass | — |
+| 2026-12-29 | f706369 + T-16 working tree · automated steps; `/` is now the dashboard, so its title and its address in the side menu changed | Pass | — |

@@ -64,7 +64,7 @@ public sealed partial class LayoutShellTests(PostGisDatabase database) : IAsyncL
         string[] adminOnly = ["href=\"/assets/new\"", "href=\"/categories\"", "href=\"/users\""];
         Assert.All(adminOnly, link => Assert.Contains(link, admin));
         Assert.All(adminOnly, link => Assert.DoesNotContain(link, viewer));
-        Assert.Contains("href=\"/dashboard\"", viewer);
+        Assert.Contains("href=\"/\"", viewer); // the dashboard (interfaces.md)
         Assert.Contains("href=\"/assets\"", viewer);
     }
 
@@ -74,7 +74,7 @@ public sealed partial class LayoutShellTests(PostGisDatabase database) : IAsyncL
         var html = await GetAsync(await _app.SignedInAsync(UserRole.Administrator, AdminName), "/");
 
         Assert.Matches("<html lang=\"ar\" dir=\"rtl\"[ >]", html);
-        Assert.Contains("<title>الرئيسية — جيو أصول</title>", html);
+        Assert.Contains("<title>لوحة المؤشرات — جيو أصول</title>", html);
         // The only Latin words in the Arabic shell are the switch's own language name.
         Assert.Equal(["English"], LatinWords(Shell(html)).Distinct());
     }
@@ -85,7 +85,7 @@ public sealed partial class LayoutShellTests(PostGisDatabase database) : IAsyncL
         var html = await GetAsync(await _app.SignedInAsync(UserRole.Administrator, AdminName), "/", language: "en");
 
         Assert.Matches("<html lang=\"en\" dir=\"ltr\"[ >]", html);
-        Assert.Contains("<title>Home — GeoAssets</title>", html);
+        Assert.Contains("<title>Dashboard — GeoAssets</title>", html);
         // The only Arabic texts in the English shell: the switch's own language name and the user's name as entered.
         var arabic = ArabicPhrases(Shell(html).Replace(AdminName, "", StringComparison.Ordinal)).Distinct();
         Assert.Equal(["العربية"], arabic);
