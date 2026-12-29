@@ -26,6 +26,8 @@ Each BUG file says what was changed and why. In short:
 - **BUG-04:** invisible isolate characters around the username in the texts. Keep them when a text is edited; in the resource files they are written as `&#x2068;` and `&#x2069;`.
 - **BUG-05, BUG-08:** two rules in `assets.css`. **BUG-06, BUG-07:** the direction in the markup.
 
+The user approved the language switch in the category dialog and the two new error texts (unknown address, refused form) on 2026-12-29.
+
 Tests: `tests/GeoAssets.Tests/Shared/Localization/BilingualScreensTests.cs`, 17 tests. They failed before the fixes, except the one that guards the answers to scripts. BUG-05 and BUG-08 can only be seen in a browser.
 
 ## How it was checked

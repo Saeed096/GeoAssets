@@ -25,7 +25,7 @@ Date: 2026-12-29 · Tests: TC-62 to TC-66
 - **A deleted or unknown asset leads to the list with the message of T-15**, also when the page is only opened.
 - **The current photo has a list of its own in the page.** NDS shows only the first row in a single-photo field, so the row of the current photo hid the new one. Found in the browser check.
 
-## New screen states (waiting for the user's approval)
+## New screen states (approved by the user, 2026-12-29)
 They had no prototype. Built from NDS components and added to `docs/03-design/ui/components.html`:
 1. the message "The changes to asset 100248 were saved." on the details page ("Alerts and messages");
 2. the title "The changes were not saved. Complete these fields:" over a refused form ("Alerts and messages");
