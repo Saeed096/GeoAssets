@@ -24,3 +24,5 @@ The end after 30 minutes without activity is proved by TC-21.
 | 2026-12-29 | cf2df09 · step 5: none of these headers on the pages; only the photo has `nosniff`, and only the first page of a guest has `X-Frame-Options` | Fail | BUG-20 |
 | 2026-12-29 | cf2df09 · step 6: ends in the browser itself; a copy of the cookie still opens pages and is renewed | Fail | BUG-21 |
 | 2026-12-29 | cf2df09 · step 8: the redirect repeats any host name of the request | Fail | BUG-24 |
+| 2026-12-29 | b3eba40 + BUG-21 fix · Docker, Production · steps 6 and 7: the copy and a second device go to sign-in, another user stays signed in | Pass | BUG-21 (fixed) |
+| 2026-12-29 | Steps 5 and 8 were not run again: their bugs are open | Fail | BUG-20, BUG-24 |
