@@ -1,5 +1,5 @@
 # BUG-12 — The borders of the form fields have a contrast of 2.5:1
-Status: Open
+Status: Closed, not fixed: accepted by the user, 2026-12-29 ([D-038](../decisions/D-038-field-borders-keep-the-nds-colour.md))
 Task: T-02 · Test case: TC-71 (step 3) · Criteria: F-12.AC-04 (AX-2)
 Severity: Minor
 Found: 2026-12-29, cf2df09, computed from the colours on the page
