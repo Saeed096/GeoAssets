@@ -460,6 +460,30 @@
                   </div>
                 </div>
 
+                <h3 data-en="Applied filters as links (T-10): each leads to the list without that filter">عوامل التصفية المطبّقة كروابط (T-10): كل رابط يفتح القائمة من دون ذلك العامل</h3>
+                <div class="nds-filter-applied">
+                  <span class="nds-label" data-en="Applied filters:">عوامل التصفية المطبّقة:</span>
+                  <div class="nds-chips">
+                    <a href="#" class="nds-chip nds-primary nds-trail-icon" aria-label="إزالة عامل التصفية: الحالة: يحتاج إلى صيانة" data-en-aria-label="Remove filter: Status: Needs maintenance"><span class="nds-label" data-en="Status: Needs maintenance">الحالة: يحتاج إلى صيانة</span><i class="nds-icon nds-hgi-cancel-01" aria-hidden="true"></i></a>
+                    <a href="#" class="nds-chip nds-primary nds-trail-icon" aria-label="إزالة عامل التصفية: التسجيل: 01/01/2026 – 30/06/2026" data-en-aria-label="Remove filter: Registered: 01/01/2026 – 30/06/2026"><span class="nds-label"><span data-en="Registered:">التسجيل:</span> <time datetime="2026-01-01" dir="ltr">01/01/2026</time> – <time datetime="2026-06-30" dir="ltr">30/06/2026</time></span><i class="nds-icon nds-hgi-cancel-01" aria-hidden="true"></i></a>
+                  </div>
+                </div>
+
+                <h3 data-en="A date that was refused, in the filter menu (F-09)">تاريخ مرفوض في قائمة التصفية (F-09)</h3>
+                <div class="nds-form-container nds-date-picker nds-md" data-status="error">
+                  <div class="nds-form-header"><label for="c-date-refused"><span class="nds-label" data-en="From">من</span></label></div>
+                  <div class="nds-form-control">
+                    <div class="nds-form-action">
+                      <button type="button" class="nds-btn nds-subtle nds-md nds-date-picker-toggle nds-icon-only" aria-label="فتح التقويم لتاريخ البداية" data-en-aria-label="Open calendar for the start date"><i class="nds-icon nds-hgi-calendar-03" aria-hidden="true"></i></button>
+                    </div>
+                    <input type="text" id="c-date-refused" class="nds-input nds-date-input" placeholder="DD/MM/YYYY" value="31/02/2026" inputmode="numeric" aria-invalid="true" aria-describedby="c-date-refused-error">
+                  </div>
+                  <span class="nds-feedback nds-outline" data-status="error" id="c-date-refused-error">
+                    <span class="nds-feedback-icon"><i class="nds-icon" aria-hidden="true"></i></span>
+                    <span class="nds-feedback-message" data-en="Write the date as day, month, year, such as 05/03/2026.">اكتب التاريخ باليوم ثم الشهر ثم السنة، مثل 05/03/2026.</span>
+                  </span>
+                </div>
+
                 <h3 data-en="Filter menu, open (drawn as a card; NDS opens it as a drop menu under the Filter button)">قائمة التصفية مفتوحة (مرسومة كبطاقة، وتفتحها NDS تحت زر التصفية)</h3>
                 <div class="nds-card nds-stroke" id="c-filter-panel">
                   <div class="nds-card-content">
@@ -574,6 +598,37 @@
                   </table>
                 </div>
 
+                <h3 data-en="No assets yet (F-09)">لا توجد أصول بعد (F-09)</h3>
+                <div class="nds-table-wrapper">
+                  <table class="nds-table nds-empty" data-nds-table-initialized="true">
+                    <caption data-en="Active assets, newest first">الأصول النشطة، الأحدث أولاً</caption>
+                    <thead>
+                      <tr><th scope="col" data-en="Asset number">رقم الأصل</th><th scope="col" data-en="Name">الاسم</th><th scope="col" data-en="Status">الحالة</th></tr>
+                    </thead>
+                    <tbody data-nds-empty-placeholder>
+                      <tr data-nds-empty-placeholder>
+                        <td colspan="3">
+                          <i class="nds-icon nds-hgi-search-01" aria-hidden="true"></i>
+                          <span class="nds-empty-message" data-en="No assets have been registered yet.">لا توجد أصول مسجّلة بعد.</span>
+                        </td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+
+                <h3 data-en="Many pages: links, with a menu of the hidden pages (F-09)">صفحات كثيرة: روابط مع قائمة للصفحات المخفية (F-09)</h3>
+                <nav class="nds-pagination" aria-label="مثال على صفحات كثيرة" data-en-aria-label="Example with many pages">
+                  <ul class="nds-pagination-list">
+                    <li class="nds-pagination-item nds-pagination-prev"><a class="nds-btn nds-subtle nds-icon-only" href="#" aria-label="الصفحة السابقة" data-en-aria-label="Previous page"><i class="nds-icon nds-hgi-arrow-prev-01" aria-hidden="true"></i></a></li>
+                    <li class="nds-pagination-item"><a class="nds-btn nds-subtle nds-indicator" href="#" aria-label="الصفحة 1" data-en-aria-label="Page 1"><span class="nds-label">1</span></a></li>
+                    <li class="nds-pagination-item"><a class="nds-btn nds-subtle nds-indicator" href="#" aria-current="page" aria-label="الصفحة 2" data-en-aria-label="Page 2"><span class="nds-label">2</span></a></li>
+                    <li class="nds-pagination-item"><a class="nds-btn nds-subtle nds-indicator" href="#" aria-label="الصفحة 3" data-en-aria-label="Page 3"><span class="nds-label">3</span></a></li>
+                    <li class="nds-pagination-item nds-pagination-ellipsis"><div class="nds-dropmenu"><button type="button" class="nds-btn nds-subtle nds-ellipsis nds-indicator nds-dropmenu-trigger" aria-label="المزيد من الصفحات" data-en-aria-label="More pages" aria-expanded="false" aria-haspopup="true"><span class="nds-label"></span></button></div></li>
+                    <li class="nds-pagination-item"><a class="nds-btn nds-subtle nds-indicator" href="#" aria-label="الصفحة 26" data-en-aria-label="Page 26"><span class="nds-label">26</span></a></li>
+                    <li class="nds-pagination-item nds-pagination-next"><a class="nds-btn nds-subtle nds-icon-only" href="#" aria-label="الصفحة التالية" data-en-aria-label="Next page"><i class="nds-icon nds-hgi-arrow-next-01" aria-hidden="true"></i></a></li>
+                  </ul>
+                </nav>
+
                 <h3 data-en="No categories yet (F-03)">لا توجد تصنيفات بعد (F-03)</h3>
                 <div class="nds-table-wrapper">
                   <table class="nds-table nds-empty" data-nds-table-initialized="true">
@@ -681,6 +736,16 @@
                   <span class="nds-feedback nds-alert-icon"><span class="nds-feedback-icon"><i class="nds-icon" aria-hidden="true"></i></span></span>
                   <div class="nds-alert-content"><div class="nds-alert-text"><p class="nds-alert-description" data-en="Asset saved. Asset number 100249, registered on 13/12/2026.">حُفظ الأصل. رقم الأصل 100249، وتاريخ تسجيله 13/12/2026.</p></div></div>
                   <button type="button" class="nds-btn nds-subtle nds-icon-only nds-alert-close" aria-label="إغلاق التنبيه" data-en-aria-label="Close alert"><i class="nds-icon nds-hgi-cancel-01" aria-hidden="true"></i></button>
+                </div>
+
+                <h3 data-en="Asset list: a wrong date, and a range that ends before it starts (F-09)">قائمة الأصول: تاريخ غير صحيح، وفترة تنتهي قبل أن تبدأ (F-09)</h3>
+                <div class="nds-alert nds-card nds-inline" data-status="error" role="alert">
+                  <span class="nds-feedback nds-alert-icon"><span class="nds-feedback-icon"><i class="nds-icon" aria-hidden="true"></i></span></span>
+                  <div class="nds-alert-content"><div class="nds-alert-text"><p class="nds-alert-description" data-en="“31/02/2026” is not a valid date, so it was not applied to the result. Write the date as day, month, year, such as 05/03/2026.">«31/02/2026» ليس تاريخاً صحيحاً، فلم يُطبَّق على النتيجة. اكتب التاريخ باليوم ثم الشهر ثم السنة، مثل 05/03/2026.</p></div></div>
+                </div>
+                <div class="nds-alert nds-card nds-inline" data-status="error" role="alert">
+                  <span class="nds-feedback nds-alert-icon"><span class="nds-feedback-icon"><i class="nds-icon" aria-hidden="true"></i></span></span>
+                  <div class="nds-alert-content"><div class="nds-alert-text"><p class="nds-alert-description" data-en="The start date is after the end date, so no asset can match. Correct one of the dates.">تاريخ البداية بعد تاريخ النهاية، فلا يطابقه أي أصل. صحّح أحد التاريخين.</p></div></div>
                 </div>
 
                 <h3 data-en="Users and categories (F-02, F-03)">المستخدمون والتصنيفات (F-02، F-03)</h3>

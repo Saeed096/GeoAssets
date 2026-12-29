@@ -1,0 +1,18 @@
+@model (string Id, string Name, string Label, string OpenCalendar, string Typed, bool IsRefused)
+@* components.html, "Date picker". The calendar comes from NDS; the field also takes a typed date. *@
+                              <div class="nds-form-container nds-date-picker nds-md" data-status="@(Model.IsRefused ? "error" : null)">
+                                <div class="nds-form-header"><label for="@Model.Id"><span class="nds-label">@Model.Label</span></label></div>
+                                <div class="nds-form-control">
+                                  <div class="nds-form-action">
+                                    <button type="button" class="nds-btn nds-subtle nds-md nds-date-picker-toggle nds-icon-only" aria-label="@Model.OpenCalendar"><i class="nds-icon nds-hgi-calendar-03" aria-hidden="true"></i></button>
+                                  </div>
+                                  <input type="text" id="@Model.Id" name="@Model.Name" class="nds-input nds-date-input" placeholder="DD/MM/YYYY" inputmode="numeric" autocomplete="off" value="@Model.Typed" aria-invalid="@(Model.IsRefused ? "true" : null)" aria-describedby="@(Model.IsRefused ? Model.Id + "-error" : null)">
+                                </div>
+@if (Model.IsRefused)
+{
+                                <span class="nds-feedback nds-outline" data-status="error" id="@Model.Id-error">
+                                  <span class="nds-feedback-icon"><i class="nds-icon" aria-hidden="true"></i></span>
+                                  <span class="nds-feedback-message">@T["Assets.DateFormat"]</span>
+                                </span>
+}
+                              </div>

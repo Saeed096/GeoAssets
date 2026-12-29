@@ -1,0 +1,11 @@
+@model AssetStatus
+@* Prototype partial map-legend: a colour, an icon and a text (AX-3). *@
+@{
+    var (colour, icon) = Model switch
+    {
+        AssetStatus.Good => ("nds-green", "nds-hgi-checkmark-circle-02"),
+        AssetStatus.NeedsMaintenance => ("nds-yellow", "nds-hgi-alert-circle"),
+        _ => ("nds-red", "nds-hgi-cancel-circle"),
+    };
+}
+<span class="nds-tag @colour nds-sm"><i class="nds-icon @icon" aria-hidden="true"></i><span class="nds-label">@T[$"AssetStatus.{Model}"]</span></span>

@@ -226,4 +226,44 @@
   <data name="Categories.NoticeAdded" xml:space="preserve"><value>أُضيف التصنيف «{0}».</value></data>
   <data name="Categories.NoticeSaved" xml:space="preserve"><value>حُفظ اسم التصنيف «{0}».</value></data>
   <data name="Categories.NoticeDeleted" xml:space="preserve"><value>حُذف التصنيف «{0}».</value></data>
+  <data name="Assets.Description" xml:space="preserve"><value>ابحث في الأصول النشطة وصفِّها.</value></data>
+  <data name="Assets.SearchTitle" xml:space="preserve"><value>البحث والتصفية</value></data>
+  <data name="Assets.SearchPlaceholder" xml:space="preserve"><value>رقم الأصل أو جزء من اسمه</value></data>
+  <data name="Assets.SearchLabel" xml:space="preserve"><value>ابحث برقم الأصل أو الاسم</value></data>
+  <data name="Assets.Search" xml:space="preserve"><value>بحث</value></data>
+  <data name="Assets.Filter" xml:space="preserve"><value>تصفية</value></data>
+  <data name="Assets.DateRange" xml:space="preserve"><value>تاريخ التسجيل (يشمل تاريخَي البداية والنهاية)</value></data>
+  <data name="Assets.From" xml:space="preserve"><value>من</value></data>
+  <data name="Assets.To" xml:space="preserve"><value>إلى</value></data>
+  <data name="Assets.OpenCalendarFrom" xml:space="preserve"><value>فتح التقويم لتاريخ البداية</value></data>
+  <data name="Assets.OpenCalendarTo" xml:space="preserve"><value>فتح التقويم لتاريخ النهاية</value></data>
+  <data name="Assets.DateFormat" xml:space="preserve"><value>اكتب التاريخ باليوم ثم الشهر ثم السنة، مثل 05/03/2026.</value></data>
+  <data name="Assets.DateRefused" xml:space="preserve"><value>«{0}» ليس تاريخاً صحيحاً، فلم يُطبَّق على النتيجة. اكتب التاريخ باليوم ثم الشهر ثم السنة، مثل 05/03/2026.</value></data>
+  <data name="Assets.RangeReversed" xml:space="preserve"><value>تاريخ البداية بعد تاريخ النهاية، فلا يطابقه أي أصل. صحّح أحد التاريخين.</value></data>
+  <data name="Assets.Reset" xml:space="preserve"><value>إعادة الضبط</value></data>
+  <data name="Assets.Apply" xml:space="preserve"><value>تطبيق</value></data>
+  <data name="Assets.Matching" xml:space="preserve"><value>عدد الأصول المطابقة: {0}</value></data>
+  <data name="Assets.Applied" xml:space="preserve"><value>عوامل التصفية المطبّقة:</value></data>
+  <data name="Assets.AppliedCategory" xml:space="preserve"><value>التصنيف: {0}</value></data>
+  <data name="Assets.AppliedStatus" xml:space="preserve"><value>الحالة: {0}</value></data>
+  <data name="Assets.AppliedDates" xml:space="preserve"><value>التسجيل: {0} – {1}</value></data>
+  <data name="Assets.AppliedFrom" xml:space="preserve"><value>التسجيل من {0}</value></data>
+  <data name="Assets.AppliedTo" xml:space="preserve"><value>التسجيل إلى {0}</value></data>
+  <data name="Assets.RemoveFilter" xml:space="preserve"><value>إزالة عامل التصفية: {0}</value></data>
+  <data name="Assets.ClearAll" xml:space="preserve"><value>مسح كل عوامل التصفية</value></data>
+  <data name="Assets.List" xml:space="preserve"><value>قائمة الأصول</value></data>
+  <data name="Assets.Range" xml:space="preserve"><value>عرض {0}–{1} من {2}</value></data>
+  <data name="Assets.Caption" xml:space="preserve"><value>الأصول النشطة، الأحدث أولاً</value></data>
+  <data name="Assets.CaptionSearch" xml:space="preserve"><value>نتيجة البحث، الأقرب أولاً</value></data>
+  <data name="Assets.Number" xml:space="preserve"><value>رقم الأصل</value></data>
+  <data name="Assets.Name" xml:space="preserve"><value>الاسم</value></data>
+  <data name="Assets.Category" xml:space="preserve"><value>التصنيف</value></data>
+  <data name="Assets.Status" xml:space="preserve"><value>الحالة</value></data>
+  <data name="Assets.RegisteredAt" xml:space="preserve"><value>تاريخ التسجيل</value></data>
+  <data name="Assets.NoneFound" xml:space="preserve"><value>لا توجد أصول مطابقة. تأكد من رقم الأصل أو الاسم، أو أزل أحد عوامل التصفية.</value></data>
+  <data name="Assets.NoneYet" xml:space="preserve"><value>لا توجد أصول مسجّلة بعد.</value></data>
+  <data name="Assets.Pages" xml:space="preserve"><value>صفحات قائمة الأصول</value></data>
+  <data name="AssetStatus.Good" xml:space="preserve"><value>بحالة جيدة</value></data>
+  <data name="AssetStatus.NeedsMaintenance" xml:space="preserve"><value>يحتاج إلى صيانة</value></data>
+  <data name="AssetStatus.OutOfService" xml:space="preserve"><value>خارج الخدمة</value></data>
 </root>

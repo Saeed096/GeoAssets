@@ -1,7 +1,7 @@
 # T-18 — Accessibility and devices check (AX-1..AX-7)
 Status: Todo
 Features: F-12
-Decisions: D-003, D-005, D-009
+Decisions: D-003, D-005, D-009, D-033
 Size: M · Week 6 · Depends on: T-07..T-16
 
 ## What
@@ -13,6 +13,7 @@ Size: M · Week 6 · Depends on: T-07..T-16
   - 200 % zoom;
   - a contrast check.
 - Record the results per screen for phase 06.
+- Not tested: the screens with JavaScript off, because it is required (D-033).
 
 ## Recommended approach and why
 - **Approach: automated scan plus manual keyboard and zoom runs.**

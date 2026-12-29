@@ -59,7 +59,7 @@ This refines D-016 (feature folders in one web project). It is not a new choice 
 | **Errors** | Users see a general message in their language. Details go to the log only. | F-13 |
 | **Logs** | Structured JSON logs to the container output. Security events: sign-in success and failure, refused actions, errors, with Saudi time and username where known. Logs never contain passwords or form contents. | F-13 |
 | **Rate limiting** | Built-in ASP.NET Core rate limiter on the sign-in endpoint, per username and per IP. | F-13 |
-| **Forms work without JavaScript** | Forms work as normal HTML posts. JavaScript adds the map, the live location check and NDS behaviour. | AX-4, F-12 |
+| **Forms are plain HTML requests; the screens need JavaScript** | The server handles normal HTML form requests and checks every rule itself. On the screen JavaScript is required: NDS shows the form fields only after its script has loaded, and the map needs it too ([D-033](../decisions/D-033-javascript-is-required.md)). | AX-4, F-12 |
 
 ## 3. Main flows
 ### Register or edit an asset (F-04, F-05, F-07)
@@ -69,7 +69,7 @@ This refines D-016 (feature folders in one web project). It is not a new choice 
    - outside the Kingdom → the form is shown again with the error, and nothing is saved;
    - nearby assets found and the admin has not confirmed → the form is shown again with the warning (F-07) and two buttons, "Save anyway" and "Go back";
    - otherwise the asset is saved, and the database assigns the asset number and the registration time.
-4. Without JavaScript the same flow still works through step 3 (server only). The map itself needs JavaScript, so the placement uses the map module.
+4. Step 3 does not depend on step 2: the server checks everything even if the live check did not run. The screen itself needs JavaScript (D-033).
 
 ### Find assets (F-08, F-09)
 1. The filter form is a GET form. Its values are in the address, so a filtered view can be bookmarked or shared.

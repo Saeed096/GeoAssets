@@ -226,4 +226,44 @@
   <data name="Categories.NoticeAdded" xml:space="preserve"><value>The category “{0}” was added.</value></data>
   <data name="Categories.NoticeSaved" xml:space="preserve"><value>The names of the category “{0}” were saved.</value></data>
   <data name="Categories.NoticeDeleted" xml:space="preserve"><value>The category “{0}” was deleted.</value></data>
+  <data name="Assets.Description" xml:space="preserve"><value>Search and filter the active assets.</value></data>
+  <data name="Assets.SearchTitle" xml:space="preserve"><value>Search and filters</value></data>
+  <data name="Assets.SearchPlaceholder" xml:space="preserve"><value>Asset number or part of its name</value></data>
+  <data name="Assets.SearchLabel" xml:space="preserve"><value>Search by asset number or name</value></data>
+  <data name="Assets.Search" xml:space="preserve"><value>Search</value></data>
+  <data name="Assets.Filter" xml:space="preserve"><value>Filter</value></data>
+  <data name="Assets.DateRange" xml:space="preserve"><value>Registration date (from and to are included)</value></data>
+  <data name="Assets.From" xml:space="preserve"><value>From</value></data>
+  <data name="Assets.To" xml:space="preserve"><value>To</value></data>
+  <data name="Assets.OpenCalendarFrom" xml:space="preserve"><value>Open calendar for the start date</value></data>
+  <data name="Assets.OpenCalendarTo" xml:space="preserve"><value>Open calendar for the end date</value></data>
+  <data name="Assets.DateFormat" xml:space="preserve"><value>Write the date as day, month, year, such as 05/03/2026.</value></data>
+  <data name="Assets.DateRefused" xml:space="preserve"><value>“{0}” is not a valid date, so it was not applied to the result. Write the date as day, month, year, such as 05/03/2026.</value></data>
+  <data name="Assets.RangeReversed" xml:space="preserve"><value>The start date is after the end date, so no asset can match. Correct one of the dates.</value></data>
+  <data name="Assets.Reset" xml:space="preserve"><value>Reset</value></data>
+  <data name="Assets.Apply" xml:space="preserve"><value>Apply</value></data>
+  <data name="Assets.Matching" xml:space="preserve"><value>Matching assets: {0}</value></data>
+  <data name="Assets.Applied" xml:space="preserve"><value>Applied filters:</value></data>
+  <data name="Assets.AppliedCategory" xml:space="preserve"><value>Category: {0}</value></data>
+  <data name="Assets.AppliedStatus" xml:space="preserve"><value>Status: {0}</value></data>
+  <data name="Assets.AppliedDates" xml:space="preserve"><value>Registered: {0} – {1}</value></data>
+  <data name="Assets.AppliedFrom" xml:space="preserve"><value>Registered from {0}</value></data>
+  <data name="Assets.AppliedTo" xml:space="preserve"><value>Registered to {0}</value></data>
+  <data name="Assets.RemoveFilter" xml:space="preserve"><value>Remove filter: {0}</value></data>
+  <data name="Assets.ClearAll" xml:space="preserve"><value>Clear all filters</value></data>
+  <data name="Assets.List" xml:space="preserve"><value>Asset list</value></data>
+  <data name="Assets.Range" xml:space="preserve"><value>Showing {0}–{1} of {2}</value></data>
+  <data name="Assets.Caption" xml:space="preserve"><value>Active assets, newest first</value></data>
+  <data name="Assets.CaptionSearch" xml:space="preserve"><value>Search result, closest match first</value></data>
+  <data name="Assets.Number" xml:space="preserve"><value>Asset number</value></data>
+  <data name="Assets.Name" xml:space="preserve"><value>Name</value></data>
+  <data name="Assets.Category" xml:space="preserve"><value>Category</value></data>
+  <data name="Assets.Status" xml:space="preserve"><value>Status</value></data>
+  <data name="Assets.RegisteredAt" xml:space="preserve"><value>Registration date</value></data>
+  <data name="Assets.NoneFound" xml:space="preserve"><value>No assets found. Check the asset number or name, or remove a filter.</value></data>
+  <data name="Assets.NoneYet" xml:space="preserve"><value>No assets have been registered yet.</value></data>
+  <data name="Assets.Pages" xml:space="preserve"><value>Asset list pages</value></data>
+  <data name="AssetStatus.Good" xml:space="preserve"><value>Good</value></data>
+  <data name="AssetStatus.NeedsMaintenance" xml:space="preserve"><value>Needs maintenance</value></data>
+  <data name="AssetStatus.OutOfService" xml:space="preserve"><value>Out of service</value></data>
 </root>

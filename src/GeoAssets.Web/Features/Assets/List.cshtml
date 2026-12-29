@@ -1,0 +1,111 @@
+@page "/assets"
+@model ListModel
+@*
+  Assets (T-10; F-09, F-11, F-12). Prototypes: docs/03-design/ui/assets.html and assets-empty.html.
+  Not here yet: the map and the links to an asset's details (T-11), "Register asset" (T-12) and "Edit" (T-14). Their pages do not exist.
+  Pagination: NDS builds the links from the address, for a server that renders each page (design-system/components/pagination.md, "Page links").
+*@
+@{
+    ViewData["Title"] = T["Menu.Assets"].Value;
+    var hasText = Model.Filter.Text.Length > 0;
+}
+        <section class="nds-hero-section nds-sub">
+          <div class="nds-section-wrapper">
+            <div class="nds-section-head">
+              <h1 class="nds-section-title">@T["Menu.Assets"]</h1>
+              <p class="nds-section-description">@T["Assets.Description"]</p>
+            </div>
+          </div>
+        </section>
+
+        <section class="nds-content-section" aria-labelledby="search-title">
+          <div class="nds-section-wrapper">
+            <div class="nds-section-head">
+              <h2 class="nds-section-title" id="search-title">@T["Assets.SearchTitle"]</h2>
+            </div>
+            <div class="nds-section-body">
+              <div class="nds-flex nds-col">
+@if (Model.DateProblem is { } problem)
+{
+              <partial name="_Alert" model='("error", problem)' />
+}
+              <partial name="_FilterForm" model="Model" />
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="nds-content-section" aria-labelledby="list-title">
+          <div class="nds-section-wrapper">
+            <div class="nds-section-head">
+              <h2 class="nds-section-title" id="list-title">@T["Assets.List"]</h2>
+            </div>
+            <div class="nds-section-body">
+@if (Model.Total > 0)
+{
+              <div class="nds-toolbar">
+                <div class="nds-toolbar-row">
+                  <div class="nds-toolbar-start">
+                    <span class="nds-toolbar-text">@T["Assets.Range", ListModel.Count(Model.First), ListModel.Count(Model.First + Model.Assets.Count - 1), ListModel.Count(Model.Total)]</span>
+                  </div>
+                </div>
+              </div>
+}
+              <div class="nds-table-wrapper">
+                <table class="nds-table @(Model.Total == 0 ? "nds-empty" : null)" style="@(Model.Total == 0 ? null : "--min-width: 800px;")">
+                  <caption>@T[hasText ? "Assets.CaptionSearch" : "Assets.Caption"]</caption>
+                  <thead>
+                    <tr>
+                      <th scope="col">@T["Assets.Number"]</th>
+                      <th scope="col">@T["Assets.Name"]</th>
+                      <th scope="col">@T["Assets.Category"]</th>
+                      <th scope="col">@T["Assets.Status"]</th>
+                      <th scope="col">@T["Assets.RegisteredAt"]</th>
+                    </tr>
+                  </thead>
+@if (Model.Total == 0)
+{
+                  <tbody data-nds-empty-placeholder>
+                    <tr data-nds-empty-placeholder>
+                      <td colspan="5">
+                        <i class="nds-icon nds-hgi-search-01" aria-hidden="true"></i>
+                        <span class="nds-empty-message" role="status">@T[Model.Filter.IsActive ? "Assets.NoneFound" : "Assets.NoneYet"]</span>
+                      </td>
+                    </tr>
+                  </tbody>
+}
+else
+{
+                  <tbody>
+@foreach (var asset in Model.Assets)
+{
+                    <tr>
+                      <td>@asset.Number</td>
+                      <td><span dir="auto">@asset.Name</span></td>
+                      <td>@asset.Category.Name()</td>
+                      <td><partial name="_StatusTag" model="asset.Status" /></td>
+                      <td>@SaudiDate.Html(asset.RegisteredAt)</td>
+                    </tr>
+}
+                  </tbody>
+}
+                </table>
+              </div>
+@if (Model.PageCount > 1)
+{
+              <nav class="nds-pagination" aria-label="@T["Assets.Pages"]" data-total-pages="@Model.PageCount" data-active-page="@Model.PageNumber" data-page-url="@Model.PageAddress("{page}")">
+                <noscript>
+@if (Model.PageNumber > 1)
+{
+                  <a href="@Model.PageAddress(Model.PageNumber - 1)" class="nds-btn nds-subtle"><span class="nds-label">@T["Users.PreviousPage"]</span></a>
+}
+@if (Model.PageNumber < Model.PageCount)
+{
+                  <a href="@Model.PageAddress(Model.PageNumber + 1)" class="nds-btn nds-subtle"><span class="nds-label">@T["Users.NextPage"]</span></a>
+}
+                </noscript>
+              </nav>
+}
+            </div>
+          </div>
+        </section>

@@ -1,12 +1,12 @@
 # T-21 — Demo environment and runbook
 Status: Todo
 Features: F-13, F-14
-Decisions: D-001, D-016, D-017, D-018
+Decisions: D-001, D-016, D-017, D-018, D-033
 Size: S · Week 7 · Depends on: T-01..T-20
 
 ## What
 - Prepare the demo machine with `docker compose`, a TLS certificate, the setup values for the first administrator (secret file deleted after first start, D-017), the synthetic data and the basemap.
-- Runbook sections: first start, keeping two active administrators, the access-recovery command (D-017), and the boundary source with its limits (D-018).
+- Runbook sections: first start, keeping two active administrators, the access-recovery command (D-017), the boundary source with its limits (D-018), and the condition that the browser allows JavaScript (D-033).
 - Write a short runbook covering: start, stop, backup and restore (database and photos), reset to fresh synthetic data, and where the logs are.
 - Do a dress rehearsal of the client demo.
 

@@ -1,7 +1,7 @@
 # CHG-03 — Relevant search: match by words, not by one connected phrase
-Status: Approved (documents updated 2026-12-28; tests pending with T-10)
+Status: Done (2026-12-29; documents updated 2026-12-28, test TC-34 passes)
 Requested: 2026-12-28 by the business owner (relayed by the user) · Source: [sources/change-request-relevant-search-2026-12-28.md](../01-business-analysis/sources/change-request-relevant-search-2026-12-28.md) · Question: [Q-42](../01-business-analysis/question-log.md)
-Decided: 2026-12-28 by the user, for the business owner's request, option 2 · Closed: — (after the tests pass)
+Decided: 2026-12-28 by the user, for the business owner's request, option 2 · Closed: 2026-12-29
 
 ## Change
 Searching for «النظم الجغرافية» must return an asset named «النظم الإدارية الجغرافية», even when no asset has exactly the searched name.
@@ -53,4 +53,4 @@ Not covered by any option: words with the same meaning, and different forms of a
 - [x] [data-model.md](../03-design/data-model.md) §2–3 and [interfaces.md](../03-design/interfaces.md) (`q`)
 - [x] [T-10](../04-planning/T-10-asset-list-search-filters.md), [T-20](../04-planning/T-20-performance-measurement.md) and the [planning README](../04-planning/README.md)
 - [x] FP-23 added to [future-proposals.md](../01-business-analysis/future-proposals.md)
-- [ ] Tests for BR-24 rules 1–3 pass (with T-10). Then set Status: Done.
+- [x] Tests for BR-24 rules 1–3 pass (with T-10). Then set Status: Done.

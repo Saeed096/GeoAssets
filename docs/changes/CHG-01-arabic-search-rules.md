@@ -1,7 +1,7 @@
 # CHG-01 — Arabic search and list-order rules for F-09
-Status: Approved (documents updated 2026-12-14; tests pending with T-09 and T-10)
+Status: Done (2026-12-29; documents updated 2026-12-14, tests TC-30, TC-34 and TC-35 pass)
 Requested: 2026-12-14 by the team (manager review [2026-12-13-answers-ar.md](../manager-review/2026-12-13-answers-ar.md) §1.3; proposal approved by the user 2026-12-14) · Client question: [Q-40](../01-business-analysis/question-log.md) ([AR](../01-business-analysis/client-questions-r5-ar.html) · [EN](../01-business-analysis/client-questions-r5-en.html))
-Decided: 2026-12-14 by the client, option 1 ([source](../01-business-analysis/sources/answers-round-5-2026-12-14.md)) · Closed: — (after the tests pass)
+Decided: 2026-12-14 by the client, option 1 ([source](../01-business-analysis/sources/answers-round-5-2026-12-14.md)) · Closed: 2026-12-29
 
 ## Change
 F-09 (Agreed 2026-12-11) has only two search criteria:
@@ -48,4 +48,4 @@ The client chose **option 1: all ten rules** (2026-12-14, relayed by the user: �
 - [x] [coverage.md](../02-features/coverage.md) row and the features index
 - [x] [data-model.md](../03-design/data-model.md): `name_search` column, trigram index moved to it, design answer 1 confirmed
 - [x] [T-10](../04-planning/T-10-asset-list-search-filters.md) and [T-09](../04-planning/T-09-category-management.md) updated
-- [ ] Tests for rules 1–10 pass (with T-09 and T-10). Then set Status: Done.
+- [x] Tests for rules 1–10 pass (with T-09 and T-10). Then set Status: Done.
