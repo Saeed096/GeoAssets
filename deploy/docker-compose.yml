@@ -1,6 +1,7 @@
 # GeoAssets POC (T-01, D-001, D-023). Start with:  docker compose -f deploy/docker-compose.yml up -d --build
 # Optional settings (environment or deploy/.env, which is git-ignored):
-#   GEOASSETS_HOST        host name in the certificate (default localhost)
+#   GEOASSETS_HOST        names or IPv4 addresses that open the system, separated by ";" without spaces (default localhost).
+#                         They go into a new certificate, and any other name gets 400. localhost and 127.0.0.1 always work (D-042)
 #   HTTP_PORT, HTTPS_PORT host ports (default 8080, 8443)
 #   ADMIN_USERNAME        name of the first administrator (default admin)
 # First administrator (D-017, T-07): before the first start, put a one-time password (8 to 128 characters) in
@@ -52,6 +53,8 @@ services:
       ASPNETCORE_ENVIRONMENT: Production
       # The ports come from the Kestrel endpoints below, not from the image default.
       ASPNETCORE_HTTP_PORTS: ""
+      # Any other name gets 400, so the redirect to HTTPS cannot lead to another site (BUG-24, D-042).
+      AllowedHosts: localhost;127.0.0.1;${GEOASSETS_HOST:-localhost}
       ConnectionStrings__GeoAssets: Host=db;Port=5432;Database=geoassets;Username=geoassets
       Database__PasswordFile: /run/geoassets-secrets/db_password
       # Asset photos: files on a volume, only the name in the database (D-012).

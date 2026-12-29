@@ -1,5 +1,5 @@
 # TC-80 — Security headers, cookies, session end, sign-in limit and TLS
-Criteria: F-13.AC-03, F-13.AC-04, F-13.AC-05, F-13.AC-06 (partial) · Task: T-19 · Kind: Manual (a script against the Docker instance); step 5 also automated (`HardeningTests`, trait `TC=TC-80`)
+Criteria: F-13.AC-03, F-13.AC-04, F-13.AC-05, F-13.AC-06 (partial) · Task: T-19 · Kind: Manual (a script against the Docker instance); steps 5 and 8 also automated (`HardeningTests`, trait `TC=TC-80`)
 Languages / devices: not device-dependent
 
 Partial for F-13.AC-06: the headers are the second layer; the checks of the input are in TC-79.
@@ -13,7 +13,7 @@ Production settings, over HTTPS, on a local instance.
 5. Pages send `Content-Security-Policy` with `frame-ancestors`, `X-Content-Type-Options` and `Referrer-Policy`.
 6. After sign-out the session is over, also for a copy of its cookie.
 7. After 5 wrong passwords the username is limited (429), also for the right password.
-8. The redirect to HTTPS leads only to the host name of the system.
+8. The redirect to HTTPS leads only to a name or address of the system: `localhost`, `127.0.0.1` and those in `GEOASSETS_HOST`. Any other name gets 400 and no redirect (D-042).
 
 The end after 30 minutes without activity is proved by TC-21.
 
@@ -28,3 +28,4 @@ The end after 30 minutes without activity is proved by TC-21.
 | 2026-12-29 | Steps 5 and 8 were not run again: their bugs are open | Fail | BUG-20, BUG-24 |
 | 2026-12-29 | 820c44f + fixes · step 5: `HardeningTests`, and all screens in Edge in Arabic and English on Docker (Development, HTTP): no policy violation | Pass | BUG-20 (fixed) |
 | 2026-12-29 | Step 8 was not run again: the fix is put off to T-21 | Fail | BUG-24 |
+| 2026-12-29 | Step 8: the fix is prepared on the branch of T-21 and not run yet | Fail | BUG-24 |

@@ -1,0 +1,13 @@
+# TC-97 — Dress rehearsal of the client demo, F-01 to F-14
+Criteria: F-01.AC-02 (partial), F-02.AC-05 (partial), F-03.AC-06 (partial), F-04.AC-09 (partial), F-05.AC-08 (partial), F-06.AC-02 (partial), F-07.AC-05 (partial), F-08.AC-06 (partial), F-09.AC-12 (partial), F-10.AC-01 (partial), F-11.AC-02 (partial), F-12.AC-06 (partial), F-13.AC-08 (partial), F-14.AC-04 (partial) · Task: T-21 · Kind: Manual
+Languages / devices: AR + EN · computer, and a phone if it is part of the demo
+
+Partial: each criterion has its own test case. The rehearsal shows that the whole story works in one run, on a system installed with the runbook.
+
+## Steps and expected result
+The 22 steps of the demo script, in [Arabic](../05-implementation/T-21-demo/rehearsal-ar.md) and in [English](../05-implementation/T-21-demo/rehearsal-en.md). The script holds the expected result of each step.
+
+## Results
+| Date | Build / commit | Result | Bug |
+|---|---|---|---|
+| 2026-12-29 | — | Not run yet. Planned for stage 2 of T-21 | — |
