@@ -1,12 +1,15 @@
 using System.Net;
+using System.Text.RegularExpressions;
 using GeoAssets.Tests.Infrastructure;
 using GeoAssets.Web.Shared.Data.Entities;
+using Microsoft.AspNetCore.Hosting;
+using Microsoft.AspNetCore.Mvc.Testing;
 
 namespace GeoAssets.Tests.Features.Account;
 
 /// <summary>
-/// TC-79 and TC-80 — Security headers on every answer (BUG-20), a null character is wrong input (BUG-22), and a method without an action
-/// opens no page (BUG-23). T-19; F-13.AC-06, F-13.AC-07.
+/// TC-79 and TC-80 — Security headers on every answer (BUG-20), a null character is wrong input (BUG-22), a method without an action
+/// opens no page (BUG-23), and only the names of this system are answered (BUG-24, T-21). T-19; F-13.AC-06, F-13.AC-07.
 /// See docs/06-testing/TC-79-crafted-requests.md and TC-80-headers-session-and-tls.md.
 /// </summary>
 public sealed class HardeningTests(MigratedDatabase data) : IClassFixture<MigratedDatabase>
@@ -39,6 +42,40 @@ public sealed class HardeningTests(MigratedDatabase data) : IClassFixture<Migrat
             using var response = await browser.GetAsync(address, Cancel);
             Assert.True(response.StatusCode == status, $"{address}: {response.StatusCode}");
             AssertHeaders(response, address);
+        }
+    }
+
+    /// <summary>The value comes from the compose file, so the test proves the setting that is really used (D-042).</summary>
+    [Theory]
+    [Trait("TC", "TC-80")]
+    [InlineData(null, new[] { "localhost", "127.0.0.1" }, new[] { "192.0.2.10", "other.example" })]
+    [InlineData("demo.example;192.0.2.10", new[] { "localhost", "127.0.0.1", "demo.example", "192.0.2.10" }, new[] { "192.0.2.11", "other.example", "x.demo.example" })]
+    public async Task TC80_Only_the_names_of_this_system_are_answered(string? setting, string[] own, string[] foreign)
+    {
+        var compose = await File.ReadAllTextAsync(Path.Combine(RepositoryRoot.Path, "deploy", "docker-compose.yml"), Cancel);
+        var line = Regex.Match(compose, @"^\s+AllowedHosts: (\S+)\s*$", RegexOptions.Multiline);
+        Assert.True(line.Success, "deploy/docker-compose.yml does not set AllowedHosts");
+        var allowed = line.Groups[1].Value.Replace("${GEOASSETS_HOST:-localhost}", setting ?? "localhost", StringComparison.Ordinal);
+        await using var app = data.App.WithWebHostBuilder(builder => builder.UseSetting("AllowedHosts", allowed));
+
+        async Task<HttpResponseMessage> OpenAsync(string host)
+        {
+            using var browser = app.CreateClient(new WebApplicationFactoryClientOptions { BaseAddress = new Uri($"http://{host}"), AllowAutoRedirect = false });
+            return await browser.GetAsync("/", Cancel);
+        }
+
+        foreach (var host in own)
+        {
+            using var response = await OpenAsync(host);
+            Assert.True(response.StatusCode == HttpStatusCode.TemporaryRedirect, $"{host}: {response.StatusCode}");
+            Assert.Equal($"https://{host}/", response.Headers.Location?.ToString());
+        }
+
+        foreach (var host in foreign)
+        {
+            using var response = await OpenAsync(host);
+            Assert.True(response.StatusCode == HttpStatusCode.BadRequest, $"{host}: {response.StatusCode}");
+            Assert.Null(response.Headers.Location);
         }
     }
 
