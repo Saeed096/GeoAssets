@@ -1,5 +1,5 @@
 # T-20 — Performance measurement with 10,000 assets
-Status: In progress (2026-12-29): the computer is done, the phone is open (TC-86) · Notes: [T-20 notes](../05-implementation/T-20-performance-measurement.md) · Tests: TC-83 to TC-87 · Bugs: BUG-25 (open)
+Status: In progress (2026-12-29): the computer is measured, open are the phone (TC-86) and the last run of TC-87 on mains power · Notes: [T-20 notes](../05-implementation/T-20-performance-measurement.md) · Tests: TC-83 to TC-87 · Bugs: BUG-25 (fixed, to be confirmed by TC-87)
 Features: F-14
 Decisions: D-010, D-011, D-032, D-039
 Size: M · Week 6 · Depends on: T-05, T-06, T-10..T-16

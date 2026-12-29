@@ -26,3 +26,6 @@ Send a smaller picture. The files are `Shared/Photos/PhotoImage.cs`, `Features/A
 Photos that are already stored stay large until they are uploaded again or converted once.
 
 **Tried, without changing the product:** the same picture reduced to 1600 × 1200 has 213 KB. With it the page was ready in 1.70 s (slowest of 5: 1.87 s) at 10 Mbit/s, against 3.98 s (slowest 4.20 s) with the full photo in the same series.
+
+## Verification
+TC-87, run 2026-12-29 on 1112814: the same photo is now served as 1600 × 1200 and 300 KB instead of 3.3 MB. The page is as fast as with a photo of 3 KB (median 1.77 s for both, 12 openings each at 10 Mbit/s). The bug stays open all the same: 2 of 84 openings took more than 3 s. They happened on battery power, and the page with the small photo has such openings too. It is closed when every opening of a run on mains power is ready in 3 s or less.
