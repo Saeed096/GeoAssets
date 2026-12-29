@@ -17,4 +17,5 @@ Each step on a new, empty `secrets` volume, unless it says otherwise.
 ## Results
 | Date | Build / commit | Result | Bug |
 |---|---|---|---|
-| 2026-12-29 | — | Not run yet. Planned for stage 2 of T-21 | — |
+| 2026-12-29 | d97ce73 · Ubuntu 24.04.5 (WSL), Docker 29.10.2 · steps 1 to 6. Step 3: all five wrong entries end with exit code 1 and are named. Step 5: other certificate, same database password, 10,001 assets still there | Pass | — |
+| 2026-12-29 | Step 7: not run yet. A person does it, because it changes the trusted certificates of a computer | Not run yet | — |

@@ -1,8 +1,6 @@
 # GeoAssets — Runbook
 العربية: [runbook-ar.md](runbook-ar.md) · Task T-21 · Version of 2026-12-29
 
-> **Draft.** The steps are written from the code. They have not been tried on a clean machine yet. This note is removed after the trial.
-
 This runbook is for the person who installs and runs a copy of the system. Follow the sections in order the first time. Later, open only the section you need. The system is a proof of concept: use synthetic data only.
 
 **Every command runs in the folder `~/geoassets/deploy`**, unless the step says otherwise.
@@ -17,7 +15,7 @@ This runbook is for the person who installs and runs a copy of the system. Follo
 | Item | Needed |
 |---|---|
 | System | Linux, 64-bit Intel or AMD. These steps are for Ubuntu 24.04 |
-| Memory and disk | 4 GB of memory and 10 GB of free disk |
+| Memory and disk | 4 GB of memory and 10 GB of free disk. In the trial the system used about 7 GB of disk, and 0.2 GB of memory after the start |
 | Internet | For the installation and for updates. Not needed while the system runs |
 | Ports | 8080 and 8443, not used by another program |
 | Files | The code of the system, and the map file `ksa.pmtiles` (about 440 MB) |
@@ -94,7 +92,7 @@ sudo chown 1654 secrets/admin_password
 
 `1654` is the user inside the container that reads the file.
 
-**3.2 Start the system.** The first time takes several minutes, because everything is downloaded and built:
+**3.2 Start the system.** The first time takes 5 to 30 minutes, depending on the internet connection, because everything is downloaded and built:
 
 ```bash
 docker compose up -d --build

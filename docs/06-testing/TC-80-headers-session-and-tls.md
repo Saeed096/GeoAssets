@@ -29,3 +29,4 @@ The end after 30 minutes without activity is proved by TC-21.
 | 2026-12-29 | 820c44f + fixes · step 5: `HardeningTests`, and all screens in Edge in Arabic and English on Docker (Development, HTTP): no policy violation | Pass | BUG-20 (fixed) |
 | 2026-12-29 | Step 8 was not run again: the fix is put off to T-21 | Fail | BUG-24 |
 | 2026-12-29 | Step 8: the fix is prepared on the branch of T-21 and not run yet | Fail | BUG-24 |
+| 2026-12-29 | d97ce73 · Ubuntu 24.04.5 (WSL), Docker 29.10.2, Production · step 8: own names get 307 to themselves, another name gets 400 without a redirect, over HTTP and HTTPS. `HardeningTests` failed before the fix and passes with it | Pass | BUG-24 (fixed) |

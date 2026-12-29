@@ -10,4 +10,5 @@ The 22 steps of the demo script, in [Arabic](../05-implementation/T-21-demo/rehe
 ## Results
 | Date | Build / commit | Result | Bug |
 |---|---|---|---|
-| 2026-12-29 | — | Not run yet. Planned for stage 2 of T-21 | — |
+| 2026-12-29 | d97ce73 · Ubuntu 24.04.5 (WSL), Docker 29.10.2 · all 22 steps in English and in Arabic, by a script in Edge on the system of TC-96. No request went to another host. Step 18 in an emulated phone (375 × 812), step 21 without a limit on the connection. Step 12 in English was run a second time: the first check of the script was wrong, not the system | Pass | — |
+| 2026-12-29 | On a real phone, and by a person who presents: not run yet | Not run yet | — |
