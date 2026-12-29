@@ -21,5 +21,5 @@ If a chart is shown, each value also has a text label and a number (AX-3).
 - **Rejected alternative.** Stored counters updated on every change. They are faster at very large scale, but they can drift from the real data, which is unnecessary risk at this size.
 
 ## Done when
-- [ ] All F-10 acceptance criteria pass, including the language and AX criteria. **Open:** AC-06 after an edit or a delete through the page needs T-14 and T-15. AC-07 is measured finally in T-20. AC-11 needs a person with a real phone and real zoom (T-18). The other 8 criteria pass.
+- [ ] All F-10 acceptance criteria pass, including the language and AX criteria. **Open:** AC-06 after an edit or a delete through the page needs T-14 and T-15. AC-07 is measured finally in T-20: met on the computer (TC-83), the phone is open (TC-86). AC-11 needs a person with a real phone and real zoom (T-18). The other 8 criteria pass.
 - [x] Test: the counts equal the unfiltered list totals after create, edit, status change and delete. The create goes through the form. The other changes are made in the database until T-14 and T-15 (TC-59).

@@ -13,6 +13,9 @@ public static class PhotoImage
     /// <summary>A small file can hold a huge picture. This keeps the memory of one save in bounds; phone photos are far below it.</summary>
     private const long MaxPixels = 50_000_000;
 
+    /// <summary>The long side of a stored photo. A larger one makes the details page too slow (D-040).</summary>
+    private const int MaxSide = 1600;
+
     private const int JpegQuality = 90;
 
     /// <summary>".jpg" or ".png" by the first bytes of the file, never by its name. Null for any other type.</summary>
@@ -21,7 +24,7 @@ public static class PhotoImage
         : file.StartsWith((ReadOnlySpan<byte>)[0x89, 0x50, 0x4E, 0x47, 0x0D, 0x0A, 0x1A, 0x0A]) ? ".png"
         : null;
 
-    /// <summary>The same picture in the same type, upright. Null when it cannot be opened completely or is too large.</summary>
+    /// <summary>The same picture in the same type, upright and at most <see cref="MaxSide"/> pixels long. Null when it cannot be opened completely or is too large.</summary>
     public static byte[]? Rewrite(byte[] file)
     {
         using var data = SKData.CreateCopy(file);
@@ -39,9 +42,24 @@ public static class PhotoImage
             return null;
         }
 
-        using var upright = Upright(picture, codec.EncodedOrigin);
-        using var written = (upright ?? picture).Encode(ExtensionOf(file) == ".png" ? SKEncodedImageFormat.Png : SKEncodedImageFormat.Jpeg, JpegQuality);
+        using var smaller = Smaller(picture);
+        using var upright = Upright(smaller ?? picture, codec.EncodedOrigin);
+        using var written = (upright ?? smaller ?? picture).Encode(ExtensionOf(file) == ".png" ? SKEncodedImageFormat.Png : SKEncodedImageFormat.Jpeg, JpegQuality);
         return written?.ToArray();
+    }
+
+    /// <summary>The picture with its long side at <see cref="MaxSide"/> and the same proportions. Null when it is not longer than that.</summary>
+    private static SKBitmap? Smaller(SKBitmap picture)
+    {
+        var side = Math.Max(picture.Width, picture.Height);
+        if (side <= MaxSide)
+        {
+            return null;
+        }
+
+        int Scaled(int length) => Math.Max(1, (int)Math.Round((double)length * MaxSide / side));
+        return picture.Resize(
+            picture.Info.WithSize(Scaled(picture.Width), Scaled(picture.Height)), new SKSamplingOptions(SKFilterMode.Linear, SKMipmapMode.Linear));
     }
 
     /// <summary>A phone writes how it was held beside the picture. That note is not kept, so the picture itself is turned. Null when nothing has to turn.</summary>

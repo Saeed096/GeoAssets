@@ -27,3 +27,4 @@ Code lives outside `docs/` (location decided in Design).
 | T-17 | [T-17-bilingual-check.md](T-17-bilingual-check.md) |
 | T-18 | [T-18-accessibility-and-devices-check.md](T-18-accessibility-and-devices-check.md) |
 | T-19 | [T-19-security-review.md](T-19-security-review.md) |
+| T-20 (phone open) | [T-20-performance-measurement.md](T-20-performance-measurement.md) |

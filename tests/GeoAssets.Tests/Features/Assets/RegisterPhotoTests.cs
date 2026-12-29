@@ -10,7 +10,7 @@ using SkiaSharp;
 
 namespace GeoAssets.Tests.Features.Assets;
 
-/// <summary>TC-46 — The photo is checked by its content and size, written again, and never left behind (T-12; F-04.AC-06; BR-9; D-012, D-034). See docs/06-testing/TC-46-register-photo.md.</summary>
+/// <summary>TC-46 — The photo is checked by its content and size, written again, and never left behind (T-12; F-04.AC-06; BR-9; D-012, D-034, D-040). See docs/06-testing/TC-46-register-photo.md.</summary>
 [Trait("TC", "TC-46")]
 public sealed class RegisterPhotoTests : IClassFixture<MigratedDatabase>, IAsyncLifetime
 {
@@ -65,6 +65,25 @@ public sealed class RegisterPhotoTests : IClassFixture<MigratedDatabase>, IAsync
         Assert.Equal((40, 60), (bitmap.Width, bitmap.Height)); // turned by a quarter, clockwise
         AssertRed(bitmap.GetPixel(20, 10)); // the red left half is on top now
         AssertBlue(bitmap.GetPixel(20, 50));
+    }
+
+    /// <summary>D-040, BUG-25: a large photo makes the details page too slow. The long side becomes 1600 pixels, whichever side it is after the turn.</summary>
+    [Theory]
+    [InlineData(SKEncodedImageFormat.Jpeg, 4000, 3000, 1, 1600, 1200)]
+    [InlineData(SKEncodedImageFormat.Png, 3000, 4000, 1, 1200, 1600)]
+    [InlineData(SKEncodedImageFormat.Jpeg, 4000, 3000, 6, 1200, 1600)]
+    [InlineData(SKEncodedImageFormat.Jpeg, 1601, 1, 1, 1600, 1)]
+    [InlineData(SKEncodedImageFormat.Jpeg, 1600, 1200, 1, 1600, 1200)]
+    public async Task TC46_BUG25_A_large_photo_is_stored_with_at_most_1600_pixels(
+        SKEncodedImageFormat format, int width, int height, int orientation, int storedWidth, int storedHeight)
+    {
+        var photo = Picture(format, width, height);
+        var number = await SaveAsync(orientation == 1 ? photo : WithExif(photo, (ushort)orientation));
+
+        using var stored = SKBitmap.Decode(await StoredAsync(number));
+        Assert.Equal((storedWidth, storedHeight), (stored.Width, stored.Height));
+        AssertRed(stored.GetPixel(0, 0));
+        AssertBlue(stored.GetPixel(storedWidth - 1, storedHeight - 1));
     }
 
     [Fact]
