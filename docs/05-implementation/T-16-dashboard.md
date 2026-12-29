@@ -17,7 +17,7 @@ The placeholder home page of T-02, its texts (`Home.*`) and the placeholder `Fea
 ## Deviations from the plan
 **One `GROUP BY` query instead of three.** The database counts the active assets per category and status together, at most three rows per category. The page adds these rows up for the total, the statuses and the categories. With three queries, a save between two of them could show a total that differs from its parts. Nothing is cached or stored, as planned.
 
-## New screen state (needs the user's approval)
+## New screen state (approved by the user, 2026-12-29)
 It had no prototype. Built from NDS components and added to `docs/03-design/ui/components.html`:
 - the dashboard without categories: "No categories yet." in the table, and the total row stays with 0. It has no "add" advice, because viewers see it too.
 
