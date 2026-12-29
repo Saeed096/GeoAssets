@@ -49,7 +49,7 @@ public sealed partial class LanguageSwitchTests(PostGisDatabase database) : IAsy
 
         var english = await ReadOkAsync(await client.GetAsync("/", Ct));
         Assert.Matches("<html lang=\"en\" dir=\"ltr\"[ >]", english);
-        Assert.Contains("<title>Home — GeoAssets</title>", english);
+        Assert.Contains("<title>Dashboard — GeoAssets</title>", english);
 
         var back = await PostSwitchAsync(client, english, "ar", "/");
         Assert.Equal(HttpStatusCode.SeeOther, back.StatusCode);

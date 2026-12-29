@@ -1,0 +1,97 @@
+@page "/"
+@model IndexModel
+@* Dashboard (T-16; F-10, F-11, F-12). Prototype: docs/03-design/ui/dashboard.html. *@
+@{
+    ViewData["Title"] = T["Menu.Dashboard"].Value;
+    var cards = new List<(string Icon, int Count, string Label)> { ("nds-hgi-location-01", Model.Total, T["Dashboard.Total"].Value) };
+    cards.AddRange(Model.Statuses.Select(s => (s.Status switch
+    {
+        AssetStatus.Good => "nds-hgi-checkmark-circle-02",
+        AssetStatus.NeedsMaintenance => "nds-hgi-alert-circle",
+        _ => "nds-hgi-cancel-circle",
+    }, s.Count, T[$"AssetStatus.{s.Status}"].Value)));
+}
+        <section class="nds-hero-section nds-sub">
+          <div class="nds-section-wrapper">
+            <div class="nds-section-head">
+              <h1 class="nds-section-title">@T["Menu.Dashboard"]</h1>
+              <p class="nds-section-description">@T["Dashboard.Description"]</p>
+            </div>
+          </div>
+        </section>
+
+        <section class="nds-content-section" aria-labelledby="status-counts-title">
+          <div class="nds-section-wrapper">
+            <div class="nds-section-head">
+              <h2 class="nds-section-title" id="status-counts-title">@T["Dashboard.StatusTitle"]</h2>
+            </div>
+            <div class="nds-section-body">
+              <div class="nds-grid" style="--max-col: 4; --mid-col: 2; --min-col: 1;">
+@foreach (var (icon, count, label) in cards)
+{
+                <div class="nds-card nds-stroke nds-center">
+                  <div class="nds-card-header">
+                    <div class="nds-card-featured-icon">
+                      <span class="nds-featured-icon nds-circle"><i class="nds-icon @icon" aria-hidden="true"></i></span>
+                    </div>
+                  </div>
+                  <div class="nds-card-content">
+                    <div class="nds-card-text">
+                      <span class="nds-card-number">@IndexModel.Number(count)</span>
+                      <p class="nds-card-description">@label</p>
+                    </div>
+                  </div>
+                </div>
+}
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="nds-content-section" aria-labelledby="category-counts-title">
+          <div class="nds-section-wrapper">
+            <div class="nds-section-head">
+              <h2 class="nds-section-title" id="category-counts-title">@T["Dashboard.CategoryTitle"]</h2>
+              <p class="nds-section-description">@T["Dashboard.CategoryDescription"]</p>
+            </div>
+            <div class="nds-section-body">
+              <div class="nds-table-wrapper">
+                <table class="nds-table @(Model.Categories.Count == 0 ? "nds-empty" : null)">
+                  <caption>@T["Dashboard.CategoryCaption"]</caption>
+                  <thead>
+                    <tr>
+                      <th scope="col">@T["Assets.Category"]</th>
+                      <th scope="col" data-align="end">@T["Dashboard.ActiveAssets"]</th>
+                    </tr>
+                  </thead>
+@if (Model.Categories.Count == 0)
+{
+                  <tbody data-nds-empty-placeholder>
+                    <tr data-nds-empty-placeholder>
+                      <td colspan="2">
+                        <i class="nds-icon nds-hgi-desert" aria-hidden="true"></i>
+                        <span class="nds-empty-message" role="status">@T["Dashboard.NoCategories"]</span>
+                      </td>
+                    </tr>
+                  </tbody>
+}
+else
+{
+                  <tbody>
+@foreach (var (category, count) in Model.Categories)
+{
+                    <tr><td>@category.Name()</td><td data-align="end">@IndexModel.Number(count)</td></tr>
+}
+                  </tbody>
+}
+                  <tfoot>
+                    <tr>
+                      <th scope="row">@T["Dashboard.TotalRow"]</th>
+                      <td data-align="end">@IndexModel.Number(Model.Total)</td>
+                    </tr>
+                  </tfoot>
+                </table>
+              </div>
+            </div>
+          </div>
+        </section>

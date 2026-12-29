@@ -26,9 +26,15 @@
   <data name="Menu.RegisterAsset" xml:space="preserve"><value>Register asset</value></data>
   <data name="Menu.Categories" xml:space="preserve"><value>Categories</value></data>
   <data name="Menu.Users" xml:space="preserve"><value>Users</value></data>
-  <data name="Home.Title" xml:space="preserve"><value>Home</value></data>
-  <data name="Home.Heading" xml:space="preserve"><value>Field asset register</value></data>
-  <data name="Home.Description" xml:space="preserve"><value>The system is under construction (proof of concept).</value></data>
+  <data name="Dashboard.Description" xml:space="preserve"><value>Counts of active assets. Deleted assets are not counted. The counts update each time the page is opened.</value></data>
+  <data name="Dashboard.StatusTitle" xml:space="preserve"><value>Total and status</value></data>
+  <data name="Dashboard.Total" xml:space="preserve"><value>Active assets</value></data>
+  <data name="Dashboard.CategoryTitle" xml:space="preserve"><value>Assets by category</value></data>
+  <data name="Dashboard.CategoryDescription" xml:space="preserve"><value>Every category is listed, including those with no assets.</value></data>
+  <data name="Dashboard.CategoryCaption" xml:space="preserve"><value>Active assets in each category</value></data>
+  <data name="Dashboard.ActiveAssets" xml:space="preserve"><value>Active assets</value></data>
+  <data name="Dashboard.TotalRow" xml:space="preserve"><value>Total</value></data>
+  <data name="Dashboard.NoCategories" xml:space="preserve"><value>No categories yet.</value></data>
   <data name="Error.Title" xml:space="preserve"><value>Error</value></data>
   <data name="Error.Heading" xml:space="preserve"><value>An unexpected error occurred</value></data>
   <data name="Error.Description" xml:space="preserve"><value>Please try again shortly.</value></data>
