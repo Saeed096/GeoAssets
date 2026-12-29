@@ -29,7 +29,8 @@ What the client and the presenter should know before the demo. The steps are in 
 - **No formal accessibility audit was done,** as agreed. The screens were checked with the keyboard, with zoom, on a real phone and with a screen reader.
 - **Signing out covers all devices of the user** (D-037).
 - **A deletion cannot be undone on the screens.** The record stays in the database, and no screen restores it (BR-5).
-- **The speed results** are recorded in task T-20 and are added here when it is finished.
+- **The speed on a computer** with 10,000 assets at 10 Mbit/s: the slowest main page opened in 2.7 seconds (target 3), and the slowest search took 1.4 seconds (target 2). Details are in [T-20](../T-20-performance-measurement.md). The phone is not measured yet.
+- **One exception:** the details page of an asset with a large photo (3.4 MB, like photos from a phone) needed up to 5 seconds at its first opening on this connection. The bug is recorded and open (BUG-25). In the demo use photos smaller than 1 MB.
 
 ## 5. Outside the present scope
 Fault reports and maintenance orders, status history, import and export, sign-in through Nafath, work without a connection, and more. All are kept in the [future proposals](../../01-business-analysis/future-proposals.md). A wish raised in the demo is written there. Nothing is promised in the demo.

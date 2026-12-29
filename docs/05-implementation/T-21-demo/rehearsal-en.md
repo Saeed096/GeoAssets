@@ -11,7 +11,7 @@ This script covers F-01 to F-14 as one story. Do all of it once in Arabic and on
 | ☐ | Two windows: a normal one for the administrator and a private one for the viewer. Both in the same language |
 | ☐ | The certificate is trusted on the demo computer, or the warning was accepted beforehand |
 | ☐ | The network of the room was measured: at least 10 Mbit/s |
-| ☐ | Two JPG photos on the computer, without people or real data |
+| ☐ | Two JPG photos on the computer, smaller than 1 MB, without people or real data |
 | ☐ | A terminal is open in the `deploy` folder, for the log step |
 | ☐ | If a phone is used: on the same network, with the warning accepted beforehand |
 
