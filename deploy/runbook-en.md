@@ -32,14 +32,20 @@ This runbook is for the person who installs and runs a copy of the system. Follo
 **2.1 Install Docker** from its [official source](https://docs.docker.com/engine/install/ubuntu/):
 
 ```bash
+(
+set -e
 sudo apt update && sudo apt install -y ca-certificates curl git
 sudo install -m 0755 -d /etc/apt/keyrings
-sudo curl -fsSL https://download.docker.com/linux/ubuntu/gpg -o /etc/apt/keyrings/docker.asc
+sudo curl -fsSL --retry 5 --retry-all-errors https://download.docker.com/linux/ubuntu/gpg -o /etc/apt/keyrings/docker.asc
 sudo chmod a+r /etc/apt/keyrings/docker.asc
 echo "deb [arch=$(dpkg --print-architecture) signed-by=/etc/apt/keyrings/docker.asc] https://download.docker.com/linux/ubuntu $(. /etc/os-release && echo "$VERSION_CODENAME") stable" | sudo tee /etc/apt/sources.list.d/docker.list > /dev/null
 sudo apt update && sudo apt install -y docker-ce docker-ce-cli containerd.io docker-buildx-plugin docker-compose-plugin
 sudo usermod -aG docker "$USER"
+echo "Docker is installed"
+)
 ```
+
+The last line must be `Docker is installed`. If it is not, for example because the internet connection dropped, run the whole block again.
 
 Sign out of the machine and in again. Then `docker compose version` must print a version. A user in the `docker` group has full control of the machine: add only its operators.
 
@@ -58,7 +64,7 @@ chmod 644 basemap/ksa.pmtiles
 ls -lh basemap/
 ```
 
-The size must be about 440 MB. No copy? [basemap/README.md](basemap/README.md) explains how to make the file.
+The size shown must be `424M` (about 440 million bytes). No copy? [basemap/README.md](basemap/README.md) explains how to make the file.
 
 **2.4 Set the address.** Find the address of this machine:
 
@@ -66,7 +72,7 @@ The size must be about 440 MB. No copy? [basemap/README.md](basemap/README.md) e
 hostname -I
 ```
 
-Take the address of your network, for example `192.168.1.20`. Write it in the settings file:
+If it prints several, the first is normally the address of your network (the others belong to Docker). Take it, for example `192.168.1.20`. Write it in the settings file:
 
 ```bash
 echo 'GEOASSETS_HOST=192.168.1.20' > .env
@@ -280,6 +286,7 @@ An update, a reset or `docker compose down` deletes the old log. The log holds u
 | What you see | Reason | What to do |
 |---|---|---|
 | "Bad Request - Invalid Hostname" | The address is not in `.env` | [Section 7.3](#7-the-addresses-and-the-certificate) |
+| The first start or an update stops with `failed to do request`, `timeout` or `network is unreachable` | The internet connection dropped | Run the same command again. What was downloaded is kept |
 | The start says that `init` failed | An entry of `GEOASSETS_HOST` is wrong | `docker compose logs init` names it |
 | "port is already allocated" | Another program uses the port | Set other ports in `.env` (step 2.4) |
 | Sign-in as `admin` is refused at the first start | The password file is missing, not readable, or too short | `docker compose logs app \| grep GeoAssets.Security` gives the reason. Do step 3.1 again, then `docker compose up -d --force-recreate app` |

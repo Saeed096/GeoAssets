@@ -32,14 +32,20 @@ English: [runbook-en.md](runbook-en.md) · المهمة T-21 · نسخة 2026-12
 **2.1 ثبّت Docker** من [مصدره الرسمي](https://docs.docker.com/engine/install/ubuntu/):
 
 ```bash
+(
+set -e
 sudo apt update && sudo apt install -y ca-certificates curl git
 sudo install -m 0755 -d /etc/apt/keyrings
-sudo curl -fsSL https://download.docker.com/linux/ubuntu/gpg -o /etc/apt/keyrings/docker.asc
+sudo curl -fsSL --retry 5 --retry-all-errors https://download.docker.com/linux/ubuntu/gpg -o /etc/apt/keyrings/docker.asc
 sudo chmod a+r /etc/apt/keyrings/docker.asc
 echo "deb [arch=$(dpkg --print-architecture) signed-by=/etc/apt/keyrings/docker.asc] https://download.docker.com/linux/ubuntu $(. /etc/os-release && echo "$VERSION_CODENAME") stable" | sudo tee /etc/apt/sources.list.d/docker.list > /dev/null
 sudo apt update && sudo apt install -y docker-ce docker-ce-cli containerd.io docker-buildx-plugin docker-compose-plugin
 sudo usermod -aG docker "$USER"
+echo "Docker is installed"
+)
 ```
+
+يجب أن يكون السطر الأخير `Docker is installed`. إن لم يظهر، بسبب انقطاع الإنترنت مثلًا، فنفّذ الأوامر كلها مرة أخرى.
 
 سجّل خروجك من الجهاز ثم ادخل مرة أخرى. بعدها يجب أن يعرض الأمر `docker compose version` رقم الإصدار. من ينضم إلى مجموعة `docker` يتحكم في الجهاز كله، فلا تضف إليها إلا من يشغّل الجهاز.
 
@@ -58,7 +64,7 @@ chmod 644 basemap/ksa.pmtiles
 ls -lh basemap/
 ```
 
-يجب أن يكون الحجم نحو 440 ميجابايت. إن لم تكن لديك نسخة، فطريقة إنشاء الملف في [basemap/README.md](basemap/README.md).
+يجب أن يظهر الحجم `424M` (نحو 440 مليون بايت). إن لم تكن لديك نسخة، فطريقة إنشاء الملف في [basemap/README.md](basemap/README.md).
 
 **2.4 حدّد العنوان.** اعرف عنوان هذا الجهاز:
 
@@ -66,7 +72,7 @@ ls -lh basemap/
 hostname -I
 ```
 
-خذ عنوان شبكتك، مثل `192.168.1.20`، واكتبه في ملف الإعدادات:
+إذا ظهرت عدة عناوين، فالأول عادةً هو عنوان شبكتك، والباقي يخص Docker. خذه، مثل `192.168.1.20`، واكتبه في ملف الإعدادات:
 
 ```bash
 echo 'GEOASSETS_HOST=192.168.1.20' > .env
@@ -280,6 +286,7 @@ docker volume rm geoassets_db-data geoassets_photos geoassets_keys
 | ما يظهر | السبب | الحل |
 |---|---|---|
 | "Bad Request - Invalid Hostname" | العنوان غير موجود في `.env` | [القسم 7.3](#7-العناوين-والشهادة) |
+| توقف أول تشغيل أو التحديث برسالة `failed to do request` أو `timeout` أو `network is unreachable` | انقطع الإنترنت | نفّذ الأمر نفسه مرة أخرى. ما نُزّل يبقى محفوظًا |
 | رسالة عند التشغيل بأن `init` فشل | قيمة خاطئة في `GEOASSETS_HOST` | يذكرها الأمر `docker compose logs init` |
 | "port is already allocated" | برنامج آخر يستخدم المنفذ | حدّد منافذ أخرى في `.env` (الخطوة 2.4) |
 | رفض الدخول باسم `admin` في أول تشغيل | ملف كلمة المرور غير موجود، أو لا يمكن قراءته، أو قصير | يعرض السبب الأمر `docker compose logs app \| grep GeoAssets.Security`. نفّذ الخطوة 3.1 من جديد، ثم `docker compose up -d --force-recreate app` |
