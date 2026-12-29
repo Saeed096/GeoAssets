@@ -1,5 +1,5 @@
 # T-19 implementation notes — Security good-practice review
-Task: [T-19](../04-planning/T-19-security-review.md) · Features: F-13 · Decisions: D-012, D-015, D-017, D-023, D-034 (no new decision; BUG-21 needs one)
+Task: [T-19](../04-planning/T-19-security-review.md) · Features: F-13 · Decisions: D-012, D-015, D-017, D-023, D-034 and new: D-037
 Date: 2026-12-29 · Tests: TC-77 to TC-82 · Reviewed: cf2df09
 
 ## Result
@@ -33,7 +33,7 @@ Other points of the task: antiforgery on every POST (TC-78); no secrets in git a
 - **A request over 30 MB** gets 400 without a page. The browser check stops such a photo earlier.
 
 ## Follow-ups
-- BUG-21 needs the user's choice and a decision record.
+- BUG-21: build what [D-037](../decisions/D-037-sign-out-ends-all-sessions.md) decides: sign-out ends the user's sessions on all devices.
 - After BUG-20 to BUG-24 are fixed: run steps 5, 6 and 8 of TC-80 and step 9 of TC-79 again, and remove the BUG-23 limit in the test.
 - Before real operation: an external penetration test (T-19, rejected for the POC) and a scan of the container images.
 
