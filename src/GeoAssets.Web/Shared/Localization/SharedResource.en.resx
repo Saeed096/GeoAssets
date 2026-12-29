@@ -263,6 +263,9 @@
   <data name="Assets.ListDescription" xml:space="preserve"><value>Open an asset to see its details, or show it on the map.</value></data>
   <data name="Assets.Actions" xml:space="preserve"><value>Actions</value></data>
   <data name="Assets.ShowOnMap" xml:space="preserve"><value>Show asset {0} on the map</value></data>
+  <data name="Assets.DeleteOf" xml:space="preserve"><value>Delete asset {0}</value></data>
+  <data name="Assets.Deleted" xml:space="preserve"><value>Asset {0} was deleted.</value></data>
+  <data name="Assets.Gone" xml:space="preserve"><value>There is no asset with number {0}. It may already have been deleted. The list shown is up to date.</value></data>
   <data name="Asset.Title" xml:space="preserve"><value>Asset {0}</value></data>
   <data name="Asset.NumberIs" xml:space="preserve"><value>Asset number {0}</value></data>
   <data name="Asset.Data" xml:space="preserve"><value>Asset data</value></data>
@@ -273,6 +276,10 @@
   <data name="Asset.LocationOf" xml:space="preserve"><value>Location of asset {0} on the map</value></data>
   <data name="Asset.MapHelp" xml:space="preserve"><value>Move the map with the arrow keys and zoom with + and −.</value></data>
   <data name="Asset.Back" xml:space="preserve"><value>Back to the asset list</value></data>
+  <data name="Asset.Delete" xml:space="preserve"><value>Delete</value></data>
+  <data name="Asset.DeleteTitle" xml:space="preserve"><value>Delete asset {0}?</value></data>
+  <data name="Asset.DeleteDescription" xml:space="preserve"><value>The asset “&lt;bdi&gt;{0}&lt;/bdi&gt;” (number {1}) will be removed from the list, the map, search and the dashboard. It cannot be restored from the system, and its number is never reused.</value></data>
+  <data name="Asset.DeleteSubmit" xml:space="preserve"><value>Delete asset</value></data>
   <data name="Asset.NotFoundTitle" xml:space="preserve"><value>Asset not found</value></data>
   <data name="Asset.NotFound" xml:space="preserve"><value>This asset was not found</value></data>
   <data name="Asset.NotFoundDescription" xml:space="preserve"><value>It may have been deleted, or its number in the address is wrong. Look for it in the asset list.</value></data>

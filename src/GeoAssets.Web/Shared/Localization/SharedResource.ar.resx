@@ -263,6 +263,9 @@
   <data name="Assets.ListDescription" xml:space="preserve"><value>افتح الأصل لعرض تفاصيله، أو أظهره على الخريطة.</value></data>
   <data name="Assets.Actions" xml:space="preserve"><value>الإجراءات</value></data>
   <data name="Assets.ShowOnMap" xml:space="preserve"><value>إظهار الأصل {0} على الخريطة</value></data>
+  <data name="Assets.DeleteOf" xml:space="preserve"><value>حذف الأصل {0}</value></data>
+  <data name="Assets.Deleted" xml:space="preserve"><value>حُذف الأصل {0}.</value></data>
+  <data name="Assets.Gone" xml:space="preserve"><value>لا يوجد أصل برقم {0}. ربما حُذف من قبل. القائمة المعروضة محدّثة.</value></data>
   <data name="Asset.Title" xml:space="preserve"><value>الأصل {0}</value></data>
   <data name="Asset.NumberIs" xml:space="preserve"><value>رقم الأصل {0}</value></data>
   <data name="Asset.Data" xml:space="preserve"><value>بيانات الأصل</value></data>
@@ -273,6 +276,10 @@
   <data name="Asset.LocationOf" xml:space="preserve"><value>موقع الأصل {0} على الخريطة</value></data>
   <data name="Asset.MapHelp" xml:space="preserve"><value>حرّك الخريطة بالأسهم وكبّرها بـ + و −.</value></data>
   <data name="Asset.Back" xml:space="preserve"><value>العودة إلى قائمة الأصول</value></data>
+  <data name="Asset.Delete" xml:space="preserve"><value>حذف</value></data>
+  <data name="Asset.DeleteTitle" xml:space="preserve"><value>حذف الأصل {0}؟</value></data>
+  <data name="Asset.DeleteDescription" xml:space="preserve"><value>سيُحذف الأصل «&lt;bdi&gt;{0}&lt;/bdi&gt;» (رقم {1}) من القائمة والخريطة والبحث ولوحة المؤشرات. لا يمكن استرجاعه من النظام، ولن يُعاد استخدام رقمه.</value></data>
+  <data name="Asset.DeleteSubmit" xml:space="preserve"><value>حذف الأصل</value></data>
   <data name="Asset.NotFoundTitle" xml:space="preserve"><value>أصل غير موجود</value></data>
   <data name="Asset.NotFound" xml:space="preserve"><value>لم يُعثر على هذا الأصل</value></data>
   <data name="Asset.NotFoundDescription" xml:space="preserve"><value>ربما حُذف الأصل، أو أن رقمه في العنوان غير صحيح. ابحث عنه في قائمة الأصول.</value></data>

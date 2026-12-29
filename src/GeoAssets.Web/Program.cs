@@ -74,6 +74,7 @@ app.MapLanguageSwitch();
 app.MapSession();
 app.MapUserActions();
 app.MapDeleteCategory();
+app.MapDeleteAsset();
 app.MapMapPoints();
 app.MapCheckLocation();
 app.MapBasemap();

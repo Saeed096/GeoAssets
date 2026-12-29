@@ -12,3 +12,5 @@
 .map-crosshair::before, .map-crosshair::after { content: ""; position: absolute; background: var(--colors-neutral-900); box-shadow: 0 0 0 1px var(--colors-base-white); }
 .map-crosshair::before { left: 15px; top: 0; width: 2px; height: 32px; }
 .map-crosshair::after { top: 15px; left: 0; height: 2px; width: 32px; }
+/* T-15: a long name without spaces breaks into lines, so the delete dialog does not scroll sideways. */
+dialog bdi { overflow-wrap: anywhere; }

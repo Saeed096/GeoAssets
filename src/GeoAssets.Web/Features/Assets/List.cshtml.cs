@@ -36,6 +36,11 @@ public sealed class ListModel(GeoAssetsDbContext db, IStringLocalizer<SharedReso
 
     public int PageCount { get; private set; }
 
+    /// <summary>What a delete just did (T-15). Shown once.</summary>
+    public string? DeletedNumber { get; private set; }
+
+    public string? GoneNumber { get; private set; }
+
     /// <summary>For the links to the details and to the map, which lead back to this page.</summary>
     public ListPlace Place => new(Filter, PageNumber);
 
@@ -44,6 +49,8 @@ public sealed class ListModel(GeoAssetsDbContext db, IStringLocalizer<SharedReso
     // The query is read by hand: "page" is also the name of a Razor Pages route value.
     public async Task OnGetAsync(CancellationToken cancellationToken)
     {
+        DeletedNumber = TempData[DeleteAsset.DeletedNumber] as string;
+        GoneNumber = TempData[DeleteAsset.GoneNumber] as string;
         Filter = AssetFilter.Read(Request.Query);
         Categories = await db.Categories.AsNoTracking().InLanguageOrder().ToListAsync(cancellationToken);
         Total = await Filter.Matching(db.Assets).CountAsync(cancellationToken);

@@ -20,6 +20,9 @@ public sealed record ListPlace(AssetFilter Filter, int Page)
     /// <param name="number">An asset number, or the placeholder <c>{number}</c> for the map.</param>
     public string Details(object number) => $"/assets/{number}{Query}";
 
+    /// <summary>Where the delete dialog posts to; it returns to this place (T-15).</summary>
+    public string Delete(long number) => $"/assets/{number}/delete{Query}";
+
     /// <summary>The list page with this asset in the middle of the map.</summary>
     public string OnMap(long number) => $"{List}{(Query.Length > 0 ? '&' : '?')}show={number}#asset-map";
 

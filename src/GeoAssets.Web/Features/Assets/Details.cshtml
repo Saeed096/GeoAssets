@@ -3,7 +3,7 @@
 @model DetailsModel
 @*
   Asset details (T-11; F-08, F-11, F-12). Prototypes: docs/03-design/ui/asset-details.html and asset-details-viewer.html.
-  Not here yet: the administrator's Edit (T-14) and Delete (T-15). Their pages do not exist.
+  Not here yet: the administrator's Edit (T-14), before Delete. Its page does not exist.
 *@
 @if (Model.Asset is not { } asset)
 {
@@ -48,6 +48,15 @@
               <h1 class="nds-section-title"><bdi>@asset.Name</bdi></h1>
               <p class="nds-section-description">@T["Asset.NumberIs", asset.AssetNumber]</p>
             </div>
+@if (User.IsInRole(Session.AdminRole))
+{
+            <div class="nds-section-action">
+              <button type="button" class="nds-btn nds-secondary-outline nds-destructive" data-modal-target="delete-@asset.AssetNumber">
+                <i class="nds-icon nds-hgi-delete-02" aria-hidden="true"></i>
+                <span class="nds-label">@T["Asset.Delete"]</span>
+              </button>
+            </div>
+}
           </div>
         </section>
 
@@ -131,6 +140,10 @@
             </div>
           </div>
         </section>
+@if (User.IsInRole(Session.AdminRole))
+{
+<partial name="_DeleteDialog" model="(asset.AssetNumber, asset.Name, Model.Place)" />
+}
 @section Scripts {
   <partial name="_MapScripts" model='"asset-place"' />
 }

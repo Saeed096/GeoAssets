@@ -184,6 +184,7 @@
                   </div>
                   <button type="button" class="nds-btn nds-subtle nds-md nds-icon-only" aria-label="إظهار الأصل 100248 على الخريطة" data-en-aria-label="Show asset 100248 on the map"><i class="nds-icon nds-hgi-location-01" aria-hidden="true"></i></button>
                   <button type="button" class="nds-btn nds-subtle nds-md nds-icon-only" aria-label="تعديل الأصل 100248" data-en-aria-label="Edit asset 100248"><i class="nds-icon nds-hgi-edit-02" aria-hidden="true"></i></button>
+                  <button type="button" class="nds-btn nds-subtle nds-md nds-icon-only nds-destructive" aria-label="حذف الأصل 100248" data-en-aria-label="Delete asset 100248"><i class="nds-icon nds-hgi-delete-02" aria-hidden="true"></i></button>
                 </div>
               </div>
             </div>
@@ -760,6 +761,16 @@
                 <div class="nds-alert nds-card nds-inline" data-status="error" role="alert">
                   <span class="nds-feedback nds-alert-icon"><span class="nds-feedback-icon"><i class="nds-icon" aria-hidden="true"></i></span></span>
                   <div class="nds-alert-content"><div class="nds-alert-text"><p class="nds-alert-description" data-en="The start date is after the end date, so no asset can match. Correct one of the dates.">تاريخ البداية بعد تاريخ النهاية، فلا يطابقه أي أصل. صحّح أحد التاريخين.</p></div></div>
+                </div>
+
+                <h3 data-en="Asset list after a delete (T-15): deleted, and already gone">قائمة الأصول بعد الحذف (T-15): حُذف الأصل، والأصل غير موجود</h3>
+                <div class="nds-alert nds-card nds-inline" data-status="success" role="status">
+                  <span class="nds-feedback nds-alert-icon"><span class="nds-feedback-icon"><i class="nds-icon" aria-hidden="true"></i></span></span>
+                  <div class="nds-alert-content"><div class="nds-alert-text"><p class="nds-alert-description" data-en="Asset 100248 was deleted.">حُذف الأصل 100248.</p></div></div>
+                </div>
+                <div class="nds-alert nds-card nds-inline" data-status="error" role="alert">
+                  <span class="nds-feedback nds-alert-icon"><span class="nds-feedback-icon"><i class="nds-icon" aria-hidden="true"></i></span></span>
+                  <div class="nds-alert-content"><div class="nds-alert-text"><p class="nds-alert-description" data-en="There is no asset with number 100248. It may already have been deleted. The list shown is up to date.">لا يوجد أصل برقم 100248. ربما حُذف من قبل. القائمة المعروضة محدّثة.</p></div></div>
                 </div>
 
                 <h3 data-en="Users and categories (F-02, F-03)">المستخدمون والتصنيفات (F-02، F-03)</h3>
