@@ -51,6 +51,23 @@ public sealed partial class RegisterAssetTests(MigratedDatabase data) : IClassFi
         Assert.Equal(4, MarkupSkeleton.Element(html, "<form class=\"nds-form\"", "form").Split("data-required").Length - 1);
     }
 
+    /// <summary>BUG-10 (F-12.AC-07): NDS lays the invisible file field over the button, so only the button takes the keyboard, and the mistake leads to it.</summary>
+    [Fact, Trait("TC", "TC-73")]
+    public async Task TC73_The_photo_has_one_keyboard_stop_and_its_mistake_leads_there()
+    {
+        using var response = await ((await RegisterForm.NewAsync(data)) with { Photo = [1, 2, 3] }).PostAsync(_admin);
+        var html = await response.Content.ReadAsStringAsync(Cancel);
+
+        var field = InputPattern().Matches(html).Single(m => m.Value.Contains("id=\"asset-photo\"")).Value;
+        Assert.Contains("tabindex=\"-1\"", field);
+        Assert.Contains("aria-hidden=\"true\"", field);
+        var button = MarkupSkeleton.Element(html, "<button type=\"button\" class=\"nds-btn nds-neutral nds-md nds-upload-browse\"", "button");
+        Assert.Contains("id=\"photo-choose\"", button);
+        Assert.Contains("aria-describedby=\"photo-hint asset-photo-error\"", button);
+        Assert.Contains("id=\"photo-hint\"", html);
+        Assert.Contains("href=\"#photo-choose\"", html);
+    }
+
     /// <summary>F-04.AC-11, AC-12, AC-13: nobody types a coordinate, a number or a date.</summary>
     [Fact]
     public async Task TC44_There_is_no_field_for_coordinates_number_or_date()

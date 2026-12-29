@@ -12,7 +12,7 @@
     (string? Error, string Id, string Label)[] summary =
     [
         (nameError, "asset-name", "Register.Name"), (categoryError, "asset-category", "Assets.Category"), (statusError, "asset-status", "Assets.Status"),
-        (locationError, "asset-location", "Register.LocationInSummary"), (photoError, "asset-photo", "Register.PhotoInSummary"), (notesError, "asset-notes", "Asset.Notes"),
+        (locationError, "asset-location", "Register.LocationInSummary"), (photoError, "photo-choose", "Register.PhotoInSummary"), (notesError, "asset-notes", "Asset.Notes"),
     ];
     var edit = Model as EditModel;
     var asset = edit?.Asset;
@@ -169,13 +169,13 @@
                     <div class="nds-form-header">
                       <label for="asset-photo">
                         <span class="nds-label">@T["Register.Photo"]</span>
-                        <span class="nds-info">@T[hasPhoto ? "Edit.PhotoHint" : "Register.PhotoHint"]</span>
+                        <span class="nds-info" id="photo-hint">@T[hasPhoto ? "Edit.PhotoHint" : "Register.PhotoHint"]</span>
                       </label>
                     </div>
                     <div class="nds-form-control">
-                      <input type="file" id="asset-photo" name="photo" accept=".jpg,.jpeg,.png,image/jpeg,image/png" class="nds-upload-input" aria-describedby="@(photoError is null ? null : "asset-photo-error")">
+                      <input type="file" id="asset-photo" name="photo" accept=".jpg,.jpeg,.png,image/jpeg,image/png" class="nds-upload-input" tabindex="-1" aria-hidden="true">@* It lies invisible over the button, which does the same (BUG-10). *@
                       <div class="nds-form-action">
-                        <button type="button" class="nds-btn nds-neutral nds-md nds-upload-browse">
+                        <button type="button" class="nds-btn nds-neutral nds-md nds-upload-browse" id="photo-choose" aria-describedby="photo-hint@(photoError is null ? null : " asset-photo-error")">
                           <i class="nds-icon nds-hgi-upload-04" aria-hidden="true"></i>
                           <span class="nds-label">@T[hasPhoto ? "Edit.ReplacePhoto" : "Register.ChoosePhoto"]</span>
                         </button>

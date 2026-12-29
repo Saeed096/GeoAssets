@@ -1,5 +1,5 @@
 # BUG-13 — A screen reader does not hear which page of the list is open
-Status: Open
+Status: Fixed
 Task: T-10 · Test case: TC-71 (step 4) · Criteria: F-12.AC-08 (partly), F-09.AC-20
 Severity: Minor
 Found: 2026-12-29, cf2df09. TC-37 left the question open for T-18
@@ -17,3 +17,9 @@ Pages 1 to 3 and the last page are right. The text above the table still tells t
 
 ## Proposed fix
 NDS builds this button (`nds-pagination.js`). The app must not change the NDS files (D-024), so after NDS has built the links, a few lines of our own script on `/assets` can put the number into the button's name and add `aria-current="page"`.
+
+## Fix
+`wwwroot/js/page-links.js`, on `/assets` only: the button is named "5 - More pages" and has `aria-current="page"`.
+
+## Verification
+2026-12-29, in Edge with the keyboard, in Arabic and English: failed on the build before the fix, passes after it. Pages 1, 5 and 399.
