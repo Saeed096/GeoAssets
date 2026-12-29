@@ -1,5 +1,5 @@
 # T-18 implementation notes — Accessibility and devices check
-Task: [T-18](../04-planning/T-18-accessibility-and-devices-check.md) · Features: F-12 · Decisions: D-033, D-035
+Task: [T-18](../04-planning/T-18-accessibility-and-devices-check.md) · Features: F-12 · Decisions: D-033, D-035, D-038
 Date: 2026-12-29 · Tests: TC-71 to TC-76 · State: **not finished**, see "Open"
 
 ## Result so far
@@ -7,7 +7,7 @@ Date: 2026-12-29 · Tests: TC-71 to TC-76 · State: **not finished**, see "Open"
 - No screen of the system scrolls sideways at 200 % zoom or phone size (emulated).
 - All texts have enough contrast, and no status depends on colour alone.
 - The automated scan found nothing on most screens, and three new points on the filter panel, some dialogs and the users page (TC-74).
-- Eight bugs, all Minor. The check itself changed no product code. Seven are fixed afterwards on 2026-12-29; BUG-12 is open.
+- Eight bugs, all Minor. The check itself changed no product code. Seven are fixed afterwards on 2026-12-29. BUG-12 is accepted as it is (D-038).
 
 | Bug | Built in | Short |
 |---|---|---|
@@ -20,7 +20,7 @@ Date: 2026-12-29 · Tests: TC-71 to TC-76 · State: **not finished**, see "Open"
 | [BUG-16](../06-testing/BUG-16-scrolling-dialog-text-is-not-focusable.md) | T-13 | Scrolling text of three dialogs has no focus stop of its own |
 | [BUG-17](../06-testing/BUG-17-two-regions-with-one-name-on-users.md) | T-08 | Two regions of the users page have the same name |
 
-BUG-11 was the same as BUG-03 of T-17. BUG-12 needs a choice of the user: a darker NDS colour (new D-xxx), or the NDS colour as it is.
+BUG-11 was the same as BUG-03 of T-17. For BUG-12 the user chose to keep the NDS colour: 2.51:1, where WCAG asks for 3:1. Name it to the client and in a formal audit.
 
 **The fixes:** `wwwroot/js/keyboard.js` (user menu, scrolling dialogs), `wwwroot/js/page-links.js` (open page of the list), and the markup of the photo field, the filter panel and the users page. Each BUG file says why.
 
@@ -45,7 +45,6 @@ Docker project of its own with the 10,000 synthetic assets, over HTTP on `localh
 
 ## Open
 1. **User:** the checklist of TC-75. The phone needs `https://<computer address>:8443`; plain HTTP cannot keep a session (T-07).
-2. **User:** the choice for BUG-12, then step 3 of TC-71 again.
 
 ## Verification (2026-12-29)
 Full test suite: 596 of 596 pass. Run before the scan; only documents changed after it. `trace-check --strict` passes. TC-75 has the result "Not run yet", which does not count as passed.

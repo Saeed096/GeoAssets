@@ -1,7 +1,7 @@
 # T-18 — Accessibility and devices check (AX-1..AX-7)
 Status: In progress
 Features: F-12
-Decisions: D-003, D-005, D-009, D-033, D-035
+Decisions: D-003, D-005, D-009, D-033, D-035, D-038
 Size: M · Week 6 · Depends on: T-07..T-16
 
 ## What
