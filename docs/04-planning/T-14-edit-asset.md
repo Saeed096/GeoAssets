@@ -1,7 +1,7 @@
 # T-14 — Edit an asset and update its status
-Status: Todo
+Status: Done (2026-12-29) · Notes: [T-14 implementation](../05-implementation/T-14-edit-asset.md) · Tests: TC-62 to TC-66
 Features: F-05
-Decisions: D-010, D-012
+Decisions: D-010, D-012, D-034
 Size: M · Week 5 · Depends on: T-12, T-13
 
 ## What
@@ -19,8 +19,8 @@ Size: M · Week 5 · Depends on: T-12, T-13
 - **Rejected alternative.** A separate quick "change status" screen. It is handy, but it is a second path to the same data, and F-05 does not ask for it.
 
 ## Done when
-- [ ] All F-05 acceptance criteria pass, including the language and AX criteria.
-- [ ] Tests:
+- [ ] All F-05 acceptance criteria pass, including the language and AX criteria. **Open:** AC-15 needs a person with real zoom and a real phone, and a screen reader check of AC-12 and AC-13 is also in T-18. The other 14 criteria pass.
+- [x] Tests:
   - number and date cannot be changed, even by a crafted request;
   - setting "Out of service" keeps the asset active and counted (BR-6);
   - the second of two concurrent saves is refused;

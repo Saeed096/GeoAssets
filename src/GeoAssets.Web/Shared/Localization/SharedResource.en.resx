@@ -282,6 +282,7 @@
   <data name="Asset.LocationOf" xml:space="preserve"><value>Location of asset {0} on the map</value></data>
   <data name="Asset.MapHelp" xml:space="preserve"><value>Move the map with the arrow keys and zoom with + and −.</value></data>
   <data name="Asset.Back" xml:space="preserve"><value>Back to the asset list</value></data>
+  <data name="Asset.Edit" xml:space="preserve"><value>Edit</value></data>
   <data name="Asset.Delete" xml:space="preserve"><value>Delete</value></data>
   <data name="Asset.DeleteTitle" xml:space="preserve"><value>Delete asset {0}?</value></data>
   <data name="Asset.DeleteDescription" xml:space="preserve"><value>The asset “&lt;bdi&gt;{0}&lt;/bdi&gt;” (number {1}) will be removed from the list, the map, search and the dashboard. It cannot be restored from the system, and its number is never reused.</value></data>
@@ -339,4 +340,20 @@
   <data name="Register.Submit" xml:space="preserve"><value>Save asset</value></data>
   <data name="Register.NotSaved" xml:space="preserve"><value>The asset was not saved. Complete these fields:</value></data>
   <data name="Register.Saved" xml:space="preserve"><value>Asset saved. Asset number {0}, registered on {1}.</value></data>
+  <data name="Edit.Title" xml:space="preserve"><value>Edit asset {0}</value></data>
+  <data name="Edit.Description" xml:space="preserve"><value>Fields marked with * are required. If you change the location or the category, nearby assets are checked again when you save.</value></data>
+  <data name="Edit.ReadOnly" xml:space="preserve"><value>Set by the system; cannot be changed.</value></data>
+  <data name="Edit.PlaceAtCentre" xml:space="preserve"><value>Move location to map centre</value></data>
+  <data name="Edit.PhotoHint" xml:space="preserve"><value>One photo, JPG or PNG, up to 5 MB. A new photo replaces the old one; the old one is not kept.</value></data>
+  <data name="Edit.ReplacePhoto" xml:space="preserve"><value>Replace photo</value></data>
+  <data name="Edit.CurrentPhoto" xml:space="preserve"><value>Current photo</value></data>
+  <data name="Edit.RemovePhoto" xml:space="preserve"><value>Remove the current photo</value></data>
+  <data name="Edit.PhotoRemoved" xml:space="preserve"><value>The current photo will be removed when you save.</value></data>
+  <data name="Edit.KeepPhoto" xml:space="preserve"><value>Keep the photo</value></data>
+  <data name="Edit.Submit" xml:space="preserve"><value>Save changes</value></data>
+  <data name="Edit.NotSaved" xml:space="preserve"><value>The changes were not saved. Complete these fields:</value></data>
+  <data name="Edit.Conflict" xml:space="preserve"><value>Another user changed this asset after you opened this page, so your changes were not saved.</value></data>
+  <data name="Edit.ConflictNext" xml:space="preserve"><value>What you entered is still shown below. Copy what you need, then open the page again and repeat your changes.</value></data>
+  <data name="Edit.Reopen" xml:space="preserve"><value>Open the asset with its current data</value></data>
+  <data name="Edit.Saved" xml:space="preserve"><value>The changes to asset {0} were saved.</value></data>
 </root>

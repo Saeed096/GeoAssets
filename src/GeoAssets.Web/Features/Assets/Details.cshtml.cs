@@ -18,6 +18,9 @@ public sealed class DetailsModel(GeoAssetsDbContext db) : PageModel
     /// <summary>The user comes from registering this asset (F-04.AC-12, AC-13). Shown once.</summary>
     public bool JustSaved { get; private set; }
 
+    /// <summary>The user comes from editing this asset (T-14). Shown once.</summary>
+    public bool JustEdited { get; private set; }
+
     public ListPlace Place { get; private set; } = new(new(), 1);
 
     public async Task OnGetAsync(long number, CancellationToken cancellationToken)
@@ -30,6 +33,8 @@ public sealed class DetailsModel(GeoAssetsDbContext db) : PageModel
             return;
         }
 
-        JustSaved = TempData[CreateModel.SavedNumber] is string saved && saved == number.ToString(CultureInfo.InvariantCulture);
+        var text = number.ToString(CultureInfo.InvariantCulture);
+        JustSaved = TempData[CreateModel.SavedNumber] as string == text;
+        JustEdited = TempData[EditModel.EditedNumber] as string == text;
     }
 }

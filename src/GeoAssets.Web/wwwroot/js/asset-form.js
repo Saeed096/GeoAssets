@@ -1,4 +1,4 @@
-// The registration form (T-12, T-13; F-04, F-07): picks the location, checks it live, warns about assets nearby and holds the photo.
+// The form of an asset, to register (T-12, T-13; F-04, F-07) or edit it (T-14; F-05): picks the location, checks it live, warns about assets nearby and holds the photo.
 // The server checks everything again on save.
 import { addPins, openMap } from "/js/map.js";
 
@@ -26,6 +26,11 @@ let inside = null; // true, false, or null when it is not known
 let nearby = []; // active assets of the chosen category within 10 m
 let checks = 0;
 
+// Editing: only a new location or category is a reason to look for assets nearby (F-07.AC-02). A new asset has no saved values.
+const saved = form.dataset;
+const isNew = () => !saved.number || category.value !== saved.category
+  || Number(lat.value) !== Number(saved.lat) || Number(lng.value) !== Number(saved.lng); // numbers: 21.42027 and 21.420270 are one place
+
 const place = () => (lat.value && lng.value ? [Number(lat.value), Number(lng.value)] : null);
 const hasPlace = place();
 const map = openMap(hasPlace ? { center: hasPlace.toReversed(), zoom: 15 } : undefined);
@@ -44,7 +49,7 @@ const ask = async ([y, x]) => {
     const response = await fetch("/api/assets/check-location", {
       method: "POST",
       headers: { "Content-Type": "application/json", RequestVerificationToken: form.elements.__RequestVerificationToken.value },
-      body: JSON.stringify({ lat: y, lng: x, categoryId: Number(category.value) || null }),
+      body: JSON.stringify({ lat: y, lng: x, categoryId: (isNew() && Number(category.value)) || null, assetNumber: Number(saved.number) || null }),
       signal: AbortSignal.timeout(10_000),
     });
     return response.ok ? await response.json() : null;
@@ -114,18 +119,38 @@ const chosen = () => window.NDS.Upload?.getInstance(photo)?.getAllFiles() ?? [];
 photo.addEventListener("nds:upload:invalid", ({ detail }) => {
   for (const { fileData } of detail.errors) NDS.Upload.getInstance(photo).setFileStatus(fileData.id, "error", { error: photo.dataset.refused });
 });
+// Editing: the photo of the asset has its own row, until another one is chosen or it is removed.
+const current = byId("photo-current");
+const { removePhoto } = form.elements;
+const showCurrent = () => {
+  if (!current) return;
+  const replaced = chosen().some((file) => file.status !== "error");
+  current.hidden = replaced || removePhoto.value === "true";
+  byId("photo-removed").hidden = replaced || removePhoto.value !== "true";
+};
+const setRemoved = (removed) => {
+  removePhoto.value = removed ? "true" : "";
+  showCurrent();
+  byId(removed ? "photo-keep" : "photo-remove").focus(); // the pressed button is hidden now
+};
+byId("photo-remove")?.addEventListener("click", () => setRemoved(true));
+byId("photo-keep")?.addEventListener("click", () => setRemoved(false));
+removePhoto?.addEventListener("change", showCurrent); // after a language switch
+showCurrent();
+
 for (const name of ["select", "invalid", "removed"]) {
   photo.addEventListener("nds:upload:" + name, () => {
     photoFlag.value = chosen().length ? "1" : "";
     photoAgain.textContent = "";
     byId("asset-photo-error")?.closest(".nds-feedback").remove();
+    showCurrent();
   });
 }
 
 // A refused file must be removed first: saving without it would lose it silently.
 NDS.validation.addRule("#photo-files", (list) => {
   const refused = chosen().some((file) => file.status === "error");
-  return { valid: !refused, message: "", focus: list.querySelector("button") };
+  return { valid: !refused, message: "", focus: list.querySelector("[data-file-id] button") };
 });
 
 // ----- Save: ask about assets nearby before the form is sent, so the page and its photo stay while the warning is open (F-07). -----

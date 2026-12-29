@@ -415,6 +415,30 @@
                     </div>
                   </div>
                 </div>
+
+                <h3 data-en="The photo while an asset is edited (T-14): the current photo, and after “remove” until the save">الصورة أثناء تعديل أصل (T-14): الصورة الحالية، وبعد «حذف» حتى الحفظ</h3>
+                <div class="nds-form-container nds-upload" data-state="single">
+                  <div class="nds-form-header"><label for="c-upload-edit"><span class="nds-label" data-en="Photo (optional)">الصورة (اختيارية)</span><span class="nds-info" data-en="One photo, JPG or PNG, up to 5 MB. A new photo replaces the old one; the old one is not kept.">صورة واحدة، JPG أو PNG، حتى 5 ميجابايت. الصورة الجديدة تحل محل القديمة، ولا تُحفظ القديمة.</span></label></div>
+                  <div class="nds-form-control">
+                    <input type="file" id="c-upload-edit" accept=".jpg,.jpeg,.png" class="nds-upload-input">
+                    <div class="nds-form-action">
+                      <button type="button" class="nds-btn nds-neutral nds-md nds-upload-browse"><i class="nds-icon nds-hgi-upload-04" aria-hidden="true"></i><span class="nds-label" data-en="Replace photo">استبدال الصورة</span></button>
+                    </div>
+                  </div>
+                  <div class="nds-file-list">
+                    <div class="nds-file-item" data-status="success">
+                      <span class="nds-feedback" data-status="success"><span class="nds-feedback-icon"><i class="nds-icon" aria-hidden="true"></i></span></span>
+                      <div class="nds-file-info"><div class="nds-file-name nds-truncate" data-en="Current photo">الصورة الحالية</div></div>
+                      <div class="nds-file-actions">
+                        <button type="button" class="nds-btn nds-subtle nds-sm nds-icon-only nds-upload-remove" aria-label="حذف الصورة الحالية" data-en-aria-label="Remove the current photo"><i class="nds-icon nds-hgi-cancel-01" aria-hidden="true"></i></button>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="nds-form-footer">
+                    <p class="nds-note" id="c-photo-removed" data-en="The current photo will be removed when you save.">ستُحذف الصورة الحالية عند الحفظ.</p>
+                    <button type="button" class="nds-btn nds-secondary-outline nds-sm" aria-describedby="c-photo-removed"><span class="nds-label" data-en="Keep the photo">الإبقاء على الصورة</span></button>
+                  </div>
+                </div>
               </div>
             </div>
           </div>
@@ -773,6 +797,32 @@
                 <p class="nds-note" data-en="Location picked: 24.73110, 46.67020. It could not be checked now; it will be checked when you save.">الموقع المحدد: 24.73110، 46.67020. تعذّر التحقق منه الآن، وسيُتحقَّق منه عند الحفظ.</p>
                 <p class="nds-note" data-en="Choose the photo again: the browser does not keep it when the language changes.">اختر الصورة مرة أخرى: لا يحتفظ بها المتصفح عند تغيير اللغة.</p>
                 <p class="nds-note" data-en="The location marker is grey with a dot until a status is chosen; then it takes the colour and sign of the status.">علامة الموقع رمادية وبداخلها نقطة حتى تُختار الحالة، ثم تأخذ لون الحالة وعلامتها.</p>
+
+                <h3 data-en="Edit asset (T-14): saved, refused fields, and changed by another user meanwhile">تعديل أصل (T-14): حُفظ، وحقول مرفوضة، وتغيير من مستخدم آخر في الأثناء</h3>
+                <div class="nds-alert nds-card nds-inline" data-status="success" role="status">
+                  <span class="nds-feedback nds-alert-icon"><span class="nds-feedback-icon"><i class="nds-icon" aria-hidden="true"></i></span></span>
+                  <div class="nds-alert-content"><div class="nds-alert-text"><p class="nds-alert-description" data-en="The changes to asset 100248 were saved.">حُفظت تعديلات الأصل 100248.</p></div></div>
+                </div>
+                <div class="nds-alert nds-card" data-status="error" role="alert">
+                  <span class="nds-feedback nds-alert-icon"><span class="nds-feedback-icon"><i class="nds-icon" aria-hidden="true"></i></span></span>
+                  <div class="nds-alert-content">
+                    <div class="nds-alert-text">
+                      <span class="nds-alert-title" data-en="The changes were not saved. Complete these fields:">لم تُحفظ التعديلات. أكمل الحقول التالية:</span>
+                      <ul>
+                        <li><a href="#c-error" data-en="Asset name">اسم الأصل</a></li>
+                      </ul>
+                    </div>
+                  </div>
+                </div>
+                <div class="nds-alert nds-card" data-status="error" role="alert">
+                  <span class="nds-feedback nds-alert-icon"><span class="nds-feedback-icon"><i class="nds-icon" aria-hidden="true"></i></span></span>
+                  <div class="nds-alert-content">
+                    <div class="nds-alert-text">
+                      <span class="nds-alert-title" data-en="Another user changed this asset after you opened this page, so your changes were not saved.">غيّر مستخدم آخر هذا الأصل بعد أن فتحت الصفحة، فلم تُحفظ تعديلاتك.</span>
+                      <p class="nds-alert-description"><span data-en="What you entered is still shown below. Copy what you need, then open the page again and repeat your changes.">ما كتبته ما زال معروضاً في الأسفل. انسخ ما تحتاج إليه، ثم افتح الصفحة من جديد وأعد التعديل.</span> <a href="asset-edit.html" data-en="Open the asset with its current data">افتح الأصل ببياناته الحالية</a></p>
+                    </div>
+                  </div>
+                </div>
 
                 <h3 data-en="Nearby warning while the location is picked (T-13): under the map, before saving">تنبيه القرب أثناء تحديد الموقع (T-13): تحت الخريطة وقبل الحفظ</h3>
                 <div class="nds-alert nds-card nds-inline" data-status="warning" role="status">
