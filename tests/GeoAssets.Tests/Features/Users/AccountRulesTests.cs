@@ -87,7 +87,7 @@ public sealed class AccountRulesTests(PostGisDatabase database) : IAsyncLifetime
 
         var after = await FindAsync(me.Id);
         Assert.Equal((newName, me.Role, true, me.SecurityStamp), (after.Username, after.Role, after.IsActive, after.SecurityStamp));
-        Assert.Contains($"<span class=\"nds-persona-name\">{newName}</span>", await browser.GetPageAsync("/users"));
+        Assert.Contains($"<span class=\"nds-persona-name\" dir=\"auto\">{newName}</span>", await browser.GetPageAsync("/users"));
     }
 
     /// <summary>

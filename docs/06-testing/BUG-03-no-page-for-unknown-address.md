@@ -1,5 +1,5 @@
 # BUG-03 — An unknown address or an expired form shows the browser's own error page
-Status: Open
+Status: Fixed (2026-12-29)
 Task: T-02 · Test case: TC-67 (step 5) · Decision: D-014
 Severity: Major
 Found: 2026-12-29, while walking through the edge states (T-17)
@@ -17,10 +17,12 @@ Found: 2026-12-29, while walking through the edge states (T-17)
 
 `/assets/999999` and `/categories/999999/edit` are not affected: they have their own messages in both languages.
 
-## Proposed fix
-Not done here (T-17 only records).
-- `Program.cs`: `UseStatusCodePagesWithReExecute` for page requests only. The answers of `/api/*`, photos and the basemap must stay as they are.
-- A page for 404 and 400 built like the existing `/Error` page, with texts in both `SharedResource` files. It is a new screen state, so it needs the user's approval.
+## Fix
+An answer with an error status and no text is now shown with the existing `/Error` page, in the chosen language, with the language switch and a way home. There are texts for an address that does not exist (404, 405) and for a refused form (400). The status code stays the same. The language switch returns to the address that was asked; if that address only takes posts, it goes to the home page.
+
+Only requests for a page get this. Scripts, photos and map files still get the plain status. No new address is open without sign-in.
+
+Files: `Program.cs`, `Features/Error.cshtml`, `Shared/Layout/_LanguageForm.cshtml`, `Shared/Security/SessionEvents.cs`, both `SharedResource` files. The user asked for the fix on 2026-12-29.
 
 ## Verification
-TC-67 step 5 again after the fix.
+2026-12-29: TC-67 step 5 passes in both languages. Automated: `BilingualScreensTests`.

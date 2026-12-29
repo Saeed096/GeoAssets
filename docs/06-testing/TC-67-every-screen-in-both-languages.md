@@ -1,5 +1,5 @@
 # TC-67 — Every screen, message and edge state in Arabic and in English
-Criteria: F-11.AC-04, F-11.AC-05 · Task: T-17 · Kind: Manual
+Criteria: F-11.AC-04, F-11.AC-05 · Task: T-17 · Kind: Manual, plus automated tests for the bugs found (`BilingualScreensTests`, trait `TC=TC-67`)
 Languages / devices: AR + EN · computer (1280 × 800); menus and the touch message of the map at phone size (375 × 812, emulated)
 
 ## Steps and expected result
@@ -11,6 +11,8 @@ In a separate Docker project with the 10,000 synthetic assets, and once with an 
 5. An unknown address and an expired form also give a page of the system in the chosen language.
 
 ## Result per screen (2026-12-29, build cf2df09)
+This is the first check. After the fixes, every "Fail" below is "Pass" (see Results).
+
 "Pass" means steps 2 and 3 in that language.
 
 | Screen | States checked | Arabic | English |
@@ -44,6 +46,7 @@ Mixed text and usernames inside these screens are judged in TC-70, and the langu
 |---|---|---|---|
 | 2026-12-29 | cf2df09 · step 1: TC-08, 5 of 5 pass | Pass | — |
 | 2026-12-29 | cf2df09 · steps 2–5, by Claude, in Edge driven by a script: 126 states in each language, plus the 4 states of step 5; every screenshot was looked at. No untranslated text of the system. Step 3 fails for the calendar and the map credit in Arabic, step 5 in both languages | Fail | BUG-03, BUG-07, BUG-08 |
+| 2026-12-29 | the fixes of BUG-02 to BUG-08 on 175e808 · steps 3 and 5 again in both languages, by Claude, in Edge driven by a script, from screenshots: map credit, calendar, `/no-such-page`, `/assets/abc`, `/users/999999/edit`, an expired form. Step 1 again: TC-08 passes. Steps 2 and 4 were repeated only on the changed screens | Pass | — |
 
 ## Not seen on a screen
 302 of the 314 texts were seen in each language. The other 12 were checked by key only (TC-08):

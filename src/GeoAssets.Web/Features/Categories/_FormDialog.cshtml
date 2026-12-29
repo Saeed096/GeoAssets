@@ -10,6 +10,11 @@
           <i class="nds-icon nds-hgi-bookmark-01" aria-hidden="true"></i>
         </span>
       </div>
+@* The dialog covers the switch in the header, so it has its own (F-11.AC-02, BUG-02). The form is in _LanguageForm.cshtml. *@
+      <button type="submit" form="language-form" class="nds-btn nds-subtle" lang="@T["Shell.OtherLanguageCode"]">
+        <i class="nds-icon nds-hgi-translation" aria-hidden="true"></i>
+        <span class="nds-label">@T["Shell.OtherLanguageName"]</span>
+      </button>
       <a href="/categories" class="nds-close nds-modal-close nds-btn nds-subtle nds-icon-only" aria-label="@T["Categories.Close"]">
         <i class="nds-icon nds-hgi-cancel-01" aria-hidden="true"></i>
       </a>

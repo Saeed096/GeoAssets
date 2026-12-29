@@ -1,5 +1,5 @@
 # TC-68 — Switching the language in the middle of the work
-Criteria: F-11.AC-02 · Task: T-17 · Kind: Manual
+Criteria: F-11.AC-02 · Task: T-17 · Kind: Manual, plus automated tests for the bugs found (`BilingualScreensTests`, trait `TC=TC-68`)
 Languages / devices: AR → EN and EN → AR · computer (1280 × 800)
 
 ## Steps and expected result
@@ -13,6 +13,8 @@ Each step uses a mouse click on the real switch in the header, starting once in 
 7. Dashboard, category list, users page 2, details, change password, access denied and session ended.
 
 ## Result per screen (2026-12-29, build cf2df09)
+This is the first check. After the fixes, every "Fail" below is "Pass" (see Results).
+
 | Screen | AR → EN | EN → AR |
 |---|---|---|
 | Sign in; sign in refused | Pass | Pass |
@@ -28,6 +30,7 @@ Each step uses a mouse click on the real switch in the header, starting once in 
 | Date | Build / commit | Result | Bug |
 |---|---|---|---|
 | 2026-12-29 | cf2df09 · steps 1–7, by Claude, in Edge driven by a script. Step 4 fails, all others pass | Fail | BUG-02 |
+| 2026-12-29 | the fixes of BUG-02 to BUG-08 on 175e808 · step 4 again: add and rename, both directions, also by keyboard and after a refused save. Address and names stay | Pass | — |
 
 ## Observed, not a failure
 - After a refused form, the switch keeps the typed values, but the error messages are gone until the next save, because the page is opened again (D-014).

@@ -1,5 +1,15 @@
 @* The hidden form behind every language switch button (form="language-form"; D-014, _LanguageSwitch.cshtml). *@
-@{ var returnUrl = Context.Request.Path.ToString() + Context.Request.QueryString.ToString(); }
+@using Microsoft.AspNetCore.Diagnostics
+@using Microsoft.AspNetCore.Mvc.RazorPages
+@{
+    var returnUrl = Context.Request.Path.ToString() + Context.Request.QueryString.ToString();
+    // The error page is shown at the address that was asked (BUG-03). An address that only takes posts cannot be opened again.
+    if (Context.Features.Get<IStatusCodeReExecuteFeature>() is { } asked)
+    {
+        var canOpen = HttpMethods.IsGet(Context.Request.Method) || asked.Endpoint?.Metadata.GetMetadata<PageActionDescriptor>() is not null;
+        returnUrl = canOpen ? asked.OriginalPath + asked.OriginalQueryString : "/";
+    }
+}
               <form id="language-form" method="post" action="/language" hidden>
                 <input type="hidden" name="language" value="@T["Shell.OtherLanguageCode"]">
                 <input type="hidden" name="returnUrl" value="@(string.IsNullOrEmpty(returnUrl) ? "/" : returnUrl)">

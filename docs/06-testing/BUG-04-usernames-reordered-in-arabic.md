@@ -1,5 +1,5 @@
 # BUG-04 — In Arabic, a username that starts with a digit is shown in the wrong order
-Status: Open
+Status: Fixed (2026-12-29)
 Task: T-08 · Test case: TC-70 (step 4) · Decision: —
 Severity: Major
 Found: 2026-12-29, in the screenshots of the user screens (T-17)
@@ -16,10 +16,10 @@ The same cause puts the hyphen of "synthetic-" on the wrong side in the Arabic m
 
 **Why it matters:** a confirmation shows a name that is not the account's name, and an administrator may read it out or write it down for the user. The action itself is applied to the right account. Usernames that start with a letter and end with a letter or digit are not affected.
 
-## Proposed fix
-Not done here (T-17 only records).
-- Isolate the name inside the sentence: `<bdi>` where the text is HTML, as `_DeleteDialog.cshtml` of the assets does, or the characters U+2068 and U+2069 around it where it is plain text.
-- Files: `Features/Users/Edit.cshtml`, `_Breadcrumb.cshtml`, `_StateDialog.cshtml`, `_ResetDialog.cshtml`, `UserMessages.cs`, and `Users.UsernameReserved` in `SharedResource.ar.resx`.
+## Fix
+In the texts of both languages, the username stands between the characters U+2068 and U+2069 (isolate), which are invisible and keep its own order. This also works in the page title and in `aria-label`, where `<bdi>` cannot be used. The same for "synthetic-" in the message about reserved names. In the user menu of the header the name has `dir="auto"`, as in the list.
+
+Files: both `SharedResource` files, `Shared/Layout/_HeaderSignedIn.cshtml`.
 
 ## Verification
-TC-70 step 4 again after the fix.
+2026-12-29: TC-70 step 4 passes in both languages, in the title, breadcrumb, all dialogs, all messages and the user menu. Automated: `BilingualScreensTests`.

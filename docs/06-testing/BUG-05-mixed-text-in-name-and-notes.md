@@ -1,5 +1,5 @@
 # BUG-05 — Mixed Arabic and English notes and names are scrambled in the asset form and the notes
-Status: Open
+Status: Fixed (2026-12-29)
 Task: T-12 · Test case: TC-70 (steps 1–2) · Decision: —
 Severity: Major
 Found: 2026-12-29, in the screenshots of the asset form and the details (T-17)
@@ -21,10 +21,8 @@ The stored text is correct. The name is shown correctly in the list, the details
 
 **Why it matters:** the criterion names mixed text explicitly, and in this market mixed notes are normal.
 
-## Proposed fix
-Not done here (T-17 only records). The form is shared by T-12 and T-14; the details are from T-11.
-- `Features/Assets/_AssetForm.cshtml`: `dir="auto"` on `#asset-name` and `#asset-notes`. A `<textarea>` with `dir="auto"` sets the direction for each line by itself.
-- `wwwroot/css/assets.css`: `unicode-bidi: plaintext` for the notes in the details, so each line gets its own direction.
+## Fix
+`wwwroot/css/assets.css`: `unicode-bidi: plaintext` for the name and notes fields and for the notes in the details. Each line gets the direction of its own language. `dir="auto"` was not used, because an empty field would then start at the left in Arabic too.
 
 ## Verification
-TC-70 steps 1 and 2 again after the fix.
+2026-12-29: TC-70 steps 1 and 2 pass in both languages, in the form and in the details. An empty field still starts on the side of the page's language. There is no automated test: only a browser can show the order of the text.

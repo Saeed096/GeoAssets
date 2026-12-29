@@ -1,5 +1,5 @@
 # BUG-02 — The category form covers the language switch, and a click there loses the typed names
-Status: Open
+Status: Fixed (2026-12-29)
 Task: T-09 · Test case: TC-68 (step 4) · Decision: D-014
 Severity: Major
 Found: 2026-12-29, while switching the language in the middle of each form (T-17)
@@ -15,11 +15,10 @@ Found: 2026-12-29, while switching the language in the middle of each form (T-17
 
 **Why it matters:** these two forms are the only ones with an address of their own where the switch does not work, and the user loses input without a warning.
 
-## Proposed fix
-Not done here (T-17 only records).
-- Add the language switch inside the dialog of the two category forms: a button with `form="language-form"`, as `_LanguageSwitch.cshtml` has. `language-switch.js` already saves the form values, because the form has an id, and the address stays the same.
-- Files: `Features/Categories/_FormDialog.cshtml`, perhaps `Shared/Layout/_LanguageSwitch.cshtml`. A new element in an approved screen needs the user's approval.
-- Alternative: show the form as a normal page, like the user form. It is a bigger change to an approved prototype.
+## Fix
+The dialog of the two category forms has its own language switch, next to the close button. It uses the same hidden form as the switch in the header, so `language-switch.js` keeps the typed names and the address. File: `Features/Categories/_FormDialog.cshtml`, and the prototype `docs/03-design/ui/category-form.html`.
+
+The alternative was a normal page instead of a dialog. It would change an approved screen much more. The user asked for the fix on 2026-12-29.
 
 ## Verification
-TC-68 step 4 again after the fix.
+2026-12-29: TC-68 step 4 passes in both languages and both directions, with the mouse and with the keyboard, also after a refused save. The dialog also fits at 375 × 812. Automated: `BilingualScreensTests`.

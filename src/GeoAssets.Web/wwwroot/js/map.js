@@ -62,7 +62,7 @@ export function openMap(view = { bounds: KINGDOM, fitBoundsOptions: FIT }) {
             // The file has details for the Kingdom only. Elsewhere the map shows a coarser picture, not a grey area.
             bounds: [-180, -85.051129, 180, 85.051129],
             sparse: true,
-            attribution: '<a href="https://www.openstreetmap.org/copyright">© OpenStreetMap</a>',
+            attribution: '<a href="https://www.openstreetmap.org/copyright" dir="ltr">© OpenStreetMap</a>',
           },
         },
         layers: basemapLayers("basemap", document.documentElement.lang, token("--colors-neutral-600")),

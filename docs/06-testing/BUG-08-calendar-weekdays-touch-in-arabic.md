@@ -1,5 +1,5 @@
 # BUG-08 — In the Arabic calendar the names of Thursday and Friday touch
-Status: Open
+Status: Fixed (2026-12-29)
 Task: T-10 · Test case: TC-67 (step 3) · Decision: —
 Severity: Minor
 Found: 2026-12-29, in the screenshot of the date filter (T-17)
@@ -11,8 +11,8 @@ Found: 2026-12-29, in the screenshot of the date filter (T-17)
 - **Expected:** seven separate names of days, as in English.
 - **Actual:** the full Arabic names are wider than their columns, so "الخميس" and "الجمعة" touch and read as one word. The days are still under the right columns, and the dates are right.
 
-## Proposed fix
-Not done here (T-17 only records). The calendar is a component of the NDS library, which the project uses as it is. The smallest fix is a rule in `wwwroot/css/assets.css`: a smaller font for the day names, or a wider calendar in Arabic. Check the text size with AX-1.
+## Fix
+`wwwroot/css/assets.css`: in Arabic the names of the days have the next smaller NDS text size and use the whole width of their column.
 
 ## Verification
-TC-67 step 3 again after the fix.
+2026-12-29: TC-67 step 3 passes. The smallest gap between two names is now about 7 pixels (Thursday and Friday). There is no automated test: only a browser can measure it.

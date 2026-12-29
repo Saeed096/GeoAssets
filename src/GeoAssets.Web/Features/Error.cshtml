@@ -1,13 +1,25 @@
 @page
 @attribute [AllowAnonymous]
+@attribute [IgnoreAntiforgeryToken]
+@using Microsoft.AspNetCore.Diagnostics
 @*
   Open without sign-in, because the sign-in page can fail too (T-07).
   General error page: no internal details (F-13.AC-07). Details are in the log only.
+  Also the page for an answer without a text, such as an unknown address or an expired form (BUG-03). That form may be
+  the reason for the refusal, so this page must not check the antiforgery token again.
   NDS status section, as in docs/03-design/ui/session-ended.html, in the T-02 layout shell.
 *@
 @{
-    Response.StatusCode = 500;
-    ViewData["Title"] = T["Error.Title"].Value;
+    var status = HttpContext.Features.Get<IStatusCodeReExecuteFeature>()?.OriginalStatusCode ?? StatusCodes.Status500InternalServerError;
+    Response.StatusCode = status;
+    var text = status switch
+    {
+        // 405: an address that only takes posts, opened by hand.
+        StatusCodes.Status404NotFound or StatusCodes.Status405MethodNotAllowed => "Error.NotFound",
+        StatusCodes.Status400BadRequest => "Error.Refused",
+        _ => "Error.",
+    };
+    ViewData["Title"] = T[text + "Title"].Value;
 }
         <section class="nds-content-section nds-status-section" data-status="error">
           <div class="nds-section-wrapper">
@@ -19,8 +31,8 @@
               </span>
             </div>
             <div class="nds-section-head">
-              <h1 class="nds-section-title">@T["Error.Heading"]</h1>
-              <p class="nds-section-description">@T["Error.Description"]</p>
+              <h1 class="nds-section-title">@T[text + "Heading"]</h1>
+              <p class="nds-section-description">@T[text + "Description"]</p>
             </div>
             <div class="nds-section-action">
               <a href="/" class="nds-btn nds-primary">

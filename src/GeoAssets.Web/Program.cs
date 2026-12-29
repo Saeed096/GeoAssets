@@ -57,6 +57,8 @@ if (!app.Environment.IsDevelopment())
 
 // F-13.AC-05: every HTTP request is redirected to HTTPS.
 app.UseHttpsRedirection();
+// F-11.AC-05: an unknown address or an expired form gives a page of the system, not of the browser. Scripts and images get no page.
+app.UseWhen(context => SessionEvents.IsPage(context.Request), pages => pages.UseStatusCodePagesWithReExecute("/Error"));
 app.UseRequestLocalization();
 app.UseRouting();
 app.UseAuthentication();

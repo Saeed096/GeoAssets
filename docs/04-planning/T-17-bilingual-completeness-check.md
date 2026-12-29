@@ -1,5 +1,5 @@
 # T-17 — Bilingual completeness check on every screen
-Status: Done (2026-12-29) · Notes: [T-17 notes](../05-implementation/T-17-bilingual-check.md) · Tests: TC-67 to TC-70 · Bugs found: BUG-02 to BUG-08
+Status: Done (2026-12-29) · Notes: [T-17 notes](../05-implementation/T-17-bilingual-check.md) · Tests: TC-67 to TC-70 · Bugs found and fixed: BUG-02 to BUG-08
 Features: F-11
 Decisions: D-014
 Size: S · Week 6 · Depends on: T-07..T-16

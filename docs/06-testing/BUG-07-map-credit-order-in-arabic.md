@@ -1,5 +1,5 @@
 # BUG-07 — In Arabic the map credit shows the © sign after the name
-Status: Open
+Status: Fixed (2026-12-29)
 Task: T-11 · Test case: TC-67 (step 3) · Decision: D-011
 Severity: Minor
 Found: 2026-12-29, in the screenshots of every map (T-17)
@@ -11,8 +11,8 @@ Found: 2026-12-29, in the screenshots of every map (T-17)
 - **Expected:** "© OpenStreetMap", as in English.
 - **Actual:** "OpenStreetMap ©". The text is laid out right to left, so the sign moves to the other side.
 
-## Proposed fix
-Not done here (T-17 only records). `wwwroot/js/map.js`: add `dir="ltr"` to the link in `attribution`.
+## Fix
+`wwwroot/js/map.js`: `dir="ltr"` on the link of the credit.
 
 ## Verification
-TC-67 step 3 again after the fix.
+2026-12-29: TC-67 step 3 passes: "© OpenStreetMap" in both languages. Automated: `BilingualScreensTests`.

@@ -92,6 +92,6 @@ public sealed class SessionEvents(GeoAssetsDbContext db, SecurityLog log) : Cook
     }
 
     /// <summary>A browser asks for a page with "text/html"; scripts and images do not.</summary>
-    private static bool IsPage(HttpRequest request) =>
+    public static bool IsPage(HttpRequest request) =>
         request.Headers.Accept.ToString().Contains("text/html", StringComparison.OrdinalIgnoreCase);
 }
