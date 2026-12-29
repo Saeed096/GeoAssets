@@ -15,7 +15,7 @@ In a separate Docker project with the 10,000 synthetic assets. A script opens ev
 7. Every page has one main heading, no repeated `id`, no broken `aria` link, and the right language and direction.
 
 ## Result per screen
-Both languages, and all four sizes. **P** = pass, **—** = the screen has nothing of this kind. The AX-7 and phone results are from emulated sizes. AX-4 and AX-5 come from TC-72 and TC-73.
+Both languages, and all four sizes. **P** = pass, **—** = the screen has nothing of this kind. The AX-7 and phone results are from emulated sizes. AX-4 and AX-5 come from TC-72 and TC-73, and BUG-15 to BUG-17 from TC-74. BUG-16 does not show in Edge or Chrome.
 
 | Screen (states) | AX-1 size | AX-2 contrast | AX-3 status | AX-4 keyboard | AX-5 focus | AX-6 labels, messages | AX-7 zoom | Phone width |
 |---|---|---|---|---|---|---|---|---|
@@ -26,19 +26,19 @@ Both languages, and all four sizes. **P** = pass, **—** = the screen has nothi
 | General error page | P | P | — | P | P | — | P | P |
 | Unknown address | BUG-11 | — | — | — | — | BUG-11 | BUG-11 | BUG-11 |
 | Dashboard (administrator, viewer) | P | P | P | P | P | — | P | P |
-| Asset list and map (all, filtered, empty, wrong date, shown on the map, viewer) | P | BUG-12 | P | P | P | BUG-13 | P | P |
+| Asset list and map (all, filtered, empty, wrong date, shown on the map, viewer) | P | BUG-12 | P | P | P | BUG-13, BUG-15 | P | P |
 | Asset details (administrator, viewer, not found) | P | P | P | P | P | — | P | P |
 | Register an asset (normal, errors, assets nearby) | P | BUG-12 | P | P | BUG-10 | P | P | P |
 | Edit an asset (normal, errors) | P | BUG-12 | P | P | BUG-10 | P | P | P |
-| Nearby warning (dialog) | P | P | P | P | P | — | P | P |
-| Delete an asset (dialog, from the list and the details) | P | P | — | P | P | — | P | P |
+| Nearby warning (dialog) | P | P | P | BUG-16 | P | — | P | P |
+| Delete an asset (dialog, from the list and the details) | P | P | — | BUG-16 | P | — | P | P |
 | Categories (list, delete dialog) | P | P | — | P | P | — | P | P |
 | Category form (add, rename, errors) | P | BUG-12 | — | P | P | P | P | P |
-| Users (both list pages) | P | P | P | P | P | — | P | P |
+| Users (both list pages) | P | P | P | P | P | BUG-17 | P | P |
 | User form (create, errors, edit, own account) | P | BUG-12 | — | P | P | P | P | P |
 | Users: new password (dialog) | P | BUG-12 | — | P | P | P | P | P |
 | Users: deactivate, reactivate (dialogs) | P | P | — | P | P | — | P | P |
-| Session warning (dialog) | P | P | — | P | P | — | P | P |
+| Session warning (dialog) | P | P | — | BUG-16 | P | — | P | P |
 | Header, user menu, language, side menu (every page) | P | P | — | P | BUG-14 | — | P | P |
 
 ## Results

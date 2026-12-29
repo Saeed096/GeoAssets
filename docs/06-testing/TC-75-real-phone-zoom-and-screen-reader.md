@@ -54,4 +54,4 @@ ipconfig
 ## Results
 | Date | Build / commit | Result | Bug |
 |---|---|---|---|
-| — | **Not run yet.** Waiting for the user | — | — |
+| 2026-12-29 | — | Not run yet. Prepared only; a person must do it, and it waits for the user | — |
