@@ -19,7 +19,7 @@ Set `AllowedHosts` in `deploy/docker-compose.yml` from `GEOASSETS_HOST`, togethe
 **Put off to T-21 (2026-12-29):** a phone opens the system by IP address (TC-75 of T-18, T-20), and this fix would refuse that. The runbook decides the final name and addresses.
 
 ## Fix (prepared 2026-12-29 in T-21, not run yet)
-Waits for the user's choice in [D-042](../decisions/D-042-names-that-open-the-system.md).
+The user chose option A of [D-042](../decisions/D-042-names-that-open-the-system.md): with nothing set, only `localhost` and `127.0.0.1` work.
 - `deploy/docker-compose.yml`: `AllowedHosts` is `localhost`, `127.0.0.1` and the list in `GEOASSETS_HOST`.
 - `deploy/init/generate-secrets.sh`: the same list goes into a new certificate, IP addresses included.
 - Test: `TC80_Only_the_names_of_this_system_are_answered` in `HardeningTests`. It reads the value from the compose file. It was committed before the fix (5e94940), to be seen failing there first.

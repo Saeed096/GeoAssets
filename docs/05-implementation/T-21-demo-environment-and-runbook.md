@@ -1,5 +1,5 @@
 # T-21 implementation notes — Demo environment, runbook and rehearsal
-Task: [T-21](../04-planning/T-21-demo-environment-and-runbook.md) · Features: F-13, F-14 · Decisions: D-016, D-017, D-018, D-023, D-029 to D-033, D-038 and new: [D-042](../decisions/D-042-names-that-open-the-system.md) (proposed)
+Task: [T-21](../04-planning/T-21-demo-environment-and-runbook.md) · Features: F-13, F-14 · Decisions: D-016, D-017, D-018, D-023, D-029 to D-033, D-038 and new: [D-042](../decisions/D-042-names-that-open-the-system.md)
 Date: 2026-12-29 · Tests: TC-95, TC-96, TC-97, and step 8 of TC-80 · State: **stage 1 written, nothing run yet**
 
 T-20 measures the speed on the same computer. So this task has two stages: writing now, and everything that runs after the measuring.
@@ -32,5 +32,4 @@ Written from the code and general knowledge, not proved yet:
 After an update with this change, a phone that opens the system by IP address gets "Bad Request", until the address is in `GEOASSETS_HOST` in `deploy/.env` (D-042).
 
 ## Still needed from the user
-- D-042: which names are accepted when nothing is set.
 - The person who tries the runbook, the delivery date, the demo machine, and whether phones are used in the demo.

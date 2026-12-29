@@ -1,5 +1,5 @@
 # D-042 — The names and addresses that open the system
-Status: Proposed (waits for the user)
+Status: Accepted (the user chose option A, 2026-12-29)
 Date: 2026-12-29
 Related: D-023, D-031; F-13.AC-05; T-01, T-19, T-21; BUG-24
 
@@ -25,7 +25,7 @@ Related: D-023, D-031; F-13.AC-05; T-01, T-19, T-21; BUG-24
 - Cons: BUG-24 stays open. A normal browser user is not at risk, and the POC has no proxy or cache in front.
 
 ## Decision
-Recommended: Option A.
+Option A: with nothing set, the system opens only on the computer it runs on. Other names and addresses are listed in `GEOASSETS_HOST`.
 
 ## Rationale
 - The safe state is the one that needs no action. What is missing shows itself at once, in the preparation and not in the demo.
@@ -38,4 +38,4 @@ Recommended: Option A.
 - `appsettings.json` keeps `*`: without Docker the app runs for development only.
 - IPv6 addresses are not supported in the list.
 - **The user's own copy:** before its next update, `GEOASSETS_HOST` in `deploy/.env` needs the address that the phone uses.
-- The change is prepared on the branch of T-21. If another option is chosen, only the default in `docker-compose.yml` changes (B), or the change is removed (D).
+- The change is on the branch of T-21. TC-80 step 8 and TC-95 prove it.

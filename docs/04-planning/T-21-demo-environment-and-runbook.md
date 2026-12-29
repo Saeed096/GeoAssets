@@ -1,7 +1,7 @@
 # T-21 — Demo environment and runbook
 Status: In progress
 Features: F-13, F-14
-Decisions: D-001, D-016, D-017, D-018, D-023, D-029, D-030, D-032, D-033, D-038, D-042 (proposed)
+Decisions: D-001, D-016, D-017, D-018, D-023, D-029, D-030, D-032, D-033, D-038, D-042
 Size: S · Week 7 · Depends on: T-01..T-20
 
 ## What
