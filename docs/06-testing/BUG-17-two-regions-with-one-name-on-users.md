@@ -1,5 +1,5 @@
 # BUG-17 — Two regions of the users page have the same name
-Status: Open
+Status: Fixed
 Task: T-08 · Test case: TC-74 (step 2) · Criteria: F-12.AC-08 (AX-6)
 Severity: Minor (axe-core: moderate, `landmark-unique`, a best practice and not a WCAG rule)
 Found: 2026-12-29, cf2df09, axe-core 4.14.1
@@ -14,3 +14,9 @@ Found: 2026-12-29, cf2df09, axe-core 4.14.1
 
 ## Proposed fix
 Give the caption in `Features/Users/List.cshtml` a text of its own, for example "List of accounts, 25 per page", in both languages. It can also be accepted as it is.
+
+## Fix
+`Features/Users/List.cshtml`: the section around the table has no region name any more. Its heading stays, and the table keeps the name. No text changed.
+
+## Verification
+2026-12-29: the same automated test as BUG-15, and the scan of TC-74.

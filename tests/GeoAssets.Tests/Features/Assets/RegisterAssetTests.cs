@@ -68,6 +68,14 @@ public sealed partial class RegisterAssetTests(MigratedDatabase data) : IClassFi
         Assert.Contains("href=\"#photo-choose\"", html);
     }
 
+    /// <summary>BUG-15, BUG-17 (F-12.AC-08): NDS calls a filter panel without a role a menu, and a scrolling table is a region named by its caption.</summary>
+    [Fact, Trait("TC", "TC-74")]
+    public async Task TC74_The_filter_is_a_named_group_and_the_users_table_shares_no_name()
+    {
+        Assert.Contains("id=\"asset-filter-menu\" role=\"group\" aria-label=\"تصفية\"", await _admin.GetPageAsync("/assets"));
+        Assert.DoesNotContain("aria-labelledby=\"users-title\"", await _admin.GetPageAsync("/users"));
+    }
+
     /// <summary>F-04.AC-11, AC-12, AC-13: nobody types a coordinate, a number or a date.</summary>
     [Fact]
     public async Task TC44_There_is_no_field_for_coordinates_number_or_date()

@@ -1,5 +1,5 @@
 # BUG-16 — On a low screen the scrolling text of three dialogs has no focus stop of its own
-Status: Open
+Status: Fixed
 Task: T-13 (also T-15 and T-07) · Test case: TC-74 (step 2) · Criteria: F-12.AC-06 (AX-4), F-12.AC-09 (AX-7)
 Severity: Minor (axe-core: serious, `scrollable-region-focusable`, WCAG 2.1.1)
 Found: 2026-12-29, cf2df09, axe-core 4.14.1
@@ -15,3 +15,9 @@ Found: 2026-12-29, cf2df09, axe-core 4.14.1
 
 ## Proposed fix
 Give the scrolling `.nds-card-content` of these dialogs `tabindex="0"`, `role="group"` and `aria-labelledby` with the title of the dialog, only while it scrolls. NDS already does this for wide tables. The session warning is built by NDS itself, so it needs a line in `session-timeout.js`, or stays as it is.
+
+## Fix
+`wwwroot/js/keyboard.js`, for all dialogs of signed-in pages: while the text of an open dialog scrolls, it is a Tab stop and a group with the name of the dialog. It is checked again when the window changes its size. The session warning is covered too.
+
+## Verification
+2026-12-29, in Edge, Arabic and English: Tab reaches the text of the nearby warning at 640 × 400, with a ring. At 1280 × 800, where all fits, there is no extra stop. Safari and Firefox were not tested.

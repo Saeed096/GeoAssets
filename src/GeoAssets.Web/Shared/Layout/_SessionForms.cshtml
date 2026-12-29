@@ -1,7 +1,7 @@
 @inject SessionTimes Times
-@* On every page of a signed-in user (T-07): the sign-out form behind the sign-out button, the idle-session warning, and the user menu closing behind the keyboard. *@
+@* On every page of a signed-in user (T-07): the sign-out form behind the sign-out button, the idle-session warning, and the help for the keyboard. *@
   <form id="sign-out-form" method="post" action="/sign-out" hidden>
     @Html.AntiForgeryToken()
   </form>
-  <script defer src="/js/user-menu.js"></script>
+  <script defer src="/js/keyboard.js"></script>
   <script defer src="/js/session-timeout.js" data-timeout="@((int)Times.IdleTimeout.TotalSeconds)" data-warn="@((int)Times.WarnBefore.TotalSeconds)"></script>
