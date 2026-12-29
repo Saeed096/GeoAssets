@@ -6,7 +6,7 @@ Date: 2026-12-29 · Tests: TC-83 to TC-87 · State: the computer is done, the ph
 | Target | Slowest value on the computer | Result |
 |---|---|---|
 | Main pages, 3 s | 2.01 s without a speed limit, 2.69 s at 10 Mbit/s | Met |
-| Details page with a photo of 3.4 MB, 3 s | 1.78 s without a speed limit, **5.04 s at 10 Mbit/s** | **Missed**, [BUG-25](../06-testing/BUG-25-details-page-sends-the-full-photo.md) |
+| Details page with a photo of 3.4 MB, 3 s | 1.78 s without a speed limit, **5.04 s at 10 Mbit/s** | **Missed** before the fix, [BUG-25](../06-testing/BUG-25-details-page-sends-the-full-photo.md). After it: see below |
 | Search and filters, 2 s, list and map | 0.96 s without a speed limit, 1.37 s at 10 Mbit/s | Met |
 | C-1, C-2: the same targets with several users | pages 1.86 s, filters 0.98 s | Met |
 | C-3: two saves at the same moment | one saved and one refused, 10 of 10 times | Met |
@@ -111,13 +111,25 @@ Seconds, median / slowest. "Script" users send the requests of the page, the map
 - **In the browser.** Starting and drawing the map takes most of the time on `/assets`, the details, and the register and edit forms. Pages without a map are ready in 0.1 to 0.3 s.
 - **In the size of the photo** (BUG-25).
 
+## After the fix of BUG-25
+Repeated on 1112814 with the laptop **on battery power** (TC-87). Median / slowest, 5 openings per cell, second series:
+
+| Details, photo of 3.4 MB at the upload | Empty cache AR | EN | Cache kept AR | EN |
+|---|---|---|---|---|
+| 10 Mbit/s | 1.68 / 1.99 | 2.21 / **3.19** | 0.79 / 0.84 | 1.52 / 1.70 |
+| Without a speed limit | 0.53 / 0.55 | 0.60 / 0.74 | 1.01 / 1.18 | 0.53 / 0.55 |
+
+- The photo went from 3.3 MB to 300 KB, and the page is as fast as with a photo of 3 KB.
+- Single slow openings remain on battery power, with the small photo too. A run on mains power must show whether they go away.
+- **For the demo (T-21):** use mains power and switch off sleep.
+
 ## Lines that earlier tasks left open for T-20
 | From | Question | Answer |
 |---|---|---|
 | T-10, F-09.AC-15 | Search and filters in 2 s | TC-84: met on the computer |
 | T-16, F-10.AC-07 | Dashboard in 3 s | TC-83: met on the computer, 1.13 s at most |
 | T-11, F-08.AC-05 | The map with 10,000 assets | TC-83: met on the computer, 1.93 s at most |
-| T-06 | Page times with photos of real size | TC-87: missed, BUG-25 |
+| T-06 | Page times with photos of real size | TC-87: missed, BUG-25. The fix works, the final run is open |
 | T-05 | English, HTTPS and a real network on the phone | TC-86: not run yet |
 
 ## Limits
@@ -127,4 +139,4 @@ Seconds, median / slowest. "Script" users send the requests of the page, the map
 
 ## Open
 - **TC-86, the phone:** by the user, in both languages, pages and search. The phone measures itself through a small proxy in front of the test copy, outside the product.
-- **BUG-25:** the user chooses the fix, then TC-87 runs again.
+- **BUG-25:** fixed (D-040). TC-87 must run once more on mains power before it is closed.
