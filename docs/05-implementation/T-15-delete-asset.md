@@ -20,7 +20,7 @@ Hiding the asset needed no new code: the global filter of T-04 does it in every 
 - **A double press shows only "deleted".** Without this, the second request would add "there is no asset with this number".
 - **One dialog per row**, as in the category list (T-09). It needs no script of its own.
 
-## New screen states (need the user's approval)
+## New screen states (approved by the user, 2026-12-29)
 They had no prototype. Built from NDS components and the patterns approved in T-08 to T-12, and added to `docs/03-design/ui/components.html`:
 - the delete button in each row of the list (section "Button"; `assets.html` shows only "show on the map" and "Edit");
 - the message "Asset 100248 was deleted." at the top of the list;
