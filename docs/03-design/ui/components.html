@@ -574,6 +574,24 @@
                   </table>
                 </div>
 
+                <h3 data-en="No categories yet (F-03)">لا توجد تصنيفات بعد (F-03)</h3>
+                <div class="nds-table-wrapper">
+                  <table class="nds-table nds-empty" data-nds-table-initialized="true">
+                    <caption data-en="Number of categories: 0">عدد التصنيفات: 0</caption>
+                    <thead>
+                      <tr><th scope="col" data-en="Arabic name">الاسم بالعربية</th><th scope="col" data-en="English name">الاسم بالإنجليزية</th><th scope="col" class="nds-actions-column" data-en="Actions">الإجراءات</th></tr>
+                    </thead>
+                    <tbody data-nds-empty-placeholder>
+                      <tr data-nds-empty-placeholder>
+                        <td colspan="3">
+                          <i class="nds-icon nds-hgi-desert" aria-hidden="true"></i>
+                          <span class="nds-empty-message" data-en="No categories yet. Add the first one.">لا توجد تصنيفات بعد. أضف أول تصنيف.</span>
+                        </td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+
                 <h3 data-en="Loading (the table before its data arrives)">التحميل (الجدول قبل وصول بياناته)</h3>
                 <div class="nds-table-wrapper" aria-busy="true">
                   <table class="nds-table">
@@ -682,6 +700,15 @@
                   <span class="nds-feedback nds-alert-icon"><span class="nds-feedback-icon"><i class="nds-icon" aria-hidden="true"></i></span></span>
                   <div class="nds-alert-content"><div class="nds-alert-text"><p class="nds-alert-description" data-en="This username is already used (letter case does not matter). Choose another username.">اسم المستخدم مستخدم من قبل (حالة الأحرف لا تهم). اختر اسماً آخر.</p></div></div>
                 </div>
+                <div class="nds-alert nds-card nds-inline" data-status="success" role="status">
+                  <span class="nds-feedback nds-alert-icon"><span class="nds-feedback-icon"><i class="nds-icon" aria-hidden="true"></i></span></span>
+                  <div class="nds-alert-content"><div class="nds-alert-text"><p class="nds-alert-description" data-en="The category “Bus shelters” was added.">أُضيف التصنيف «مظلات حافلات».</p></div></div>
+                </div>
+                <div class="nds-alert nds-card nds-inline" data-status="error" role="alert">
+                  <span class="nds-feedback nds-alert-icon"><span class="nds-feedback-icon"><i class="nds-icon" aria-hidden="true"></i></span></span>
+                  <div class="nds-alert-content"><div class="nds-alert-text"><span class="nds-alert-title" data-en="Category not found:">التصنيف غير موجود:</span><p class="nds-alert-description" data-en="Another administrator may have deleted it. The list shown is up to date.">ربما حذفه مدير آخر. القائمة المعروضة محدّثة.</p></div></div>
+                  <button type="button" class="nds-btn nds-subtle nds-icon-only nds-alert-close" aria-label="إغلاق التنبيه" data-en-aria-label="Close alert"><i class="nds-icon nds-hgi-cancel-01" aria-hidden="true"></i></button>
+                </div>
               </div>
             </div>
           </div>
@@ -748,6 +775,23 @@
                   </div>
                   <div class="nds-card-actions nds-col-sm">
                     <button type="button" class="nds-btn nds-primary nds-lg"><span class="nds-label" data-en="Reactivate account">إعادة تفعيل الحساب</span></button>
+                    <button type="button" class="nds-btn nds-secondary-outline nds-lg"><span class="nds-label" data-en="Cancel">إلغاء</span></button>
+                  </div>
+                </div>
+
+                <h3 data-en="Delete a category (F-03, BR-8)">حذف تصنيف (F-03، BR-8)</h3>
+                <div class="nds-card nds-stroke" role="group" aria-labelledby="c-delete-category-title">
+                  <div class="nds-card-header">
+                    <div class="nds-card-featured-icon"><span class="nds-featured-icon nds-circle"><i class="nds-icon nds-hgi-delete-02" aria-hidden="true"></i></span></div>
+                  </div>
+                  <div class="nds-card-content">
+                    <div class="nds-card-text">
+                      <span class="nds-card-title" id="c-delete-category-title" data-en="Delete the category “Bus shelters”?">حذف التصنيف «مظلات حافلات»؟</span>
+                      <p class="nds-card-description" data-en="It is deleted permanently and cannot be restored. If any asset uses it, it will not be deleted.">سيُحذف نهائياً ولا يمكن استرجاعه. إذا كان مستخدماً في أي أصل فلن يُحذف.</p>
+                    </div>
+                  </div>
+                  <div class="nds-card-actions nds-col-sm">
+                    <button type="button" class="nds-btn nds-primary nds-destructive nds-lg"><span class="nds-label" data-en="Delete category">حذف التصنيف</span></button>
                     <button type="button" class="nds-btn nds-secondary-outline nds-lg"><span class="nds-label" data-en="Cancel">إلغاء</span></button>
                   </div>
                 </div>

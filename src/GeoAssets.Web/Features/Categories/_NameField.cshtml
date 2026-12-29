@@ -1,0 +1,18 @@
+@model (string Id, string Name, string Language, string Label, string? Value, string? Error, bool Focus)
+          <div class="nds-form-container" data-required data-status="@(Model.Error is null ? null : "error")">
+            <div class="nds-form-header">
+              <label for="@Model.Id">
+                <span class="nds-label">@Model.Label</span>
+              </label>
+            </div>
+            <div class="nds-form-control">
+              <input type="text" id="@Model.Id" name="@Model.Name" class="nds-input" lang="@Model.Language" dir="@(Model.Language == "ar" ? "rtl" : "ltr")" value="@Model.Value" autocomplete="off" maxlength="100" required aria-required="true" aria-invalid="@(Model.Error is null ? null : "true")" aria-describedby="@(Model.Error is null ? null : Model.Id + "-error")" autofocus="@Model.Focus">
+            </div>
+@if (Model.Error is not null)
+{
+            <span class="nds-feedback nds-outline" data-status="error" id="@Model.Id-error">
+              <span class="nds-feedback-icon"><i class="nds-icon" aria-hidden="true"></i></span>
+              <span class="nds-feedback-message">@Model.Error</span>
+            </span>
+}
+          </div>

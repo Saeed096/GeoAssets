@@ -193,4 +193,37 @@
   <data name="Users.NoticeDeactivated" xml:space="preserve"><value>أُوقف الحساب {0}.</value></data>
   <data name="Users.NoticeActivated" xml:space="preserve"><value>أُعيد تفعيل الحساب {0}.</value></data>
   <data name="Users.NoticePasswordReset" xml:space="preserve"><value>حُفظت كلمة المرور الجديدة للحساب {0}. سلّمها للمستخدم بنفسك.</value></data>
+  <data name="Categories.Description" xml:space="preserve"><value>لكل تصنيف اسم بالعربية واسم بالإنجليزية. لا يمكن حذف تصنيف يستخدمه أي أصل.</value></data>
+  <data name="Categories.Add" xml:space="preserve"><value>إضافة تصنيف</value></data>
+  <data name="Categories.List" xml:space="preserve"><value>قائمة التصنيفات</value></data>
+  <data name="Categories.Count" xml:space="preserve"><value>عدد التصنيفات: {0}</value></data>
+  <data name="Categories.Empty" xml:space="preserve"><value>لا توجد تصنيفات بعد. أضف أول تصنيف.</value></data>
+  <data name="Categories.NameArColumn" xml:space="preserve"><value>الاسم بالعربية</value></data>
+  <data name="Categories.NameEnColumn" xml:space="preserve"><value>الاسم بالإنجليزية</value></data>
+  <data name="Categories.Actions" xml:space="preserve"><value>الإجراءات</value></data>
+  <data name="Categories.RenameOf" xml:space="preserve"><value>تعديل اسم التصنيف {0}</value></data>
+  <data name="Categories.DeleteOf" xml:space="preserve"><value>حذف التصنيف {0}</value></data>
+  <data name="Categories.RenameTitle" xml:space="preserve"><value>تعديل اسم التصنيف {0}</value></data>
+  <data name="Categories.FormDescription" xml:space="preserve"><value>الاسمان إلزاميان. لا يتكرر الاسم داخل اللغة نفسها.</value></data>
+  <data name="Categories.NameAr" xml:space="preserve"><value>الاسم بالعربية</value></data>
+  <data name="Categories.NameEn" xml:space="preserve"><value>الاسم بالإنجليزية</value></data>
+  <data name="Categories.Save" xml:space="preserve"><value>حفظ</value></data>
+  <data name="Categories.Cancel" xml:space="preserve"><value>إلغاء</value></data>
+  <data name="Categories.Close" xml:space="preserve"><value>إغلاق</value></data>
+  <data name="Categories.CloseAlert" xml:space="preserve"><value>إغلاق التنبيه</value></data>
+  <data name="Categories.NameArRequired" xml:space="preserve"><value>أدخل الاسم بالعربية، فهو إلزامي.</value></data>
+  <data name="Categories.NameEnRequired" xml:space="preserve"><value>أدخل الاسم بالإنجليزية، فهو إلزامي.</value></data>
+  <data name="Categories.NameLength" xml:space="preserve"><value>اكتب اسماً لا يزيد على {1} حرف.</value></data>
+  <data name="Categories.NameArTaken" xml:space="preserve"><value>الاسم «{0}» مستخدم في تصنيف آخر. أدخل اسماً عربياً مختلفاً.</value></data>
+  <data name="Categories.NameEnTaken" xml:space="preserve"><value>الاسم «{0}» مستخدم في تصنيف آخر. أدخل اسماً إنجليزياً مختلفاً.</value></data>
+  <data name="Categories.DeleteTitle" xml:space="preserve"><value>حذف التصنيف «{0}»؟</value></data>
+  <data name="Categories.DeleteDescription" xml:space="preserve"><value>سيُحذف نهائياً ولا يمكن استرجاعه. إذا كان مستخدماً في أي أصل فلن يُحذف.</value></data>
+  <data name="Categories.DeleteSubmit" xml:space="preserve"><value>حذف التصنيف</value></data>
+  <data name="Categories.InUseTitle" xml:space="preserve"><value>لم يُحذف التصنيف:</value></data>
+  <data name="Categories.InUse" xml:space="preserve"><value>«{0}» مستخدم في أصول (نشطة أو محذوفة). يمكنك تغيير اسمه بدلاً من حذفه.</value></data>
+  <data name="Categories.GoneTitle" xml:space="preserve"><value>التصنيف غير موجود:</value></data>
+  <data name="Categories.Gone" xml:space="preserve"><value>ربما حذفه مدير آخر. القائمة المعروضة محدّثة.</value></data>
+  <data name="Categories.NoticeAdded" xml:space="preserve"><value>أُضيف التصنيف «{0}».</value></data>
+  <data name="Categories.NoticeSaved" xml:space="preserve"><value>حُفظ اسم التصنيف «{0}».</value></data>
+  <data name="Categories.NoticeDeleted" xml:space="preserve"><value>حُذف التصنيف «{0}».</value></data>
 </root>

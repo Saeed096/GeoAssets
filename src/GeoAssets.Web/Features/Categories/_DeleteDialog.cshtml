@@ -1,0 +1,24 @@
+@model Category
+@* Confirms a delete (components.html, "Delete a category"). The server decides whether the category is in use (BR-8). *@
+@{
+    var id = $"delete-{Model.Id}";
+}
+              <dialog id="@id" class="nds-modal nds-card nds-stroke" aria-labelledby="@id-title">
+                <div class="nds-card-header">
+                  <div class="nds-card-featured-icon"><span class="nds-featured-icon nds-circle"><i class="nds-icon nds-hgi-delete-02" aria-hidden="true"></i></span></div>
+                  <button type="button" class="nds-close nds-modal-close nds-btn nds-subtle nds-icon-only" aria-label="@T["Categories.Close"]"><i class="nds-icon nds-hgi-cancel-01" aria-hidden="true"></i></button>
+                </div>
+                <div class="nds-card-content">
+                  <div class="nds-card-text">
+                    <span class="nds-card-title" id="@id-title">@T["Categories.DeleteTitle", Model.Name()]</span>
+                    <p class="nds-card-description">@T["Categories.DeleteDescription"]</p>
+                  </div>
+                </div>
+                <div class="nds-card-actions nds-col-sm">
+                  <button type="submit" form="@id-form" class="nds-btn nds-primary nds-destructive nds-lg"><span class="nds-label">@T["Categories.DeleteSubmit"]</span></button>
+                  <button type="button" class="nds-btn nds-secondary-outline nds-lg" data-modal-close><span class="nds-label">@T["Categories.Cancel"]</span></button>
+                </div>
+                <form id="@id-form" method="post" action="/categories/@Model.Id/delete" hidden>
+                  @Html.AntiForgeryToken()
+                </form>
+              </dialog>

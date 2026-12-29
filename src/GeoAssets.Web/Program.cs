@@ -1,6 +1,7 @@
 // GeoAssets POC — application entry point (T-01).
 // Stack: ASP.NET Core 10 Razor Pages + EF Core + Npgsql NetTopologySuite (D-008), PostgreSQL 18 + PostGIS (D-010).
 using GeoAssets.Web.Features.Account;
+using GeoAssets.Web.Features.Categories;
 using GeoAssets.Web.Features.Dev;
 using GeoAssets.Web.Features.SyntheticData;
 using GeoAssets.Web.Features.Users;
@@ -70,6 +71,7 @@ app.MapRazorPages();
 app.MapLanguageSwitch();
 app.MapSession();
 app.MapUserActions();
+app.MapDeleteCategory();
 app.MapMapCheck();
 // Healthy / Unhealthy only, no details. Not on the list of open addresses, so it needs sign-in (T-07).
 app.MapHealthChecks("/health").RequireAuthorization(Policies.SignedIn);

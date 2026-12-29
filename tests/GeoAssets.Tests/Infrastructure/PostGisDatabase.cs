@@ -41,7 +41,15 @@ public sealed class PostGisDatabase : IAsyncLifetime
             await command.ExecuteNonQueryAsync();
         }
 
-        return new NpgsqlConnectionStringBuilder(Container.GetConnectionString()) { Database = name, Password = null }.ConnectionString;
+        return new NpgsqlConnectionStringBuilder(Container.GetConnectionString())
+        {
+            Database = name,
+            Password = null,
+            // An app leaves its idle connections open for 5 minutes after it stops. With one database per test they add up
+            // to more than the 100 that the container allows ("too many clients already", T-09).
+            ConnectionIdleLifetime = 2,
+            ConnectionPruningInterval = 1,
+        }.ConnectionString;
     }
 
     private PostgreSqlContainer Container =>

@@ -1,0 +1,79 @@
+@model CategoryListModel
+        <section class="nds-hero-section nds-sub">
+          <div class="nds-section-wrapper">
+            <div class="nds-section-head">
+              <h1 class="nds-section-title">@T["Menu.Categories"]</h1>
+              <p class="nds-section-description">@T["Categories.Description"]</p>
+            </div>
+            <div class="nds-section-action">
+              <a href="/categories/new" class="nds-btn nds-primary">
+                <i class="nds-icon nds-hgi-plus-sign" aria-hidden="true"></i>
+                <span class="nds-label">@T["Categories.Add"]</span>
+              </a>
+            </div>
+          </div>
+        </section>
+
+        <section class="nds-content-section" aria-labelledby="categories-title">
+          <div class="nds-section-wrapper">
+            <div class="nds-section-head">
+              <h2 class="nds-section-title" id="categories-title">@T["Categories.List"]</h2>
+            </div>
+            <div class="nds-section-body">
+              <div class="nds-flex nds-col">
+@if (Model.Message is { IsRefusal: true } refusal)
+{
+                <div class="nds-alert nds-card nds-inline" data-status="error" role="alert">
+                  <span class="nds-feedback nds-alert-icon">
+                    <span class="nds-feedback-icon"><i class="nds-icon" aria-hidden="true"></i></span>
+                  </span>
+                  <div class="nds-alert-content">
+                    <div class="nds-alert-text">
+                      <span class="nds-alert-title">@T[refusal.Key + "Title"]</span>
+                      <p class="nds-alert-description">@T[refusal.Key, refusal.Name ?? ""]</p>
+                    </div>
+                  </div>
+                  <button type="button" class="nds-btn nds-subtle nds-icon-only nds-alert-close" aria-label="@T["Categories.CloseAlert"]">
+                    <i class="nds-icon nds-hgi-cancel-01" aria-hidden="true"></i>
+                  </button>
+                </div>
+}
+else if (Model.Message is { } notice)
+{
+                <partial name="_Alert" model='("success", T[notice.Key, notice.Name!].Value)' />
+}
+                <div class="nds-table-wrapper">
+@* With no category, the NDS script shows the message in the table (design-system/components/empty.md). *@
+                  <table class="nds-table @(Model.Categories.Count == 0 ? "nds-empty" : null)" data-empty-message="@(Model.Categories.Count == 0 ? T["Categories.Empty"].Value : null)">
+                    <caption>@T["Categories.Count", Model.Categories.Count]</caption>
+                    <thead>
+                      <tr>
+                        <th scope="col">@T["Categories.NameArColumn"]</th>
+                        <th scope="col">@T["Categories.NameEnColumn"]</th>
+                        <th scope="col" class="nds-actions-column">@T["Categories.Actions"]</th>
+                      </tr>
+                    </thead>
+@if (Model.Categories.Count > 0)
+{
+                    <tbody>
+@foreach (var category in Model.Categories)
+{
+                      <tr>
+                        <td lang="ar">@category.NameAr</td>
+                        <td lang="en">@category.NameEn</td>
+                        <td class="nds-actions-column">
+                          <div class="nds-table-actions">
+                            <a href="/categories/@category.Id/edit" class="nds-btn nds-subtle nds-md nds-icon-only" aria-label="@T["Categories.RenameOf", category.Name()]"><i class="nds-icon nds-hgi-edit-02" aria-hidden="true"></i></a>
+                            <button type="button" class="nds-btn nds-subtle nds-md nds-icon-only nds-destructive" aria-label="@T["Categories.DeleteOf", category.Name()]" data-modal-target="delete-@category.Id"><i class="nds-icon nds-hgi-delete-02" aria-hidden="true"></i></button>
+                          </div>
+                        </td>
+                      </tr>
+}
+                    </tbody>
+}
+                  </table>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>

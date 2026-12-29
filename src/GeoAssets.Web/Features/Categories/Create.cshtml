@@ -1,0 +1,11 @@
+@page "/categories/new"
+@model CreateModel
+@* New category (T-09; F-03, F-11, F-12). Prototype: docs/03-design/ui/category-form.html, with the real list behind the dialog. *@
+@{
+    ViewData["Title"] = Model.Title;
+}
+<partial name="_List" model="Model" />
+<partial name="_FormDialog" model="Model" />
+@section Scripts {
+  <script defer src="/js/open-dialog.js"></script>
+}

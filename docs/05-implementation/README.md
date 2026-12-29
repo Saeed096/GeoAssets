@@ -16,3 +16,4 @@ Code lives outside `docs/` (location decided in Design).
 | T-06 | [T-06-synthetic-data.md](T-06-synthetic-data.md) |
 | T-07 | [T-07-sign-in-and-access-control.md](T-07-sign-in-and-access-control.md) |
 | T-08 | [T-08-user-account-management.md](T-08-user-account-management.md) |
+| T-09 | [T-09-category-management.md](T-09-category-management.md) |

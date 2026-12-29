@@ -1,0 +1,11 @@
+@page "/categories"
+@model ListModel
+@* Categories (T-09; F-03, F-11, F-12). Prototype: docs/03-design/ui/categories.html. *@
+@{
+    ViewData["Title"] = T["Menu.Categories"].Value;
+}
+<partial name="_List" model="Model" />
+@foreach (var category in Model.Categories)
+{
+<partial name="_DeleteDialog" model="category" />
+}

@@ -1,0 +1,37 @@
+@model CategoryFormModel
+@{
+    var arabicError = Model.ErrorOf(nameof(Model.NameAr));
+    var englishError = Model.ErrorOf(nameof(Model.NameEn));
+}
+  <dialog id="category-modal" class="nds-modal nds-card nds-stroke" aria-labelledby="category-modal-title" data-open-on-load data-closed-address="/categories">
+    <div class="nds-card-header">
+      <div class="nds-card-featured-icon">
+        <span class="nds-featured-icon nds-circle">
+          <i class="nds-icon nds-hgi-bookmark-01" aria-hidden="true"></i>
+        </span>
+      </div>
+      <a href="/categories" class="nds-close nds-modal-close nds-btn nds-subtle nds-icon-only" aria-label="@T["Categories.Close"]">
+        <i class="nds-icon nds-hgi-cancel-01" aria-hidden="true"></i>
+      </a>
+    </div>
+    <div class="nds-card-content">
+      <div class="nds-card-text">
+        <span class="nds-card-title" id="category-modal-title">@Model.Title</span>
+        <p class="nds-card-description">@T["Categories.FormDescription"]</p>
+      </div>
+      <form id="category-form" class="nds-form" method="post">
+        <div class="nds-flex nds-col">
+          <partial name="_NameField" model='("cat-name-ar", "nameAr", "ar", T["Categories.NameAr"].Value, Model.NameAr, arabicError, arabicError is not null || englishError is null)' />
+          <partial name="_NameField" model='("cat-name-en", "nameEn", "en", T["Categories.NameEn"].Value, Model.NameEn, englishError, arabicError is null && englishError is not null)' />
+        </div>
+      </form>
+    </div>
+    <div class="nds-card-actions nds-col-sm">
+      <button type="submit" form="category-form" class="nds-btn nds-primary nds-lg">
+        <span class="nds-label">@T["Categories.Save"]</span>
+      </button>
+      <a href="/categories" class="nds-btn nds-secondary-outline nds-lg">
+        <span class="nds-label">@T["Categories.Cancel"]</span>
+      </a>
+    </div>
+  </dialog>

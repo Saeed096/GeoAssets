@@ -132,12 +132,12 @@
         <i class="nds-icon nds-hgi-cancel-01" aria-hidden="true"></i>
       </a>
     </div>
-    <form class="nds-form" action="categories.html" method="get" novalidate>
-      <div class="nds-card-content">
-        <div class="nds-card-text">
-          <span class="nds-card-title" id="category-modal-title" data-en="Add category">إضافة تصنيف</span>
-          <p class="nds-card-description" data-en="Both names are required. A name may not repeat within the same language.">الاسمان إلزاميان. لا يتكرر الاسم داخل اللغة نفسها.</p>
-        </div>
+    <div class="nds-card-content">
+      <div class="nds-card-text">
+        <span class="nds-card-title" id="category-modal-title" data-en="Add category">إضافة تصنيف</span>
+        <p class="nds-card-description" data-en="Both names are required. A name may not repeat within the same language.">الاسمان إلزاميان. لا يتكرر الاسم داخل اللغة نفسها.</p>
+      </div>
+      <form id="category-form" class="nds-form" action="categories.html" method="get" novalidate>
         <div class="nds-flex nds-col">
           <div class="nds-form-container" data-required>
             <div class="nds-form-header">
@@ -164,16 +164,16 @@
             </span>
           </div>
         </div>
-      </div>
-      <div class="nds-card-actions nds-col-sm">
-        <button type="submit" class="nds-btn nds-primary nds-lg">
-          <span class="nds-label" data-en="Save">حفظ</span>
-        </button>
-        <a href="categories.html" class="nds-btn nds-secondary-outline nds-lg">
-          <span class="nds-label" data-en="Cancel">إلغاء</span>
-        </a>
-      </div>
-    </form>
+      </form>
+    </div>
+    <div class="nds-card-actions nds-col-sm">
+      <button type="submit" form="category-form" class="nds-btn nds-primary nds-lg">
+        <span class="nds-label" data-en="Save">حفظ</span>
+      </button>
+      <a href="categories.html" class="nds-btn nds-secondary-outline nds-lg">
+        <span class="nds-label" data-en="Cancel">إلغاء</span>
+      </a>
+    </div>
   </dialog>
 </body>
 </html>
