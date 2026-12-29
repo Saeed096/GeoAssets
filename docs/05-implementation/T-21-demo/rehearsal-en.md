@@ -10,6 +10,7 @@ This script covers F-01 to F-14 as one story. Do all of it once in Arabic and on
 | ☐ | Two accounts are ready: an administrator, and a viewer named `demo-viewer`, created by the administrator |
 | ☐ | Two windows: a normal one for the administrator and a private one for the viewer. Both in the same language |
 | ☐ | The certificate is trusted on the demo computer, or the warning was accepted beforehand |
+| ☐ | The laptop is plugged in, and sleep is switched off during the demo |
 | ☐ | The network of the room was measured: at least 10 Mbit/s |
 | ☐ | Two JPG photos on the computer, smaller than 1 MB, without people or real data |
 | ☐ | A terminal is open in the `deploy` folder, for the log step |
@@ -36,7 +37,7 @@ This script covers F-01 to F-14 as one story. Do all of it once in Arabic and on
 | 16 | F-02 | Look at the row of your own account | You cannot deactivate yourself |
 | 17 | F-12 | In "Assets" open an asset with Tab and Enter only. Then zoom the page to 200% | The focus is always clear, and no content is lost |
 | 18 | F-12 | On a phone: open the assets and move the map with two fingers | The page does not move sideways |
-| 19 | F-13 | In a new private window enter the name `demo-limit` with a wrong password 6 times | "Too many failed attempts" |
+| 19 | F-13 | In a new private window enter the name `demo-limit` with a wrong password 6 times. Use a new name in each rehearsal, because the block lasts up to 5 minutes | "Too many failed attempts" |
 | 20 | F-13 | Run `docker compose logs app --since 1h \| grep GeoAssets.Security \| tail` | Sign-ins, refusals and account changes, in Saudi time and without passwords |
 | 21 | F-14 | Reload the dashboard and the assets, and run a search | Pages within 3 seconds and search within 2 seconds, with 10,000 assets. The measured results are in T-20 |
 | 22 | F-11 | Switch to the other language and open the dashboard, the assets and one asset | The direction changes. Category names follow the language, and asset names stay as typed |

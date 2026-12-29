@@ -11,4 +11,5 @@ The 22 steps of the demo script, in [Arabic](../05-implementation/T-21-demo/rehe
 | Date | Build / commit | Result | Bug |
 |---|---|---|---|
 | 2026-12-29 | d97ce73 · Ubuntu 24.04.5 (WSL), Docker 29.10.2 · all 22 steps in English and in Arabic, by a script in Edge on the system of TC-96. No request went to another host. Step 18 in an emulated phone (375 × 812), step 21 without a limit on the connection. Step 12 in English was run a second time: the first check of the script was wrong, not the system | Pass | — |
+| 2026-12-29 | 2839512 (with the BUG-25 fix of `master`) · same machine · all 22 steps in Arabic and English again, with photos of 4000 × 3000 pixels, which were stored as 1600 × 1200. In English the script first opened a page too early (steps 15 and 18) and used a name that was still blocked (step 19). After correcting the script these steps pass | Pass | — |
 | 2026-12-29 | On a real phone, and by a person who presents: not run yet | Not run yet | — |

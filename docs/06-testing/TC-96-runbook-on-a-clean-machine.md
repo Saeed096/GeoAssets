@@ -27,6 +27,7 @@ Do only what the runbook says. Write down every place where something is missing
 | Date | Build / commit | Result | Bug |
 |---|---|---|---|
 | 2026-12-29 | d97ce73 · Ubuntu 24.04.5 (WSL), Docker 29.10.2 · steps 1 to 12, by Claude with the commands of the runbook. Exceptions: `git clone` and `git pull` used a file with the branch, because it is not on GitHub yet, and the pulled version changed only documents | Pass | — |
+| 2026-12-29 | 2839512 (with the BUG-25 fix of `master`) · same machine · step 9 again, now with changed program code: 10,000 assets, 53 users and 473 photo files are kept, and the new code works | Pass | — |
 | 2026-12-29 | Step 13: not run yet. It needs a person, who is not named yet. Checklist: [person-check-ar.md](../05-implementation/T-21-demo/person-check-ar.md) | Not run yet | — |
 
 ## Evidence of step 7 and 8 (backup and restore)

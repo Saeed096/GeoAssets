@@ -28,7 +28,7 @@ Date: 2026-12-29 · Tests: TC-95, TC-96, TC-97, and step 8 of TC-80 · State: **
 | Certificate with several names, new address, own certificate | Works (TC-95) |
 | Rehearsal F-01 to F-14, Arabic and English | All 22 steps pass (TC-97) |
 | BUG-24 | Fixed (TC-80, step 8) |
-| Test suite | 626 of 626 pass, on this branch without the BUG-25 fix of `master` |
+| Test suite | 631 of 631 pass, on 2839512 with the BUG-25 fix of `master` |
 
 **Measured:** 7.8 GB of disk with Ubuntu itself (1.3 GB when new). The containers used about 180 MB of memory after the data was loaded. The build took 2.5 minutes after the base images were there. The peak of memory during the build was not measured, so "4 GB" stays an estimate.
 
@@ -41,9 +41,10 @@ Date: 2026-12-29 · Tests: TC-95, TC-96, TC-97, and step 8 of TC-80 · State: **
 
 ## Not proved
 - **A person with only the runbook** (step 13 of TC-96). Checklist in Egyptian Arabic: [person-check-ar.md](T-21-demo/person-check-ar.md).
-- `git clone` and `git pull` from GitHub: the branch was not there, so a file with the branch was used. An update with changed program code was not tried.
+- `git clone` and `git pull` from GitHub: the branch was not there, so a file with the branch was used.
 - Trusting the certificate on Windows (TC-95, step 7), and that a phone refuses to install it.
-- A real phone in the rehearsal, and the rehearsal together with the BUG-25 fix.
+- A real phone in the rehearsal.
+- Slow openings on battery: T-20 saw single openings of 3 to 4.8 s of pages with a map while the laptop was on battery. The cause is likely, not proven. The demo script now says to plug it in.
 
 ## Effect on the user's own copy
 After an update with this change, a phone that opens the system by IP address gets "Bad Request", until the address is in `GEOASSETS_HOST` in `deploy/.env` (D-042).
