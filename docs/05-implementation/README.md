@@ -28,3 +28,4 @@ Code lives outside `docs/` (location decided in Design).
 | T-18 | [T-18-accessibility-and-devices-check.md](T-18-accessibility-and-devices-check.md) |
 | T-19 | [T-19-security-review.md](T-19-security-review.md) |
 | T-20 (phone open) | [T-20-performance-measurement.md](T-20-performance-measurement.md) |
+| T-21 (a person must still try the runbook) | [T-21-demo-environment-and-runbook.md](T-21-demo-environment-and-runbook.md) |
