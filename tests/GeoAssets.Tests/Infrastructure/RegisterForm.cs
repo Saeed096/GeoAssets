@@ -3,10 +3,13 @@ using GeoAssets.Web.Shared.Data.Entities;
 
 namespace GeoAssets.Tests.Infrastructure;
 
-/// <summary>What a browser sends from /assets/new (T-12). A new instance is a correct form; a test changes one thing. Null leaves the field out.</summary>
+/// <summary>What a browser sends from /assets/new (T-12), or from the edit page (T-14, <see cref="EditForm"/>). A new instance is a correct form; a test changes one thing. Null leaves the field out.</summary>
 public sealed record RegisterForm(int CategoryId)
 {
     public const string Address = "/assets/new";
+
+    /// <summary>The page that holds the form and takes it.</summary>
+    public string Page { get; init; } = Address;
 
     public string? Name { get; init; } = "عمود إنارة";
     public string? Category { get; init; } = CategoryId.ToString(CultureInfo.InvariantCulture);
@@ -28,7 +31,7 @@ public sealed record RegisterForm(int CategoryId)
         (string, string?)[] fields =
         [
             ("name", Name), ("category", Category), ("status", Status), ("lat", Lat), ("lng", Lng), ("notes", Notes),
-            ("__RequestVerificationToken", TestUsers.AntiforgeryToken(page ?? await browser.GetPageAsync(Address))),
+            ("__RequestVerificationToken", TestUsers.AntiforgeryToken(page ?? await browser.GetPageAsync(Page))),
         ];
         foreach (var (name, value) in fields.Concat(More.Select(m => (m.Name, (string?)m.Value))).Where(f => f.Item2 is not null))
         {
@@ -40,7 +43,7 @@ public sealed record RegisterForm(int CategoryId)
             content.Add(new ByteArrayContent(Photo), "photo", PhotoName);
         }
 
-        return await browser.PostAsync(Address, content, TestContext.Current.CancellationToken);
+        return await browser.PostAsync(Page, content, TestContext.Current.CancellationToken);
     }
 
     /// <summary>Posts a form that must be saved, and returns the number that the system gave.</summary>

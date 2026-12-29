@@ -1,0 +1,51 @@
+@page "/assets/{number:long}/edit"
+@model EditModel
+@*
+  Edit an asset and update its status (T-14; F-05, F-07, F-11, F-12). Prototypes: docs/03-design/ui/asset-edit.html, nearby-warning.html.
+  The form is in _AssetForm.cshtml, shared with Create.cshtml.
+*@
+@{
+    var number = Model.Asset!.AssetNumber;
+    var title = T["Edit.Title", number].Value;
+    ViewData["Title"] = title;
+}
+        <link rel="stylesheet" href="/lib/map/maplibre-gl.css">
+        <link rel="stylesheet" href="/css/assets.css">
+        <section class="nds-hero-section nds-sub">
+          <nav class="nds-breadcrumb-nav" aria-label="@T["Users.Breadcrumb"]">
+            <ol class="nds-breadcrumb">
+              <li><a href="@Model.Place.List">@T["Menu.Assets"]</a></li>
+              <li><a href="@Model.CancelAddress">@T["Asset.Title", number]</a></li>
+              <li class="nds-truncate" aria-current="page">@T["Asset.Edit"]</li>
+            </ol>
+          </nav>
+          <div class="nds-section-wrapper">
+            <div class="nds-section-head">
+              <h1 class="nds-section-title">@title</h1>
+              <p class="nds-section-description">@T["Edit.Description"]</p>
+            </div>
+          </div>
+        </section>
+
+        <section class="nds-content-section">
+          <div class="nds-section-wrapper">
+@if (Model.IsConflict)
+{
+            <div class="nds-alert nds-card" data-status="error" role="alert">
+              <span class="nds-feedback nds-alert-icon"><span class="nds-feedback-icon"><i class="nds-icon" aria-hidden="true"></i></span></span>
+              <div class="nds-alert-content">
+                <div class="nds-alert-text">
+                  <span class="nds-alert-title">@T["Edit.Conflict"]</span>
+                  <p class="nds-alert-description">@T["Edit.ConflictNext"] <a href="@Model.Place.Edit(number)">@T["Edit.Reopen"]</a></p>
+                </div>
+              </div>
+            </div>
+}
+            <div class="nds-section-body">
+              <partial name="_AssetForm" model="Model" />
+            </div>
+          </div>
+        </section>
+@section Scripts {
+  <partial name="_MapScripts" model='"asset-form"' />
+}

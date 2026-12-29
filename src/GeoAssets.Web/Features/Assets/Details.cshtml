@@ -3,7 +3,6 @@
 @model DetailsModel
 @*
   Asset details (T-11; F-08, F-11, F-12). Prototypes: docs/03-design/ui/asset-details.html and asset-details-viewer.html.
-  Not here yet: the administrator's Edit (T-14), before Delete. Its page does not exist.
 *@
 @if (Model.Asset is not { } asset)
 {
@@ -51,6 +50,10 @@
 @if (User.IsInRole(Session.AdminRole))
 {
             <div class="nds-section-action">
+              <a href="@Model.Place.Edit(asset.AssetNumber)" class="nds-btn nds-primary">
+                <i class="nds-icon nds-hgi-edit-02" aria-hidden="true"></i>
+                <span class="nds-label">@T["Asset.Edit"]</span>
+              </a>
               <button type="button" class="nds-btn nds-secondary-outline nds-destructive" data-modal-target="delete-@asset.AssetNumber">
                 <i class="nds-icon nds-hgi-delete-02" aria-hidden="true"></i>
                 <span class="nds-label">@T["Asset.Delete"]</span>
@@ -65,6 +68,10 @@
 @if (Model.JustSaved)
 {
             <partial name="_Alert" model='("success", T["Register.Saved", asset.AssetNumber, SaudiDate.Format(asset.RegisteredAt)].Value)' />
+}
+@if (Model.JustEdited)
+{
+            <partial name="_Alert" model='("success", T["Edit.Saved", asset.AssetNumber].Value)' />
 }
             <div class="nds-section-head">
               <h2 class="nds-section-title" id="details-title">@T["Asset.Data"]</h2>

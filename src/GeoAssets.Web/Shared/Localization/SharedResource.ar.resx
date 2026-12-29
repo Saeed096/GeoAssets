@@ -282,6 +282,7 @@
   <data name="Asset.LocationOf" xml:space="preserve"><value>موقع الأصل {0} على الخريطة</value></data>
   <data name="Asset.MapHelp" xml:space="preserve"><value>حرّك الخريطة بالأسهم وكبّرها بـ + و −.</value></data>
   <data name="Asset.Back" xml:space="preserve"><value>العودة إلى قائمة الأصول</value></data>
+  <data name="Asset.Edit" xml:space="preserve"><value>تعديل</value></data>
   <data name="Asset.Delete" xml:space="preserve"><value>حذف</value></data>
   <data name="Asset.DeleteTitle" xml:space="preserve"><value>حذف الأصل {0}؟</value></data>
   <data name="Asset.DeleteDescription" xml:space="preserve"><value>سيُحذف الأصل «&lt;bdi&gt;{0}&lt;/bdi&gt;» (رقم {1}) من القائمة والخريطة والبحث ولوحة المؤشرات. لا يمكن استرجاعه من النظام، ولن يُعاد استخدام رقمه.</value></data>
@@ -339,4 +340,20 @@
   <data name="Register.Submit" xml:space="preserve"><value>حفظ الأصل</value></data>
   <data name="Register.NotSaved" xml:space="preserve"><value>لم يُحفظ الأصل. أكمل الحقول التالية:</value></data>
   <data name="Register.Saved" xml:space="preserve"><value>حُفظ الأصل. رقم الأصل {0}، وتاريخ تسجيله {1}.</value></data>
+  <data name="Edit.Title" xml:space="preserve"><value>تعديل الأصل {0}</value></data>
+  <data name="Edit.Description" xml:space="preserve"><value>الحقول المعلَّمة بـ * إلزامية. إذا غيّرت الموقع أو التصنيف، تُفحص الأصول المتقاربة مرة أخرى عند الحفظ.</value></data>
+  <data name="Edit.ReadOnly" xml:space="preserve"><value>يحدده النظام ولا يمكن تغييره.</value></data>
+  <data name="Edit.PlaceAtCentre" xml:space="preserve"><value>انقل الموقع إلى مركز الخريطة</value></data>
+  <data name="Edit.PhotoHint" xml:space="preserve"><value>صورة واحدة، JPG أو PNG، حتى 5 ميجابايت. الصورة الجديدة تحل محل القديمة، ولا تُحفظ القديمة.</value></data>
+  <data name="Edit.ReplacePhoto" xml:space="preserve"><value>استبدال الصورة</value></data>
+  <data name="Edit.CurrentPhoto" xml:space="preserve"><value>الصورة الحالية</value></data>
+  <data name="Edit.RemovePhoto" xml:space="preserve"><value>حذف الصورة الحالية</value></data>
+  <data name="Edit.PhotoRemoved" xml:space="preserve"><value>ستُحذف الصورة الحالية عند الحفظ.</value></data>
+  <data name="Edit.KeepPhoto" xml:space="preserve"><value>الإبقاء على الصورة</value></data>
+  <data name="Edit.Submit" xml:space="preserve"><value>حفظ التعديلات</value></data>
+  <data name="Edit.NotSaved" xml:space="preserve"><value>لم تُحفظ التعديلات. أكمل الحقول التالية:</value></data>
+  <data name="Edit.Conflict" xml:space="preserve"><value>غيّر مستخدم آخر هذا الأصل بعد أن فتحت الصفحة، فلم تُحفظ تعديلاتك.</value></data>
+  <data name="Edit.ConflictNext" xml:space="preserve"><value>ما كتبته ما زال معروضاً في الأسفل. انسخ ما تحتاج إليه، ثم افتح الصفحة من جديد وأعد التعديل.</value></data>
+  <data name="Edit.Reopen" xml:space="preserve"><value>افتح الأصل ببياناته الحالية</value></data>
+  <data name="Edit.Saved" xml:space="preserve"><value>حُفظت تعديلات الأصل {0}.</value></data>
 </root>

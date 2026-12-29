@@ -3,7 +3,6 @@
 @*
   Assets (T-10, T-11; F-08, F-09, F-11, F-12). Prototypes: docs/03-design/ui/assets.html and assets-empty.html.
   The list is the keyboard path to every asset; the map gives none (D-005 Q4).
-  Not here yet: "Edit" (T-14). Its page does not exist.
   Pagination: NDS builds the links from the address, for a server that renders each page (design-system/components/pagination.md, "Page links").
 *@
 @{
@@ -138,6 +137,7 @@ else
                           <a href="@Model.Place.OnMap(asset.Number)" class="nds-btn nds-subtle nds-md nds-icon-only" data-show="@asset.Number" aria-label="@T["Assets.ShowOnMap", asset.Number]"><i class="nds-icon nds-hgi-location-01" aria-hidden="true"></i></a>
 @if (User.IsInRole(Session.AdminRole))
 {
+                          <a href="@Model.Place.Edit(asset.Number)" class="nds-btn nds-subtle nds-md nds-icon-only" aria-label="@T["Edit.Title", asset.Number]"><i class="nds-icon nds-hgi-edit-02" aria-hidden="true"></i></a>
                           <button type="button" class="nds-btn nds-subtle nds-md nds-icon-only nds-destructive" aria-label="@T["Assets.DeleteOf", asset.Number]" data-modal-target="delete-@asset.Number"><i class="nds-icon nds-hgi-delete-02" aria-hidden="true"></i></button>
 }
                         </div>
