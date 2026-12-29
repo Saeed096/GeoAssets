@@ -92,10 +92,10 @@ public sealed class NdsAssetsTests(PostGisDatabase database) : IAsyncLifetime
         Assert.DoesNotContain("data-nds-i18n", html);
         Assert.Contains("data-cookies-no-auto-open", html);
         // Only external scripts: NDS's main bundle and, since T-03, the language-switch helper (D-014).
-        // Since T-07, signed-in pages also load the idle-session warning.
+        // Since T-07, signed-in pages also load the idle-session warning, and since T-18 the help for the keyboard (BUG-14, BUG-16).
         // No inline script, no prototype toggle script.
         Assert.Equal(
-            ["<script defer src=\"/lib/nds/js/nds-main.min.js\">", "<script defer src=\"/js/language-switch.js\">", "<script defer src=\"/js/session-timeout.js\" data-timeout=\"1800\" data-warn=\"300\">"],
+            ["<script defer src=\"/lib/nds/js/nds-main.min.js\">", "<script defer src=\"/js/language-switch.js\">", "<script defer src=\"/js/keyboard.js\">", "<script defer src=\"/js/session-timeout.js\" data-timeout=\"1800\" data-warn=\"300\">"],
             System.Text.RegularExpressions.Regex.Matches(html, "<script[^>]*>").Select(m => m.Value));
     }
 
